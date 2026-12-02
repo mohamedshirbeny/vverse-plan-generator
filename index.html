@@ -28,8 +28,9 @@ button.pri{background:#1f6f43;border-color:#2e9a60}button.red{background:#7a1f1f
 #tabs{display:flex;background:#20232a;direction:ltr;border-top:1px solid #000}#tabs div{padding:3px 14px;border-right:1px solid #000;color:#aab;cursor:pointer}#tabs .on{background:#14161a;color:#fff}
 table{border-collapse:collapse;width:100%;font-size:11px}td,th{border:1px solid #3a3f4a;padding:2px 4px}
 small{color:#8e98aa}
+html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}html[dir=ltr] #legal{direction:ltr!important}#top button#bdxf{margin-inline-start:auto}#blang{background:#2d6cdf;border-color:#4a8cff}
 </style></head><body>
-<div id="top"><b>VVERSE CAD</b><span class="tag">نسخة تجريبية</span><small id="sub"></small><button class="pri" id="bdxf">تصدير DXF للأوتوكاد</button><button id="bup">رفع مخطط PDF/صورة</button></div>
+<div id="top"><b>VVERSE CAD</b><span class="tag">نسخة تجريبية</span><small id="sub"></small><button class="pri" id="bdxf">تصدير DXF للأوتوكاد</button><button id="blang" style="margin-inline-start:0">English</button><button id="bup">رفع مخطط PDF/صورة</button></div>
 <div id="main">
 <div id="left" class="panel">
 <h4>نوع المشروع</h4><select id="mode"><option value="villa">فيلا</option><option value="apt">عمارة سكنية (وحدات قابلة للتعديل)</option></select>
@@ -879,7 +880,7 @@ small{color:#8e98aa}
   let res = null, cur = 0, vis = {}, view = { x: -5, y: -5, w: 60, h: 40 }, snapOn = true, orthoOn = false, measure = null, log = [];
   Object.keys(V.LAYERS).forEach(k => vis[k] = true);
   const say = (m) => { log.push(m); const l = $('log'); l.innerHTML = log.slice(-30).map(x => '<div>' + x + '</div>').join(''); l.scrollTop = 1e9; };
-  window.VVUI = { say, getState: () => ({ res, cur }), setResult, draw, vis, extents };
+  window.VVUI = { redraw: () => { try { draw(); } catch (e) { } }, say, getState: () => ({ res, cur }), setResult, draw, vis, extents };
   function input() {
     const city = $('city').value; const shape = $('shape').value; const plot = { type: shape, w: +$('w').value, d: +$('d').value };
     if (shape !== 'rect') { plot.corner = $('corner').value; plot.a = +$('ca').value; plot.b = +$('cb').value; }
@@ -1246,5 +1247,121 @@ const e=!("object"!=typeof process||process+""!="[object process]"||process.vers
   window.VVUP = { _debug: () => ({ rooms, det }), toPlan, load: async (f) => { img = await loadFile(f); det = null; } };
 })();
 </script>
-
+<script>/* Vverse bilingual layer: Arabic source text is translated to English at display time. (c) all rights reserved */
+(function () {
+  'use strict';
+  const D = {
+'مولّد المخططات':'Plan Generator','نسخة محلية':'local build','نسخة تجريبية':'Demo version','تصدير':'Export','للأوتوكاد':'for AutoCAD','رفع مخطط':'Upload plan','صورة':'image',
+'نوع المشروع':'Project type','فيلا':'Villa','عمارة سكنية':'Apartment building','وحدات قابلة للتعديل':'editable units','القطعة':'Plot','المدينة':'City','قواعد مقفولة':'locked rules',
+'القاهرة الجديدة':'New Cairo','الشيخ زايد':'Sheikh Zayed','أكتوبر':'October','مدينة أخرى':'Other city','أرقامي':'my numbers','شكل القطعة':'Plot shape','مستطيل':'Rectangle',
+'حردة':'Notched','قطع ركن مستطيل':'rectangular corner cut','حرف':'Letter','ركن مشطوف':'Chamfered corner','العرض م':'Width m','على الشارع':'on the street','العمق م':'Depth m','الركن':'Corner',
+'أعلى يمين':'Top right','أعلى شمال':'Top left','أسفل يمين':'Bottom right','أسفل شمال':'Bottom left','أ':'A','أفقي':'horizontal','م':'m','ب':'B','رأسي':'vertical',
+'أرقام قطعتك':'Your plot numbers','بدون مصدر رسمي':'no official source','أمامي':'Front','خلفي':'Rear','جانبي':'Side','نسبة بناء':'Coverage ratio','أدوار':'floors','عدد الأدوار':'Number of floors',
+'غرف النوم':'Bedrooms','تلقائي':'auto','أدوار سكنية':'Residential floors','فوق الجراج':'above the garage','وحدات في الدور':'Units per floor','مصعد':'Lift','حمام سباحة مشترك':'Shared pool',
+'ترتيب الوحدات في الدور':'Unit arrangement per floor','يعرض الاتنين':'shows both','جنب بعض':'side by side','كلهم على الشارع':'all on the street','قدام وورا':'front and back','لما العميل عايز عدد أكبر':'when the client wants more',
+'الدور الأرضي':'Ground floor','جراج':'Garage','بايلوتس':'pilotis','مدخل':'Entry','القواعد مقفولة في البرنامج':'The rules are locked in the program','مساحة البناء المطلوبة م':'Required built area m',
+'أقصى مسموح':'max allowed','زيادة الأدوار العليا م':'Upper floor extra area m','بلكونات وبروزات ومناور':'balconies, projections and lightwells','افتراض المستخدم، مش قاعدة رسمية':'user assumption, not an official rule',
+'تقدر تبني على جزء من الأرض':'You can build on part of the land','اكتب البصمة اللي عايزها والباقي يفضل جنينة':'type the footprint you want and the rest stays garden','فناء':'yard',
+'في المدن المقفولة الزيادة عن المسموح بتتقص بتحذير':'In locked-rule cities anything above the allowed area is trimmed with a warning','توليد':'Generate','تصميمات':'designs',
+'الشمال':'North','الشمال لفوق في الرسم':'North is up in the drawing','الشارع':'The street','الواجهة':'front','تحت':'is at the bottom','ملاحظات':'Notes',
+'القواعد المقفولة مأخوذة من كراسة المرحلة':'Locked rules are taken from the Phase','يونيو':'June','وفيها صفوف محتاجة مراجعة':'and some rows need re-checking','الأبعاد لمحاور الحوائط':'Dimensions are to wall centerlines',
+'البرنامج مش بيقول':'The program never says','مطابق':'compliant','بيفحص ويشرح':'it checks and explains','التصميمات':'Designs','مرتبة بالدرجة':'ranked by score','الفحوصات':'Checks',
+'تعديل وحدة':'Edit unit','الدور':'Floor','الوحدة':'Unit','بذرة التوزيع':'Layout seed','غرف إضافية':'Extra rooms','تطبيق على هذه الوحدة فقط':'Apply to this unit only',
+'التعديل بيأثر على الوحدة المختارة بس، باقي الوحدات زي ما هي':'The edit affects only the selected unit, other units stay as they are','الطبقات':'','حصر الكميات':'Quantity takeoff','بدون أسعار':'no prices',
+'القطعة والتنفيذ':'Plot and execution','محمد الشرباصي':'Mohamed Elsharabasy','جميع الحقوق محفوظة':'All rights reserved','ممنوع الاستخدام التجاري أو النسخ أو إعادة التوزيع أو التعديل بدون إذن كتابي':'No commercial use, copying, redistribution or modification without written permission','متر':'meters',
+'وتحويله لرسم قابل للتعديل':'and convert it to an editable drawing','إغلاق':'Close','الملف':'File','عرض المبنى الكلي':'Total building width','أو مسافة معلومة بنقطتين':'or a known distance between two points',
+'اكتشف الغرف':'Detect rooms','غرفة':'room','قسّم':'Split','دمج مع المحددة':'Merge with selected','حوّل لمخطط':'Convert to plan','اختار ملف مخطط':'Choose a plan file','أبيض وأسود بحوائط واضحة يطلع أحسن':'black and white with clear walls works best',
+'اتحوّل المخطط لدور واحد':'The plan was converted to one floor','كام دور عايز في العمارة؟':'How many floors do you want in the building?','دور واحد زي المرفوع،':'one floor like the upload,','أو':'or','أو أكتر لو برج':'or more for a tower',
+'القواعد بتحدد الحد الأقصى لو المدينة مقفولة':'the rules set the maximum if the city is locked','المدينة من القائمة الجانبية':'the city from the side panel','ابني العمارة من المخطط':'Build the building from the plan','كفاية دور واحد':'One floor is enough',
+'أدخل عرض وعمق صحيحين':'Enter a valid width and depth','الأدوار السكنية':'Residential floors','على الأقل، والوحدات في الدور من':'at least, and units per floor from','إلى':'to','رفض':'Refused','لا توجد تصميمات':'No designs',
+'تصميم':'Design','دور':'Floor','طول حوائط خارجي':'External wall length','داخلي':'Internal','مساحة حوائط صافي':'Net wall area','أبواب':'Doors','شبابيك':'Windows','طول بالمتر، مساحة م':'length in meters, area m',
+'مساحة القطعة':'Plot area','المبنى':'Building','بصمة':'footprint','نسبة البناء':'Coverage','مسموح':'allowed','مساحة غير مستغلة':'Unused area','مواقف مطلوبة':'Parking required','افتراض مكان لكل وحدة':'assumed one space per unit',
+'متوفرة':'available','داخل الجراج':'inside the garage','في الفناء':'in the yard','مش كفاية':'not enough','متوفر':'available','من':'of','وحدة':'Unit','توليد العمارة':'Generate building','لا يوجد تصميم للتصدير':'No design to export','اضغط نقطتين على الرسم':'click two points on the drawing',
+'صالون':'Reception','ريسبشن':'Reception','معيشة':'Living','سفرة':'Dining','مطبخ':'Kitchen','غرفة ماستر':'Master bedroom','غرفة نوم':'Bedroom','غرفة أطفال':'Kids room','مكتب':'Study','غرفة خادمة':'Maid room',
+'حمام':'Bathroom','حمام ماستر':'Master bath','حمام ضيوف':'Guest WC','غسيل':'Laundry','مخزن':'Storage','ممر':'Corridor','سلم':'Stair','السلم':'Stair','ريسبشن عائلي':'Family lounge','بلكونة':'Balcony','منور':'Lightwell',
+'صالون / ريسبشن':'Reception','اللائحة التنفيذية':'Executive Regulations','مواد':'articles','كراسة بيت الوطن المرحلة':'Bait Al Watan booklet, Phase','استثناءات الحيين':'exceptions for districts','و':'and','غير مدخلة':'not entered',
+'، والدور الرابع حسب الطرح':', and the 4th floor per the offering','أرقام المستخدم':'user numbers','أرقام أدخلها المستخدم، بدون مصدر رسمي':'numbers entered by the user, no official source','مفيش مساحة صالحة للبناء بعد الارتدادات':'No buildable area after setbacks','،':',',
+'المطبخ مش لاصق في السفرة':'Kitchen is not adjacent to dining','باب مدخل':'Entry door','كل الغرف يتوصل لها':'All rooms are reachable','الحد الأدنى للمساحات':'Minimum areas','اللائحة':'regulation','الحد الأدنى للعرض':'Minimum widths',
+'فتحات إضاءة وتهوية':'Light and ventilation openings','كل غرفة نوم لها شباك':'Every bedroom has a window','الحمام مش بيفتح على المدخل أو الريسبشن':'Bathroom does not open onto the entry or reception','السلم مناسب':'Stair is adequate',
+'الممر مش مقفول':'Corridor is not a dead end','المطبخ جنب السفرة':'Kitchen next to dining','عدد الحمامات':'Number of bathrooms','نسب الغرف معقولة':'Room proportions are reasonable','استغلال المساحة':'Space use','الممرات قليلة':'few corridors',
+'عدد الأدوار المطلوب':'Requested floors','أكبر من المسموح':'exceeds the allowed','أرقامك':'your numbers','عدد الأدوار لازم يكون':'Number of floors must be','على الأقل':'at least','المبنى الممكن':'The possible building','صغير على فيلا بسلم':'is too small for a villa with a stair',
+'البصمة':'The footprint','م ضيقة على توزيع فيلا بسلم':'m is too narrow for a villa layout with a stair','جرب مساحة بناء أكبر أو قطعة أعرض':'Try a larger built area or a wider plot','المبنى اتقلل عشان نسبة البناء':'The building was reduced for the coverage ratio',
+'طلبت بناء':'You asked to build','والمتاح بعد الارتدادات':'and the available area after setbacks is','بس':'only','اتبنى على أقصى متاح':'built at the maximum available','لو عايز أكتر استخدم':'for more use','بأرقامك':'with your numbers',
+'والمسموح بنسبة البناء':'and the coverage ratio allows','اتبنى على أقصى مسموح':'built at the maximum allowed','بصمة البناء المطلوبة':'Requested footprint','اتنفذت':'built','في وسط المساحة المسموحة، والباقي جنينة':'in the middle of the allowed area, the rest is garden',
+'المساحة غير المستغلة من القطعة':'Unused plot area','افتراض المستخدم':'User assumption','مش قاعدة رسمية':'not an official rule','الأدوار العليا':'Upper floors','أرضي':'ground','بلكونات وبروزات ومناور خارج بصمة الأرضي':'balconies, projections and lightwells outside the ground footprint',
+'الغرف ما اتغيرتش، والزيادة بروز بس':'Rooms did not change, the extra is projection only','إجمالي مسطحات البناء تقريبًا':'Total built-up area approx.','طلبت زيادة':'You asked for an extra','والمتاح داخل الارتدادات':'and the available area inside the setbacks is','اتقصت':'trimmed',
+'قاعدة مساحة البروزات في اللائحة نفسها لم تُفحص':'The projection area rule in the regulation itself was not checked','زيادة الأدوار العليا داخل الارتدادات، لكن قاعدة مساحة البروزات الرسمية لم تُفحص':'The upper-floor extra is inside the setbacks, but the official projection area rule was not checked',
+'راجعها قبل أي عرض للعميل':'review it before showing it to a client','مواقف':'Parking','لائحة الجراجات':'garage regulation','لو الصافي':'if net area is','، وإلا':', otherwise','مكان تقريبي في الفناء، مش رسم سواقة':'approximate place in the yard, not a driving layout',
+'حدود القطعة':'Plot boundary','حدود البناء':'Building limit','الارتدادات':'setbacks','الحوائط':'Walls','الأبواب':'Doors','الشبابيك':'Windows','أسماء الغرف':'Room names','الأبعاد':'Dimensions','بلكونات وبروزات الأدوار العليا':'Upper-floor balconies and projections','الموقع':'Site',
+'من غير باب':'without a door','مفيش غرفة ملاصقة':'no adjacent room','طالع':'Up','كميات بدون أسعار؛ الحوائط الداخلية والخارجية محسوبة مرة واحدة والفتحات مخصومة':'Quantities without prices; internal and external walls counted once, openings deducted',
+'صغير':'small','ما ينفعش يتاخد منه منور':'cannot give up a lightwell','م وهو لسه ملتزم بالحد الأدنى':'m while still meeting the minimum','مكان':'space','جنينة':'garden','غير مستغل':'unused','وحدات قدام وورا':'units front and back','وحدات جنب بعض':'units side by side',
+'عمارة بـ':'Building with','أدوار سكنية فوق دور جراج':'residential floors above a garage floor','أدوار، والمسموح':'floors, allowed is','عدد الأدوار السكنية':'Number of residential floors','م صغير على':'m is too small for','وحدات في الدور بترتيب':'units per floor, arrangement',
+'أصغر وحدة':'smallest unit','قلل الوحدات أو كبّر البصمة':'reduce units or enlarge the footprint','قلل الوحدات':'reduce units','ترتيب':'arrangement','مش بينفع على بصمة':'does not work on a footprint of','م مع':'m with','وحدات':'units','اتعرض':'was shown',
+'في وحدة صغيرة':'a unit is small','راجع إنها مناسبة للعميل':'check it suits the client','ارتفاع تقريبي':'Approximate height','م أكبر من':'m exceeds','اشتراطات الحريق للعمارات العالية لم تُفحص':'High-rise fire requirements were not checked','أكثر من':'more than',
+'اللائحة بعد تعديل':'regulation after amendment','بتطلب غرفة حارس':'requires a guard room','بحمام، ولم تُرسم':'with a bathroom, and it was not drawn','الجراج مش كفاية':'Garage is not enough','افتراض مكان لكل وحدة، مش من اللائحة':'assumed one space per unit, not from the regulation',
+'عدد الجراجات':'Garage count','مكان لكل وحدة':'one space per unit','افتراض مني مش من الكراسة':'my assumption, not from the booklet','المصعد والحمام والمساحات تقديرية':'Lift, bathroom and areas are estimates',
+'بقرأ الملف':'Reading the file','الصورة':'The image','بكسل':'pixels','اكتب عرض المبنى الكلي بالمتر، أو اضغط نقطتين على الصورة واكتب المسافة، وبعدين':'Type the total building width in meters, or click two points on the image and type the distance, then','اكتشف':'Detect',
+'فشل قراءة الملف':'Failed to read the file','صورة غير مدعومة':'Unsupported image','مكان القص قريب من الحرف':'The cut is too close to the edge','جرب نص الغرفة':'try the middle of the room','اتقسمت':'was split','عدّل الأنواع من القائمة':'edit the types from the list','اتدمجوا في غرفة واحدة':'were merged into one room',
+'المسافة':'The distance','اكتب قيمتها بالمتر في خانة':'type its value in meters in the field','المسافة المعلومة':'Known distance','لازم تدخل عرض المبنى بالمتر أو مسافة معلومة بنقطتين':'You must enter the building width in meters or a known distance between two points','اكتشفت':'Detected','غرفة في':'rooms in','مللي ثانية':'ms','مقياس':'scale',
+'خطوط مقاسات اتشالت':'dimension lines were removed','غرفة مش مستطيلة، اتحولت لمستطيل محيط بيها، راجعها':'non-rectangular room was converted to its bounding rectangle, check it','أماكن مفتوحة ملزوقة في بعض':'open spaces joined together','اختارها وقسّمها بزرار':'select it and split it with the button',
+'صحّح الأنواع والأبعاد من القائمة، واختار غرف المداخل':'Correct the types and dimensions from the list, and choose the entry rooms','الإطار الأخضر':'the green frame','ممكن أكتر من مدخل':'more than one entry is possible','، وبعدين':', then','المدخل':'Entry',
+'اضغط جوه الغرفة مكان القص الرأسي':'Click inside the room at the vertical cut position','هيتعمل غرفتين شمال ويمين':'two rooms will be made, left and right','اضغط جوه الغرفة مكان القص الأفقي':'Click inside the room at the horizontal cut position','هيتعمل غرفتين فوق وتحت':'two rooms will be made, top and bottom',
+'اختار غرفة الأول من الرسم أو القائمة، وبعدين':'Select a room first from the drawing or the list, then','دمج':'Merge','واضغط على الغرفة التانية':'and click the other room','اضغط على الغرفة اللي عايز تدمجها مع المحددة':'Click the room you want to merge with the selected one','هيتعمل مستطيل محيط بالاتنين':'a rectangle around both will be made',
+'مخطط مرفوع':'Uploaded plan','مش من قواعد مدينة':'not from city rules','مستورد من صورة':'imported from an image','، الأبعاد من المقياس اللي دخلته':', dimensions from the scale you entered','مخطط مستورد':'Imported plan','الأبواب والشبابيك اتحطت تلقائيًا، راجعها':'Doors and windows were placed automatically, check them',
+'القواعد الرسمية لم تُطبق على المدينة':'Official city rules were not applied','مفيش باب مدخل اتعمل':'No entry door was made','غرفة المدخل اللي اخترتها مش واصلة لحيطة خارجية':'The entry room you chose does not reach an external wall','اختار غرفة على وش المبنى':'choose a room on the building face','زرار':'button',
+'أو حركها، وإلا فحص المدخل والوصول هيظهر أحمر':'or move it, otherwise the entry and reachability checks will show red','مفيش سلم في المخطط':'There is no stair in the plan','علّم غرفة السلم من القائمة':'mark the stair room from the list','النوع':'Type','قبل ما تبني أدوار':'before building floors','المصدر':'Source',
+'غيّر خانة الأدوار في':'change the floors field in','حد':'limit','اتكررت نفس خطة الدور':'The same floor plan was repeated','مرة':'times','نفس السلم والغرف في كل الأدوار':'same stair and rooms on every floor','مفيش جراج ولا دور أرضي مختلف':'no garage or different ground floor',
+'مصعد مطلوب وبيحتاج رسم، وما اترسمش':'A lift is required and needs drawing, it was not drawn','السلم الموجود بس':'only the existing stair','سلم هروب، ضغط، رشاشات':'escape stair, pressurization, sprinklers','قواعد المدينة':'City rules','نسبة البناء والارتدادات':'coverage and setbacks',
+'ما اتفحصتش على المخطط المرفوع، الأدوار بس':'were not checked on the uploaded plan, floors only','مفيش غرف':'No rooms','مفيش باب مدخل':'No entry door','ما لقيتش حوائط واضحة في الصورة':'Could not find clear walls in the image',
+'رفع مخطط':'Upload plan','جميع':'All'
+  };
+  const AR = /[\u0600-\u06FF]/;
+  const keys = Object.keys(D).sort((a, b) => b.length - a.length);
+  const esc = s => s.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&');
+  const RX = new RegExp('(?<![\\u0600-\\u06FF])(?:' + keys.map(esc).join('|') + ')(?![\\u0600-\\u06FF])', 'g');
+  const norm = s => s.replace(/[\u064B-\u0652\u0640]/g, '');
+  const NK = {}; keys.forEach(k => { NK[norm(k)] = D[k]; });
+  let lang = 'ar';
+  function tr(s) { if (lang !== 'en' || !s || !AR.test(s)) return s; return s.replace(RX, m => D[m] !== undefined ? D[m] : m); }
+  const orig = new WeakMap(), origAttr = new WeakMap(); let busy = false;
+  function doText(n) {
+    let o = orig.get(n);
+    if (o !== undefined && n.nodeValue !== o.t) { o = undefined; } // content changed by the app: re-learn
+    if (o === undefined) { if (!AR.test(n.nodeValue)) return; o = { s: n.nodeValue, t: n.nodeValue }; orig.set(n, o); }
+    const want = lang === 'en' ? tr(o.s) : o.s; if (n.nodeValue !== want) n.nodeValue = want; o.t = want;
+  }
+  const ATTRS = ['placeholder', 'title', 'aria-label'];
+  function doEl(e) {
+    ATTRS.forEach(a => { if (!e.hasAttribute || !e.hasAttribute(a)) return; let m = origAttr.get(e); m = m || (origAttr.set(e, m = {}), m); let o = m[a]; const v = e.getAttribute(a); if (o && v !== o.t) o = undefined; if (!o) { if (!AR.test(v)) return; o = m[a] = { s: v, t: v }; } const w = lang === 'en' ? tr(o.s) : o.s; if (v !== w) e.setAttribute(a, w); o.t = w; });
+  }
+  function walk(root) {
+    if (root.nodeType === 3) { doText(root); return; }
+    if (root.nodeType !== 1 && root.nodeType !== 9 && root.nodeType !== 11) return;
+    if (root.nodeType === 1) { if (/^(SCRIPT|STYLE)$/.test(root.tagName)) return; doEl(root); }
+    const w = document.createTreeWalker(root, 5); let n; while ((n = w.nextNode())) { if (n.nodeType === 3) { if (!(n.parentNode && /^(SCRIPT|STYLE)$/.test(n.parentNode.tagName))) doText(n); } else doEl(n); }
+  }
+  const mo = new MutationObserver(ms => { if (busy) return; busy = true; try { ms.forEach(m => { if (m.type === 'characterData') doText(m.target); else if (m.type === 'attributes') doEl(m.target); else m.addedNodes.forEach(walk); }); } finally { busy = false; } mo.takeRecords(); });
+  const TITLE = { ar: 'Vverse CAD - مولّد المخططات (نسخة تجريبية)', en: 'Vverse CAD - Plan Generator (demo)' };
+  const LEGAL_EN = '© Vverse / Mohamed Elsharabasy. All rights reserved. No commercial use, copying, redistribution or modification without written permission. Demo version: the rules are not a substitute for a licensed engineer or the competent authority.';
+  const LEGAL_AR = '© Vverse / محمد الشرباصي — جميع الحقوق محفوظة. ممنوع الاستخدام التجاري أو النسخ أو إعادة التوزيع أو التعديل بدون إذن كتابي. | Demo: القواعد ليست بديلًا عن مهندس مرخّص أو الجهة المختصة.';
+  function setLang(l, keep) {
+    lang = l; document.documentElement.lang = l; document.documentElement.dir = l === 'en' ? 'ltr' : 'rtl'; document.body.classList.toggle('en', l === 'en');
+    document.title = TITLE[l]; const lg = document.getElementById('legal'); if (lg) lg.textContent = l === 'en' ? LEGAL_EN : LEGAL_AR;
+    const b = document.getElementById('blang'); if (b) { b.textContent = l === 'en' ? 'العربية' : 'English'; b.title = l === 'en' ? 'Switch to Arabic' : 'Switch to English'; }
+    busy = true; walk(document.body); busy = false; mo.takeRecords();
+    if (!keep) { try { localStorage.setItem('vv_lang', l); } catch (e) { } }
+    try { if (window.VVUI && VVUI.redraw) VVUI.redraw(); } catch (e) { }
+    window.dispatchEvent(new Event('vvlang'));
+  }
+  function init() {
+    let l; try { l = localStorage.getItem('vv_lang'); } catch (e) { }
+    if (l !== 'ar' && l !== 'en') l = /^ar/i.test(navigator.language || '') ? 'ar' : 'en';
+    mo.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+    const b = document.getElementById('blang'); if (b) b.onclick = () => setLang(lang === 'en' ? 'ar' : 'en');
+    setLang(l, true);
+  }
+  window.VVI18N = { tr, setLang, get lang() { return lang; }, missing() { const out = new Set(); const w = document.createTreeWalker(document.body, 4); let n; while ((n = w.nextNode())) { if (/^(SCRIPT|STYLE)$/.test(n.parentNode.tagName)) continue; if (AR.test(n.nodeValue)) out.add(n.nodeValue.trim()); } return [...out]; } };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
 </body></html>
