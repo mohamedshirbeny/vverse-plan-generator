@@ -54,6 +54,22 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
 <div id="right" class="panel">
 <h4>التصميمات (مرتبة بالدرجة)</h4><div id="cands"></div>
 <h4>الفحوصات</h4><div id="checks"></div>
+<div id="editbox" style="display:none"><h4>تعديل الغرف</h4><small>للفيلا والعمارات (في العمارة: غرف الوحدات في الأدوار السكنية بس، وكل تعديل بيأثر على وحدة واحدة). كل تعديل بيتفحص بنفس القواعد (مساحات، عرض، شبابيك، وصول) ولو كسر قاعدة بيترفض بالسبب والمصدر. المقايسة بتتحسب تاني من الخطة المعدّلة. إعادة التوليد بتمسح التعديلات.</small>
+<div class="row"><div><label>الدور</label><select id="efl"></select></div><div><label>الغرفة (أو اضغط عليها في الرسم)</label><select id="erm"></select></div></div>
+<div id="einfo"></div>
+<label>تغيير المقاس (العرض × العمق م)</label><div class="row"><div><input id="ew" type="number" step="0.05" min="0.5"></div><div><input id="eh" type="number" step="0.05" min="0.5"></div></div>
+<div class="row"><div><label>المساحة م² (بتغير العمق)</label><input id="ea" type="number" step="0.1" min="1"></div><div><label>الضلع اللي يتحرك</label><select id="eside"><option value="auto">تلقائي</option><option value="E">اليمين</option><option value="W">اليسار</option><option value="N">العلوي</option><option value="S">السفلي</option></select></div></div>
+<button class="pri" id="eresize" style="width:100%;margin-top:4px">تطبيق المقاس</button>
+<label>إضافة غرفة (بتاخد جزء من الغرفة المحددة)</label><div class="row"><div><select id="etype"></select></div><div><select id="eorient"><option value="v">بجدار رأسي</option><option value="h">بجدار أفقي</option></select></div></div>
+<div class="row"><div><label>مقاس الجديدة م</label><input id="esize" type="number" step="0.1" min="0.8" value="2.5"></div><div><label>مكانها</label><select id="eend"><option value="end">من الآخر</option><option value="start">من الأول</option></select></div></div>
+<button class="pri" id="eadd" style="width:100%;margin-top:4px">إضافة الغرفة</button>
+<label>حذف الغرفة (بتتدمج في جارتها)</label><select id="emerge"></select><button class="pri" id="edel" style="width:100%;margin-top:4px">حذف ودمج</button>
+<label>إزالة جدار مع غرفة مجاورة</label><div class="row"><div><select id="ewall"></select></div><div><select id="ewmode"><option value="opening">فتحة كاملة</option><option value="merge">دمج الغرفتين</option></select></div></div>
+<button class="pri" id="ewallbtn" style="width:100%;margin-top:4px">إزالة الجدار</button>
+<div id="xbox"><label>توسيع / تصغير المبنى كله من جدار خارجي (كل الأدوار)</label><div class="row"><div><select id="xside"><option value="E">اليمين</option><option value="W">اليسار</option><option value="N">الخلفي</option><option value="S">الواجهة</option></select></div><div><input id="xd" type="number" step="0.1" value="0.5" title="موجب توسيع، سالب تصغير (م)"></div></div><button class="pri" id="xbtn" style="width:100%;margin-top:4px">تطبيق على المبنى</button></div>
+<label>تغيير نوع الغرفة</label><div class="row"><div><select id="etype2"></select></div><div><button id="etypebtn" style="width:100%">تغيير</button></div></div>
+<div class="row" style="margin-top:6px"><div><button id="eundo" style="width:100%">رجوع</button></div><div><button id="ereset" style="width:100%">رجوع للأصل</button></div></div>
+<div id="emsg"></div><div id="elog"></div></div>
 <div id="unitbox" style="display:none"><h4>تعديل وحدة</h4><div class="row"><div><label>الدور</label><select id="ufl"></select></div><div><label>الوحدة</label><select id="uunit"></select></div></div><div class="row"><div><label>غرف النوم</label><input id="ubeds" type="number" min="1" max="6"></div><div><label>بذرة التوزيع (seed)</label><input id="useed" type="number" min="1" max="99"></div></div><label>غرف إضافية</label><div id="uextras" style="font-size:12px"></div><button class="pri" id="uapply" style="width:100%;margin-top:6px">تطبيق على هذه الوحدة فقط</button><small>التعديل بيأثر على الوحدة المختارة بس، باقي الوحدات زي ما هي.</small></div>
 <h4>الطبقات (Layers)</h4><div id="layers"></div>
 <h4>المقايسة (كميات، والأسعار اختيارية)</h4><div id="boq"></div><h4>الواجهات (مبسطة)</h4><div id="elev"></div>
@@ -416,7 +432,7 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
     });
   }
 
-  V.placeWindows = placeWindows;
+  V.placeWindows = placeWindows; V.placeOpenings = placeOpenings;
   /* ---------- Checks (14 + parking) ---------- */
   function checkFloor(fl) {
     if (fl.garage) { const ok = { entry: 1, reach: 1, minA: 1, minW: 1, win: 1, bedwin: 1, wetdoor: 1, stair: 1, corr: 1, kitdin: 1, baths: 1, prop: 1, util: 1 }; const r0 = fl.rooms.filter(r => r.type === 'stair').length ? 1 : 0; ok.stair = r0; return { res: ok, notes: {} }; }
@@ -455,7 +471,7 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
     ['win', 'فتحات إضاءة وتهوية 8% (10% مطبخ)', 10], ['bedwin', 'كل غرفة نوم لها شباك', 8], ['wetdoor', 'الحمام مش بيفتح على المدخل أو الريسبشن', 8], ['stair', 'السلم مناسب', 5],
     ['corr', 'الممر مش مقفول', 6], ['kitdin', 'المطبخ جنب السفرة', 4], ['baths', 'عدد الحمامات', 5], ['prop', 'نسب الغرف معقولة', 6], ['util', 'استغلال المساحة (الممرات قليلة)', 4]
   ];
-  V.CHECKS = CHECKS;
+  V.CHECKS = CHECKS; V.checkFloor = checkFloor;
 
   function stairQuantities() { const L = V.LAW; const risers = Math.ceil(L.floorH / L.riser); return { risers, treads: risers - 1, riser: r2(L.floorH / risers) }; }
 
@@ -613,7 +629,7 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
     const merge = (iv) => { iv.sort((a, b) => a[0] - b[0]); const o = []; iv.forEach(s => { const l = o[o.length - 1]; if (l && s[0] <= l[1] + 0.02) l[1] = Math.max(l[1], s[1]); else o.push([s[0], s[1]]); }); return o; };
     const cuts = { h: {}, v: {} };
     const addCut = (o, pos, c, w) => { const k = key(pos); (cuts[o][k] = cuts[o][k] || []).push([c - w / 2, c + w / 2]); };
-    fl.doors.forEach(d => addCut(d.orient, d.pos, d.c, d.w)); fl.windows.forEach(w => addCut(w.orient, w.pos, w.c, w.w));
+    fl.doors.forEach(d => addCut(d.orient, d.pos, d.c, d.w)); fl.windows.forEach(w => addCut(w.orient, w.pos, w.c, w.w)); (fl.wallOpenings || []).forEach(o => addCut(o.orient, o.pos, o.c, o.w));
     const out = [];
     const proc = (map, o) => { for (const k in map) { const m = map[k]; const ext = (o === 'h' ? (Math.abs(m.pos) < 0.02 || Math.abs(m.pos - fl.H) < 0.02) : (Math.abs(m.pos) < 0.02 || Math.abs(m.pos - fl.W) < 0.02)); const t = ext ? L.wallExt : L.wallInt;
       let segs = merge(m.iv); const cs = (cuts[o][k] || []).sort((a, b) => a[0] - b[0]);
@@ -691,10 +707,10 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
   V.floorPrims = floorPrims;
 
   function sitePrims(res, cand) {
-    const P = []; const poly = res.poly; const f = res.fit; if (res.apartment) { P.push({ layer: 'A-PLOT', t: 'poly', pts: poly, closed: true }); P.push({ layer: 'A-SETBK', t: 'rect', x: f.available.x, y: f.available.y, w: f.available.w, h: f.available.h }); return P; }
+    const P = []; const poly = res.poly; const f = (cand && cand.fit) || res.fit; if (res.apartment) { P.push({ layer: 'A-PLOT', t: 'poly', pts: poly, closed: true }); P.push({ layer: 'A-SETBK', t: 'rect', x: f.available.x, y: f.available.y, w: f.available.w, h: f.available.h }); return P; }
     P.push({ layer: 'A-PLOT', t: 'poly', pts: poly, closed: true });
     P.push({ layer: 'A-SETBK', t: 'rect', x: f.available.x, y: f.available.y, w: f.available.w, h: f.available.h });
-    (res.parking.bays || []).forEach(b => P.push({ layer: 'A-SITE', t: 'rect', x: b.x, y: b.y, w: b.w, h: b.h }));
+    ((cand && cand.parking && cand.parking.bays) || res.parking.bays || []).forEach(b => P.push({ layer: 'A-SITE', t: 'rect', x: b.x, y: b.y, w: b.w, h: b.h }));
     if (res.imported) return P;
     poly.forEach((a, i) => { const b = poly[(i + 1) % poly.length]; const len = Math.hypot(b[0] - a[0], b[1] - a[1]); if (len < 0.5) return; const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2; P.push({ layer: 'A-ANNO-DIMS', t: 'text', x: mx, y: my + (edgeKind(a, b, poly) === 'rear' ? -0.4 : edgeKind(a, b, poly) === 'front' ? 0.9 : 0), s: r2(len) + '', sar: r2(len) + ' م', h: 0.35 }); });
     const yMax = Math.max.apply(0, poly.map(p => p[1])); const fy = f.y + f.h; const ty = yMax - fy > 3 ? fy + (yMax - fy) / 2 : f.y - 1.2;
@@ -702,9 +718,10 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
     return P;
   }
   V.sitePrims = sitePrims;
+  V.floorOrigin = function (res, cand, i) { const gap = 8, plotW = Math.max.apply(0, res.poly.map(p => p[0])), f = (cand && cand.fit) || res.fit; return { ox: i === 0 ? f.x : plotW + gap + (i - 1) * (cand.W + gap + 2), oy: i === 0 ? f.y : 0 }; };
   V.modelPrims = function (res, cand) {
-    const nF = cand.floors.length, gap = 8, plotW = Math.max.apply(0, res.poly.map(p => p[0])); const prims = sitePrims(res, cand); const f = res.fit;
-    cand.floors.forEach((fl, i) => { const ox = i === 0 ? f.x : plotW + gap + (i - 1) * (cand.W + gap + 2), oy = i === 0 ? f.y : 0; floorPrims(fl, ox, oy, { nFloors: nF }).forEach(p => prims.push(p)); if (cand.extraPrims) cand.extraPrims(i, ox, oy).forEach(p => prims.push(p)); });
+    const nF = cand.floors.length, gap = 8, plotW = Math.max.apply(0, res.poly.map(p => p[0])); const prims = sitePrims(res, cand);
+    cand.floors.forEach((fl, i) => { const o = V.floorOrigin(res, cand, i), ox = o.ox, oy = o.oy; floorPrims(fl, ox, oy, { nFloors: nF }).forEach(p => prims.push(p)); if (cand.extraPrims) cand.extraPrims(i, ox, oy).forEach(p => prims.push(p)); });
     if (cand.sitePrims) cand.sitePrims().forEach(p => prims.push(p));
     return prims;
   };
@@ -845,7 +862,7 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
     /* spatial structure */
     const lpSite = lp(null, 0, 0, 0);
     const site = add('IFCSITE(' + guid() + ',' + oh + ',' + enc('Site') + ',$,$,' + lpSite + ',$,$,.ELEMENT.,$,$,$,$,$)');
-    const fit = res.fit || { x: 0, y: 0 };
+    const fit = (cand && cand.fit) || res.fit || { x: 0, y: 0 };
     const lpBld = lp(lpSite, fit.x || 0, -(fit.y || 0), 0);
     const bld = add('IFCBUILDING(' + guid() + ',' + oh + ',' + enc('Building') + ',$,$,' + lpBld + ',$,$,.ELEMENT.,$,$,$)');
 
@@ -1196,6 +1213,7 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
     const lines = [];
     lines.push([q('مقايسة كميات - Vverse CAD'), q('BOQ quantities - Vverse CAD'), '', '', '', '', '', '', ''].join(','));
     lines.push([q('الأسعار استرشادية بتاريخ ' + asof + ' وتُراجع قبل التعاقد'), q('Guide prices as of ' + asof + ' - verify before contracting'), '', '', '', '', '', '', ''].join(','));
+    if (cand.edits && cand.edits.length) lines.push([q('التصميم معدّل يدوياً: ' + cand.edits.length + ' تعديل. الكميات من الخطة المعدّلة'), q('Plan edited by hand: ' + cand.edits.length + ' edits. Quantities are from the edited plan'), '', '', '', '', '', '', ''].join(','));
     lines.push([q('البند'), q('Item'), q('الوحدة'), q('الكمية'), q('سعر الوحدة'), q('الإجمالي'), q('سعر معدّل؟'), q('مصدر السعر'), q('ملاحظات')].join(','));
     let curSec = '';
     b.items.forEach(it => {
@@ -1242,6 +1260,7 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
     h += '</table>';
     const asof = (PRICES && PRICES.asof) || '';
     h += '<small class="boqstamp">' + T('الأسعار استرشادية بتاريخ ' + asof + ' — عدّل أي سعر (* = سعر عدّلته). تُراجع الأسعار قبل التعاقد.', 'Guide prices as of ' + asof + ' - edit any price (* = your edit). Verify before contracting.') + '</small><br>';
+    if (cand.edits && cand.edits.length) h += '<small class="boqedit">' + T('التصميم معدّل يدوياً (' + cand.edits.length + ' تعديل): الكميات محسوبة من الخطة المعدّلة.', 'Plan edited by hand (' + cand.edits.length + ' edits): quantities are computed from the edited plan.') + '</small>';
     h += '<small>' + T(EXCLUDED.ar, EXCLUDED.en) + '</small>';
     box.innerHTML = h;
     box.querySelectorAll('.boqp').forEach(inp => inp.addEventListener('input', () => {
@@ -1263,7 +1282,8 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
     return csv;
   }
 
-  const api = { compute, toCSV, render, exportCSV, EXCLUDED, SEC, UNIT, SLAB_T, WIN_H, REBAR_KG_M3, _prices: prices };
+  function grand(res, cand) { const b = compute(res, cand); let g = 0; b.items.forEach(it => { const e = effPrice(it, prices); const tot = e ? r2(e.p * it.qty) : 0; if (tot) g += tot; }); return r2(g); }
+  const api = { grand, compute, toCSV, render, exportCSV, EXCLUDED, SEC, UNIT, SLAB_T, WIN_H, REBAR_KG_M3, _prices: prices };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else {
     root.VVBOQ = api;
     window.addEventListener('vvlang', () => { if (lastCtx) render(lastCtx.box, lastCtx.res, lastCtx.cand); });
@@ -1500,6 +1520,322 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
     window.addEventListener('vvlang', () => { if (lastCtx) render(lastCtx.box, lastCtx.cand); });
   }
 })(typeof window !== 'undefined' ? window : globalThis);
+</script><script>/* Vverse room editing (villa floors). Every edit works on rectangles: resize a room by moving a wall line, add a room by splitting one,
+   delete a room by merging it into a neighbour, remove a wall (merge or full opening), change a room type.
+   After each edit the doors/windows are placed again, the 13 checks run again, and the edit is REFUSED (nothing changes) when it breaks
+   a hard rule that held before: minimum area/width, windows, reachability, entry, stair, corridor, bath count, or a hard geometry limit.
+   The BOQ is computed from the floors, so it follows the edit. (c) all rights reserved */
+(function (root) {
+  'use strict';
+  const V = typeof require !== 'undefined' && typeof module !== 'undefined' ? require('./core.js') : root.VV;
+  const BOQ = typeof require !== 'undefined' && typeof module !== 'undefined' ? require('./boq.js') : root.VVBOQ;
+  const r2 = n => Math.round(n * 100) / 100;
+  const EPS = 0.03;
+  const ROOMS = V.ROOMS;
+  const LOCKED = ['stair', 'corridor', 'shaft', 'lift', 'garage', 'balcony']; // structural: not editable
+  const ADDABLE = ['salon', 'living', 'dining', 'kitchen', 'masterBed', 'bed', 'kidsBed', 'study', 'maid', 'bath', 'masterBath', 'wc', 'laundry', 'storage', 'lounge'];
+  const HARD = ['entry', 'reach', 'minA', 'minW', 'win', 'bedwin', 'wetdoor', 'stair', 'corr', 'baths'];
+  const SRC = {
+    minA: 'اللائحة التنفيذية 144/2009 مواد 93-108 (الحد الأدنى للمساحة)', minW: 'اللائحة التنفيذية 144/2009 مواد 93-108 (الحد الأدنى للعرض)',
+    win: 'قاعدة فتحات الإضاءة والتهوية في البرنامج (8% من مساحة الغرفة، 10% للمطبخ)', bedwin: 'قاعدة البرنامج: كل غرفة نوم لها شباك على واجهة خارجية',
+    reach: 'قاعدة البرنامج: كل غرفة لازم يتوصل لها ببوابة أو فتحة', entry: 'قاعدة البرنامج: باب مدخل', wetdoor: 'قاعدة البرنامج: الحمام مش بيفتح على المدخل أو الريسبشن',
+    stair: 'قاعدة البرنامج: السلم', corr: 'قاعدة البرنامج: الممر مش مقفول وعرضه 1.2 م على الأقل', baths: 'قاعدة البرنامج: عدد الحمامات'
+  };
+  const GEOSRC = 'حد هندسي في البرنامج (تقدير البرنامج، مش نص لائحة)';
+  const clone = o => JSON.parse(JSON.stringify(o));
+  const ar = t => (ROOMS[t] || { ar: t }).ar;
+  const area = r => r.w * r.h;
+  const byId = (fl, id) => fl.rooms.find(r => r.id === id);
+  const fail = (reason, src) => ({ ok: false, reason, src: src || '' });
+
+  /* ---- snapshot / undo ---- */
+  const snap = c => ({ fl: c.floors.map(fl => clone({ rooms: fl.rooms, doors: fl.doors, windows: fl.windows, opens: fl.opens, wallOpenings: fl.wallOpenings || [], W: fl.W, H: fl.H })), W: c.W, H: c.H, fit: c.fit ? clone(c.fit) : null, parking: c.parking ? clone(c.parking) : null });
+  function restore(c, s) { c.floors.forEach((fl, i) => { const k = clone(s.fl[i]); fl.rooms = k.rooms; fl.doors = k.doors; fl.windows = k.windows; fl.opens = k.opens; fl.wallOpenings = k.wallOpenings; fl.W = k.W; fl.H = k.H; }); c.W = s.W; c.H = s.H; if (s.fit) c.fit = clone(s.fit); else delete c.fit; if (s.parking) c.parking = clone(s.parking); else delete c.parking; }
+  function refresh(c) { const a = V.assemble(c.W, c.H, c.floors, c.cand); c.score = a.score; c.checks = a.checks; }
+
+  /* ---- re-place doors / windows after a geometry change ---- */
+  function rebuildOpenings(fl) {
+    const keepBalc = (fl.doors || []).filter(d => d.kind === 'balcony');
+    fl.doors = []; fl.windows = []; fl.opens = [];
+    V.placeOpenings(fl);
+    (fl.wallOpenings || []).forEach(o => fl.opens.push({ a: o.a, b: o.b }));
+    // a room that got no door (not touching the corridor) is connected to its best neighbour
+    const hasDoor = r => fl.doors.some(d => d.kind !== 'balcony' && (d.a === r.id || d.b === r.id)) || fl.opens.some(o => o.a === r.id || o.b === r.id);
+    const w0 = t => (ROOMS[t].wet || t === 'storage' ? V.LAW.doorWet : V.LAW.door);
+    let n = 0, changed = true;
+    const cand = r => !r.spine && !LOCKED.includes(r.type);
+    while (changed) {
+      changed = false;
+      fl.rooms.filter(r => cand(r) && !hasDoor(r)).forEach(r => {
+        const opts = fl.rooms.filter(o => o !== r && o.type !== 'stair' && o.type !== 'shaft' && (o.spine || hasDoor(o))).map(o => ({ o, e: V.shareEdge(r, o) })).filter(x => x.e && x.e.hi - x.e.lo >= w0(r.type) + 0.3);
+        if (!opts.length) return;
+        const wet = ROOMS[r.type].wet;
+        opts.sort((a, b) => { const pa = (a.o.spine ? 0 : 1) + (wet && ['entryHall', 'salon', 'living', 'dining'].includes(a.o.type) ? 5 : 0), pb = (b.o.spine ? 0 : 1) + (wet && ['entryHall', 'salon', 'living', 'dining'].includes(b.o.type) ? 5 : 0); return pa - pb || (b.e.hi - b.e.lo) - (a.e.hi - a.e.lo); });
+        const x = opts[0]; fl.doors.push({ id: 'ed' + (n++) + r.id, a: r.id, b: x.o.id, orient: x.e.orient, pos: x.e.pos, c: (x.e.lo + x.e.hi) / 2, w: w0(r.type), kind: 'room' }); changed = true;
+      });
+    }
+    keepBalc.forEach(d => { const r = byId(fl, d.a); if (!r) return; const hz = d.orient === 'h'; const lo = hz ? r.x : r.y, hi = hz ? r.x + r.w : r.y + r.h; const edge = hz ? (Math.abs(r.y - d.pos) < EPS || Math.abs(r.y + r.h - d.pos) < EPS) : (Math.abs(r.x - d.pos) < EPS || Math.abs(r.x + r.w - d.pos) < EPS); if (edge && d.c - d.w / 2 >= lo - EPS && d.c + d.w / 2 <= hi + EPS) fl.doors.push(d); else r.balcony = false; });
+  }
+
+
+  /* apartments: only the edited unit's doors are redone; core, hall and other units keep theirs. Windows redone by the generator's own placer. */
+  function rebuildAptOpenings(fl, uid) {
+    const mine = new Set(fl.rooms.filter(r => r.unit === uid && !r.unitHall).map(r => r.id));
+    const hall = fl.rooms.find(r => r.unit === uid && r.unitHall);
+    const all = new Set(fl.rooms.map(r => r.id)); all.add('out'); const live = d => all.has(d.a) && all.has(d.b);
+    fl.doors = fl.doors.filter(d => live(d) && !mine.has(d.a) && !mine.has(d.b)); fl.opens = fl.opens.filter(o => live(o) && !mine.has(o.a) && !mine.has(o.b));
+    const has = r => fl.doors.some(d => d.a === r.id || d.b === r.id) || fl.opens.some(o => o.a === r.id || o.b === r.id);
+    const w0 = t => (ROOMS[t].wet || t === 'storage' ? V.LAW.doorWet : V.LAW.door); let n = 0;
+    const list = fl.rooms.filter(r => mine.has(r.id));
+    list.forEach(r => { const e = hall && V.shareEdge(r, hall); if (e && e.hi - e.lo >= w0(r.type) + 0.3) { fl.doors.push({ id: 'ed' + (n++) + r.id, a: r.id, b: hall.id, orient: e.orient, pos: e.pos, c: (e.lo + e.hi) / 2, w: w0(r.type), kind: 'room' }); } });
+    (fl.wallOpenings || []).forEach(o => fl.opens.push({ a: o.a, b: o.b }));
+    let changed = true;
+    while (changed) { changed = false; list.filter(r => !has(r)).forEach(r => {
+      const wet = ROOMS[r.type].wet;
+      const opts = fl.rooms.filter(o => o !== r && mine.has(o.id) && has(o)).map(o => ({ o, e: V.shareEdge(r, o) })).filter(x => x.e && x.e.hi - x.e.lo >= w0(r.type) + 0.3);
+      opts.sort((a, b) => ((wet && ['salon', 'living', 'dining'].includes(a.o.type)) ? 5 : 0) - ((wet && ['salon', 'living', 'dining'].includes(b.o.type)) ? 5 : 0) || (b.e.hi - b.e.lo) - (a.e.hi - a.e.lo));
+      const x = opts[0]; if (!x) return; fl.doors.push({ id: 'ed' + (n++) + r.id, a: r.id, b: x.o.id, orient: x.e.orient, pos: x.e.pos, c: (x.e.lo + x.e.hi) / 2, w: w0(r.type), kind: 'room' }); changed = true; }); }
+    fl.windows = []; V.placeWindows(fl);
+  }
+
+  /* ---- validation: same checks as the generator; hard regressions refuse the edit ---- */
+  function validate(c, fi, nf) {
+    const old = c.floors[fi];
+    const before = old.checks && old.checks.res ? old.checks : V.checkFloor(old);
+    const after = V.checkFloor(nf);
+    const reasons = [];
+    // a fraction check (x of N rooms ok) counts as broken only when the NUMBER of failing rooms goes up
+    const den = (f) => { const rs = f.rooms.filter(r => !r.spine && r.type !== 'corridor' && r.type !== 'shaft'); return { minA: rs.length, minW: rs.length, reach: rs.length, win: rs.filter(r => ROOMS[r.type].win).length, bedwin: rs.filter(r => ROOMS[r.type].bed).length, wetdoor: rs.filter(r => ROOMS[r.type].wet).length }; };
+    const dB = den(old), dA = den(nf);
+    HARD.forEach(k => {
+      const bB = (1 - (before.res[k] || 0)) * (dB[k] != null ? dB[k] : 1), bA = (1 - (after.res[k] || 0)) * (dA[k] != null ? dA[k] : 1);
+      const worse = dB[k] != null ? bA > bB + 0.5 : (after.res[k] || 0) < (before.res[k] || 0) - 1e-9;
+      if (worse) { const lab = (V.CHECKS.find(x => x[0] === k) || [k, k])[1]; reasons.push({ ar: 'الفحص اتكسر: ' + lab + (after.notes[k] ? ' (' + after.notes[k] + ')' : ''), src: SRC[k] || '' }); }
+    });
+    const g0 = V.geomCheck({ floors: [old] }, c.W, c.H), g1 = V.geomCheck({ floors: [nf] }, c.W, c.H);
+    g1.filter(m => !g0.includes(m)).forEach(m => reasons.push({ ar: m, src: GEOSRC }));
+    const soft = []; ['kitdin', 'prop', 'util'].forEach(k => { if ((after.res[k] || 0) < (before.res[k] || 0) - 1e-9) soft.push((V.CHECKS.find(x => x[0] === k) || [k, k])[1] + (after.notes[k] ? ' (' + after.notes[k] + ')' : '')); });
+    return { reasons, soft, before, after };
+  }
+
+  /* ---- geometry operations on a cloned floor; return null or a refusal ---- */
+  function lineMembers(fl, orient, pos, lo, hi) {
+    // rooms with an edge on this line, chained to the seed interval [lo,hi]
+    const edges = [];
+    fl.rooms.forEach(r => {
+      if (orient === 'v') { if (Math.abs(r.x - pos) < EPS) edges.push({ r, side: 'after', lo: r.y, hi: r.y + r.h }); if (Math.abs(r.x + r.w - pos) < EPS) edges.push({ r, side: 'before', lo: r.y, hi: r.y + r.h }); }
+      else { if (Math.abs(r.y - pos) < EPS) edges.push({ r, side: 'after', lo: r.x, hi: r.x + r.w }); if (Math.abs(r.y + r.h - pos) < EPS) edges.push({ r, side: 'before', lo: r.x, hi: r.x + r.w }); }
+    });
+    let a = lo, b = hi, grew = true; const take = new Set();
+    while (grew) { grew = false; edges.forEach((e, i) => { if (take.has(i)) return; if (e.hi > a + EPS && e.lo < b - EPS) { take.add(i); if (e.lo < a) a = e.lo; if (e.hi > b) b = e.hi; grew = true; } }); }
+    return edges.filter((e, i) => take.has(i));
+  }
+  function moveLine(fl, orient, pos, lo, hi, d) {
+    const len = orient === 'v' ? fl.W : fl.H;
+    if (pos < EPS || pos > len - EPS) return fail('الحائط الخارجي ثابت: حدود المبنى جاية من الارتدادات ونسبة البناء، ومش بتتعدل من هنا', 'قواعد الارتداد ونسبة البناء للمدينة المختارة');
+    const mem = lineMembers(fl, orient, pos, lo, hi);
+    for (const m of mem) { if (LOCKED.includes(m.r.type) && m.r.type !== 'corridor') return fail('الحائط ده ملاصق ' + ar(m.r.type) + ' وبعده ثابت (مقاس السلم والمنور مش بيتغير)', 'قاعدة البرنامج: السلم والمنور مقاساتهم ثابتة'); }
+    for (const m of mem) {
+      const r = m.r;
+      if (orient === 'v') { if (m.side === 'after') { r.x = r2(r.x + d); r.w = r2(r.w - d); } else r.w = r2(r.w + d); if (r.w < 0.5) return fail('الغرفة (' + ar(r.type) + ') هتبقى أضيق من 0.5 م', GEOSRC); }
+      else { if (m.side === 'after') { r.y = r2(r.y + d); r.h = r2(r.h - d); } else r.h = r2(r.h + d); if (r.h < 0.5) return fail('الغرفة (' + ar(r.type) + ') هتبقى أضيق من 0.5 م', GEOSRC); }
+    }
+    return null;
+  }
+  // edge of room r on one side: 'E','W','N','S'  (N = smaller y)
+  const edgeOf = (r, s) => s === 'E' ? { orient: 'v', pos: r.x + r.w, lo: r.y, hi: r.y + r.h } : s === 'W' ? { orient: 'v', pos: r.x, lo: r.y, hi: r.y + r.h } : s === 'S' ? { orient: 'h', pos: r.y + r.h, lo: r.x, hi: r.x + r.w } : { orient: 'h', pos: r.y, lo: r.x, hi: r.x + r.w };
+  const isExterior = (fl, e) => e.pos < EPS || e.pos > (e.orient === 'v' ? fl.W : fl.H) - EPS;
+
+  function opResize(fl, a) { // {id, w, h, side?}
+    const r = byId(fl, a.id); if (!r) return fail('الغرفة مش موجودة');
+    if (LOCKED.includes(r.type)) return fail('مقاس ' + ar(r.type) + ' ثابت ومش بيتعدل', 'قاعدة البرنامج');
+    const dw = a.w != null && Math.abs(a.w - r.w) > 0.004 ? r2(a.w - r.w) : 0, dh = a.h != null && Math.abs(a.h - r.h) > 0.004 ? r2(a.h - r.h) : 0;
+    if (!dw && !dh) return fail('المقاس الجديد زي القديم');
+    const trySides = (axis, dd) => {
+      const order = a.side && a.side !== 'auto' ? [a.side] : axis === 'w' ? ['E', 'W'] : ['S', 'N'];
+      let firstErr = null;
+      for (const s of order) {
+        const e = edgeOf(r, s); if (isExterior(fl, e)) { firstErr = firstErr || fail('الضلع ده على الحائط الخارجي وثابت. اختار ضلع جوه المبنى', 'حدود المبنى من الارتدادات'); continue; }
+        const trial = clone(fl); const dir = (s === 'E' || s === 'S') ? 1 : -1; const tr = trial.rooms.find(x => x.id === r.id); const te = edgeOf(tr, s);
+        // growing means moving the edge outward
+        const err = moveLine(trial, te.orient, te.pos, te.lo, te.hi, dir * dd);
+        if (!err) return { trial };
+        firstErr = firstErr || err;
+      }
+      return { err: firstErr };
+    };
+    let cur = fl;
+    if (dw) { const t = trySides('w', dw); if (t.err) return t.err; cur = t.trial; }
+    if (dh) { const rr = byId(cur, r.id); const tmpFl = cur; const order = a.side && a.side !== 'auto' ? [a.side] : ['S', 'N']; let ok = null, err = null; for (const s of order) { const e = edgeOf(rr, s); if (isExterior(tmpFl, e)) { err = err || fail('الضلع ده على الحائط الخارجي وثابت. اختار ضلع جوه المبنى', 'حدود المبنى من الارتدادات'); continue; } const trial = clone(tmpFl); const tr = trial.rooms.find(x => x.id === r.id); const te = edgeOf(tr, s); const e2 = moveLine(trial, te.orient, te.pos, te.lo, te.hi, (s === 'S' ? 1 : -1) * dh); if (!e2) { ok = trial; break; } err = err || e2; } if (!ok) return err; cur = ok; }
+    return { next: cur };
+  }
+
+  function opSplit(fl, a) { // {id, orient:'v'|'h', size, end:'start'|'end', type}
+    const r = byId(fl, a.id); if (!r) return fail('الغرفة مش موجودة');
+    if (LOCKED.includes(r.type) || r.type === 'entryHall') return fail('مش ممكن تقسم ' + ar(r.type), 'قاعدة البرنامج');
+    if (!ADDABLE.includes(a.type)) return fail('نوع الغرفة الجديدة غير مسموح');
+    const len = a.orient === 'v' ? r.w : r.h; const size = r2(+a.size); if (!(size >= 0.8)) return fail('مقاس الغرفة الجديدة لازم 0.8 م على الأقل', GEOSRC);
+    if (size > len - 0.8) return fail('الغرفة الجديدة (' + size + ' م) أكبر من المتاح في الغرفة (' + r2(len) + ' م)، لازم يفضل 0.8 م على الأقل للجزء الباقي', GEOSRC);
+    const nf = clone(fl); const nr = nf.rooms.find(x => x.id === r.id); let n = 0; while (nf.rooms.some(x => x.id === 'e' + n)) n++;
+    const nu = { id: 'e' + n, type: a.type, floor: r.floor, x: 0, y: 0, w: 0, h: 0, added: 1 };
+    if (a.orient === 'v') { nu.y = nr.y; nu.h = nr.h; nu.w = size; if (a.end === 'end') { nu.x = r2(nr.x + nr.w - size); nr.w = r2(nr.w - size); } else { nu.x = nr.x; nr.x = r2(nr.x + size); nr.w = r2(nr.w - size); } }
+    else { nu.x = nr.x; nu.w = nr.w; nu.h = size; if (a.end === 'end') { nu.y = r2(nr.y + nr.h - size); nr.h = r2(nr.h - size); } else { nu.y = nr.y; nr.y = r2(nr.y + size); nr.h = r2(nr.h - size); } }
+    nf.rooms.push(nu); return { next: nf, newId: nu.id };
+  }
+
+  function mergeable(fl, a, b) { const e = V.shareEdge(a, b); if (!e) return null; const A = e.orient === 'v' ? [a.y, a.y + a.h, b.y, b.y + b.h] : [a.x, a.x + a.w, b.x, b.x + b.w]; return Math.abs(A[0] - A[2]) < EPS && Math.abs(A[1] - A[3]) < EPS ? e : null; }
+  function opMerge(fl, a) { // {keep, drop}
+    const k = byId(fl, a.keep), d = byId(fl, a.drop); if (!k || !d) return fail('الغرفة مش موجودة');
+    if (LOCKED.includes(d.type) || d.spine) return fail('مش ممكن تشيل ' + ar(d.type) + ': عنصر إنشائي أساسي', 'قاعدة البرنامج');
+    if (LOCKED.includes(k.type) || k.spine) return fail('مش ممكن تدمج في ' + ar(k.type), 'قاعدة البرنامج');
+    if (!V.shareEdge(k, d)) return fail('الغرفتين مش متلاصقتين');
+    if (!mergeable(fl, k, d)) return fail('الدمج هيطلع غرفة مش مستطيلة (حائط الغرفتين مش متطابق). في النسخة دي بنقبل غرف مستطيلة بس، جرب تظبط المقاس الأول', 'قيد النسخة الأولى من التعديل');
+    const nf = clone(fl); const nk = nf.rooms.find(x => x.id === k.id); const nd = nf.rooms.find(x => x.id === d.id);
+    const x0 = Math.min(nk.x, nd.x), y0 = Math.min(nk.y, nd.y), x1 = Math.max(nk.x + nk.w, nd.x + nd.w), y1 = Math.max(nk.y + nk.h, nd.y + nd.h);
+    nk.x = r2(x0); nk.y = r2(y0); nk.w = r2(x1 - x0); nk.h = r2(y1 - y0);
+    nf.rooms = nf.rooms.filter(x => x.id !== nd.id); nf.rooms.forEach(x => { if (x.annexOf === nd.id) x.annexOf = nk.id; });
+    nf.doors = nf.doors.filter(x => x.kind === 'balcony' ? x.a !== nd.id : true); if ((nd.balcony) && !nk.balcony) nk.balcony = true;
+    return { next: nf };
+  }
+  function opOpening(fl, a) { // {a, b}: remove the wall between two rooms, keep both rooms
+    const A = byId(fl, a.a), B = byId(fl, a.b); if (!A || !B) return fail('الغرفة مش موجودة');
+    const e = V.shareEdge(A, B); if (!e) return fail('الغرفتين مش متلاصقتين');
+    if (A.type === 'stair' || B.type === 'stair' || A.type === 'shaft' || B.type === 'shaft') return fail('مش ممكن تفتح حائط السلم أو المنور', 'قاعدة البرنامج');
+    if (ROOMS[A.type].wet || ROOMS[B.type].wet) return fail('مش ممكن تفتح حائط على حمام أو مطبخ غسيل (رطب)', 'قاعدة البرنامج: الأماكن الرطبة بباب');
+    const nf = clone(fl); nf.wallOpenings = nf.wallOpenings || []; const lo = e.lo + 0.05, hi = e.hi - 0.05; if (hi - lo < 0.5) return fail('الحائط المشترك قصير');
+    if (nf.wallOpenings.some(o => o.orient === e.orient && Math.abs(o.pos - e.pos) < EPS && o.c > e.lo && o.c < e.hi)) return fail('الحائط ده مفتوح بالفعل');
+    nf.wallOpenings.push({ orient: e.orient, pos: e.pos, c: r2((lo + hi) / 2), w: r2(hi - lo), a: A.id, b: B.id });
+    return { next: nf };
+  }
+  function opType(fl, a) { // {id, type}
+    const r = byId(fl, a.id); if (!r) return fail('الغرفة مش موجودة');
+    if (LOCKED.includes(r.type) || r.spine || r.type === 'entryHall') return fail('مش ممكن تغيّر نوع ' + ar(r.type), 'قاعدة البرنامج');
+    if (!ADDABLE.includes(a.type)) return fail('نوع غير مسموح');
+    if (r.type === a.type) return fail('نفس النوع');
+    const nf = clone(fl); nf.rooms.find(x => x.id === r.id).type = a.type; return { next: nf };
+  }
+
+  function describe(op, a, fl) {
+    const r = a.id && byId(fl, a.id) ? ar(byId(fl, a.id).type) : '';
+    switch (op) {
+      case 'resize': return 'تغيير مقاس ' + r + (a.w != null ? ' عرض ' + a.w : '') + (a.h != null ? ' عمق ' + a.h : '');
+      case 'split': return 'إضافة ' + ar(a.type) + ' (' + a.size + ' م) من ' + r;
+      case 'merge': return 'حذف ' + ar((byId(fl, a.drop) || {}).type) + ' ودمجها في ' + ar((byId(fl, a.keep) || {}).type);
+      case 'opening': return 'إزالة الحائط بين ' + ar((byId(fl, a.a) || {}).type) + ' / ' + ar((byId(fl, a.b) || {}).type);
+      case 'type': return 'تغيير نوع ' + r + ' إلى ' + ar(a.type);
+    }
+    return op;
+  }
+  const OPS = { resize: opResize, split: opSplit, merge: opMerge, opening: opOpening, type: opType };
+
+
+  /* ---- grow / shrink the whole building from one exterior wall (all floors move together) ---- */
+  const SIDE_AR = { E: 'اليمين', W: 'اليسار', N: 'الخلفي (العلوي)', S: 'الواجهة (السفلي)' };
+  function applyExtend(res, c, a) {
+    const d = r2(+a.d); const side = a.side;
+    if (!['E', 'W', 'N', 'S'].includes(side)) return fail('جهة غير معروفة');
+    if (!(Math.abs(d) >= 0.05)) return fail('المقدار لازم يكون 5 سم على الأقل (موجب توسيع، سالب تصغير)');
+    if (res.upper) return fail('توسيع المبنى مش متاح لما تكون مفعّل "زيادة الأدوار العليا" (بلكونات وبروزات). صفّرها وولّد تاني', 'قيد النسخة الأولى من التعديل');
+    if (c.floors.some(f => (f.balconies || []).length)) return fail('توسيع المبنى مش متاح مع البلكونات المرسومة', 'قيد النسخة الأولى من التعديل');
+    const fit0 = c.fit || res.fit; if (!fit0 || !fit0.available) return fail('بيانات القطعة مش متاحة');
+    const horiz = side === 'E' || side === 'W';
+    const nfit = Object.assign({}, fit0);
+    if (side === 'E') nfit.w = r2(fit0.w + d); else if (side === 'W') { nfit.x = r2(fit0.x - d); nfit.w = r2(fit0.w + d); } else if (side === 'S') nfit.h = r2(fit0.h + d); else { nfit.y = r2(fit0.y - d); nfit.h = r2(fit0.h + d); }
+    const av = fit0.available;
+    if (nfit.x < av.x - 0.005 || nfit.y < av.y - 0.005 || nfit.x + nfit.w > av.x + av.w + 0.005 || nfit.y + nfit.h > av.y + av.h + 0.005) return fail('المبنى هيطلع برا حدود الارتدادات: المتاح بعد الارتدادات ' + r2(av.w) + '×' + r2(av.h) + ' م، والمبنى بعد التعديل ' + nfit.w + '×' + nfit.h + ' م', res.rules.src);
+    nfit.area = r2(nfit.w * nfit.h); nfit.coverage = nfit.w * nfit.h / fit0.plotArea; nfit.unused = r2(fit0.plotArea - nfit.w * nfit.h);
+    if (side === 'S') nfit.frontYard = r2((fit0.frontYard || 0) - d);
+    if (res.rules.locked && nfit.coverage > res.rules.cov + 1e-6) return fail('نسبة البناء هتبقى ' + Math.round(nfit.coverage * 100) + '% والمسموح ' + Math.round(res.rules.cov * 100) + '%', res.rules.src);
+    if (nfit.w < 5 || nfit.h < 5.5) return fail('المبنى هيبقى أصغر من اللازم لفيلا بسلم (' + nfit.w + '×' + nfit.h + ' م)', GEOSRC);
+    const costBefore = BOQ ? BOQ.grand(res, c) : null, scoreBefore = c.score;
+    const nfs = []; const reasons = []; let warnLine = false;
+    c.floors.forEach((fl, fi) => {
+      const nf = clone(fl); const len = horiz ? nf.W : nf.H;
+      const onLine = r => side === 'E' ? Math.abs(r.x + r.w - nf.W) < EPS : side === 'S' ? Math.abs(r.y + r.h - nf.H) < EPS : side === 'W' ? r.x < EPS : r.y < EPS;
+      const mem = nf.rooms.filter(onLine);
+      if (mem.some(r => r.type === 'stair' || r.type === 'shaft')) { reasons.push({ ar: 'السلم على الجدار ده (' + SIDE_AR[side] + ')، ومقاسه ثابت. اختار جهة تانية', src: 'قاعدة البرنامج: السلم والمنور مقاساتهم ثابتة' }); return; }
+      if (side === 'E') mem.forEach(r => r.w = r2(r.w + d)); else if (side === 'S') mem.forEach(r => r.h = r2(r.h + d));
+      else if (side === 'W') { nf.rooms.forEach(r => { if (mem.includes(r)) r.w = r2(r.w + d); else r.x = r2(r.x + d); }); }
+      else { nf.rooms.forEach(r => { if (mem.includes(r)) r.h = r2(r.h + d); else r.y = r2(r.y + d); }); }
+      if (side === 'W') (nf.wallOpenings || []).forEach(o => { if (o.orient === 'v') o.pos = r2(o.pos + d); else o.c = r2(o.c + d); });
+      if (side === 'N') (nf.wallOpenings || []).forEach(o => { if (o.orient === 'h') o.pos = r2(o.pos + d); else o.c = r2(o.c + d); });
+      if (horiz) nf.W = r2(nf.W + d); else nf.H = r2(nf.H + d);
+      if (nf.rooms.some(r => r.w < 0.5 || r.h < 0.5)) { reasons.push({ ar: 'غرفة هتبقى أضيق من 0.5 م بعد التعديل (دور ' + fi + ')', src: GEOSRC }); return; }
+      rebuildOpenings(nf); nfs.push(nf);
+    });
+    if (reasons.length) return { ok: false, reason: reasons.map(x => x.ar).join(' | '), src: reasons.map(x => x.src).filter((x, i, q) => x && q.indexOf(x) === i).join(' | '), reasons };
+    const nW = horiz ? r2(c.W + d) : c.W, nH = horiz ? c.H : r2(c.H + d);
+    nfs.forEach((nf, fi) => { const old = c.floors[fi]; const v = validate({ W: nW, H: nH, floors: c.floors }, fi, nf); v.reasons.forEach(x => reasons.push({ ar: (c.floors.length > 1 ? 'دور ' + fi + ': ' : '') + x.ar, src: x.src })); });
+    if (reasons.length) return { ok: false, reason: reasons.map(x => x.ar).join(' | '), src: reasons.map(x => x.src).filter((x, i, q) => x && q.indexOf(x) === i).join(' | '), reasons };
+    let pk = null; const pk0 = c.parking && c.parking.need ? c.parking : res.parking;
+    if (V.parking && res.poly && res.rules) { pk = V.parking(nfit, res.poly, res.rules, c.floors.length, res.beds); if (pk0 && pk0.ok && !pk.ok) return fail('المواقف مش هتكفي بعد التعديل (مطلوب ' + pk.need + ' ومتاح ' + pk.bays.length + ' في الفناء)', 'لائحة الجراجات (افتراض مكان لكل وحدة، 2 لو الصافي 200 م² أو أقل وإلا 3)'); }
+    c._orig = c._orig || snap(c); c._hist = c._hist || []; c._hist.push(snap(c));
+    nfs.forEach((nf, fi) => { const fl = c.floors[fi]; ['rooms', 'doors', 'windows', 'opens', 'wallOpenings', 'W', 'H'].forEach(k => fl[k] = nf[k]); });
+    c.W = nW; c.H = nH; c.fit = nfit; if (pk) c.parking = pk;
+    refresh(c);
+    const desc = (d > 0 ? 'توسيع' : 'تصغير') + ' المبنى من الجهة ' + SIDE_AR[side] + ' بمقدار ' + Math.abs(d) + ' م (كل الأدوار)';
+    const costAfter = BOQ ? BOQ.grand(res, c) : null; c.edits = c.edits || []; c.edits.push({ op: 'extend', desc, floor: -1, costBefore, costAfter });
+    const warnings = ['مساحة كل الأدوار اتغيرت: البصمة الجديدة ' + nfit.w + '×' + nfit.h + ' = ' + nfit.area + ' م² (نسبة البناء ' + Math.round(nfit.coverage * 100) + '%)', 'الأبواب والشبابيك اتوزعت تاني تلقائياً حسب القواعد، والأعمدة اتحسبت تاني على الشبكة (مفيش تصميم إنشائي)'];
+    return { ok: true, desc, costBefore, costAfter, scoreBefore, scoreAfter: c.score, warnings, soft: [] };
+  }
+
+  /* apply(res, candIndexOrCand, floorIndex, op, args) -> { ok, reason, src, reasons, soft, warnings, costBefore, costAfter, scoreBefore, scoreAfter } */
+  function apply(res, cand, fi, op, args) {
+    const c = typeof cand === 'number' ? res.candidates[cand] : cand;
+    if (!c || !c.floors || !c.floors[fi]) return fail('مفيش تصميم أو دور');
+    if ((res && res.imported) || (c.cand && c.cand.imported)) return fail('تعديل الغرف مش متاح للمخطط المرفوع في النسخة دي', 'قيد النسخة الأولى');
+    if (op === 'extend') return res && res.apartment ? fail('توسيع المبنى كله مش متاح في العمارات (البصمة والنواة والوحدات مترتبة عليها). عدّل مقاس الوحدة من "تعديل وحدة"', 'قيد النسخة الأولى') : applyExtend(res, c, args);
+    if (!OPS[op]) return fail('عملية غير معروفة');
+    const fl = c.floors[fi];
+    let unitId = null;
+    if (res && res.apartment) {
+      if (op === 'extend') return fail('توسيع المبنى كله مش متاح في العمارات (البصمة والنواة والوحدات مترتبة عليها). عدّل مقاس الوحدة من "تعديل وحدة"', 'قيد النسخة الأولى');
+      if (fi === 0) return fail('الدور الأرضي في العمارة جراج ومدخل: مقفول للتعديل', 'قاعدة البرنامج: دور الجراج');
+      const ids = [args.id, args.keep, args.drop, args.a, args.b].filter(x => x);
+      const rs = ids.map(i => byId(fl, i)); if (!rs.length || rs.some(r => !r)) return fail('الغرفة مش موجودة');
+      if (rs.some(r => !r.unit || r.unitHall || r.landing)) return fail('في العمارات التعديل على غرف الوحدة بس (مش الممر ولا النواة ولا السلم)', 'قاعدة البرنامج: تعديل الوحدة بيأثر على الوحدة دي بس');
+      if (rs.some(r => r.unit !== rs[0].unit)) return fail('مش ممكن تدمج أو تفتح حائط بين وحدتين مختلفتين: كل وحدة ملك مستقل', 'قاعدة البرنامج: تعديل الوحدة بيأثر على الوحدة دي بس');
+      unitId = rs[0].unit;
+    }
+    const desc = describe(op, args, fl) + (unitId ? ' (وحدة ' + unitId + ')' : '');
+    const costBefore = BOQ ? BOQ.grand(res, c) : null, scoreBefore = c.score;
+    const r = OPS[op](fl, args);
+    if (r && r.ok === false) return r;
+    const nf = r.next;
+    if (unitId) {
+      nf.rooms.forEach(x => { if (x.added && !x.unit) x.unit = unitId; });
+      const key = q => q.id + '|' + q.type + '|' + q.x + '|' + q.y + '|' + q.w + '|' + q.h;
+      const outA = fl.rooms.filter(q => q.unit !== unitId || q.unitHall).map(key).sort().join(';'), outB = nf.rooms.filter(q => q.unit !== unitId || q.unitHall).map(key).sort().join(';');
+      if (outA !== outB) return fail('التعديل ده هيحرك حائط بيشترك مع وحدة تانية أو مع الممر أو النواة. في العمارات التعديل لازم يفضل جوه الوحدة نفسها', 'قاعدة البرنامج: تعديل الوحدة بيأثر على الوحدة دي بس');
+    }
+    nf.wallOpenings = nf.wallOpenings || []; const nOpen0 = nf.wallOpenings.length;
+    // drop wall openings whose rooms changed so the shared edge no longer covers them
+    nf.wallOpenings = nf.wallOpenings.filter(o => { const A = byId(nf, o.a), B = byId(nf, o.b); if (!A || !B) return false; const e = V.shareEdge(A, B); return e && e.orient === o.orient && Math.abs(e.pos - o.pos) < EPS && o.c - o.w / 2 >= e.lo - 0.06 && o.c + o.w / 2 <= e.hi + 0.06; });
+    const dropped = nOpen0 - nf.wallOpenings.length;
+    if (unitId) rebuildAptOpenings(nf, unitId); else rebuildOpenings(nf);
+    const v = validate(c, fi, nf);
+    if (v.reasons.length) return { ok: false, reason: v.reasons.map(x => x.ar).join(' | '), src: v.reasons.map(x => x.src).filter((x, i, a) => x && a.indexOf(x) === i).join(' | '), reasons: v.reasons };
+    // commit
+    c._orig = c._orig || snap(c);
+    c._hist = c._hist || []; c._hist.push(snap(c));
+    ['rooms', 'doors', 'windows', 'opens', 'wallOpenings'].forEach(k => fl[k] = nf[k]);
+    refresh(c);
+    c.edits = c.edits || []; const costAfter = BOQ ? BOQ.grand(res, c) : null;
+    c.edits.push({ op, desc, floor: fi, costBefore, costAfter });
+    const warnings = v.soft.map(s => 'تحذير: ' + s + ' نزل بعد التعديل');
+    if (op === 'merge' || op === 'opening') warnings.push('إزالة جدار أو غرفة: الأعمدة بتتحسب تاني على الشبكة، لكن مفيش تصميم إنشائي. لازم مهندس إنشائي يراجع أي جدار حامل قبل التنفيذ');
+    if (dropped > 0) warnings.push('فتحة جدار اتقفلت لأن الحائط اتحرك');
+    if (op === 'resize' || op === 'split') warnings.push('الأبواب والشبابيك اتوزعت تاني تلقائياً حسب القواعد');
+    return { ok: true, desc, costBefore, costAfter, scoreBefore, scoreAfter: c.score, warnings, soft: v.soft, newId: r.newId };
+  }
+  function undo(res, cand) { const c = typeof cand === 'number' ? res.candidates[cand] : cand; if (!c || !c._hist || !c._hist.length) return fail('مفيش تعديل للتراجع عنه'); restore(c, c._hist.pop()); (c.edits = c.edits || []).pop(); refresh(c); return { ok: true }; }
+  function reset(res, cand) { const c = typeof cand === 'number' ? res.candidates[cand] : cand; if (!c || !c._orig) return fail('التصميم لسه زي ما اتولّد'); restore(c, c._orig); c._hist = []; c.edits = []; delete c._orig; refresh(c); return { ok: true }; }
+  /* which neighbours can a room be merged into / opened to */
+  function neighbours(cand, fi, id) { const fl = cand.floors[fi]; const r = byId(fl, id); if (!r) return []; return fl.rooms.filter(o => o !== r && V.shareEdge(r, o)).map(o => ({ id: o.id, type: o.type, mergeable: !!mergeable(fl, r, o) && !LOCKED.includes(o.type) && !o.spine })); }
+
+  const api = { apply, undo, reset, neighbours, ADDABLE, LOCKED, HARD };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.VVEDIT = api;
+})(typeof self !== 'undefined' ? self : this);
 </script><script>/* Apartment buildings: ground floor = parking (pilotis) + entry, upper floors = 1-4 units around a central core. Every unit has its own parameters. */
 (function (root) {
   'use strict';
@@ -1745,7 +2081,7 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
 })(typeof self !== 'undefined' ? self : this);
 </script><script>(function () {
   'use strict'; const V = VV; const $ = (id) => document.getElementById(id); const NS = 'http://www.w3.org/2000/svg';
-  let res = null, cur = 0, vis = {}, view = { x: -5, y: -5, w: 60, h: 40 }, snapOn = true, orthoOn = false, measure = null, log = [];
+  let res = null, cur = 0, vis = {}, view = { x: -5, y: -5, w: 60, h: 40 }, snapOn = true, orthoOn = false, measure = null, log = [], esel = null;
   Object.keys(V.LAYERS).forEach(k => vis[k] = true);
   const say = (m) => { log.push(m); const l = $('log'); l.innerHTML = log.slice(-30).map(x => '<div>' + x + '</div>').join(''); l.scrollTop = 1e9; };
   window.VVUI = { redraw: () => { try { draw(); } catch (e) { } }, say, getState: () => ({ res, cur }), setResult, draw, vis, extents };
@@ -1775,14 +2111,14 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
   }
   function renderSide() {
     const c = $('cands'); c.innerHTML = ''; if (!res || !res.candidates) { c.innerHTML = '<small>لا توجد تصميمات</small>'; $('checks').innerHTML = ''; $('boq').innerHTML = ''; $('unitbox').style.display = 'none'; info(); return; }
-    res.candidates.forEach((k, i) => { const d = document.createElement('div'); d.className = 'cand' + (i === cur ? ' sel' : ''); d.innerHTML = '<span>تصميم ' + (i + 1) + (k.name ? ' <small>(' + k.name + ')</small>' : '') + '</span><b>' + k.score + '%</b>'; d.onclick = () => { cur = i; renderSide(); draw(); }; c.appendChild(d); });
-    renderUnitBox();
+    res.candidates.forEach((k, i) => { const d = document.createElement('div'); d.className = 'cand' + (i === cur ? ' sel' : ''); d.innerHTML = '<span>تصميم ' + (i + 1) + (k.name ? ' <small>(' + k.name + ')</small>' : '') + (k.edits && k.edits.length ? ' ✎' : '') + '</span><b>' + k.score + '%</b>'; d.onclick = () => { cur = i; renderSide(); draw(); }; c.appendChild(d); });
+    renderUnitBox(); renderEditBox();
     const k = res.candidates[cur]; $('checks').innerHTML = k.checks.map(x => { const cl = x.f >= 0.999 ? 'ok' : x.f >= 0.6 ? 'mid' : 'no'; return '<div class="ck"><span>' + x.ar + (x.note ? '<br><small>' + x.note + '</small>' : '') + '</span><span class="' + cl + '">' + Math.round(x.f * 100) + '%</span></div>'; }).join('');
     VVBOQ.render($('boq'), res, k); VVELEV.render($('elev'), k);
     info();
   }
   function info() {
-    if (!res) return; const f = res.fit; let h = '<small>' + res.rules.name + '<br>' + res.rules.src + '</small>';
+    if (!res) return; const f = (res.candidates && res.candidates[cur] && res.candidates[cur].fit) || res.fit; let h = '<small>' + res.rules.name + '<br>' + res.rules.src + '</small>';
     if (f && f.ok) h += '<table><tr><td>مساحة القطعة</td><td>' + f.plotArea + ' م²</td></tr><tr><td>المبنى (بصمة)</td><td>' + f.w + '×' + f.h + ' = ' + f.area + ' م²</td></tr><tr><td>نسبة البناء</td><td>' + (f.coverage * 100).toFixed(0) + '% (مسموح ' + Math.round(res.rules.cov * 100) + '%)</td></tr><tr><td>مساحة غير مستغلة</td><td>' + f.unused + ' م²</td></tr></table>';
     const pk = (res.candidates && res.candidates[cur] && res.candidates[cur].parking && res.candidates[cur].parking.need) ? res.candidates[cur].parking : res.parking;
     if (pk && pk.need) h += '<small>مواقف مطلوبة: ' + pk.need + ' (افتراض مكان لكل وحدة). ' + (pk.ok ? 'متوفرة: ' + (pk.inside != null ? pk.inside + ' داخل الجراج + ' + pk.yard + ' في الفناء' : pk.bays.length + ' في الفناء') : 'مش كفاية: متوفر ' + ((pk.inside || 0) + (pk.yard || 0)) + ' من ' + pk.need) + '</small>';
@@ -1808,6 +2144,7 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
       else if (p.t === 'text' && (p.sar || p.s)) { const t = el('text', { x: p.x, y: p.y, fill: c, 'font-size': p.h, 'text-anchor': 'middle', 'font-family': 'Tahoma,Arial' }, svg); if (p.dim) { t.textContent = p.sar; const t2 = el('text', { x: p.x, y: p.y + p.h * 1.15, fill: c, 'font-size': p.h * 0.8, 'text-anchor': 'middle', 'font-family': 'Consolas,monospace', opacity: 0.8 }, svg); t2.textContent = p.dim + '  ' + p.area; } else t.textContent = p.sar || p.s; }
       if (p.t === 'dim') { const t = el('text', { x: (p.x1 + p.x2) / 2, y: (p.y1 + p.y2) / 2 - 0.15, fill: c, 'font-size': 0.3, 'text-anchor': 'middle', 'font-family': 'Consolas,monospace' }, svg); t.textContent = p.s; if (p.x1 === p.x2) t.setAttribute('transform', 'rotate(-90 ' + p.x1 + ' ' + (p.y1 + p.y2) / 2 + ')'); }
     });
+    if (esel && res && res.candidates && !res.apartment) { const cd = res.candidates[cur]; const f0 = cd && cd.floors[esel.fi]; const rr = f0 && f0.rooms.find(x => x.id === esel.id); if (rr) { const o = V.floorOrigin(res, cd, esel.fi); el('rect', { x: rr.x + o.ox, y: rr.y + o.oy, width: rr.w, height: rr.h, fill: '#ffd400', 'fill-opacity': 0.16, stroke: '#ffd400', 'stroke-width': 1.5, 'vector-effect': 'non-scaling-stroke', 'pointer-events': 'none' }, svg); } }
     // north arrow
     const n = el('g', { transform: 'translate(' + (view.x + view.w - 3) + ',' + (view.y + 3) + ')' }, svg); el('path', { d: 'M0 1.5 L0 -1.5 M0 -1.5 L-.4 -.6 M0 -1.5 L.4 -.6', stroke: '#fff', fill: 'none', 'stroke-width': 1.5, 'vector-effect': 'non-scaling-stroke' }, n); const nt = el('text', { x: 0, y: -1.8, fill: '#fff', 'font-size': 0.8, 'text-anchor': 'middle' }, n); nt.textContent = 'N';
     if (measure && measure.b) { el('line', { x1: measure.a[0], y1: measure.a[1], x2: measure.b[0], y2: measure.b[1], stroke: '#0f0', 'stroke-width': 1, 'vector-effect': 'non-scaling-stroke' }, svg); }
@@ -1842,6 +2179,7 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
     const f = +$('ufl').value, i = +$('uunit').value;
     const extras = Array.from(document.querySelectorAll('.uex')).filter(x => x.checked).map(x => x.value);
     const patch = { beds: +$('ubeds').value, seed: +$('useed').value, extras };
+    if (res.candidates.some(c => (c.edits || []).length) && !window.confirm('تغيير مواصفات الوحدة بيعيد توليد التصميم ويمسح تعديلات الغرف اللي عملتها. تكمل؟')) { say('EDIT UNIT cancelled: room edits kept'); return; }
     V.apt.editUnit(res, f, i, patch); setResult(res, { keepView: true });
     $('ufl').value = String(f); fillUnits(); $('uunit').value = String(i); fillParams();
     say('EDIT UNIT F' + f + '-U' + (i + 1) + ': beds=' + patch.beds + ' seed=' + patch.seed + ' extras=' + (extras.join(',') || 'none') + ' (only this unit rebuilt)');
@@ -1849,6 +2187,70 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
   $('uapply').onclick = applyUnit; window.VVUI.applyUnit = applyUnit;
   $('ufl').onchange = fillUnits; $('uunit').onchange = fillParams;
   $('mode').onchange = () => { const apt = mode() === 'apt'; $('aptex').style.display = apt ? 'block' : 'none'; $('villaex').style.display = apt ? 'none' : 'block'; $('gen').textContent = apt ? 'توليد العمارة' : 'توليد 8 تصميمات'; if (!apt) $('unitbox').style.display = 'none'; };
+  // room editor (villa floors): resize / add / delete / remove wall / change type. Rules are re-checked by VVEDIT; refusals change nothing.
+  const fmt = (n) => Math.round(n).toLocaleString('en-US');
+  const villaOK = () => !!(res && res.candidates && res.candidates.length && !res.imported && !(res.candidates[cur] && res.candidates[cur].cand && res.candidates[cur].cand.imported));
+  const RN = (t) => (V.ROOMS[t] || { ar: t }).ar;
+  function curRoom() { if (!villaOK() || !esel) return null; const c = res.candidates[cur]; const fl = c.floors[esel.fi]; return fl && fl.rooms.find(x => x.id === esel.id) || null; }
+  function renderEditBox() {
+    const box = $('editbox'); if (!villaOK()) { box.style.display = 'none'; esel = null; return; }
+    box.style.display = 'block'; const c = res.candidates[cur]; const ef = $('efl'); const pf = esel ? esel.fi : (+ef.value || 0);
+    ef.innerHTML = c.floors.map((f, i) => (res.apartment && i === 0) ? '' : '<option value="' + i + '">' + (i === 0 ? 'الدور الأرضي' : 'الدور ' + i) + '</option>').join(''); $('xbox').style.display = res.apartment ? 'none' : 'block'; ef.value = String(Math.max(res.apartment ? 1 : 0, Math.min(pf, c.floors.length - 1)));
+    const tp = '<option value="">—</option>'; const opts = VVEDIT.ADDABLE.map(k => '<option value="' + k + '">' + RN(k) + '</option>').join(''); if (!$('etype').options.length) { $('etype').innerHTML = opts; } if (!$('etype2').options.length) { $('etype2').innerHTML = opts; }
+    fillRooms(true); renderElog();
+  }
+  function fillRooms(keep) {
+    const c = res.candidates[cur]; const fi = +$('efl').value; const fl = c.floors[fi]; const sel = $('erm'); const want = keep && esel && esel.fi === fi ? esel.id : (sel.value || '');
+    sel.innerHTML = fl.rooms.filter(r => !res.apartment || (r.unit && !r.unitHall)).map(r => '<option value="' + r.id + '">' + (res.apartment ? r.unit + ' ' : '') + RN(r.type) + ' ' + (Math.round(r.w * 10) / 10) + '×' + (Math.round(r.h * 10) / 10) + '</option>').join('');
+    if (fl.rooms.some(r => r.id === want)) sel.value = want; else { const first = fl.rooms.find(r => !VVEDIT.LOCKED.includes(r.type) && !r.spine && r.type !== 'entryHall') || fl.rooms[0]; sel.value = first ? first.id : ''; }
+    esel = { fi, id: sel.value }; fillRoomInfo(); draw();
+  }
+  function fillRoomInfo() {
+    const r = curRoom(); const info = $('einfo'); if (!r) { info.innerHTML = ''; return; }
+    const lock = VVEDIT.LOCKED.includes(r.type) || r.spine;
+    info.innerHTML = '<small>' + RN(r.type) + ': ' + r.w + '×' + r.h + ' م = ' + (Math.round(r.w * r.h * 100) / 100) + ' م²' + (lock ? ' (عنصر ثابت: مش بيتعدل)' : '') + '</small>';
+    $('ew').value = r.w; $('eh').value = r.h; $('ea').value = Math.round(r.w * r.h * 100) / 100;
+    const nb = VVEDIT.neighbours(res.candidates[cur], esel.fi, r.id);
+    const lab = (n) => RN(n.type) + (n.mergeable ? '' : ' (مش هتطلع مستطيلة)');
+    $('emerge').innerHTML = nb.length ? nb.map(n => '<option value="' + n.id + '">ادمجها في ' + lab(n) + '</option>').join('') : '<option value="">مفيش جار</option>';
+    $('ewall').innerHTML = nb.length ? nb.map(n => '<option value="' + n.id + '">' + RN(n.type) + '</option>').join('') : '<option value="">مفيش جار</option>';
+    $('etype2').value = VVEDIT.ADDABLE.includes(r.type) ? r.type : $('etype2').value;
+  }
+  function renderElog() {
+    const c = res.candidates[cur]; const l = $('elog'); const ed = c.edits || [];
+    l.innerHTML = ed.length ? '<small>التعديلات (' + ed.length + '):</small>' + ed.map((e, i) => '<div class="ck"><span>' + (i + 1) + '. ' + e.desc + '</span><span>' + (e.costAfter != null ? ((e.costAfter - e.costBefore >= 0 ? '+' : '') + fmt(e.costAfter - e.costBefore)) : '') + '</span></div>').join('') : '';
+  }
+  function showEdit(r) {
+    const m = $('emsg');
+    if (r.ok) { const d = r.costAfter - r.costBefore; m.innerHTML = '<div class="warn" style="background:#1b3a2a;border-color:#3a8;color:#c8f5dc"><b>تم:</b> ' + r.desc + '<br>التكلفة (بالأسعار الحالية في المقايسة): ' + fmt(r.costBefore) + ' ← ' + fmt(r.costAfter) + ' ج (' + (d >= 0 ? '+' : '') + fmt(d) + ')<br>درجة التصميم: ' + r.scoreBefore + '% ← ' + r.scoreAfter + '%</div>' + r.warnings.map(w => '<div class="warn">' + w + '</div>').join(''); }
+    else m.innerHTML = '<div class="ref"><b>رفض:</b> ' + r.reason + (r.src ? '<br><small>' + r.src + '</small>' : '') + '</div>';
+  }
+  function doEdit(op, args) {
+    if (!villaOK()) { say('تعديل الغرف للفيلا بس'); return null; }
+    const c = res.candidates[cur]; const fi = +$('efl').value; const r = VVEDIT.apply(res, c, fi, op, args);
+    if (r.ok) { say('EDIT F' + fi + ': ' + op + ' cost ' + fmt(r.costBefore) + ' -> ' + fmt(r.costAfter)); if (r.newId) esel = { fi, id: r.newId }; setResult(res, { keepView: true }); }
+    showEdit(r); return r;
+  }
+  $('efl').onchange = () => { esel = null; fillRooms(false); };
+  $('erm').onchange = () => { esel = { fi: +$('efl').value, id: $('erm').value }; fillRoomInfo(); draw(); };
+  $('ew').oninput = () => { $('ea').value = Math.round($('ew').value * $('eh').value * 100) / 100; };
+  $('eh').oninput = () => { $('ea').value = Math.round($('ew').value * $('eh').value * 100) / 100; };
+  $('ea').oninput = () => { const w = +$('ew').value; if (w > 0) $('eh').value = Math.round($('ea').value / w * 100) / 100; };
+  $('eresize').onclick = () => { const r = curRoom(); if (!r) return; doEdit('resize', { id: r.id, w: +$('ew').value, h: +$('eh').value, side: $('eside').value }); };
+  $('eadd').onclick = () => { const r = curRoom(); if (!r) return; doEdit('split', { id: r.id, orient: $('eorient').value, size: +$('esize').value, end: $('eend').value, type: $('etype').value }); };
+  $('edel').onclick = () => { const r = curRoom(); if (!r || !$('emerge').value) return; doEdit('merge', { keep: $('emerge').value, drop: r.id }); };
+  $('ewallbtn').onclick = () => { const r = curRoom(); if (!r || !$('ewall').value) return; if ($('ewmode').value === 'merge') doEdit('merge', { keep: r.id, drop: $('ewall').value }); else doEdit('opening', { a: r.id, b: $('ewall').value }); };
+  $('xbtn').onclick = () => doEdit('extend', { side: $('xside').value, d: +$('xd').value });
+  $('etypebtn').onclick = () => { const r = curRoom(); if (!r) return; doEdit('type', { id: r.id, type: $('etype2').value }); };
+  $('eundo').onclick = () => { if (!villaOK()) return; const r = VVEDIT.undo(res, res.candidates[cur]); if (r.ok) { setResult(res, { keepView: true }); $('emsg').innerHTML = '<div class="warn">تم التراجع عن آخر تعديل</div>'; } else $('emsg').innerHTML = '<div class="ref">' + r.reason + '</div>'; };
+  $('ereset').onclick = () => { if (!villaOK()) return; const r = VVEDIT.reset(res, res.candidates[cur]); if (r.ok) { setResult(res, { keepView: true }); $('emsg').innerHTML = '<div class="warn">رجع التصميم زي ما اتولّد</div>'; } else $('emsg').innerHTML = '<div class="ref">' + r.reason + '</div>'; };
+  let clickStart = null; svg.addEventListener('mousedown', (e) => { clickStart = { x: e.clientX, y: e.clientY }; });
+  svg.addEventListener('mouseup', (e) => {
+    if (!clickStart) return; const d = Math.hypot(e.clientX - clickStart.x, e.clientY - clickStart.y); clickStart = null; if (d > 4 || measure || !villaOK()) return;
+    const p = toW(e); const c = res.candidates[cur];
+    for (let i = 0; i < c.floors.length; i++) { const o = V.floorOrigin(res, c, i); const lx = p[0] - o.ox, ly = p[1] - o.oy; const r = c.floors[i].rooms.find(x => lx >= x.x && lx <= x.x + x.w && ly >= x.y && ly <= x.y + x.h); if (r) { $('efl').value = String(i); esel = { fi: i, id: r.id }; fillRooms(true); return; } }
+  });
+  window.VVUI.edit = doEdit; window.VVUI.selectRoom = (fi, id) => { $('efl').value = String(fi); esel = { fi, id }; fillRooms(true); };
   // DXF
   function exportDXF() { if (!res || !res.candidates) { say('لا يوجد تصميم للتصدير'); return null; } const dxf = VVDXF.toDXF(res, res.candidates[cur]); const blob = new Blob([dxf], { type: 'application/dxf' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'vverse-' + (mode() === 'apt' ? 'apartments' : 'villa') + '-plot' + (+$('w').value || 0) + 'x' + (+$('d').value || 0) + '-design' + (cur + 1) + '.dxf'; document.body.appendChild(a); a.click(); a.remove(); say('DXF exported: ' + a.download + ' (' + dxf.length + ' bytes, meters, layers ' + Object.keys(V.LAYERS).join(', ') + ')'); return dxf; }
   window.VVUI.exportDXF = exportDXF;
@@ -2195,7 +2597,10 @@ const e=!("object"!=typeof process||process+""!="[object process]"||process.vers
 'بُعد مستحيل (سالب أو شبه صفر)':'Impossible dimension (negative or near zero)','مساحة غير معقولة':'Unreasonable area','الحد المعقول':'reasonable limit','ممر طوله':'Corridor length','أطول من المعقول':'is longer than reasonable',
 'غرفة شكلها غير معقول':'Unreasonable room shape','غرفة خارج حدود المبنى':'Room outside the building limits','غرفة طويلة وضيقة':'Long thin room','نسبة الطول للعرض':'length-to-width ratio','الحد المسموح':'allowed limit',
 'الأعمدة الإنشائية':'Structural columns','سمك الحوائط: خارجي 25 سم وداخلي 12 سم، والأعمدة 25×60 سم':'Wall thickness: exterior 25 cm, interior 12 cm, columns 25x60 cm','سمك الحوائط':'Wall thickness','خارجي':'exterior','وداخلي':'and interior','والأعمدة':'and columns','سم':'cm','جرب تقلل عدد الغرف أو اكتب':'Try fewer rooms or set the','مساحة البناء المطلوبة':'Required built area','أصغر':'to a smaller value','مثلا':'e.g.','قلل الوحدات أو الأدوار أو كبّر البصمة':'Reduce units or floors, or enlarge the footprint',
-
+"تعديل الغرف":"Edit rooms","للفيلا والعمارات (في العمارة: غرف الوحدات في الأدوار السكنية بس، وكل تعديل بيأثر على وحدة واحدة). كل تعديل بيتفحص بنفس القواعد (مساحات، عرض، شبابيك، وصول) ولو كسر قاعدة بيترفض بالسبب والمصدر. المقايسة بتتحسب تاني من الخطة المعدّلة. إعادة التوليد بتمسح التعديلات.":"Villas and apartment buildings (in a building: unit rooms on residential floors only, each edit affects one unit). Every edit is checked by the same rules (areas, widths, windows, access); if it breaks a rule it is refused with the reason and the source. The BOQ is recomputed from the edited plan. Generating again clears the edits.","الغرفة (أو اضغط عليها في الرسم)":"Room (or click it on the plan)","تغيير المقاس (العرض × العمق م)":"Change size (width × depth m)","المساحة م² (بتغير العمق)":"Area m² (changes the depth)","الضلع اللي يتحرك":"Side that moves","اليمين":"Right","اليسار":"Left","العلوي":"Top","السفلي":"Bottom","تطبيق المقاس":"Apply size","إضافة غرفة (بتاخد جزء من الغرفة المحددة)":"Add a room (takes part of the selected room)","بجدار رأسي":"with a vertical wall","بجدار أفقي":"with a horizontal wall","مقاس الجديدة م":"New room size m","مكانها":"Position","من الآخر":"from the end","من الأول":"from the start","إضافة الغرفة":"Add the room","حذف الغرفة (بتتدمج في جارتها)":"Delete the room (merged into its neighbour)","حذف ودمج":"Delete and merge","إزالة جدار مع غرفة مجاورة":"Remove a wall with a neighbouring room","فتحة كاملة":"Full opening","دمج الغرفتين":"Merge the two rooms","إزالة الجدار":"Remove the wall","تغيير نوع الغرفة":"Change room type","تغيير":"Change","رجوع للأصل":"Reset to original","رجوع":"Undo","اللائحة التنفيذية 144/2009 مواد 93-108 (الحد الأدنى للمساحة)":"Executive Regulation 144/2009 arts. 93-108 (minimum area)","اللائحة التنفيذية 144/2009 مواد 93-108 (الحد الأدنى للعرض)":"Executive Regulation 144/2009 arts. 93-108 (minimum width)","قاعدة فتحات الإضاءة والتهوية في البرنامج (8% من مساحة الغرفة، 10% للمطبخ)":"Program rule: lighting and ventilation openings (8% of room area, 10% for the kitchen)","قاعدة البرنامج: كل غرفة نوم لها شباك على واجهة خارجية":"Program rule: every bedroom has a window on an exterior wall","قاعدة البرنامج: كل غرفة لازم يتوصل لها ببوابة أو فتحة":"Program rule: every room must be reachable through a door or opening","قاعدة البرنامج: باب مدخل":"Program rule: an entry door","قاعدة البرنامج: الحمام مش بيفتح على المدخل أو الريسبشن":"Program rule: a bathroom must not open onto the entry or reception","قاعدة البرنامج: السلم والمنور مقاساتهم ثابتة":"Program rule: stair and lightwell sizes are fixed","قاعدة البرنامج: السلم":"Program rule: the stair","قاعدة البرنامج: الممر مش مقفول وعرضه 1.2 م على الأقل":"Program rule: the corridor is not a dead end and is at least 1.2 m wide","قاعدة البرنامج: عدد الحمامات":"Program rule: number of bathrooms","قاعدة البرنامج: الأماكن الرطبة بباب":"Program rule: wet rooms keep a door","قاعدة البرنامج":"Program rule","حد هندسي في البرنامج (تقدير البرنامج، مش نص لائحة)":"Geometry limit in the program (the program's own estimate, not regulation text)","الحائط الخارجي ثابت: حدود المبنى جاية من الارتدادات ونسبة البناء، ومش بتتعدل من هنا":"The exterior wall is fixed: the building edge comes from the setbacks and the coverage ratio and cannot be changed here","قواعد الارتداد ونسبة البناء للمدينة المختارة":"Setback and coverage rules of the selected city","الحائط ده ملاصق":"This wall touches the","وبعده ثابت (مقاس السلم والمنور مش بيتغير)":"and it is fixed (stair and lightwell sizes do not change)","الغرفة (":"The room (",") هتبقى أضيق من 0.5 م":") would be narrower than 0.5 m","الغرفة مش موجودة":"Room not found","مقاس":"The size of","ثابت ومش بيتعدل":"is fixed and cannot be edited","المقاس الجديد زي القديم":"The new size equals the old size","الضلع ده على الحائط الخارجي وثابت. اختار ضلع جوه المبنى":"This side is on the exterior wall and is fixed. Pick a side inside the building","حدود المبنى من الارتدادات":"Building edge comes from the setbacks","مش ممكن تقسم":"Cannot split the","نوع الغرفة الجديدة غير مسموح":"This type is not allowed for a new room","مقاس الغرفة الجديدة لازم 0.8 م على الأقل":"The new room must be at least 0.8 m","الغرفة الجديدة (":"The new room (","م) أكبر من المتاح في الغرفة (":"m) is larger than what the room has (","م)، لازم يفضل 0.8 م على الأقل للجزء الباقي":"m); at least 0.8 m must remain for the rest","مش ممكن تشيل":"Cannot remove the",": عنصر إنشائي أساسي":": a primary structural element","مش ممكن تدمج في":"Cannot merge into the","الغرفتين مش متلاصقتين":"The two rooms do not touch","الدمج هيطلع غرفة مش مستطيلة (حائط الغرفتين مش متطابق). في النسخة دي بنقبل غرف مستطيلة بس، جرب تظبط المقاس الأول":"The merge would not give a rectangle (the shared wall does not match). This version accepts rectangular rooms only; adjust the sizes first","قيد النسخة الأولى من التعديل":"Limit of the first version of editing","قيد النسخة الأولى":"Limit of the first version","مش ممكن تفتح حائط السلم أو المنور":"Cannot open the stair or lightwell wall","مش ممكن تفتح حائط على حمام أو مطبخ غسيل (رطب)":"Cannot open a wall onto a bathroom, kitchen or laundry (wet room)","الحائط المشترك قصير":"The shared wall is too short","الحائط ده مفتوح بالفعل":"This wall is already open","نوع غير مسموح":"Type not allowed","نفس النوع":"Same type","مش ممكن تغيّر نوع":"Cannot change the type of","تغيير مقاس":"Resize","عرض":"width","عمق":"depth","إضافة":"Add","م) من":"m) from","حذف":"Delete","ودمجها في":"and merge it into","إزالة الحائط بين":"Remove the wall between","تغيير نوع":"Change the type of","إلى":"to","مفيش تصميم أو دور":"No design or floor","تعديل الغرف متاح للفيلا بس في النسخة دي. العمارات: تعدّل الوحدة من \"تعديل وحدة\"":"Room editing is for villas only in this version. For apartment buildings edit the unit from \"Edit unit\"","عملية غير معروفة":"Unknown operation","تعديل الغرف مش متاح للمخطط المرفوع في النسخة دي":"Room editing is not available for an uploaded plan in this version","الفحص اتكسر:":"Check broken:","تحذير:":"Warning:","نزل بعد التعديل":"dropped after the edit","إزالة جدار أو غرفة: الأعمدة بتتحسب تاني على الشبكة، لكن مفيش تصميم إنشائي. لازم مهندس إنشائي يراجع أي جدار حامل قبل التنفيذ":"Removing a wall or room: the columns are recomputed on the grid, but there is no structural design. A structural engineer must review any load-bearing wall before execution","فتحة جدار اتقفلت لأن الحائط اتحرك":"A wall opening was closed because the wall moved","الأبواب والشبابيك اتوزعت تاني تلقائياً حسب القواعد":"Doors and windows were placed again automatically by the rules","مفيش تعديل للتراجع عنه":"No edit to undo","التصميم لسه زي ما اتولّد":"The design is still as generated","عنصر ثابت: مش بيتعدل":"fixed element: not editable","مش هتطلع مستطيلة":"would not be a rectangle","ادمجها في":"Merge into","مفيش جار":"No neighbour","التعديلات (":"Edits (","تم:":"Done:","التكلفة (بالأسعار الحالية في المقايسة):":"Cost (at the current BOQ prices):","ج (":"EGP (","درجة التصميم:":"Design score:","تم التراجع عن آخر تعديل":"Last edit undone","رجع التصميم زي ما اتولّد":"Design restored to as generated","تعديل الغرف للفيلا بس":"Room editing is for villas only",
+"تغيير مواصفات الوحدة بيعيد توليد التصميم ويمسح تعديلات الغرف اللي عملتها. تكمل؟":"Changing the unit specs regenerates the design and erases the room edits you made. Continue?",
+"مش ممكن تدمج أو تفتح حائط بين وحدتين مختلفتين: كل وحدة ملك مستقل":"You cannot merge rooms or open a wall between two different units: each unit is separately owned","التعديل ده هيحرك حائط بيشترك مع وحدة تانية أو مع الممر أو النواة. في العمارات التعديل لازم يفضل جوه الوحدة نفسها":"This edit would move a wall shared with another unit, the corridor or the core. In buildings an edit must stay inside the unit itself","قاعدة البرنامج: تعديل الوحدة بيأثر على الوحدة دي بس":"Program rule: a unit edit affects that unit only","في العمارات التعديل على غرف الوحدة بس (مش الممر ولا النواة ولا السلم)":"In buildings only unit rooms can be edited (not the corridor, core or stair)","الدور الأرضي في العمارة جراج ومدخل: مقفول للتعديل":"The ground floor of a building is garage and entry: locked for editing","قاعدة البرنامج: دور الجراج":"Program rule: garage floor","توسيع المبنى كله مش متاح في العمارات (البصمة والنواة والوحدات مترتبة عليها). عدّل مقاس الوحدة من \"تعديل وحدة\"":"Growing the whole building is not available for apartment buildings (footprint, core and units depend on it). Edit the unit from \"Edit unit\"",
+"توسيع / تصغير المبنى كله من جدار خارجي (كل الأدوار)":"Grow / shrink the whole building from an exterior wall (all floors)","اليمين":"Right","اليسار":"Left","الخلفي":"Rear","الواجهة":"Front","تطبيق على المبنى":"Apply to building"
   };
   const AR = /[\u0600-\u06FF]/;
   const keys = Object.keys(D).sort((a, b) => b.length - a.length);
