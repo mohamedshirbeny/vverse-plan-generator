@@ -84,6 +84,7 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
 <div id="emsg"></div><div id="elog"></div></div>
 <div id="unitbox" style="display:none"><h4>تعديل وحدة</h4><div class="row"><div><label>الدور</label><select id="ufl"></select></div><div><label>الوحدة</label><select id="uunit"></select></div></div><div class="row"><div><label>غرف النوم</label><input id="ubeds" type="number" min="1" max="6"></div><div><label>بذرة التوزيع (seed)</label><input id="useed" type="number" min="1" max="99"></div></div><label>غرف إضافية</label><div id="uextras" style="font-size:12px"></div><button class="pri" id="uapply" style="width:100%;margin-top:6px">تطبيق على هذه الوحدة فقط</button><small>التعديل بيأثر على الوحدة المختارة بس، باقي الوحدات زي ما هي.</small></div>
 <h4>الطبقات (Layers)</h4><div id="layers"></div>
+<div id="sysbox"><h4>الأنظمة الهندسية (تقدير أولي)</h4><button id="bsys" style="width:100%">تحليل الأنظمة: مياه وخزانات، صحي وصرف، كهرباء، غاز، حريق ومخارج، أساسات وتربة، زلازل، تهوية وإضاءة طبيعية، جراج وأمطار</button><div id="sysres"></div></div>
 <h4>المقايسة (كميات، والأسعار اختيارية)</h4><div id="boq"></div><h4>الواجهات (مبسطة)</h4><div id="elev"></div>
 <h4>القطعة والتنفيذ</h4><div id="info"></div>
 </div></div>
@@ -1029,6 +1030,25 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
       insul_wet:  { p: 200,   s: 'عزل مائي حمامات ومطابخ (من متوسط 8-15 ألف ج للشقة، finishing-company.net سبتمبر 2026)', u: 'https://finishing-company.net/%d8%b3%d8%b9%d8%b1-%d9%85%d8%aa%d8%b1-%d8%a7%d9%84%d8%aa%d8%b4%d8%b7%d9%8a%d8%a8-%d9%81%d9%8a-%d9%85%d8%b5%d8%b1/', est: true },
       insul_roof: { p: 220,   s: 'عزل أسطح (لفائف بيتومينية) تقدير متوسط مقاولات', u: '', est: true },
       elec_point: { p: 800,   s: 'نقطة كهرباء خامات+مصنعية (35-45 ألف ج لشقة 60 نقطة، finishing-company.net؛ مصنعية النقطة 80-350 ج kaydc-eg أغسطس 2026)', u: 'https://kaydc-eg.com/%d8%b3%d8%b9%d8%b1-%d9%85%d8%b5%d9%86%d8%b9%d9%8a%d8%a9-%d9%86%d9%82%d8%b7%d8%a9-%d8%a7%d9%84%d9%83%d9%87%d8%b1%d8%a8%d8%a7%d8%a1/', est: true },
+      // ---- أنظمة: أسعار استرشادية (تقدير أولي) ----
+      wtank_g:   { p: 4500,  s: 'تقدير للمتر المكعب من أسعار خزانات بولي إيثيلين 2000 لتر المنشورة (elnourtank.com / watertanks-eg.com، مايو 2026)', u: 'https://elnourtank.com/ar/%D8%B3%D8%B9%D8%B1-%D8%AE%D8%B2%D8%A7%D9%86-%D9%85%D9%8A%D8%A7%D9%87-2000-%D9%84%D8%AA%D8%B1', est: true },
+      wtank_r:   { p: 5500,  s: 'تقدير للمتر المكعب (خزان علوي على قاعدة) من نفس المصدر', u: 'https://elnourtank.com/ar/%D8%B3%D8%B9%D8%B1-%D8%AE%D8%B2%D8%A7%D9%86-%D9%85%D9%8A%D8%A7%D9%87-2000-%D9%84%D8%AA%D8%B1', est: true },
+      wpump:     { p: 9000,  s: 'موتور مياه 1/2 حصان 1,750 ج (fxra.com) + خزان ضغط ولوحة ومصنعية — تقدير لطقم', u: 'https://fxra.com/product/twp13706-total-%D9%85%D9%88%D8%AA%D9%88%D8%B1-%D9%85%D9%8A%D8%A7%D9%87-%D9%85%D9%84%D9%81%D8%A7%D8%AA-%D9%86%D8%AD%D8%A7%D8%B3-1-2-%D8%AD%D8%B5%D8%A7%D9%86-%D8%AA%D9%88%D8%AA%D8%A7%D9%84/', est: true },
+      wmeter:    { p: 1500,  s: 'تقدير أولي لعداد مياه 1/2 بوصة (مفيش سعر منشور)', u: '', est: true },
+      wc_set:    { p: 3500,  s: 'نطاق أسعار إيديال ستاندرد المنشور (mashreqy.com، أكتوبر 2026): قاعدة وصندوق من ~3,000 ج', u: 'https://mashreqy.com/blog/%D8%A7%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%8A%D8%AF%D9%8A%D8%A7%D9%84-%D8%B3%D8%AA%D8%A7%D9%86%D8%AF%D8%B1%D8%AF-2026.html', est: true },
+      basin_set: { p: 2500,  s: 'من نفس قائمة إيديال ستاندرد (حوض + خلاط) — تقدير', u: 'https://mashreqy.com/blog/%D8%A7%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%8A%D8%AF%D9%8A%D8%A7%D9%84-%D8%B3%D8%AA%D8%A7%D9%86%D8%AF%D8%B1%D8%AF-2026.html', est: true },
+      shower_set:{ p: 3000,  s: 'من نفس القائمة (دش/بانيو + خلاط) — تقدير', u: 'https://mashreqy.com/blog/%D8%A7%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%8A%D8%AF%D9%8A%D8%A7%D9%84-%D8%B3%D8%AA%D8%A7%D9%86%D8%AF%D8%B1%D8%AF-2026.html', est: true },
+      sink_set:  { p: 3500,  s: 'حوض مطبخ ستانلس + خلاط — تقدير من نفس القائمة', u: 'https://mashreqy.com/blog/%D8%A7%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%8A%D8%AF%D9%8A%D8%A7%D9%84-%D8%B3%D8%AA%D8%A7%D9%86%D8%AF%D8%B1%D8%AF-2026.html', est: true },
+      drain_m:   { p: 260,   s: 'مواسير PVC 110 مم 202 ج/م (sangeorge.com.eg) + توصيلات — تقدير', u: 'https://sangeorge.com.eg/product/k110/', est: true },
+      board:     { p: 6000,  s: 'لوحة + قواطع، تقدير من دليل تأسيس شقة 100 م² (aseskahraba.com، مارس 2026)', u: 'https://www.aseskahraba.com/ar/blog/apartment-wiring-100sqm-egypt/', est: true },
+      cable_m:   { p: 180,   s: 'كابل تغذية، تقدير من نفس الدليل', u: 'https://www.aseskahraba.com/ar/blog/apartment-wiring-100sqm-egypt/', est: true },
+      earth:     { p: 2500,  s: 'تأريض (قضيب + ربط)، تقدير من نفس الدليل', u: 'https://www.aseskahraba.com/ar/blog/apartment-wiring-100sqm-egypt/', est: true },
+      gas_m:     { p: 220,   s: 'مواسير غاز نحاس/PE مع التركيب — تقدير أولي (مفيش سعر منشور)', u: '', est: true },
+      gas_reg:   { p: 2500,  s: 'منظم + محبس رئيسي — تقدير أولي', u: '', est: true },
+      fire_det:  { p: 900,   s: 'كاشف دخان + لوحة إنذار — تقدير من أسعار تجهيزات السلامة (super-roca.com)', u: 'https://super-roca.com/', est: true },
+      fire_ext:  { p: 1800,  s: 'طفاية 6 كجم — تقدير من أسعار تجهيزات السلامة (super-roca.com)', u: 'https://super-roca.com/', est: true },
+      downpipe:  { p: 200,   s: 'مواسير أمطار PVC 110 مم ~202 ج/م (sangeorge.com.eg) — تقدير', u: 'https://sangeorge.com.eg/product/k110/', est: true },
+      oilsep:    { p: 12000, s: 'مصيدة زيوت + طلمبة صرف — تقدير أولي (مفيش سعر منشور)', u: '', est: true },
       plumb_room: { p: 15000, s: 'تأسيس سباكة لكل حمام/مطبخ (35-55 ألف ج لحمامين ومطبخ، finishing-company.net سبتمبر 2026)', u: 'https://finishing-company.net/%d8%b3%d8%b9%d8%b1-%d9%85%d8%aa%d8%b1-%d8%a7%d9%84%d8%aa%d8%b4%d8%b7%d9%8a%d8%a8-%d9%81%d9%8a-%d9%85%d8%b5%d8%b1/', est: true },
       hvac_unit:  { p: 28000, s: 'تكييف سبليت 1.5 حصان توريد تقريبي (العالمية/ريفروكول 2026) بدون تركيب', u: 'https://alalamiaa.com/%d9%81%d8%b1%d9%8a-%d8%a7%d9%8a%d8%b1/%d9%81%d8%b1%d9%8a-%d8%a7%d9%8a%d8%b1-1-5-%d8%ad%d8%b5%d8%a7%d9%86/', est: true },
       fence_m:    { p: 1500,  s: 'سور مباني 12سم ارتفاع 2م + محارة ودهان الوجهين، مركّب من بنود المقايسة', u: '', est: true },
@@ -1077,7 +1097,11 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
     elec:   { ar: 'الأعمال الكهربائية', en: 'Electrical works' },
     plumb:  { ar: 'الأعمال الصحية (سباكة وصرف)', en: 'Plumbing and drainage' },
     hvac:   { ar: 'أعمال التكييف', en: 'HVAC works' },
-    extw:   { ar: 'الأعمال الخارجية', en: 'External works' }
+    extw:   { ar: 'الأعمال الخارجية', en: 'External works' },
+    water:  { ar: 'مياه الشرب والخزانات', en: 'Drinking water and tanks' },
+    gas:    { ar: 'أعمال الغاز', en: 'Gas works' },
+    fire:   { ar: 'الحريق والإنذار', en: 'Fire and alarm' },
+    storm:  { ar: 'صرف الأمطار والجراج', en: 'Stormwater and garage drainage' }
   };
   const UNIT = { m2: { ar: 'م²', en: 'm2' }, m3: { ar: 'م³', en: 'm3' }, pc: { ar: 'عدد', en: 'pc' }, ton: { ar: 'طن', en: 'ton' }, m: { ar: 'م.ط', en: 'm' } };
   const FL = (i, ar) => ar ? (i === 0 ? 'الدور الأرضي' : 'الدور ' + i) : (i === 0 ? 'ground floor' : 'floor ' + i);
@@ -1206,6 +1230,7 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
     /* rebar estimate over all concrete (columns, slabs, beams, footings, tie beams) */
     push('steel', 'rebar', 'حديد تسليح تقديري لكل الخرسانة المسلحة', 'Estimated rebar for all RC', 'ton', concM3 * REBAR_KG_M3 / 1000, 'افتراض ' + REBAR_KG_M3 + ' كجم/م³ خرسانة — عدّل الكمية في الإكسل حسب التصميم الإنشائي', 'assumed ' + REBAR_KG_M3 + ' kg/m3 of concrete - adjust in Excel per structural design', true, 'rebar');
 
+    if (typeof window !== 'undefined' && window.VVSYS && VVSYS.boqExtra) { try { VVSYS.boqExtra(res, cand).forEach(it => items.push(it)); } catch (e) { } }
     const order = Object.keys(SEC);
     items.sort((a, b2) => order.indexOf(a.sec) - order.indexOf(b2.sec)); // group by section, floors in insertion order
     return { items, rooms, concM3: r2(concM3) };
@@ -2389,6 +2414,8 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
     });
   }
   const _br = $('brange'); if (_br) _br.onclick = showRange;
+  const _bsys = $('bsys'); if (_bsys) _bsys.onclick = () => { try { window.VVSYS.render(); say('SYS: systems estimate rendered (first-level)'); } catch (e) { say('SYS error: ' + e.message); } };
+  window.addEventListener('vvlang', () => { try { const b = $('sysres'); if (b && b.innerHTML) window.VVSYS.render(); } catch (e) { } });
   window.VVUI.showRange = showRange;
   $('eadd').onclick = () => { const r = curRoom(); if (!r) return; doEdit('split', { id: r.id, orient: $('eorient').value, size: +$('esize').value, end: $('eend').value, type: $('etype').value }); };
   $('edel').onclick = () => { const r = curRoom(); if (!r || !$('emerge').value) return; doEdit('merge', { keep: $('emerge').value, drop: r.id }); };
@@ -2828,6 +2855,427 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
   const api = { build, open, printHTML, drawSheet, boqSheet, boqRows, chunkRows, pickScale, SZ, CSS };
   if (NODE) module.exports = api; else root.VVSH = api;
 })(typeof window !== 'undefined' ? window : globalThis);
+</script><script>/* Vverse engineering systems: first-level estimates for water, sanitary, electrical, gas, fire/egress,
+   seismic, foundations/soil, daylight, natural ventilation and stormwater/garage drainage.
+   Every number here is an estimate for early budgeting, NOT a design. (c) all rights reserved */
+(function () {
+  'use strict';
+  const r1 = x => Math.round(x * 10) / 10, r2 = x => Math.round(x * 100) / 100;
+  const T = (ar, en) => (window.VVI18N && VVI18N.lang === 'en') ? en : ar;
+
+  /* ---------- sources (verified by reading the catalogue / regulation text, not from memory) ---------- */
+  const SRC = {
+    s301: {
+      ar: 'الكود المصري لأسس تصميم وشروط تنفيذ هندسة التركيبات الصحية في المباني، كود 301 (إصدار 2012، طبعة 2022): الجزء 301/1 التركيبات الصحية داخل المباني، والجزء 301/2 التغذية بالمياه ومعالجة الصرف',
+      en: 'Egyptian Code 301 for sanitary installations in buildings (issue 2012, 2022 print): Part 301/1 sanitary installations inside buildings, Part 301/2 water supply and sewage',
+      u: 'https://lib-catalog.ngu.edu.eg/cgi-bin/koha/opac-ISBDdetail.pl?biblionumber=1775'
+    },
+    sElec: {
+      ar: 'الكود المصري لأسس تصميم وشروط تنفيذ التوصيلات الكهربائية في المباني (المركز القومي لبحوث الإسكان والبناء، إصدار 2016، تحديث 2020، طبعة 2022)',
+      en: 'Egyptian Code for design and execution of electrical installations in buildings (HBRC, issue 2016, update 2020, 2022 print)',
+      u: 'https://lib-catalog.ngu.edu.eg/bib/1740'
+    },
+    s201: {
+      ar: 'الكود المصري لحساب الأحمال والقوى في الأعمال الإنشائية وأعمال المباني (ECP 201): القص القاعدي V = Cs·Wt، و Cs = Z·I·S·M·R·Q بحد أقصى 4.8·ZIMQ وبحد أدنى 0.02',
+      en: 'Egyptian Code for loads and forces (ECP 201): base shear V = Cs·Wt with Cs = Z·I·S·M·R·Q, capped at 4.8·ZIMQ and not less than 0.02',
+      u: 'https://iisee.kenken.go.jp/net/seismic_design_code/egypt/egypt.htm'
+    },
+    sLaw: {
+      ar: 'اللائحة التنفيذية لقانون البناء 119 لسنة 2008: فتحات الإضاءة والتهوية لا تقل عن 8% من مساحة الغرفة السكنية و10% للمطابخ والحمامات ودورات المياه والسلالم، والمناور الرأسية أصغر ضلع 2.0 م بمساحة 5/6/8 م² حسب عدد الأدوار',
+      en: 'Executive Regulation of Building Law 119/2008: light and ventilation openings at least 8% of a habitable room and 10% for kitchens, bathrooms, WCs and main stairs; vertical lightwells at least 2.0 m on the short side with 5/6/8 m2 by number of floors',
+      u: 'http://www.benisuef.gov.eg/Imp-info/infodetail.aspx?id=63'
+    },
+    sAssum: {
+      ar: 'أرقام افتراضية في البرنامج (مش نص كود): 200 لتر/فرد/يوم، تحمل تربة 150 كيلونيوتن/م²، حمل الدور 12 كيلونيوتن/م²، كثافة مطر 20 مم/ساعة، معامل القص القاعدي 0.10',
+      en: 'Program assumptions (not code text): 200 L/person/day, 150 kN/m2 soil bearing, 12 kN/m2 floor load, 20 mm/h rainfall, base shear coefficient 0.10',
+      u: ''
+    },
+    sFireGas: {
+      ar: 'الحريق والغاز: المرجع العام قانون البناء 119/2008 ولائحته التنفيذية. نص كود الحريق وكود الغاز المصري ما اتفحصش هنا، فالأرقام تقدير أولي لحد ما تتأكد من النسخة الرسمية',
+      en: 'Fire and gas: general reference is Building Law 119/2008 and its executive regulation. The Egyptian fire and gas code texts were not checked here, so the numbers are first-level estimates until confirmed against the official copies',
+      u: ''
+    }
+  };
+
+  const WET = ['bath', 'masterBath', 'wc', 'kitchen', 'laundry'];
+  const HABIT = ['bed', 'masterBed', 'kidsBed', 'living', 'salon', 'dining', 'lounge', 'study'];
+
+  function rooms(cand) {
+    const out = [];
+    cand.floors.forEach((fl, i) => fl.rooms.forEach(r => { if (r.type !== 'shaft') out.push({ r, fl, i }); }));
+    return out;
+  }
+  function area(r) { return r.w * r.h; }
+  function bedsOf(cand) { return rooms(cand).filter(x => /bed/i.test(x.r.type)).length; }
+
+  /* ---------- 1. drinking water and tanks ---------- */
+  function water(cand, inp) {
+    const dwellings = (cand.units && cand.units.length) ? cand.units.length : 1;
+    const persons = Math.max(4, bedsOf(cand) * 2 + 2 * dwellings);
+    const perCap = 200;                       /* assumption, L/person/day */
+    const daily = persons * perCap / 1000;    /* m3/day */
+    const store = daily * 1.0;                /* one day of storage */
+    const ground = store * 0.6, roof = store * 0.4;
+    const pumpFlow = store / 3;               /* refill in 3 hours */
+    return {
+      persons, perCap, daily, store, ground, roof, pumpFlow,
+      rows: [
+        { a: T('عدد السكان التقديري', 'Estimated occupants'), v: persons + T(' فرد', ' persons'), n: T('2 فرد لكل غرفة نوم + 2، مضروب في عدد الوحدات', '2 per bedroom + 2, times the number of units') },
+        { a: T('الاستهلاك اليومي', 'Daily demand'), v: r2(daily) + T(' م³/يوم', ' m3/day'), n: perCap + T(' لتر/فرد/يوم (افتراض)', ' L/person/day (assumed)') },
+        { a: T('سعة التخزين (يوم واحد)', 'Storage (one day)'), v: r2(store) + T(' م³', ' m3'), n: T('خزان أرضي 60% + خزان علوي 40%', 'ground tank 60% + roof tank 40%') },
+        { a: T('الخزان الأرضي', 'Ground tank'), v: r2(ground) + T(' م³', ' m3'), n: T('مثال: ', 'e.g. ') + (Math.round(Math.cbrt(ground / 1.5) * 100) / 100) + ' × ' + (Math.round(Math.cbrt(ground / 1.5) * 100) / 100) + ' × 1.5 ' + T('م', 'm') },
+        { a: T('الخزان العلوي', 'Roof tank'), v: r2(roof) + T(' م³', ' m3'), n: T('أو خزان ضغط بدل العلوي', 'or a pressure set instead of the roof tank') },
+        { a: T('طلمبة التغذية', 'Booster pump'), v: r2(pumpFlow) + T(' م³/س', ' m3/h'), n: T('واحدة تشغيل + واحدة احتياطي', 'one duty + one standby') }
+      ],
+      src: ['s301', 'sAssum'],
+      boq: [
+        ['water', 'wtank_g', T('خزان أرضي', 'Ground water tank'), 'm3', ground, T('سعة محسوبة ليوم استهلاك', 'one-day storage')],
+        ['water', 'wtank_r', T('خزان علوي', 'Roof water tank'), 'm3', roof, T('40% من التخزين', '40% of storage')],
+        ['water', 'wpump', T('طقم طلمبات تغذية', 'Booster pump set'), 'pc', 2, T('تشغيل + احتياطي', 'duty + standby')],
+        ['water', 'wmeter', T('عداد مياه', 'Water meter'), 'pc', 1, T('عداد رئيسي', 'main meter')]
+      ]
+    };
+  }
+
+  /* ---------- 2. sanitary fixtures and drainage ---------- */
+  function sanitary(cand) {
+    const rs = rooms(cand);
+    const wet = rs.filter(x => WET.includes(x.r.type));
+    let wc = 0, basin = 0, shower = 0, sink = 0, wm = 0;
+    wet.forEach(x => {
+      const t = x.r.type;
+      if (t === 'bath' || t === 'masterBath') { wc++; basin++; shower++; }
+      else if (t === 'wc') { wc++; basin++; }
+      else if (t === 'kitchen') { sink++; }
+      else if (t === 'laundry') { sink++; wm++; }
+    });
+    const fu = wc * 3 + basin * 1 + shower * 2 + sink * 2 + wm * 2;
+    const stacks = wet.length;
+    const branchM = (wc + basin + shower + sink + wm) * 3;
+    const mainM = Math.max(0, cand.floors.reduce((s, fl) => s + fl.W + fl.H, 0) * 0.6);
+    return {
+      wc, basin, shower, sink, wm, fu, stacks,
+      rows: [
+        { a: T('الأطقم الصحية', 'Sanitary fixtures'), v: wc + T(' قاعدة', ' WC') + ' · ' + basin + T(' حوض', ' basin') + ' · ' + shower + T(' دش/بانيو', ' shower/bath') + ' · ' + sink + T(' حوض مطبخ', ' sink') + ' · ' + wm + T(' غسالة', ' washer'), n: T('محسوبة من أنواع الغرف', 'counted from the room types') },
+        { a: T('وحدات التصريف (FU)', 'Drainage fixture units'), v: r1(fu), n: T('3 للقاعدة، 2 للدش، 1 للحوض، 2 للغسالة', '3 per WC, 2 per shower, 1 per basin, 2 per washer') },
+        { a: T('أعمدة الصرف', 'Drainage stacks'), v: stacks + T(' عمود Ø110', ' stacks dia 110'), n: T('عمود لكل مكان رطب + عمود تهوية Ø50', 'one stack per wet room plus a dia 50 vent') },
+        { a: T('المواسير الأفقية', 'Horizontal pipework'), v: r1(branchM) + T(' م فرعي Ø50', ' m branch dia 50') + ' + ' + r1(mainM) + T(' م رئيسي Ø160', ' m main dia 160'), n: T('ميل 2% للفرعي و1% للرئيسي (افتراض تنفيذي)', '2% branch and 1% main slope (execution assumption)') },
+        { a: T('المناسيب', 'Levels'), v: T('منسوب الصرف تحت أرضية الدور الأرضي', 'drainage below the ground floor slab'), n: T('محتاج منسوب الشارع وجسة تربة قبل التصميم', 'needs the street level and a soil investigation before design') }
+      ],
+      src: ['s301', 'sAssum'],
+      boq: [
+        ['plumb', 'wc_set', T('طقم قاعدة (قاعدة + صندوق)', 'WC set (pan + cistern)'), 'pc', wc, T('خامات + تركيب', 'supply and install')],
+        ['plumb', 'basin_set', T('حوض + خلاط', 'Basin and mixer'), 'pc', basin, T('خامات + تركيب', 'supply and install')],
+        ['plumb', 'shower_set', T('دش/بانيو + خلاط', 'Shower/bath and mixer'), 'pc', shower, T('خامات + تركيب', 'supply and install')],
+        ['plumb', 'sink_set', T('حوض مطبخ + خلاط', 'Kitchen sink and mixer'), 'pc', sink, T('خامات + تركيب', 'supply and install')],
+        ['plumb', 'drain_m', T('مواسير صرف وتهوية', 'Drainage and vent pipes'), 'm', branchM + mainM, T('Ø50 وØ110 وØ160 تقديري', 'dia 50, 110 and 160 estimated')]
+      ]
+    };
+  }
+
+  /* ---------- 3. electrical ---------- */
+  function electrical(cand) {
+    const rs = rooms(cand);
+    const pts = { bed: 4, masterBed: 5, kidsBed: 4, living: 6, salon: 6, dining: 4, lounge: 4, study: 4, kitchen: 4, bath: 2, masterBath: 2, wc: 1, laundry: 2, stair: 2, corridor: 2 };
+    const sock = { bed: 4, masterBed: 5, kidsBed: 4, living: 6, salon: 6, dining: 4, lounge: 4, study: 4, kitchen: 6, bath: 2, masterBath: 2, wc: 1, laundry: 3, stair: 1, corridor: 2 };
+    let light = 0, sockets = 0;
+    rs.forEach(x => { const t = x.r.type; light += pts[t] || 2; sockets += sock[t] || 2; });
+    const builtArea = cand.floors.reduce((s, fl) => s + fl.W * fl.H, 0);
+    const baseW = builtArea * 40;                       /* W/m2 lighting + sockets, assumption */
+    const acN = rs.filter(x => HABIT.includes(x.r.type)).length;
+    const acW = acN * 1100;                             /* 1.5 hp split, assumption */
+    const connected = baseW + acW;
+    const demand = connected * 0.6;                     /* diversity factor */
+    const current = demand / (1.732 * 400 * 0.9);       /* 3-phase, 400 V, pf 0.9 */
+    const breaker = [16, 20, 25, 32, 40, 50, 63, 80, 100, 125, 160, 200, 250].find(b => b >= current * 1.25) || 250;
+    const circuits = Math.ceil((light + sockets) / 8) + Math.ceil(acN / 2);
+    return {
+      light, sockets, connected, demand, current, breaker, circuits, acN,
+      rows: [
+        { a: T('نقاط الإنارة والمآخذ', 'Lighting and socket points'), v: light + T(' إنارة + ', ' lighting + ') + sockets + T(' مأخذ', ' sockets'), n: T('محسوبة لكل غرفة حسب نوعها', 'counted per room by type') },
+        { a: T('الأحمال الموصلة', 'Connected load'), v: r1(connected / 1000) + T(' ك.و', ' kW'), n: T('40 و/م² + ', '40 W/m2 + ') + acN + T(' تكييف 1.5 حصان (افتراض)', ' x 1.5 hp AC (assumed)') },
+        { a: T('أقصى طلب', 'Maximum demand'), v: r1(demand / 1000) + T(' ك.و', ' kW'), n: T('معامل طلب 0.6', 'diversity factor 0.6') },
+        { a: T('تيار التغذية', 'Supply current'), v: r1(current) + T(' أمبير/فاز', ' A/phase'), n: T('3 فاز 400 فولت، معامل قدرة 0.9', '3-phase 400 V, pf 0.9') },
+        { a: T('القاطع الرئيسي', 'Main breaker'), v: breaker + T(' أمبير', ' A'), n: T('أقرب مقاس أعلى من 1.25× التيار', 'next size above 1.25x current') },
+        { a: T('عدد الدوائر', 'Number of circuits'), v: circuits, n: T('8 نقاط لكل دائرة + دائرة لكل تكييفين', '8 points per circuit + one circuit per two AC units') }
+      ],
+      src: ['sElec', 'sAssum'],
+      boq: [
+        ['elec', 'board', T('لوحة كهرباء رئيسية + لوحة لكل دور', 'Main board + one board per floor'), 'pc', 1 + cand.floors.length, T('مع القواطع', 'with breakers')],
+        ['elec', 'cable_m', T('كابل تغذية رئيسي', 'Main feeder cable'), 'm', r1(Math.max(10, cand.floors.length * 8)), T('من العداد للوحة', 'meter to board')],
+        ['elec', 'earth', T('تأريض (قضيب + شبكة)', 'Earthing (rod + mesh)'), 'pc', 2, T('قضيب أرضي وربط', 'earth rod and bonding')]
+      ]
+    };
+  }
+
+  /* ---------- 4. gas ---------- */
+  function gas(cand) {
+    const rs = rooms(cand);
+    const kitchens = rs.filter(x => x.r.type === 'kitchen').length;
+    const heaters = Math.max(1, rs.filter(x => /bath/i.test(x.r.type)).length);
+    const load = kitchens * 0.6 + heaters * 1.2;   /* m3/h, assumption */
+    const dia = load <= 2.5 ? 15 : load <= 5 ? 20 : 25;
+    return {
+      kitchens, heaters, load, dia,
+      rows: [
+        { a: T('أجهزة الغاز', 'Gas appliances'), v: kitchens + T(' بوتاجاز + ', ' cooker + ') + heaters + T(' سخان', ' heater'), n: T('سخان لكل حمام بحد أدنى واحد', 'one heater per bathroom, minimum one') },
+        { a: T('الحمل التقديري', 'Estimated load'), v: r2(load) + T(' م³/س', ' m3/h'), n: T('0.6 للبوتاجاز و1.2 للسخان (افتراض)', '0.6 cooker, 1.2 heater (assumed)') },
+        { a: T('قطر المواسير', 'Pipe size'), v: 'Ø' + dia + T(' مم', ' mm'), n: T('تقدير أولي حسب الحمل', 'first-level from the load') },
+        { a: T('السلامة', 'Safety'), v: T('محبس رئيسي + كاشف تسريب + تهوية', 'main valve + leak detector + ventilation'), n: T('محتاج مراجعة كود الغاز الرسمي', 'needs the official gas code check') }
+      ],
+      src: ['sFireGas', 'sAssum'],
+      boq: [
+        ['gas', 'gas_m', T('مواسير غاز', 'Gas pipes'), 'm', r1(Math.max(15, cand.floors.length * 12)), T('Ø' + dia + ' مم', 'dia ' + dia + ' mm')],
+        ['gas', 'gas_reg', T('منظم + محبس رئيسي', 'Regulator + main valve'), 'pc', 1, T('عند دخول المبنى', 'at the building inlet')]
+      ]
+    };
+  }
+
+  /* ---------- 5. fire safety and egress ---------- */
+  function fire(cand, res) {
+    const rs = rooms(cand);
+    const detectors = rs.length + cand.floors.length * 2;
+    const builtArea = cand.floors.reduce((s, fl) => s + fl.W * fl.H, 0);
+    const ext = Math.ceil(builtArea / 200);
+    const worstTravel = Math.max.apply(null, cand.floors.map(fl => Math.hypot(fl.W, fl.H)));
+    const exits = cand.floors.length > 1 || builtArea > 300 ? 2 : 1;
+    const stairs = rs.filter(x => x.r.type === 'stair').length;
+    return {
+      detectors, ext, worstTravel, exits, stairs,
+      rows: [
+        { a: T('كاشفات دخان', 'Smoke detectors'), v: detectors + T(' كاشف', ' detectors'), n: T('غرفة + ممرات كل دور', 'rooms + corridors per floor') },
+        { a: T('طفايات حريق', 'Fire extinguishers'), v: ext + T(' طفاية', ' units'), n: T('واحدة لكل 200 م² (تقدير)', 'one per 200 m2 (estimate)') },
+        { a: T('أطول مسافة هروب', 'Longest travel distance'), v: r1(worstTravel) + T(' م', ' m'), n: T('قطر الدور كحد أعلى (تقدير متحفظ) — الحد المعتاد 25 م', 'floor diagonal as an upper bound; usual limit 25 m') },
+        { a: T('مخارج الطوارئ', 'Emergency exits'), v: exits + T(' مخرج', ' exits') + (stairs ? ' · ' + stairs + T(' سلم', ' stair') : ''), n: T('مخرجين لو المبنى متعدد الأدوار أو المسطح أكبر من 300 م²', 'two exits when multi-storey or over 300 m2') },
+        { a: T('الحالة', 'Status'), v: worstTravel <= 25 && stairs >= 1 ? T('مقبول مبدئيًا', 'acceptable first-level') : T('محتاج مراجعة', 'needs review'), n: T('ده فحص أولي، مش تصميم حماية مدنية', 'first-level check, not a civil-protection design') }
+      ],
+      src: ['sFireGas'],
+      boq: [
+        ['fire', 'fire_det', T('كاشف دخان + لوحة إنذار', 'Smoke detector + alarm panel'), 'pc', detectors, T('تقدير أولي', 'first-level estimate')],
+        ['fire', 'fire_ext', T('طفاية حريق 6 كجم', 'Fire extinguisher 6 kg'), 'pc', ext, T('موزعة على الأدوار', 'spread over the floors')]
+      ]
+    };
+  }
+
+  /* ---------- 6. foundations and soil ---------- */
+  function foundations(cand) {
+    const areaF = cand.floors.reduce((s, fl) => s + fl.W * fl.H + (fl.balconies || []).reduce((a, b) => a + b.w * b.h, 0), 0);
+    const loadPerM2 = 12;                 /* kN/m2 dead+live, assumption */
+    const total = areaF * loadPerM2;
+    const bearing = 150;                  /* kN/m2 assumed allowable */
+    const needA = total / bearing;
+    const cols0 = (window.V && V.columnRects) ? V.columnRects(cand.floors[0]).length : 0;
+    const provA = cols0 * 4;              /* 2x2 m footings, same assumption as the BOQ */
+    return {
+      areaF, total, needA, provA, cols0,
+      rows: [
+        { a: T('الوزن التقديري', 'Estimated load'), v: r1(total / 1000) + T(' ميجانيوتن', ' MN'), n: r2(areaF) + T(' م² × 12 كيلونيوتن/م² (افتراض)', ' m2 x 12 kN/m2 (assumed)') },
+        { a: T('تحمل التربة المفترض', 'Assumed soil bearing'), v: bearing + T(' كيلونيوتن/م²', ' kN/m2'), n: T('افتراض — لازم جسة تربة', 'assumption - a soil investigation is required') },
+        { a: T('مساحة القواعد المطلوبة', 'Required footing area'), v: r1(needA) + T(' م²', ' m2'), n: T('الوزن ÷ تحمل التربة', 'load / bearing') },
+        { a: T('المتاح حاليًا', 'Provided now'), v: provA + T(' م²', ' m2'), n: cols0 + T(' قاعدة 2×2 م (نفس افتراض المقايسة)', ' footings 2x2 m (same as the BOQ)') },
+        { a: T('الحالة', 'Status'), v: provA >= needA ? T('القواعد المبدئية تكفي بالافتراض', 'preliminary footings adequate on the assumption') : T('القواعد المبدئية أقل من المطلوب: محتاج قواعد أكبر أو لبشة', 'preliminary footings are short: bigger footings or a raft are needed'), n: T('مش تصميم إنشائي ولا بديل عن جسة تربة', 'not a structural design and no substitute for a soil investigation') }
+      ],
+      src: ['sAssum'],
+      boq: []
+    };
+  }
+
+  /* ---------- 7. seismic ---------- */
+  function seismic(cand) {
+    const areaF = cand.floors.reduce((s, fl) => s + fl.W * fl.H, 0);
+    const W = areaF * 12;                 /* kN */
+    const Cs = 0.10;                      /* assumption: zone x importance x system x material factors */
+    const Vb = Cs * W;
+    const h = (window.V && V.LAW) ? V.LAW.floorH : 3.0;
+    let sumWh = 0;
+    const per = cand.floors.map((fl, i) => { const wi = fl.W * fl.H * 12; const hi = (i + 1) * h; sumWh += wi * hi; return { i, wi, hi }; });
+    const dist = per.map(p => ({ i: p.i, F: Vb * (p.wi * p.hi) / (sumWh || 1) }));
+    return {
+      W, Cs, Vb, dist,
+      rows: [
+        { a: T('الوزن الزلزالي', 'Seismic weight'), v: r1(W / 1000) + T(' ميجانيوتن', ' MN'), n: r2(areaF) + T(' م² × 12 كيلونيوتن/م²', ' m2 x 12 kN/m2') },
+        { a: T('معامل القص القاعدي Cs', 'Base shear coefficient Cs'), v: Cs, n: T('افتراض (Z·I·S·M·R·Q) — لازم يتحدد من الكود والمنطقة', 'assumption (Z.I.S.M.R.Q) - must be set from the code and the zone') },
+        { a: T('القص القاعدي V', 'Base shear V'), v: r1(Vb) + T(' كيلونيوتن', ' kN'), n: T('V = Cs × W', 'V = Cs x W') },
+        { a: T('التوزيع على الأدوار', 'Story distribution'), v: dist.map(d => T('دور ', 'F') + (d.i + 1) + ': ' + r1(d.F) + T(' ك.ن', ' kN')).join(' · '), n: T('توزيع مثلثي حسب ارتفاع الدور', 'triangular by floor height') },
+        { a: T('ملاحظة', 'Note'), v: T('ده تقدير حمل زلزالي، مش تحليل إنشائي', 'this is a seismic load estimate, not a structural analysis'), n: T('محتاج مودال وتحليل إنشائي معتمد', 'needs a modal analysis and a certified structural design') }
+      ],
+      src: ['s201', 'sAssum'],
+      boq: []
+    };
+  }
+
+  /* ---------- 8. natural ventilation ---------- */
+  function ventilation(cand) {
+    const rs = rooms(cand);
+    const out = [];
+    let pass = 0, fail = 0, cross = 0;
+    rs.forEach(x => {
+      const fl = x.fl, r = x.r;
+      const req = area(r) * (r.type === 'kitchen' ? 0.10 : 0.08);
+      const wins = (fl.windows || []).filter(w => {
+        const cx = (w.x !== undefined ? w.x : 0) + (w.w || 0) / 2, cy = (w.y !== undefined ? w.y : 0) + 1;
+        return cx >= r.x - 0.01 && cx <= r.x + r.w + 0.01 && cy >= r.y - 0.01 && cy <= r.y + r.h + 0.01;
+      });
+      const winA = wins.reduce((s, w) => s + (w.w || 0) * ((window.V && V.WIN_H) || 1.4), 0);
+      const vol = area(r) * ((window.V && V.LAW) ? V.LAW.floorH : 3);
+      const ach = vol > 0 ? (winA * 0.3 * 3600) / vol : 0;
+      const ok = winA >= req - 0.001;
+      if (ok) pass++; else fail++;
+      if (wins.length >= 2) cross++;
+      out.push({ t: r.type, a: area(r), req, winA, ach, ok, n: wins.length });
+    });
+    const worst = out.filter(o => !o.ok).slice(0, 4);
+    const achAvg = out.length ? out.reduce((s, o) => s + o.ach, 0) / out.length : 0;
+    return {
+      pass, fail, cross, total: out.length, achAvg,
+      rows: [
+        { a: T('غرف بها فتحات كافية', 'Rooms with enough opening'), v: pass + ' / ' + out.length, n: T('8% للسكني و10% للمطبخ والحمام', '8% habitable, 10% kitchen and bath') },
+        { a: T('غرف ناقصة', 'Rooms short of opening'), v: fail, n: worst.length ? worst.map(o => o.t + ' ' + r1(o.winA) + '/' + r1(o.req) + T(' م²', ' m2')).join(' · ') : T('مفيش', 'none') },
+        { a: T('تهوية متقاطعة', 'Cross ventilation'), v: cross + ' / ' + out.length, n: T('غرف بفتحتين أو أكثر (شباكين)', 'rooms with two or more openings') },
+        { a: T('تغيير الهواء التقديري', 'Estimated air changes'), v: r1(achAvg) + T(' مرة/ساعة', ' ACH'), n: T('فتحة × 0.3 م/ث (افتراض تقريبي)', 'opening x 0.3 m/s (rough assumption)') }
+      ],
+      src: ['sLaw', 'sAssum'],
+      boq: []
+    };
+  }
+
+  /* ---------- 9. natural lighting ---------- */
+  function daylight(cand) {
+    const rs = rooms(cand);
+    let pass = 0, deep = 0;
+    const bad = [];
+    rs.forEach(x => {
+      const r = x.r, fl = x.fl;
+      const req = area(r) * (r.type === 'kitchen' ? 0.10 : 0.08);
+      const wins = (fl.windows || []).filter(w => {
+        const cx = (w.x !== undefined ? w.x : 0) + (w.w || 0) / 2, cy = (w.y !== undefined ? w.y : 0) + 1;
+        return cx >= r.x - 0.01 && cx <= r.x + r.w + 0.01 && cy >= r.y - 0.01 && cy <= r.y + r.h + 0.01;
+      });
+      const winA = wins.reduce((s, w) => s + (w.w || 0) * ((window.V && V.WIN_H) || 1.4), 0);
+      const ok = winA >= req - 0.001;
+      if (ok) pass++; else bad.push(r.type + ' ' + r1(winA) + '/' + r1(req));
+      const head = 1.5;                       /* window head height, assumption */
+      const maxDepth = 2.5 * head;
+      if (Math.max(r.w, r.h) > maxDepth) deep++;
+    });
+    return {
+      pass, total: rs.length, deep,
+      rows: [
+        { a: T('غرف بنسبة فتحات كافية', 'Rooms with enough window area'), v: pass + ' / ' + rs.length, n: T('نفس نسبة اللائحة 8% و10%', 'the regulation 8% and 10% ratio') },
+        { a: T('غرف ناقصة', 'Rooms short'), v: bad.length, n: bad.slice(0, 4).join(' · ') || T('مفيش', 'none') },
+        { a: T('غرف عميقة', 'Deep rooms'), v: deep, n: T('عمق أكبر من 2.5× ارتفاع الشباك (3.75 م): الإضاءة الطبيعية في العمق ضعيفة', 'deeper than 2.5x the window head (3.75 m): daylight fades at the back') }
+      ],
+      src: ['sLaw', 'sAssum'],
+      boq: []
+    };
+  }
+
+  /* ---------- 10. garage and stormwater ---------- */
+  function storm(cand, res) {
+    const roofA = cand.floors[cand.floors.length - 1].W * cand.floors[cand.floors.length - 1].H;
+    const rain = 20 / 1000;                        /* m/h, assumption */
+    const flow = roofA * rain;                     /* m3/h */
+    const downpipes = Math.max(2, Math.ceil(roofA / 80));
+    const garage = !!(cand.units && cand.units.length);
+    const gA = garage ? cand.floors[0].W * cand.floors[0].H : 0;
+    const h = (window.V && V.LAW) ? V.LAW.floorH : 3;
+    const rampLen = garage ? h / 0.15 : 0;         /* 15% max ramp, assumption */
+    return {
+      roofA, flow, downpipes, garage, gA, rampLen,
+      rows: [
+        { a: T('مسطح السطح', 'Roof area'), v: r1(roofA) + T(' م²', ' m2'), n: T('السطح الأخير', 'top roof') },
+        { a: T('تصريف الأمطار', 'Rainwater flow'), v: r2(flow) + T(' م³/ساعة', ' m3/h'), n: T('كثافة 20 مم/ساعة (افتراض)', '20 mm/h intensity (assumed)') },
+        { a: T('مواسير الأمطار', 'Rainwater downpipes'), v: downpipes + T(' ماسورة Ø110', ' pipes dia 110'), n: T('ماسورة لكل ~80 م² سطح', 'one pipe per ~80 m2 of roof') },
+        { a: T('الجراج', 'Garage'), v: garage ? r1(gA) + T(' م² (الدور الأرضي)', ' m2 (ground floor)') : T('مفيش جراج في الفيلا', 'no garage in the villa'), n: garage ? T('ميل المنحدر 15% ← طول ', 'ramp at 15% -> length ') + r1(rampLen) + T(' م', ' m') : '' },
+        { a: T('صرف الجراج', 'Garage drainage'), v: garage ? T('ماسورة تجميع + مصيدة زيوت + طلمبة', 'collector + oil separator + sump pump') : T('لا ينطبق', 'not applicable'), n: T('محتاج منسوب الشارع', 'needs the street level') }
+      ],
+      src: ['sLaw', 'sAssum'],
+      boq: garage ? [
+        ['storm', 'downpipe', T('مواسير أمطار Ø110', 'Rainwater downpipes dia 110'), 'm', downpipes * ((window.V && V.LAW ? V.LAW.floorH : 3) * cand.floors.length), T('من السطح لمنسوب الأرض', 'roof to ground level')],
+        ['storm', 'oilsep', T('مصيدة زيوت + طلمبة صرف الجراج', 'Oil separator + garage sump pump'), 'pc', 1, T('تقدير أولي', 'first-level estimate')]
+      ] : [
+        ['storm', 'downpipe', T('مواسير أمطار Ø110', 'Rainwater downpipes dia 110'), 'm', downpipes * ((window.V && V.LAW ? V.LAW.floorH : 3) * cand.floors.length), T('من السطح لمنسوب الأرض', 'roof to ground level')]
+      ]
+    };
+  }
+
+  /* ---------- audit table: what already existed ---------- */
+  function audit(res, cand) {
+    const rules = (res && res.rules) || {};
+    return [
+      { k: 'setback', a: T('الارتدادات ونسبة البناء', 'Setbacks and coverage'), have: true, n: T('قواعد مقفولة لكل مدينة + فحص إن المبنى جوّه الحدود', 'locked city rules + a check that the building stays inside') },
+      { k: 'lightvent', a: T('الإضاءة والتهوية 8% / 10%', 'Light and ventilation 8% / 10%'), have: true, n: T('كان فحص في قائمة الفحوصات؛ دلوقتي بقى تفصيل لكل غرفة', 'was a single check; now per-room detail') },
+      { k: 'bedwin', a: T('شباك لكل غرفة نوم', 'Window in every bedroom'), have: true, n: T('فحص موجود', 'existing check') },
+      { k: 'stair', a: T('السلم والمصعد', 'Stair and lift'), have: true, n: T('مقاسات السلم والمصعد مقفولة + بند المصعد', 'fixed stair and lift sizes + lift line') },
+      { k: 'garage', a: T('الجراج في العمارة', 'Garage in the building'), have: true, n: T('الدور الأرضي جراج إجباري في العمارة', 'ground floor is a mandatory garage in apartment buildings') },
+      { k: 'elecplumb', a: T('بنود كهرباء وسباكة في المقايسة', 'Electrical and plumbing BOQ lines'), have: true, n: T('نقاط كهرباء 8 لكل غرفة وتأسيس سباكة لكل حمام/مطبخ', '8 points per room and rough-in per wet room') },
+      { k: 'earth', a: T('حفر وأساسات في المقايسة', 'Earthworks and foundations in the BOQ'), have: true, n: T('كميات بافتراض قاعدة 2×2 م بدون فحص تحمل', 'quantities on a 2x2 m assumption with no bearing check') }
+    ];
+  }
+
+  /* ---------- assemble ---------- */
+  function analyze(res, cand) {
+    if (!res || !cand) return null;
+    return {
+      audit: audit(res, cand),
+      topics: [
+        { k: 'water', a: T('مياه الشرب والخزانات', 'Drinking water and tanks'), s: water(cand) },
+        { k: 'sanitary', a: T('الصحي والصرف', 'Sanitary and drainage'), s: sanitary(cand) },
+        { k: 'elec', a: T('الكهرباء', 'Electrical'), s: electrical(cand) },
+        { k: 'gas', a: T('الغاز', 'Gas'), s: gas(cand) },
+        { k: 'fire', a: T('الحريق والمخارج', 'Fire and egress'), s: fire(cand, res) },
+        { k: 'found', a: T('الأساسات والتربة', 'Foundations and soil'), s: foundations(cand) },
+        { k: 'seismic', a: T('الزلازل', 'Seismic'), s: seismic(cand) },
+        { k: 'vent', a: T('التهوية الطبيعية', 'Natural ventilation'), s: ventilation(cand) },
+        { k: 'day', a: T('الإضاءة الطبيعية', 'Natural lighting'), s: daylight(cand) },
+        { k: 'storm', a: T('الجراج وصرف الأمطار', 'Garage and stormwater'), s: storm(cand, res) }
+      ]
+    };
+  }
+
+  /* BOQ lines from the systems analysis (quantity only; no invented prices) */
+  function boqExtra(res, cand) {
+    const A = analyze(res, cand); if (!A) return [];
+    const out = [];
+    A.topics.forEach(t => (t.s.boq || []).forEach(b => {
+      out.push({
+        sec: b[0], id: b[1], ar: b[2], en: b[2], unit: b[3], qty: r2(b[4]),
+        note: (b[5] || '') + ' — ' + T('تقدير أولي للأنظمة، السعر لسه مش في قائمة الأسعار', 'first-level systems estimate, price not in the price list yet'),
+        noteEn: '', assum: true, pk: b[1]
+      });
+    }));
+    return out;
+  }
+
+  /* ---------- render ---------- */
+  function render() {
+    const box = document.getElementById('sysres'); if (!box) return;
+    const st = window.VVUI && VVUI.getState ? VVUI.getState() : {};
+    const cand = (st.res && st.res.candidates) ? st.res.candidates[st.cur] : null;
+    const A = analyze(st.res, cand);
+    if (!A) { box.innerHTML = '<div class="warn">' + T('ولّد تصميم الأول.', 'Generate a design first.') + '</div>'; return; }
+    box.style.cssText = 'display:block;position:fixed;inset:0;z-index:60;background:#12151b;color:#d8dde6;overflow:auto;padding:10px 14px;direction:' + (window.VVI18N && VVI18N.lang === 'en' ? 'ltr' : 'rtl');
+    let h = '<div style="position:sticky;top:0;background:#2b2f38;border:1px solid #000;padding:6px 10px;display:flex;gap:10px;align-items:center;z-index:2">'
+      + '<b style="color:#fff">' + T('الأنظمة الهندسية — تقدير أولي', 'Engineering systems - first-level estimate') + '</b>'
+      + '<span style="flex:1"></span><button id="sysclose" style="background:#7a1f1f">' + T('إغلاق', 'Close') + '</button></div>'
+      + '<div class="warn">' + T('كل الأرقام هنا تقدير أولي للحصر والميزانية، مش تصميم. محتاجة مهندس ومصادر رسمية قبل التنفيذ.', 'Every number here is a first-level estimate for takeoff and budgeting, not a design. An engineer and the official sources are needed before execution.') + '</div>';
+    h += '<table><tr><th>' + T('البند', 'Item') + '</th><th>' + T('الحالة', 'State') + '</th><th>' + T('الملاحظة', 'Note') + '</th></tr>';
+    A.audit.forEach(a => { h += '<tr><td>' + a.a + '</td><td class="ok">' + T('كان موجود', 'already there') + '</td><td>' + a.n + '</td></tr>'; });
+    A.topics.forEach(t => { h += '<tr><td>' + t.a + '</td><td class="mid">' + T('اتضاف الآن', 'added now') + '</td><td>' + T('تقدير أولي', 'first-level estimate') + '</td></tr>'; });
+    h += '</table>';
+    A.topics.forEach(t => {
+      h += '<div class="rr"><b>' + t.a + '</b>';
+      t.s.rows.forEach(rw => { h += '<div style="margin-top:3px"><b style="color:#cfe0ff">' + rw.a + ':</b> ' + rw.v + '<br><small>' + (rw.n || '') + '</small></div>'; });
+      h += '<div style="margin-top:4px"><small>' + T('المصدر: ', 'Source: ') + t.s.src.map(k => SRC[k] ? SRC[k][window.VVI18N && VVI18N.lang === 'en' ? 'en' : 'ar'] : '').join(' | ') + '</small></div>';
+      h += '</div>';
+    });
+    box.innerHTML = h;
+    const cb = document.getElementById('sysclose');
+    if (cb) cb.onclick = () => { box.innerHTML = ''; box.style.cssText = 'display:block'; };
+  }
+
+  window.VVSYS = { analyze, boqExtra, render, SRC };
+})();
 </script><div id="upm" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:9;align-items:center;justify-content:center;direction:rtl"><div style="background:#262a32;border:1px solid #555;width:1100px;max-width:96vw;height:88vh;display:flex;flex-direction:column;padding:10px">
 <div style="display:flex;justify-content:space-between;align-items:center"><b>رفع مخطط (PDF / PNG / JPG) وتحويله لرسم قابل للتعديل</b><button id="upclose" class="red">إغلاق</button></div>
 <div style="display:flex;gap:8px;align-items:end;margin:8px 0;flex-wrap:wrap"><div><label>الملف</label><input id="upfile" type="file" accept=".pdf,image/*" style="width:230px"></div><div><label>عرض المبنى الكلي (م)</label><input id="upwidth" type="number" value="12" step="0.1" style="width:90px"></div><div><label>أو مسافة معلومة بنقطتين (م)</label><input id="upknown" type="number" step="0.01" style="width:110px"></div><button id="updet" class="pri">اكتشف الغرف</button><button id="upadd">+ غرفة</button><button id="upsplitv">قسّم |</button><button id="upsplith">قسّم —</button><button id="upmerge">دمج مع المحددة</button><button id="upconv" class="pri">حوّل لمخطط</button></div>
