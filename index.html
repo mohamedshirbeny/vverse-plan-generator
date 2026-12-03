@@ -26,7 +26,7 @@ button.pri{background:#1f6f43;border-color:#2e9a60}button.red{background:#7a1f1f
 .ref{background:#4a1b1b;border:1px solid #a33;padding:8px;margin:6px 0;border-radius:3px;color:#ffd0d0}
 .warn{background:#4a3c1b;border:1px solid #a82;padding:6px;margin:6px 0;border-radius:3px;color:#ffe6a8;font-size:12px}
 #tabs{display:flex;background:#20232a;direction:ltr;border-top:1px solid #000}#tabs div{padding:3px 14px;border-right:1px solid #000;color:#aab;cursor:pointer}#tabs .on{background:#14161a;color:#fff}
-table{border-collapse:collapse;width:100%;font-size:11px}td,th{border:1px solid #3a3f4a;padding:2px 4px}.bsec td{background:#2b323d;font-weight:700}.boqas{color:#c9a227}.boqt input{background:#14161a;color:#e8ecf3;border:1px solid #444b58;padding:1px 3px;font-size:11px}
+table{border-collapse:collapse;width:100%;font-size:11px}td,th{border:1px solid #3a3f4a;padding:2px 4px}.boqchg{cursor:pointer;color:#ffd400;white-space:nowrap}.boqtr td{background:#1e2530;font-size:10px;line-height:1.5;padding:4px 6px}.boqtr td>div{white-space:normal;width:250px;max-width:100%;margin-bottom:4px}.bsec td{background:#2b323d;font-weight:700}.boqas{color:#c9a227}.boqt input{background:#14161a;color:#e8ecf3;border:1px solid #444b58;padding:1px 3px;font-size:11px}
 small{color:#8e98aa}
 html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}html[dir=ltr] #legal{direction:ltr!important}#top button#bdxf{margin-inline-start:auto}#blang{background:#2d6cdf;border-color:#4a8cff}
 </style></head><body>
@@ -1239,6 +1239,24 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
   const T = (ar, en) => lang() === 'en' ? en : ar;
 
   let lastCtx = null;
+  /* click a changed quantity to see which edit (and which room) moved it */
+  const openTrace = {};
+  const itemEdits = (it, cand) => (cand.edits || []).filter(e => e.q && e.q[it.id]);
+  function qtyCell(it, cand, en) {
+    const ch = itemEdits(it, cand); if (!ch.length) return '<td>' + it.qty + '</td>';
+    const first = ch[0].q[it.id][0];
+    return '<td class="boqchg" data-trace="' + it.id + '" title="' + T('اضغط لمعرفة أي تعديل غيّر الكمية', 'Click to see which edit changed this quantity') + '">' + (openTrace[it.id] ? '▾ ' : '▸ ') + r2(first) + ' → ' + it.qty + '</td>';
+  }
+  function traceRow(it, cand, en, e) {
+    if (!openTrace[it.id]) return ''; const ch = itemEdits(it, cand); if (!ch.length) return '';
+    const n = cand.edits.length; const price = e ? e.p : 0; let h = '<tr class="boqtr"><td colspan="5">';
+    ch.forEach(x => {
+      const [b, a] = x.q[it.id]; const d = r2(a - b);
+      const fl = x.floor === -1 ? T('كل الأدوار', 'all floors') : (x.floor === 0 ? T('الدور الأرضي', 'ground floor') : T('الدور ' + x.floor, 'floor ' + x.floor));
+      h += '<div>' + T('تعديل رقم ' + x.rev + ' من ' + n, 'Revision ' + x.rev + ' of ' + n) + ' (' + fl + '): ' + x.desc + '<br>' + T('الكمية قبل: ', 'Qty before: ') + r2(b) + ' → ' + T('بعد: ', 'after: ') + r2(a) + ' (' + (d >= 0 ? '+' : '') + d + ' ' + UNIT[it.unit][en ? 'en' : 'ar'] + ')' + (price ? ' · ' + T('فرق التكلفة: ', 'Cost change: ') + (d >= 0 ? '+' : '') + Math.round(d * price).toLocaleString('en-US') : '') + '</div>';
+    });
+    return h + '</td></tr>';
+  }
   function render(box, res, cand) {
     lastCtx = { box, res, cand };
     if (!box) return;
@@ -1252,9 +1270,9 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
       if (it.sec !== curSec) { curSec = it.sec; h += '<tr class="bsec"><td colspan="5">' + (en ? SEC[it.sec].en : SEC[it.sec].ar) + '</td></tr>'; }
       const e = effPrice(it, prices); const tot = e ? r2(e.p * it.qty) : null; if (tot) grand += tot;
       const pv = e ? e.p : '';
-      h += '<tr><td>' + (en ? it.en : it.ar) + (it.assum ? ' <small class="boqas">(' + T('افتراض', 'assumed') + ')</small>' : '') + (it.note ? '<br><small>' + (en ? it.noteEn : it.note) + '</small>' : '') + '</td><td>' + UNIT[it.unit][en ? 'en' : 'ar'] + '</td><td>' + it.qty + '</td>' +
+      h += '<tr><td>' + (en ? it.en : it.ar) + (it.assum ? ' <small class="boqas">(' + T('افتراض', 'assumed') + ')</small>' : '') + (it.note ? '<br><small>' + (en ? it.noteEn : it.note) + '</small>' : '') + '</td><td>' + UNIT[it.unit][en ? 'en' : 'ar'] + '</td>' + qtyCell(it, cand, en) +
         '<td><input class="boqp" data-id="' + it.id + '" type="number" min="0" step="any" style="width:70px" value="' + pv + '">' + (e && e.user ? ' <small class="boqas">*</small>' : '') + '</td>' +
-        '<td class="boqt' + it.id + '">' + (tot || '') + '</td></tr>';
+        '<td class="boqt' + it.id + '">' + (tot || '') + '</td></tr>' + traceRow(it, cand, en, e);
     });
     h += '<tr class="bsec"><td>' + T('الإجمالي العام', 'Grand total') + '</td><td></td><td></td><td></td><td id="boqgrand">' + (grand ? r2(grand) : '') + '</td></tr>';
     h += '</table>';
@@ -1269,6 +1287,7 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
       savePrices(); render(box, res, cand);
       const again = box.querySelector('.boqp[data-id="' + inp.dataset.id + '"]'); if (again) { again.focus(); try { again.setSelectionRange(again.value.length, again.value.length); } catch (e) { } }
     }));
+    box.querySelectorAll('.boqchg').forEach(td => td.addEventListener('click', () => { const id = td.dataset.trace; openTrace[id] = !openTrace[id]; render(box, res, cand); }));
     const bc = box.querySelector('#bboqcsv');
     if (bc) bc.onclick = () => exportCSV(res, cand);
   }
@@ -1548,6 +1567,10 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
   const byId = (fl, id) => fl.rooms.find(r => r.id === id);
   const fail = (reason, src) => ({ ok: false, reason, src: src || '' });
 
+  /* quantity trace: BOQ quantity per item before/after each edit, so the BOQ can show which edit moved which line */
+  const qmap = (res, c) => { const m = {}; try { BOQ.compute(res, c).items.forEach(it => { m[it.id] = it.qty; }); } catch (e) { } return m; };
+  const qdiff = (a, b) => { const d = {}; Object.keys(Object.assign({}, a, b)).forEach(k => { const x = a[k] || 0, y = b[k] || 0; if (Math.abs(x - y) > 0.004) d[k] = [x, y]; }); return d; };
+
   /* ---- snapshot / undo ---- */
   const snap = c => ({ fl: c.floors.map(fl => clone({ rooms: fl.rooms, doors: fl.doors, windows: fl.windows, opens: fl.opens, wallOpenings: fl.wallOpenings || [], W: fl.W, H: fl.H })), W: c.W, H: c.H, fit: c.fit ? clone(c.fit) : null, parking: c.parking ? clone(c.parking) : null });
   function restore(c, s) { c.floors.forEach((fl, i) => { const k = clone(s.fl[i]); fl.rooms = k.rooms; fl.doors = k.doors; fl.windows = k.windows; fl.opens = k.opens; fl.wallOpenings = k.wallOpenings; fl.W = k.W; fl.H = k.H; }); c.W = s.W; c.H = s.H; if (s.fit) c.fit = clone(s.fit); else delete c.fit; if (s.parking) c.parking = clone(s.parking); else delete c.parking; }
@@ -1747,7 +1770,7 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
     if (side === 'S') nfit.frontYard = r2((fit0.frontYard || 0) - d);
     if (res.rules.locked && nfit.coverage > res.rules.cov + 1e-6) return fail('نسبة البناء هتبقى ' + Math.round(nfit.coverage * 100) + '% والمسموح ' + Math.round(res.rules.cov * 100) + '%', res.rules.src);
     if (nfit.w < 5 || nfit.h < 5.5) return fail('المبنى هيبقى أصغر من اللازم لفيلا بسلم (' + nfit.w + '×' + nfit.h + ' م)', GEOSRC);
-    const costBefore = BOQ ? BOQ.grand(res, c) : null, scoreBefore = c.score;
+    const costBefore = BOQ ? BOQ.grand(res, c) : null, scoreBefore = c.score; const qB = qmap(res, c);
     const nfs = []; const reasons = []; let warnLine = false;
     c.floors.forEach((fl, fi) => {
       const nf = clone(fl); const len = horiz ? nf.W : nf.H;
@@ -1774,7 +1797,7 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
     c.W = nW; c.H = nH; c.fit = nfit; if (pk) c.parking = pk;
     refresh(c);
     const desc = (d > 0 ? 'توسيع' : 'تصغير') + ' المبنى من الجهة ' + SIDE_AR[side] + ' بمقدار ' + Math.abs(d) + ' م (كل الأدوار)';
-    const costAfter = BOQ ? BOQ.grand(res, c) : null; c.edits = c.edits || []; c.edits.push({ op: 'extend', desc, floor: -1, costBefore, costAfter });
+    const costAfter = BOQ ? BOQ.grand(res, c) : null; c.edits = c.edits || []; c.edits.push({ op: 'extend', desc, floor: -1, rev: c.edits.length + 1, costBefore, costAfter, q: qdiff(qB, qmap(res, c)) });
     const warnings = ['مساحة كل الأدوار اتغيرت: البصمة الجديدة ' + nfit.w + '×' + nfit.h + ' = ' + nfit.area + ' م² (نسبة البناء ' + Math.round(nfit.coverage * 100) + '%)', 'الأبواب والشبابيك اتوزعت تاني تلقائياً حسب القواعد، والأعمدة اتحسبت تاني على الشبكة (مفيش تصميم إنشائي)'];
     return { ok: true, desc, costBefore, costAfter, scoreBefore, scoreAfter: c.score, warnings, soft: [] };
   }
@@ -1798,7 +1821,7 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
       unitId = rs[0].unit;
     }
     const desc = describe(op, args, fl) + (unitId ? ' (وحدة ' + unitId + ')' : '');
-    const costBefore = BOQ ? BOQ.grand(res, c) : null, scoreBefore = c.score;
+    const costBefore = BOQ ? BOQ.grand(res, c) : null, scoreBefore = c.score; const qB = qmap(res, c);
     const r = OPS[op](fl, args);
     if (r && r.ok === false) return r;
     const nf = r.next;
@@ -1821,7 +1844,7 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
     ['rooms', 'doors', 'windows', 'opens', 'wallOpenings'].forEach(k => fl[k] = nf[k]);
     refresh(c);
     c.edits = c.edits || []; const costAfter = BOQ ? BOQ.grand(res, c) : null;
-    c.edits.push({ op, desc, floor: fi, costBefore, costAfter });
+    c.edits.push({ op, desc, floor: fi, unit: unitId, rev: c.edits.length + 1, costBefore, costAfter, q: qdiff(qB, qmap(res, c)) });
     const warnings = v.soft.map(s => 'تحذير: ' + s + ' نزل بعد التعديل');
     if (op === 'merge' || op === 'opening') warnings.push('إزالة جدار أو غرفة: الأعمدة بتتحسب تاني على الشبكة، لكن مفيش تصميم إنشائي. لازم مهندس إنشائي يراجع أي جدار حامل قبل التنفيذ');
     if (dropped > 0) warnings.push('فتحة جدار اتقفلت لأن الحائط اتحرك');
