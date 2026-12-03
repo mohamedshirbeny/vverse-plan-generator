@@ -29,8 +29,8 @@ button.pri{background:#1f6f43;border-color:#2e9a60}button.red{background:#7a1f1f
 table{border-collapse:collapse;width:100%;font-size:11px}td,th{border:1px solid #3a3f4a;padding:2px 4px}.boqchg{cursor:pointer;color:#ffd400;white-space:nowrap}.boqtr td{background:#1e2530;font-size:10px;line-height:1.5;padding:4px 6px}.boqtr td>div{white-space:normal;width:250px;max-width:100%;margin-bottom:4px}.bsec td{background:#2b323d;font-weight:700}.boqas{color:#c9a227}.boqt input{background:#14161a;color:#e8ecf3;border:1px solid #444b58;padding:1px 3px;font-size:11px}
 small{color:#8e98aa}
 html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}html[dir=ltr] #legal{direction:ltr!important}#top button#bdxf{margin-inline-start:auto}#blang{background:#2d6cdf;border-color:#4a8cff}
-</style></head><body>
-<div id="top"><b>VVERSE CAD</b><span class="tag">نسخة تجريبية</span><small id="sub"></small><button class="pri" id="bdxf">تصدير DXF للأوتوكاد</button><button class="pri" id="bifc" style="margin-inline-start:4px">تصدير IFC لريفيت</button><button id="blang" style="margin-inline-start:0">English</button><button id="bup">رفع مخطط PDF/صورة</button></div>
+#projbox input,#projbox select{font-size:12px}.prow{display:flex;gap:4px;align-items:center;border:1px solid #3a3f4a;border-radius:2px;padding:3px 4px;margin:3px 0}.prow .pname{flex:1;font-size:12px;overflow:hidden;text-overflow:ellipsis}.prow button{padding:2px 6px;font-size:11px}.rr{border:1px solid #3a3f4a;border-radius:3px;padding:5px 6px;margin:4px 0;font-size:12px}.rr b{color:#cfe0ff}.rr .ends{display:flex;justify-content:space-between;gap:6px;margin-top:3px}.rr .e{flex:1;background:#14161a;border:1px solid #333a46;border-radius:2px;padding:3px 5px}.rr .e small{display:block;color:#8e98aa}.rr button{padding:1px 6px;font-size:11px;margin-top:3px}.rr .stp{color:#ffb3b3;margin-top:3px;font-size:11px}.rr .ok{color:#8fe0a8}#pdfov{display:none;position:fixed;inset:0;background:#0d0f12;z-index:50;overflow:auto;direction:rtl}#pdfov .pbar{position:sticky;top:0;background:#2b2f38;padding:6px 10px;display:flex;gap:8px;align-items:center;z-index:2;border-bottom:1px solid #000}#pdfov .pbody{padding:6mm;background:#555;display:flex;flex-direction:column;align-items:center}</style></head><body>
+<div id="top"><b>VVERSE CAD</b><span class="tag">نسخة تجريبية</span><small id="sub"></small><a href="vverse-workflow.html" id="bwf" style="background:#2d6cdf;color:#fff;text-decoration:none;padding:4px 10px;border-radius:2px;font-size:12px">دورة الترخيص (ديمو)</a><button class="pri" id="bdxf">تصدير DXF للأوتوكاد</button><button class="pri" id="bifc" style="margin-inline-start:4px">تصدير IFC لريفيت</button><button id="blang" style="margin-inline-start:0">English</button><button id="bup">رفع مخطط PDF/صورة</button></div>
 <div id="main">
 <div id="left" class="panel">
 <h4>نوع المشروع</h4><select id="mode"><option value="villa">فيلا</option><option value="apt">عمارة سكنية (وحدات قابلة للتعديل)</option></select>
@@ -47,6 +47,17 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
 <small>تقدر تبني على جزء من الأرض: اكتب البصمة اللي عايزها والباقي يفضل جنينة/فناء. في المدن المقفولة الزيادة عن المسموح بتتقص بتحذير.</small>
 <button class="pri" id="gen" style="width:100%;margin-top:10px">توليد 8 تصميمات</button>
 <div id="msgs"></div>
+<div id="projbox"><h4>المشروع والحفظ</h4>
+<label>اسم المشروع</label><input id="pname" value="مشروع جديد">
+<div class="row"><div><label>اسم المكتب</label><input id="poffice" value=""></div><div><label>اسم العميل</label><input id="pclient" value=""></div></div>
+<div class="row"><div><label>الراسم</label><input id="pby" value=""></div><div><label>مقاس اللوحة</label><select id="psheet"><option value="A3">A3 أفقي</option><option value="A4">A4 أفقي</option></select></div></div>
+<div class="row" style="margin-top:6px"><div><button class="pri" id="bsave" style="width:100%">حفظ المشروع</button></div><div><button id="bopen" style="width:100%">المشاريع المحفوظة</button></div></div>
+<div class="row"><div><button id="bshare" style="width:100%">لينك المشاركة</button></div><div><button id="bjson" style="width:100%">تنزيل ملف المشروع</button></div></div>
+<div class="row"><div><button id="bload" style="width:100%">استيراد ملف مشروع</button></div><div><button class="pri" id="bpdf" style="width:100%">تصدير PDF (لوحات)</button></div></div>
+<input type="file" id="pfile" accept=".json,application/json" style="display:none">
+<div id="plist"></div><div id="pmsg"></div>
+<small>الحفظ على الجهاز ده بس (مفيش سيرفر). لينك المشاركة فيه المشروع نفسه ومش بيتحدث لوحده.</small>
+</div>
 <h4>الشمال</h4><small>الشمال لفوق في الرسم. الشارع (الواجهة) تحت.</small>
 <h4>ملاحظات</h4><small>القواعد المقفولة مأخوذة من كراسة المرحلة 11 (يونيو 2026) وفيها صفوف محتاجة مراجعة. الأبعاد لمحاور الحوائط. البرنامج مش بيقول "مطابق": بيفحص ويشرح.</small>
 </div>
@@ -60,6 +71,7 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
 <label>تغيير المقاس (العرض × العمق م)</label><div class="row"><div><input id="ew" type="number" step="0.05" min="0.5"></div><div><input id="eh" type="number" step="0.05" min="0.5"></div></div>
 <div class="row"><div><label>المساحة م² (بتغير العمق)</label><input id="ea" type="number" step="0.1" min="1"></div><div><label>الضلع اللي يتحرك</label><select id="eside"><option value="auto">تلقائي</option><option value="E">اليمين</option><option value="W">اليسار</option><option value="N">العلوي</option><option value="S">السفلي</option></select></div></div>
 <button class="pri" id="eresize" style="width:100%;margin-top:4px">تطبيق المقاس</button>
+<div id="rangebox" style="margin-top:6px"><button id="brange" style="width:100%">مدى حركة الحوائط (قبل التطبيق)</button><div id="rangeres"></div></div>
 <label>إضافة غرفة (بتاخد جزء من الغرفة المحددة)</label><div class="row"><div><select id="etype"></select></div><div><select id="eorient"><option value="v">بجدار رأسي</option><option value="h">بجدار أفقي</option></select></div></div>
 <div class="row"><div><label>مقاس الجديدة م</label><input id="esize" type="number" step="0.1" min="0.8" value="2.5"></div><div><label>مكانها</label><select id="eend"><option value="end">من الآخر</option><option value="start">من الأول</option></select></div></div>
 <button class="pri" id="eadd" style="width:100%;margin-top:4px">إضافة الغرفة</button>
@@ -75,6 +87,7 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
 <h4>المقايسة (كميات، والأسعار اختيارية)</h4><div id="boq"></div><h4>الواجهات (مبسطة)</h4><div id="elev"></div>
 <h4>القطعة والتنفيذ</h4><div id="info"></div>
 </div></div>
+<div id="pdfov"></div>
 <div id="tabs"><div class="on">Model</div><div>Layout1</div><div>Layout2</div></div>
 <div id="log"></div>
 <div id="cmd"><span>Command:</span><input id="cli" placeholder="ZOOM E | DIST | LAYER | DXF | IFC | BOQ | ELEV | HELP"><button id="run">Enter</button></div>
@@ -1797,7 +1810,7 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
     c.W = nW; c.H = nH; c.fit = nfit; if (pk) c.parking = pk;
     refresh(c);
     const desc = (d > 0 ? 'توسيع' : 'تصغير') + ' المبنى من الجهة ' + SIDE_AR[side] + ' بمقدار ' + Math.abs(d) + ' م (كل الأدوار)';
-    const costAfter = BOQ ? BOQ.grand(res, c) : null; c.edits = c.edits || []; c.edits.push({ op: 'extend', desc, floor: -1, rev: c.edits.length + 1, costBefore, costAfter, q: qdiff(qB, qmap(res, c)) });
+    const costAfter = BOQ ? BOQ.grand(res, c) : null; c.edits = c.edits || []; c.edits.push({ op: 'extend', desc, floor: -1, args: clone(a || {}), rev: c.edits.length + 1, costBefore, costAfter, q: qdiff(qB, qmap(res, c)) });
     const warnings = ['مساحة كل الأدوار اتغيرت: البصمة الجديدة ' + nfit.w + '×' + nfit.h + ' = ' + nfit.area + ' م² (نسبة البناء ' + Math.round(nfit.coverage * 100) + '%)', 'الأبواب والشبابيك اتوزعت تاني تلقائياً حسب القواعد، والأعمدة اتحسبت تاني على الشبكة (مفيش تصميم إنشائي)'];
     return { ok: true, desc, costBefore, costAfter, scoreBefore, scoreAfter: c.score, warnings, soft: [] };
   }
@@ -1844,7 +1857,7 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
     ['rooms', 'doors', 'windows', 'opens', 'wallOpenings'].forEach(k => fl[k] = nf[k]);
     refresh(c);
     c.edits = c.edits || []; const costAfter = BOQ ? BOQ.grand(res, c) : null;
-    c.edits.push({ op, desc, floor: fi, unit: unitId, rev: c.edits.length + 1, costBefore, costAfter, q: qdiff(qB, qmap(res, c)) });
+    c.edits.push({ op, desc, floor: fi, unit: unitId, args: clone(args || {}), rev: c.edits.length + 1, costBefore, costAfter, q: qdiff(qB, qmap(res, c)) });
     const warnings = v.soft.map(s => 'تحذير: ' + s + ' نزل بعد التعديل');
     if (op === 'merge' || op === 'opening') warnings.push('إزالة جدار أو غرفة: الأعمدة بتتحسب تاني على الشبكة، لكن مفيش تصميم إنشائي. لازم مهندس إنشائي يراجع أي جدار حامل قبل التنفيذ');
     if (dropped > 0) warnings.push('فتحة جدار اتقفلت لأن الحائط اتحرك');
@@ -1859,6 +1872,86 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
   const api = { apply, undo, reset, neighbours, ADDABLE, LOCKED, HARD };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.VVEDIT = api;
 })(typeof self !== 'undefined' ? self : this);
+</script><script>/* Vverse wall-move range. (c) all rights reserved
+   Before an edit is applied, work out how far each wall of the selected room can actually move:
+   the nearest valid position on each side, the cost change (BOQ) and the column change at that end,
+   and the exact rule that stops it when it goes further. Every step is checked by the same VVEDIT
+   rules that would refuse the edit, so the range can never promise something the editor rejects. */
+(function (root) {
+  'use strict';
+  const NODE = typeof require !== 'undefined' && typeof module !== 'undefined' && module.exports;
+  const V = NODE ? require('./core.js') : root.VV;
+  const BOQ = NODE ? require('./boq.js') : root.VVBOQ;
+  const EDIT = NODE ? require('./edit.js') : root.VVEDIT;
+  const clone = (o) => JSON.parse(JSON.stringify(o));
+  const r2 = (n) => Math.round(n * 100) / 100;
+  const SIDE_AR = { E: 'اليمين', W: 'اليسار', N: 'الخلفي', S: 'الأمامي' };
+
+  function cols(fl) { try { return V.floorPrims(fl, 0, 0, { nFloors: 1 }).filter(p => p.layer === 'A-COLS').length; } catch (e) { return 0; } }
+
+  /* one trial: apply the resize on a copy of the design and report what came out */
+  function trial(res, cand, fi, id, w, h, side) {
+    const c = clone(cand);
+    const r = Object.assign({}, res, { candidates: [c] });
+    let out;
+    try { out = EDIT.apply(r, c, fi, 'resize', { id: id, w: w, h: h, side: side }); } catch (e) { return { ok: false, reason: 'خطأ في الحساب', src: '' }; }
+    if (!out || !out.ok) return { ok: false, reason: (out && out.reason) || 'مرفوض', src: (out && out.src) || '' };
+    const fl = c.floors[fi];
+    return { ok: true, cost: out.costAfter, dCost: (out.costAfter || 0) - (out.costBefore || 0), cols: cols(fl), score: c.score };
+  }
+
+  /* how far can this wall go in one direction: exponential reach then a binary refine */
+  function limit(res, cand, fi, id, axis, side, sign, cur, base) {
+    const mk = (v) => axis === 'w' ? (side === 'E' || side === 'W' ? [v, null] : [null, v]) : [null, v];
+    const at = (v) => { const a = mk(v); return trial(res, cand, fi, id, a[0], a[1], side); };
+    let good = cur, bad = null, step = 0.1, lastBad = null;
+    for (let k = 0; k < 7; k++) {
+      const v = r2(cur + sign * step);
+      if (v < 0.6 || v > 40) { bad = { v: v, reason: 'وصلنا لحد المبنى', src: '' }; break; }
+      const t = at(v);
+      if (t.ok) { good = v; step *= 2; }
+      else { bad = { v: v, reason: t.reason, src: t.src }; lastBad = t; break; }
+    }
+    if (bad && Math.abs(good - cur) > 0.001) {
+      /* refine between the last good and the first bad, 5 cm resolution */
+      let lo = good, hi = bad.v;
+      for (let k = 0; k < 5; k++) {
+        const mid = r2((lo + hi) / 2);
+        if (Math.abs(mid - lo) < 0.05 || Math.abs(hi - mid) < 0.05) break;
+        const t = at(mid);
+        if (t.ok) lo = mid; else { hi = mid; bad = { v: mid, reason: t.reason, src: t.src }; }
+      }
+      good = lo;
+    }
+    if (!bad) bad = { v: r2(cur + sign * step), reason: 'وصلنا لحد الحساب', src: '' };
+    const end = Math.abs(good - cur) < 0.001 ? { ok: false, v: cur, dCost: 0, dCols: 0, reason: bad.reason, src: bad.src } : (function () {
+      const t = at(good); return { ok: true, v: good, dCost: t.dCost || 0, cols: t.cols, dCols: (t.cols || 0) - base.cols, score: t.score };
+    })();
+    end.stop = { ar: bad.reason, src: bad.src, at: bad.v };
+    return end;
+  }
+
+  /* the whole range for one room: four walls, each with a low end and a high end */
+  function forRoom(res, cand, fi, roomId) {
+    const fl = cand.floors[fi]; const room = fl.rooms.find(r => r.id === roomId);
+    if (!room) return { ok: false, reason: 'الغرفة مش موجودة' };
+    if (EDIT.LOCKED.indexOf(room.type) >= 0) return { ok: false, reason: 'الغرفة دي عنصر ثابت، مقاسها مش بيتعدل', src: 'قاعدة البرنامج' };
+    const base = { cols: cols(fl) };
+    let grand = null; try { grand = BOQ.grand(res, cand); } catch (e) { }
+    const out = [];
+    ['E', 'W', 'N', 'S'].forEach(side => {
+      const axis = (side === 'E' || side === 'W') ? 'w' : 'h';
+      const cur = axis === 'w' ? room.w : room.h;
+      const up = limit(res, cand, fi, roomId, axis, side, +1, cur, base);   /* grow */
+      const dn = limit(res, cand, fi, roomId, axis, side, -1, cur, base);  /* shrink */
+      out.push({ side: side, ar: SIDE_AR[side], axis: axis, cur: cur, up: up, down: dn });
+    });
+    return { ok: true, room: { id: room.id, type: room.type, w: room.w, h: room.h, area: r2(room.w * room.h) }, cols: base.cols, cost: grand, sides: out, floor: fi };
+  }
+
+  const api = { forRoom, trial, cols, SIDE_AR };
+  if (NODE) module.exports = api; else root.VVRANGE = api;
+})(typeof window !== 'undefined' ? window : globalThis);
 </script><script>/* Apartment buildings: ground floor = parking (pilotis) + entry, upper floors = 1-4 units around a central core. Every unit has its own parameters. */
 (function (root) {
   'use strict';
@@ -2108,6 +2201,7 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
   Object.keys(V.LAYERS).forEach(k => vis[k] = true);
   const say = (m) => { log.push(m); const l = $('log'); l.innerHTML = log.slice(-30).map(x => '<div>' + x + '</div>').join(''); l.scrollTop = 1e9; };
   window.VVUI = { redraw: () => { try { draw(); } catch (e) { } }, say, getState: () => ({ res, cur }), setResult, draw, vis, extents };
+  window.VVUI.setCur = setCur; window.VVUI.getCur = () => cur;
   function input() {
     const city = $('city').value; const shape = $('shape').value; const plot = { type: shape, w: +$('w').value, d: +$('d').value };
     if (shape !== 'rect') { plot.corner = $('corner').value; plot.a = +$('ca').value; plot.b = +$('cb').value; }
@@ -2126,6 +2220,7 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
     }
     const r = V.project(inp); setResult(r); say('GENERATE: ' + r.rules.name + ' plot ' + inp.plot.w + 'x' + inp.plot.d + ' -> ' + (r.refusals.length ? 'REFUSED' : r.candidates.length + ' candidates'));
   }
+  function setCur(i) { if (!res || !res.candidates) return; cur = Math.max(0, Math.min(i || 0, res.candidates.length - 1)); renderSide(); draw(); }
   function setResult(r, opts) {
     res = r; if (!(opts && opts.keepView)) cur = 0; if (cur >= (r.candidates || []).length) cur = 0; const msgs = $('msgs'); msgs.innerHTML = '';
     r.refusals.forEach(x => msgs.innerHTML += '<div class="ref"><b>رفض:</b> ' + x.ar + '<br><small>' + x.src + '</small></div>');
@@ -2233,6 +2328,7 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
     const lock = VVEDIT.LOCKED.includes(r.type) || r.spine;
     info.innerHTML = '<small>' + RN(r.type) + ': ' + r.w + '×' + r.h + ' م = ' + (Math.round(r.w * r.h * 100) / 100) + ' م²' + (lock ? ' (عنصر ثابت: مش بيتعدل)' : '') + '</small>';
     $('ew').value = r.w; $('eh').value = r.h; $('ea').value = Math.round(r.w * r.h * 100) / 100;
+    const _rr = $('rangeres'); if (_rr) _rr.innerHTML = '';
     const nb = VVEDIT.neighbours(res.candidates[cur], esel.fi, r.id);
     const lab = (n) => RN(n.type) + (n.mergeable ? '' : ' (مش هتطلع مستطيلة)');
     $('emerge').innerHTML = nb.length ? nb.map(n => '<option value="' + n.id + '">ادمجها في ' + lab(n) + '</option>').join('') : '<option value="">مفيش جار</option>';
@@ -2260,6 +2356,40 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
   $('eh').oninput = () => { $('ea').value = Math.round($('ew').value * $('eh').value * 100) / 100; };
   $('ea').oninput = () => { const w = +$('ew').value; if (w > 0) $('eh').value = Math.round($('ea').value / w * 100) / 100; };
   $('eresize').onclick = () => { const r = curRoom(); if (!r) return; doEdit('resize', { id: r.id, w: +$('ew').value, h: +$('eh').value, side: $('eside').value }); };
+  /* wall-move range: how far each wall of the selected room can move before the rules refuse it */
+  const fmtC = (n) => Math.round(n).toLocaleString('en-US');
+  function showRange() {
+    const box = $('rangeres'); const r = curRoom();
+    if (!r || !window.VVRANGE) { box.innerHTML = '<div class="ref">اختار غرفة الأول</div>'; return; }
+    const fi = +$('efl').value; let o;
+    try { o = VVRANGE.forRoom(res, res.candidates[cur], fi, r.id); } catch (e) { box.innerHTML = '<div class="ref">' + e.message + '</div>'; return; }
+    if (!o.ok) { box.innerHTML = '<div class="ref">' + o.reason + '</div>'; return; }
+    const nm = (t) => (V.ROOMS[t] || { ar: t }).ar;
+    const end = (s, e, lab) => {
+      if (!e.ok) return '<div class="e"><small>' + lab + '</small><b class="stp">مفيش حركة</b></div>';
+      const d = Math.round((e.v - s.cur) * 100) / 100;
+      return '<div class="e"><small>' + lab + '</small><b>' + e.v + ' م</b> <small>(' + (d > 0 ? '+' : '') + d + ' م)</small>' +
+        '<small>' + (e.dCost >= 0 ? '+' : '') + fmtC(e.dCost) + ' ج</small>' +
+        '<small>أعمدة: ' + (e.dCols === 0 ? 'زي ما هي' : (e.dCols > 0 ? '+' : '') + e.dCols) + '</small>' +
+        '<button class="rnguse" data-side="' + s.side + '" data-ax="' + s.axis + '" data-v="' + e.v + '">استخدم</button></div>';
+    };
+    let h = '<small>' + nm(o.room.type) + ' ' + o.room.w + '×' + o.room.h + ' م (' + o.room.area + ' م²). الأرقام دي بنفس قواعد البرنامج، مش تقدير.</small>';
+    o.sides.forEach(s => {
+      h += '<div class="rr"><b>' + s.ar + '</b> <small>' + (s.axis === 'w' ? 'العرض' : 'العمق') + ' دلوقتي ' + s.cur + ' م</small>' +
+        '<div class="ends">' + end(s, s.down, 'أقصر') + end(s, s.up, 'أطول') + '</div>' +
+        '<div class="stp">أقصر: ' + s.down.stop.ar + '<br>أطول: ' + s.up.stop.ar + '</div></div>';
+    });
+    box.innerHTML = h;
+    box.querySelectorAll('.rnguse').forEach(b => b.onclick = () => {
+      $('eside').value = b.getAttribute('data-side');
+      const v = +b.getAttribute('data-v');
+      if (b.getAttribute('data-ax') === 'w') $('ew').value = v; else $('eh').value = v;
+      $('ea').value = Math.round($('ew').value * $('eh').value * 100) / 100;
+      say('RANGE: set ' + b.getAttribute('data-ax') + '=' + v + ' side ' + b.getAttribute('data-side'));
+    });
+  }
+  const _br = $('brange'); if (_br) _br.onclick = showRange;
+  window.VVUI.showRange = showRange;
   $('eadd').onclick = () => { const r = curRoom(); if (!r) return; doEdit('split', { id: r.id, orient: $('eorient').value, size: +$('esize').value, end: $('eend').value, type: $('etype').value }); };
   $('edel').onclick = () => { const r = curRoom(); if (!r || !$('emerge').value) return; doEdit('merge', { keep: $('emerge').value, drop: r.id }); };
   $('ewallbtn').onclick = () => { const r = curRoom(); if (!r || !$('ewall').value) return; if ($('ewmode').value === 'merge') doEdit('merge', { keep: r.id, drop: $('ewall').value }); else doEdit('opening', { a: r.id, b: $('ewall').value }); };
@@ -2277,7 +2407,10 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
   // DXF
   function exportDXF() { if (!res || !res.candidates) { say('لا يوجد تصميم للتصدير'); return null; } const dxf = VVDXF.toDXF(res, res.candidates[cur]); const blob = new Blob([dxf], { type: 'application/dxf' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'vverse-' + (mode() === 'apt' ? 'apartments' : 'villa') + '-plot' + (+$('w').value || 0) + 'x' + (+$('d').value || 0) + '-design' + (cur + 1) + '.dxf'; document.body.appendChild(a); a.click(); a.remove(); say('DXF exported: ' + a.download + ' (' + dxf.length + ' bytes, meters, layers ' + Object.keys(V.LAYERS).join(', ') + ')'); return dxf; }
   window.VVUI.exportDXF = exportDXF;
+  function exportPDF() { if (!res || !res.candidates) { say('لا يوجد تصميم للتصدير'); return null; } const meta = { project: ($('pname') || {}).value, office: ($('poffice') || {}).value, client: ($('pclient') || {}).value, by: ($('pby') || {}).value }; return VVSH.open(res, res.candidates[cur], meta, { size: (($('psheet') || {}).value) || 'A3' }); }
+  window.VVUI.exportPDF = exportPDF; const _bp = $('bpdf'); if (_bp) _bp.onclick = exportPDF;
   $('bdxf').onclick = exportDXF;
+  // engineering sheets -> PDF (print dialog)
   // IFC (Revit)
   function exportELEV() { if (!res || !res.candidates) { say('لا يوجد تصميم للتصدير'); return null; } const sk = VVELEV.getStyle(); const dxf = VVELEV.toDXF(res.candidates[cur], sk); const blob = new Blob([dxf], { type: 'application/dxf' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'vverse-elevations-' + sk + '-' + (+$('w').value || 0) + 'x' + (+$('d').value || 0) + '-design' + (cur + 1) + '.dxf'; document.body.appendChild(a); a.click(); a.remove(); say('Elevations DXF exported: ' + a.download + ' (4 faces, style ' + sk + ', meters, layers A-ELEV*)'); return dxf; }
   function exportIFC() { if (!res || !res.candidates) { say('لا يوجد تصميم للتصدير'); return null; } const r = VVIFC.toIFC(res, res.candidates[cur]); const blob = new Blob([r.text], { type: 'application/x-step' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'vverse-' + (mode() === 'apt' ? 'apartments' : 'villa') + '-plot' + (+$('w').value || 0) + 'x' + (+$('d').value || 0) + '-design' + (cur + 1) + '.ifc'; document.body.appendChild(a); a.click(); a.remove(); say('IFC exported: ' + a.download + ' (' + r.text.length + ' bytes, IFC2X3, metres. ' + r.stats.storeys + ' storeys, ' + r.stats.walls + ' walls, ' + r.stats.columns + ' columns, ' + r.stats.doors + ' doors, ' + r.stats.windows + ' windows, ' + r.stats.spaces + ' spaces)'); return r; }
@@ -2305,6 +2438,396 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
   $('gen').onclick = generate; window.VVUI.generate = generate;
   say('Vverse CAD (local build). Type HELP for commands.'); renderLayers(); generate();
 })();
+</script><script>/* Vverse project save / open / share. (c) all rights reserved
+   A project = the sidebar inputs + the selected design + the unit overrides + the room edits.
+   The design itself is NOT stored: it is regenerated by the same deterministic generator and the
+   edits are replayed in order. That keeps a share link small, and it means a link opens the same
+   drawing only as long as the generator is unchanged. The state carries the app version so a
+   mismatch is reported instead of silently drawing something else. */
+(function (root) {
+  'use strict';
+  const V = root.VV;
+  const $ = (id) => document.getElementById(id);
+  const APP = 'vverse-cad', VER = 1, LS = 'vv_projects_v1';
+  const TXT = ['mode', 'city', 'shape', 'w', 'd', 'corner', 'ca', 'cb', 'mf', 'mr', 'ms', 'mc', 'mn', 'fl', 'beds', 'aptfl', 'aptu', 'aptarr', 'tarea', 'uextra', 'psheet', 'pname', 'poffice', 'pclient', 'pby'];
+  const CHK = ['aptlift', 'aptpool'];
+
+  /* ---- state ---- */
+  function collect() {
+    const st = VVUI.getState(); const res = st.res, cur = st.cur || 0;
+    const form = {}; TXT.forEach(id => { const e = $(id); if (e) form[id] = e.value; }); CHK.forEach(id => { const e = $(id); if (e) form[id] = !!e.checked; });
+    const out = { app: APP, v: VER, at: new Date().toISOString(), form: form, cur: cur, over: {}, edits: [] };
+    if (res && res.S && res.S.over) out.over = JSON.parse(JSON.stringify(res.S.over));
+    const c = res && res.candidates && res.candidates[cur];
+    if (c && c.edits) out.edits = c.edits.map(e => ({ op: e.op, floor: e.floor, args: e.args || {} }));
+    return out;
+  }
+  function setForm(form) {
+    Object.keys(form || {}).forEach(id => {
+      const e = $(id); if (!e) return;
+      if (e.type === 'checkbox') e.checked = !!form[id]; else e.value = form[id];
+    });
+    ['mode', 'shape', 'city'].forEach(id => { const e = $(id); if (e && typeof e.onchange === 'function') e.onchange(); });
+  }
+  /* apply(state) -> { res, failed:[...] } ; throws when the state cannot be used at all */
+  function apply(state) {
+    if (!state || state.app !== APP) throw new Error('الملف مش ملف مشروع Vverse');
+    if (state.v !== VER) throw new Error('نسخة المشروع ' + state.v + ' مش مدعومة في النسخة الحالية (' + VER + ')');
+    setForm(state.form);
+    VVUI.generate();
+    const res = VVUI.getState().res;
+    if (!res || !res.candidates || !res.candidates.length) throw new Error('المدخلات المحفوظة بترفض في النسخة الحالية، فمقدرتش أفتح المشروع');
+    const failed = [];
+    if (res.S && state.over) Object.keys(state.over).forEach(k => {
+      const p = String(k).split(','); const f = +p[0], i = +p[1];
+      try { V.apt.editUnit(res, f, i, state.over[k]); } catch (e) { failed.push('تعديل وحدة ' + k + ': ' + ((e && e.message) || e)); }
+    });
+    VVUI.setCur(state.cur || 0);
+    (state.edits || []).forEach((e, n) => {
+      const c = res.candidates[VVUI.getState().cur];
+      try { const r = VVEDIT.apply(res, c, e.floor, e.op, e.args || {}); if (!r || !r.ok) failed.push('تعديل غرفة ' + (n + 1) + (r && r.reason ? ': ' + r.reason : '')); }
+      catch (err) { failed.push('تعديل غرفة ' + (n + 1)); }
+    });
+    VVUI.setResult(res, { keepView: true }); VVUI.setCur(state.cur || 0); VVUI.extents(); VVUI.draw();
+    return { res: res, failed: failed };
+  }
+
+  /* ---- bytes <-> text ---- */
+  const b64e = (u8) => { let s = ''; for (let i = 0; i < u8.length; i += 8192) s += String.fromCharCode.apply(null, u8.subarray(i, i + 8192)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+  const b64d = (s) => { s = String(s).replace(/-/g, '+').replace(/_/g, '/'); const pad = s + '==='.slice(0, (4 - s.length % 4) % 4); const b = atob(pad); const u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
+  async function pack(obj) {
+    const raw = new TextEncoder().encode(JSON.stringify(obj));
+    if (typeof CompressionStream !== 'function') return 'j' + b64e(raw);
+    const cs = new CompressionStream('gzip'); const w = cs.writable.getWriter(); w.write(raw); w.close();
+    return 'z' + b64e(new Uint8Array(await new Response(cs.readable).arrayBuffer()));
+  }
+  async function unpack(str) {
+    const tag = String(str).charAt(0), body = String(str).slice(1); const u = b64d(body);
+    if (tag === 'j') return JSON.parse(new TextDecoder().decode(u));
+    if (tag !== 'z') throw new Error('لينك المشاركة تالف');
+    if (typeof DecompressionStream !== 'function') throw new Error('المتصفح ده مش بيفك ضغط لينك المشاركة');
+    const ds = new DecompressionStream('gzip'); const w = ds.writable.getWriter(); w.write(u); w.close();
+    return JSON.parse(new TextDecoder().decode(await new Response(ds.readable).arrayBuffer()));
+  }
+  async function shareLink(state) {
+    const payload = await pack(state || collect());
+    return location.href.split('#')[0] + '#p=' + payload;
+  }
+
+  /* ---- local storage list ---- */
+  function list() { try { const a = JSON.parse(localStorage.getItem(LS) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function save() {
+    const st = collect(); const name = (($('pname') && $('pname').value) || '').trim() || 'مشروع بدون اسم';
+    const l = list(); const id = 'p' + Date.now().toString(36);
+    l.unshift({ id: id, name: name, at: st.at, state: st });
+    try { localStorage.setItem(LS, JSON.stringify(l.slice(0, 30))); } catch (e) { msg('مقدرتش أحفظ في المتصفح (مساحة التخزين مليانة أو ممنوعة). نزّل ملف المشروع بدلاً من كده.', true); return null; }
+    render(); msg('اتحفظ: ' + name + ' (' + l.length + ' مشروع محفوظ)');
+    return id;
+  }
+  function remove(id) { const l = list().filter(x => x.id !== id); try { localStorage.setItem(LS, JSON.stringify(l)); } catch (e) { } render(); }
+  function render() {
+    const box = $('plist'); if (!box) return; const l = list();
+    box.innerHTML = l.length ? '<small>المشاريع المحفوظة (' + l.length + '):</small>' + l.map(x =>
+      '<div class="prow"><span class="pname" data-id="' + x.id + '">' + esc(x.name) + '<br><small>' + new Date(x.at).toLocaleString('en-GB', { hour12: false }) + '</small></span>' +
+      '<button class="popen" data-id="' + x.id + '">فتح</button><button class="pdel red" data-id="' + x.id + '">حذف</button></div>').join('') : '<small>مفيش مشاريع محفوظة على الجهاز ده</small>';
+    box.querySelectorAll('.popen').forEach(b => b.onclick = () => open(b.getAttribute('data-id')));
+    box.querySelectorAll('.pdel').forEach(b => b.onclick = () => { if (confirm('تحذف المشروع المحفوظ ده؟')) remove(b.getAttribute('data-id')); });
+  }
+  function open(id) {
+    const x = list().find(y => y.id === id); if (!x) return;
+    try { const r = apply(x.state); msg('اتفتح: ' + x.name + (r.failed.length ? ' — ' + r.failed.length + ' تعديل مش اتطبق' : ''), r.failed.length > 0); }
+    catch (e) { msg(e.message, true); }
+  }
+  const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function msg(t, bad) { const m = $('pmsg'); if (m) m.innerHTML = '<div class="' + (bad ? 'ref' : 'warn') + '">' + esc(t) + '</div>'; if (VVUI && VVUI.say) VVUI.say('PROJECT: ' + t); }
+
+  /* ---- file ---- */
+  function fileName(ext) { const n = ((($('pname') && $('pname').value) || 'vverse').trim()).replace(/[\\\/:*?"<>|]+/g, '-'); return n + '.' + ext; }
+  function download(text, name, type) { const b = new Blob([text], { type: type }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
+  function exportFile() { download(JSON.stringify(collect(), null, 1), fileName('vverse.json'), 'application/json'); msg('نزل ملف المشروع. تقدر تفتحه على أي جهاز بنفس النسخة.'); }
+  function importFile() { const f = $('pfile'); if (!f) return; f.value = ''; f.click(); }
+  function readFile(file) {
+    const fr = new FileReader();
+    fr.onload = () => { let st; try { st = JSON.parse(String(fr.result)); } catch (e) { msg('الملف مش JSON صالح', true); return; } try { const r = apply(st); msg('اتفتح من الملف' + (r.failed.length ? ' — ' + r.failed.length + ' تعديل مش اتطبق' : ''), r.failed.length > 0); } catch (e) { msg(e.message, true); } };
+    fr.onerror = () => msg('مقدرتش أقرا الملف', true);
+    fr.readAsText(file);
+  }
+
+  /* ---- wiring ---- */
+  function init() {
+    render();
+    const on = (id, fn) => { const e = $(id); if (e) e.onclick = fn; };
+    on('bsave', save);
+    on('bopen', () => { render(); const b = $('plist'); if (b) b.scrollIntoView({ block: 'nearest' }); });
+    on('bjson', exportFile);
+    on('bload', importFile);
+    on('bshare', async () => {
+      try {
+        const link = await shareLink();
+        const m = $('pmsg');
+        m.innerHTML = '<div class="warn">لينك المشاركة (فيه المشروع نفسه، مفيش سيرفر):<br><input id="pshare" readonly value="' + esc(link) + '" style="direction:ltr"><div class="row" style="margin-top:4px"><div><button id="pcopy" class="pri" style="width:100%">نسخ اللينك</button></div></div><small>اللينك snapshot وقت الحفظ: أي تعديل بعده مش هيظهر للي معاه اللينك.</small></div>';
+        $('pshare').onclick = () => $('pshare').select();
+        $('pcopy').onclick = () => { const i = $('pshare'); i.select(); try { document.execCommand('copy'); msg('اللينك اتنسخ'); } catch (e) { msg('انسخ اللينك من الخانة يدوياً', true); } };
+        VVUI.say('SHARE LINK ' + link.length + ' chars');
+      } catch (e) { msg('مقدرتش أعمل اللينك: ' + e.message, true); }
+    });
+    const pf = $('pfile'); if (pf) pf.onchange = () => { if (pf.files && pf.files[0]) readFile(pf.files[0]); };
+    // a shared link opens on load
+    const h = location.hash || '';
+    if (h.indexOf('#p=') === 0) {
+      unpack(h.slice(3)).then(st => {
+        const r = apply(st); const n = (st.form && st.form.pname) || 'مشروع من لينك';
+        msg('اتفتح من لينك المشاركة: ' + n + (r.failed.length ? ' — ' + r.failed.length + ' تعديل مش اتطبق' : ''), r.failed.length > 0);
+      }).catch(e => msg('لينك المشاركة مش مقروء: ' + e.message, true));
+    }
+  }
+  const api = { collect, apply, pack, unpack, shareLink, save, list, render, exportFile, fileName, VER: VER };
+  root.VVPROJ = api;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})(typeof window !== 'undefined' ? window : globalThis);
+</script><script>/* Vverse engineering sheets -> PDF (print). (c) all rights reserved
+   One sheet per floor + a site sheet + the BOQ, on a real paper size (A3 / A4 landscape) with a frame,
+   a title block (office, project, client, drawing title, scale, date, sheet n/N, drawn by, revision),
+   a north arrow and a scale bar. Everything is drawn in paper millimetres so the print is the same on
+   screen and on paper. Printing goes through the browser's own print dialog ("Save as PDF"): the app
+   does not write a file on the disk by itself. */
+(function (root) {
+  'use strict';
+  const NODE = typeof require !== 'undefined' && typeof module !== 'undefined' && module.exports;
+  const V = NODE ? require('./core.js') : root.VV, BOQ = NODE ? require('./boq.js') : root.VVBOQ;
+  const SZ = { A3: { w: 420, h: 297 }, A4: { w: 297, h: 210 } };
+  const SCALES = [50, 75, 100, 125, 150, 200, 250, 300, 400, 500];
+  /* print style per layer: ink colour, line width (mm), dash */
+  const ST = {
+    'A-WALL': { c: '#000', w: 0.5, fill: '#000', fo: 1 }, 'A-COLS': { c: '#000', w: 0.3, fill: '#000', fo: 1 },
+    'A-DOOR': { c: '#333', w: 0.2 }, 'A-GLAZ': { c: '#000', w: 0.25 }, 'A-STRS': { c: '#333', w: 0.2 },
+    'A-ANNO-TEXT': { c: '#000', w: 0 }, 'A-ANNO-DIMS': { c: '#666', w: 0.15 }, 'A-BALC': { c: '#444', w: 0.2, dash: '1.6 1' },
+    'A-PLOT': { c: '#000', w: 0.3, dash: '4 1.5' }, 'A-SETBK': { c: '#888', w: 0.2, dash: '2 1.2' }, 'A-SITE': { c: '#555', w: 0.2 }
+  };
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const r1 = (n) => Math.round(n * 10) / 10;
+  const r2 = (n) => Math.round(n * 100) / 100;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  function bbox(P) {
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    const up = (x, y) => { if (x < x0) x0 = x; if (y < y0) y0 = y; if (x > x1) x1 = x; if (y > y1) y1 = y; };
+    P.forEach(p => {
+      if (p.t === 'line' || p.t === 'dim') { up(p.x1, p.y1); up(p.x2, p.y2); }
+      else if (p.t === 'rect') { up(p.x, p.y); up(p.x + p.w, p.y + p.h); }
+      else if (p.t === 'poly') p.pts.forEach(q => up(q[0], q[1]));
+      else if (p.t === 'arc') { up(p.cx - p.r, p.cy - p.r); up(p.cx + p.r, p.cy + p.r); }
+    });
+    if (x0 > x1) return { x0: 0, y0: 0, x1: 1, y1: 1, w: 1, h: 1 };
+    return { x0: x0, y0: y0, x1: x1, y1: y1, w: x1 - x0, h: y1 - y0 };
+  }
+  function bboxGeom(P) { return bbox(P.filter(p => p.t !== 'text' && p.t !== 'dim')); }
+  /* pick a standard scale that fits the box; a non-standard one when even 1:500 does not fit */
+  function pickScale(bb, box, pad) {
+    const w = Math.max(bb.w, 0.3), h = Math.max(bb.h, 0.3);
+    for (let i = 0; i < SCALES.length; i++) { const d = SCALES[i]; if (w * 1000 / d <= box.w - 2 * pad && h * 1000 / d <= box.h - 2 * pad) return { d: d, exact: true }; }
+    const need = Math.max(w * 1000 / (box.w - 2 * pad), h * 1000 / (box.h - 2 * pad));
+    return { d: Math.ceil(need / 10) * 10, exact: false };
+  }
+  function primSVG(P, box, denom) {
+    const bb = bbox(P); const k = 1000 / denom; /* mm per metre */
+    const ox = box.x + (box.w - bb.w * k) / 2 - bb.x0 * k;
+    const oy = box.y + (box.h - bb.h * k) / 2 - bb.y0 * k;
+    const X = (x) => r2(ox + x * k), Y = (y) => r2(oy + y * k);
+    const fs = (h) => clamp(h * k, 1.5, 4.2);
+    const out = [];
+    P.forEach(p => {
+      const s = ST[p.layer] || { c: '#000', w: 0.2 };
+      const base = 'stroke="' + s.c + '" stroke-width="' + s.w + '" fill="none"' + (s.dash ? ' stroke-dasharray="' + s.dash + '"' : '');
+      if (p.t === 'line' || p.t === 'dim') out.push('<line x1="' + X(p.x1) + '" y1="' + Y(p.y1) + '" x2="' + X(p.x2) + '" y2="' + Y(p.y2) + '" ' + base + '/>');
+      else if (p.t === 'rect') out.push('<rect x="' + X(p.x) + '" y="' + Y(p.y) + '" width="' + r2(p.w * k) + '" height="' + r2(p.h * k) + '" ' + (p.fill ? 'fill="' + (s.fill || s.c) + '" fill-opacity="' + (s.fo || 0.8) + '" stroke="none"' : base) + '/>');
+      else if (p.t === 'poly') out.push('<polygon points="' + p.pts.map(q => X(q[0]) + ',' + Y(q[1])).join(' ') + '" ' + base + '/>');
+      else if (p.t === 'arc') { const a0 = p.a0 * Math.PI / 180, a1 = p.a1 * Math.PI / 180; out.push('<path d="M ' + X(p.cx + p.r * Math.cos(a0)) + ' ' + Y(p.cy + p.r * Math.sin(a0)) + ' A ' + r2(p.r * k) + ' ' + r2(p.r * k) + ' 0 0 1 ' + X(p.cx + p.r * Math.cos(a1)) + ' ' + Y(p.cy + p.r * Math.sin(a1)) + '" ' + base + '/>'); }
+      else if (p.t === 'text' && (p.sar || p.s)) {
+        const f = fs(p.h);
+        if (p.dim) {
+          out.push('<text x="' + X(p.x) + '" y="' + Y(p.y) + '" font-size="' + r2(f) + '" text-anchor="middle" fill="#000">' + esc(p.sar) + '</text>');
+          out.push('<text x="' + X(p.x) + '" y="' + r2(Y(p.y) + f * 1.05) + '" font-size="' + r2(f * 0.82) + '" text-anchor="middle" fill="#444" font-family="Consolas,monospace">' + esc(p.dim + '  ' + p.area) + '</text>');
+        } else out.push('<text x="' + X(p.x) + '" y="' + Y(p.y) + '" font-size="' + r2(f) + '" text-anchor="middle" fill="#000">' + esc(p.sar || p.s) + '</text>');
+      }
+      if (p.t === 'dim' && p.s) {
+        const cx = X((p.x1 + p.x2) / 2), cy = Y((p.y1 + p.y2) / 2);
+        const rot = p.x1 === p.x2 ? ' transform="rotate(-90 ' + cx + ' ' + cy + ')"' : '';
+        out.push('<text x="' + cx + '" y="' + r2(cy - 0.5) + '" font-size="1.9" text-anchor="middle" fill="#444" font-family="Consolas,monospace"' + rot + '>' + esc(p.s) + '</text>');
+      }
+    });
+    return out.join('');
+  }
+  function frame(W, H, FR) {
+    return '<rect x="' + FR + '" y="' + FR + '" width="' + (W - 2 * FR) + '" height="' + (H - 2 * FR) + '" fill="none" stroke="#000" stroke-width="0.6"/>' +
+      '<rect x="' + (FR + 3) + '" y="' + (FR + 3) + '" width="' + (W - 2 * FR - 6) + '" height="' + (H - 2 * FR - 6) + '" fill="none" stroke="#000" stroke-width="0.25"/>';
+  }
+  /* the sheet is RTL: text-anchor start = right edge, end = left edge */
+  function T(x, y, s, o) {
+    o = o || {};
+    return '<text x="' + r1(x) + '" y="' + r1(y) + '" font-size="' + (o.size || 2.6) + '" fill="' + (o.fill || '#000') + '"' +
+      (o.bold ? ' font-weight="bold"' : '') + ' text-anchor="' + (o.anchor || 'start') + '"' +
+      (o.mono ? ' font-family="Consolas,monospace"' : '') + (o.rot ? ' transform="rotate(' + o.rot + ' ' + r1(x) + ' ' + r1(y) + ')"' : '') + '>' + esc(s) + '</text>';
+  }
+  function titleBlock(W, H, FR, meta, info) {
+    const bw = 168, bh = 42, x = W - FR - 3 - bw, y = H - FR - 3 - bh;
+    const R = x + bw - 4, L = x + 4, mid = x + bw * 0.62;
+    let s = '<rect x="' + x + '" y="' + y + '" width="' + bw + '" height="' + bh + '" fill="#fff" stroke="#000" stroke-width="0.4"/>';
+    [10.5, 21, 31.5].forEach(h => { s += '<line x1="' + x + '" y1="' + (y + h) + '" x2="' + (x + bw) + '" y2="' + (y + h) + '" stroke="#000" stroke-width="0.25"/>'; });
+    s += '<line x1="' + mid + '" y1="' + (y + 10.5) + '" x2="' + mid + '" y2="' + (y + 31.5) + '" stroke="#000" stroke-width="0.25"/>';
+    s += '<line x1="' + mid + '" y1="' + (y + 31.5) + '" x2="' + mid + '" y2="' + (y + bh) + '" stroke="#000" stroke-width="0.25"/>';
+    s += T(R, y + 4.8, meta.office || '—', { size: 3.9, bold: true });
+    s += T(R, y + 9.2, 'المكتب الهندسي / Office', { size: 1.8, fill: '#555' });
+    s += T(L, y + 4.6, info.sheet, { size: 3.2, bold: true, anchor: 'end' });
+    s += T(L, y + 9.2, 'لوحة / Sheet ' + info.n + ' / ' + info.N, { size: 1.9, fill: '#555', anchor: 'end' });
+    s += T(R, y + 14, 'المشروع: ' + (meta.project || '—'), { size: 2.9 });
+    s += T(R, y + 19.4, 'العميل: ' + (meta.client || '—'), { size: 2.4 });
+    s += T(L, y + 14, 'النوع: ' + info.kind, { size: 2.4, anchor: 'end' });
+    s += T(L, y + 19.4, 'التاريخ: ' + info.date, { size: 2.2, anchor: 'end', mono: true });
+    s += T(R, y + 26, info.title, { size: 3.4, bold: true });
+    s += T(R, y + 30.4, info.sub, { size: 2, fill: '#555' });
+    s += T(L, y + 26, 'المقياس ' + (info.scale || '—'), { size: 2.6, anchor: 'end', mono: true });
+    s += T(L, y + 30.4, 'متر / Metres', { size: 1.8, fill: '#555', anchor: 'end' });
+    s += T(R, y + 36.4, 'الراسم: ' + (meta.by || '—'), { size: 2.4 });
+    s += T(R, y + 40.4, 'المراجعة ' + info.rev, { size: 2.1, fill: '#444' });
+    s += T(L, y + 36.4, info.stats, { size: 2.2, anchor: 'end' });
+    s += T(L, y + 40.4, 'Vverse CAD — نسخة تجريبية', { size: 1.8, fill: '#555', anchor: 'end' });
+    return s;
+  }
+  function northArrow(x, y) {
+    return '<g transform="translate(' + x + ',' + y + ')"><circle r="7" fill="none" stroke="#000" stroke-width="0.25"/>' +
+      '<polygon points="0,-6.5 2.4,2 0,0.6 -2.4,2" fill="#000"/><text x="0" y="9.5" font-size="2.4" text-anchor="middle" fill="#000">ش</text>' +
+      '<text x="0" y="-8.6" font-size="2" text-anchor="middle" fill="#000">N</text></g>';
+  }
+  function scaleBar(x, y, denom) {
+    const seg = 1000 / denom; let s = '<g transform="translate(' + x + ',' + y + ')">';
+    for (let i = 0; i < 5; i++) s += '<rect x="' + (i * seg) + '" y="0" width="' + seg + '" height="1.8" fill="' + (i % 2 ? '#fff' : '#000') + '" stroke="#000" stroke-width="0.2"/>';
+    s += '<text x="0" y="-1.2" font-size="1.8" text-anchor="start" fill="#000" font-family="Consolas,monospace">0</text>';
+    s += '<text x="' + (5 * seg) + '" y="-1.2" font-size="1.8" text-anchor="end" fill="#000" font-family="Consolas,monospace">5 m</text></g>';
+    return s;
+  }
+  const NOTE = 'الأبعاد لمحاور الحوائط (إجمالي)، والمساحات إجمالية مش صافي. الأعمدة شبكة تقديرية مش تصميم إنشائي. النسخة دي استرشادية ومراجعتها على مهندس معتمد قبل التنفيذ.';
+
+  /* ---- sheet shell: frame + north arrow + title block + notes ---- */
+  function shell(size, meta, info, body, withScale) {
+    const S = SZ[size] || SZ.A3, W = S.w, H = S.h, FR = 8;
+    const notesX = W - FR - 3 - 168 - 6;
+    return '<svg width="' + W + 'mm" height="' + H + 'mm" viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg">' +
+      '<rect width="' + W + '" height="' + H + '" fill="#fff"/>' + frame(W, H, FR) + (body || '') +
+      northArrow(W - FR - 18, FR + 18) + (withScale ? scaleBar(FR + 12, H - FR - 8, withScale) : '') +
+      titleBlock(W, H, FR, meta, info) +
+      '<text x="' + notesX + '" y="' + (H - FR - 30) + '" font-size="2.1" text-anchor="start" fill="#444">' + esc(NOTE) + '</text>' +
+      '<text x="' + notesX + '" y="' + (H - FR - 24) + '" font-size="2.1" text-anchor="start" fill="#444">' + esc(info.note2 || '') + '</text>' +
+      '<text x="' + notesX + '" y="' + (H - FR - 18) + '" font-size="2.1" text-anchor="start" fill="#444">' + esc(info.note3 || '') + '</text>' +
+      '</svg>';
+  }
+  /* ---- one drawing sheet ---- */
+  function drawSheet(size, meta, info, P) {
+    const S = SZ[size] || SZ.A3, W = S.w, H = S.h, FR = 8;
+    const box = { x: FR + 9, y: FR + 9, w: W - 2 * (FR + 9), h: H - 2 * (FR + 9) - 46 };
+    const sc = pickScale(bboxGeom(P), box, 10); const denom = sc.d;
+    info.scale = '1:' + denom + (sc.exact ? '' : ' (تقريبي)');
+    return '<div class="sheet" style="width:' + W + 'mm;height:' + H + 'mm">' + shell(size, meta, info, primSVG(P, box, denom), denom) + '</div>';
+  }
+  /* ---- BOQ sheets: an HTML table over the same frame and title block ---- */
+  function boqRows(res, cand) {
+    let items = []; try { items = BOQ.compute(res, cand).items; } catch (e) { items = []; }
+    const rows = []; let sec = null;
+    items.forEach(it => {
+      if (it.sec !== sec) { sec = it.sec; const S = (BOQ.SEC || {})[sec]; rows.push({ t: 'sec', ar: (S && S.ar) || sec || '—' }); }
+      rows.push({ t: 'it', ar: it.ar, unit: it.unit, qty: it.qty, note: it.note || '' });
+    });
+    return rows;
+  }
+  /* split the rows into pages: a section row is taller than an item row */
+  function chunkRows(rows, mm) {
+    const out = []; let cur = [], h = 0;
+    rows.forEach(r => {
+      const rh = r.t === 'sec' ? 7 : 4.6;
+      if (h + rh > mm && cur.length) { out.push(cur); cur = []; h = 0; }
+      cur.push(r); h += rh;
+    });
+    if (cur.length) out.push(cur);
+    return out;
+  }
+  function boqSheet(size, meta, info, rows) {
+    const S = SZ[size] || SZ.A3, W = S.w, H = S.h;
+    const body = rows.map(r => r.t === 'sec'
+      ? '<tr class="sec"><td colspan="4">' + esc(r.ar) + '</td></tr>'
+      : '<tr><td class="d">' + esc(r.ar) + '</td><td class="u">' + esc(r.unit) + '</td><td class="q">' + (r.qty != null ? r.qty : '') + '</td><td class="n">' + esc(r.note) + '</td></tr>').join('');
+    const grand = info.grand != null ? '<div class="bgrand">إجمالي تقديري (الأسعار اختيارية): ' + info.grand.toLocaleString('en-US') + ' ج</div>' : '';
+    return '<div class="sheet" style="width:' + W + 'mm;height:' + H + 'mm">' + shell(size, meta, info, '', 0) +
+      '<div class="bwrap"><table class="bt"><thead><tr><th class="d">البند</th><th class="u">الوحدة</th><th class="q">الكمية</th><th class="n">ملاحظة</th></tr></thead><tbody>' + body + '</tbody></table>' + grand + '</div></div>';
+  }
+
+  const CSS = '.sheet{position:relative;background:#fff;color:#000;overflow:hidden;page-break-after:always;break-after:page;' +
+    'font-family:Tahoma,Arial,sans-serif;direction:rtl}@media screen{.sheet{margin:0 auto 6mm;box-shadow:0 0 0 .3mm #000}}' +
+    '.sheet svg{display:block}.bwrap{position:absolute;left:16mm;right:16mm;top:16mm;bottom:59mm;overflow:hidden}' +
+    'table.bt{width:100%;border-collapse:collapse;font-size:2.5mm}table.bt th,table.bt td{border:.2mm solid #666;padding:.8mm 1.6mm;text-align:right}' +
+    'table.bt th{background:#eee}table.bt tr.sec td{background:#ddd;font-weight:bold;font-size:2.8mm}' +
+    'td.u,td.q{text-align:center;width:16mm}td.n{font-size:2.1mm;color:#444;width:58mm}td.q{font-family:Consolas,monospace}' +
+    '.bgrand{position:absolute;left:16mm;bottom:2mm;font-size:2.6mm;font-weight:bold}' +
+    '@page{size:A3 landscape;margin:0}@media print{body{margin:0}.sheet{box-shadow:none;margin:0}}';
+
+  function build(res, cand, meta, opts) {
+    opts = opts || {};
+    if (!res || !res.candidates || !cand) throw new Error('مفيش تصميم للتصدير');
+    const size = opts.size === 'A4' ? 'A4' : 'A3';
+    const date = opts.date || new Date().toISOString().slice(0, 10);
+    meta = Object.assign({ project: '—', office: '—', client: '—', by: '—' }, meta || {});
+    const nF = cand.floors.length, edits = (cand.edits || []).length;
+    const rows = boqRows(res, cand);
+    const chunks = chunkRows(rows, 210);
+    const total = nF + 1 + chunks.length;
+    const stat = 'أدوار ' + nF + ' | تعديلات ' + edits;
+    const sheets = []; let n = 0;
+    const mk = (o) => Object.assign({ n: n, N: total, date: date, rev: 'R' + edits, stats: stat, scale: '', sub: '', note2: '', note3: '' }, o);
+    n++; sheets.push(drawSheet(size, meta, mk({ kind: 'موقع', title: 'لوحة الموقع والحدود', sub: 'القطعة والارتدادات والفناء' }), V.sitePrims(res, cand)));
+    cand.floors.forEach((fl, i) => {
+      n++;
+      const P = V.floorPrims(fl, 0, 0, { nFloors: nF });
+      if (cand.extraPrims) cand.extraPrims(i, 0, 0).forEach(p => P.push(p));
+      const title = res.apartment ? (i === 0 ? 'الدور الأرضي — جراج ومدخل' : 'الدور ' + i + ' — وحدات سكنية') : (i === 0 ? 'الدور الأرضي' : 'الدور ' + i);
+      sheets.push(drawSheet(size, meta, mk({ kind: 'مساقط', title: title, sub: 'مسقط أفقي — ' + (res.rules ? res.rules.name : '') }), P));
+    });
+    let grand = null; try { grand = BOQ.grand(res, cand); } catch (e) { grand = null; }
+    chunks.forEach((ch, k) => {
+      n++;
+      sheets.push(boqSheet(size, meta, mk({ kind: 'كميات', title: 'المقايسة' + (chunks.length > 1 ? ' (' + (k + 1) + '/' + chunks.length + ')' : ''), grand: k === chunks.length - 1 ? grand : null }), ch));
+    });
+    const html = '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>' + esc(meta.project || 'Vverse') + ' — لوحات</title>' +
+      '<style>' + CSS + '</style></head><body>' + sheets.join('') + '</body></html>';
+    return { html: html, count: sheets.length, size: size };
+  }
+
+  /* ---- print / preview ---- */
+  function printHTML(html) {
+    const f = document.createElement('iframe');
+    f.setAttribute('style', 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden');
+    document.body.appendChild(f);
+    const d = f.contentWindow.document; d.open(); d.write(html); d.close();
+    const go = () => { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) { } setTimeout(() => f.remove(), 60000); };
+    if (d.readyState === 'complete') setTimeout(go, 300); else f.onload = () => setTimeout(go, 300);
+    return f;
+  }
+  function open(res, cand, meta, opts) {
+    let out; try { out = build(res, cand, meta, opts); } catch (e) { if (VVUI && VVUI.say) VVUI.say('PDF: ' + e.message); alert(e.message); return null; }
+    const ov = document.getElementById('pdfov');
+    const size = out.size;
+    ov.innerHTML = '<div class="pbar"><b>لوحات المشروع (' + out.count + ' لوحة، ' + size + ' أفقي)</b>' +
+      '<button class="pri" id="pprint">طباعة / حفظ PDF</button><button id="pclose">إغلاق</button>' +
+      '<small>في نافذة الطباعة اختار "Save as PDF" (أو "حفظ بصيغة PDF") ومقاس الورق ' + size + ' أفقي وهوامش None.</small></div>' +
+      '<div class="pbody">' + out.html.replace(/^[\s\S]*<body>/, '').replace(/<\/body>[\s\S]*$/, '') + '</div>';
+    const pb = ov.querySelector('.pbody'); if (pb) pb.style.zoom = size === 'A4' ? '.62' : '.44';
+    ov.style.display = 'block';
+    document.getElementById('pclose').onclick = () => { ov.style.display = 'none'; ov.innerHTML = ''; };
+    document.getElementById('pprint').onclick = () => printHTML(out.html);
+    if (VVUI && VVUI.say) VVUI.say('PDF: ' + out.count + ' sheets ' + size);
+    return out;
+  }
+  const api = { build, open, printHTML, drawSheet, boqSheet, boqRows, chunkRows, pickScale, SZ, CSS };
+  if (NODE) module.exports = api; else root.VVSH = api;
+})(typeof window !== 'undefined' ? window : globalThis);
 </script><div id="upm" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:9;align-items:center;justify-content:center;direction:rtl"><div style="background:#262a32;border:1px solid #555;width:1100px;max-width:96vw;height:88vh;display:flex;flex-direction:column;padding:10px">
 <div style="display:flex;justify-content:space-between;align-items:center"><b>رفع مخطط (PDF / PNG / JPG) وتحويله لرسم قابل للتعديل</b><button id="upclose" class="red">إغلاق</button></div>
 <div style="display:flex;gap:8px;align-items:end;margin:8px 0;flex-wrap:wrap"><div><label>الملف</label><input id="upfile" type="file" accept=".pdf,image/*" style="width:230px"></div><div><label>عرض المبنى الكلي (م)</label><input id="upwidth" type="number" value="12" step="0.1" style="width:90px"></div><div><label>أو مسافة معلومة بنقطتين (م)</label><input id="upknown" type="number" step="0.01" style="width:110px"></div><button id="updet" class="pri">اكتشف الغرف</button><button id="upadd">+ غرفة</button><button id="upsplitv">قسّم |</button><button id="upsplith">قسّم —</button><button id="upmerge">دمج مع المحددة</button><button id="upconv" class="pri">حوّل لمخطط</button></div>
@@ -2552,6 +3075,10 @@ const e=!("object"!=typeof process||process+""!="[object process]"||process.vers
 (function () {
   'use strict';
   const D = {
+'المشروع':'project','ومش':'and does not','وهوامش':'and margins','ومقاس الورق':'and paper size','مفيش':'no','حفظ بصيغة':'save as','حفظ':'Save','مدى حركة الحوائط':'Wall move range','قبل التطبيق':'before applying','أقصر':'shortest','أطول':'longest','مفيش حركة':'no movement','استخدم':'use','أعمدة':'columns','زي ما هي':'unchanged','دلوقتي':'now','دورة الترخيص':'Licensing workflow','ديمو':'demo','المشروع والحفظ':'Project and saving','اسم المشروع':'Project name','اسم المكتب':'Office name','اسم العميل':'Client name','الراسم':'Drawn by','مقاس اللوحة':'Sheet size','حفظ المشروع':'Save project',
+'المشاريع المحفوظة':'Saved projects','لينك المشاركة':'Share link','تنزيل ملف المشروع':'Download project file','استيراد ملف مشروع':'Import project file','لوحات':'sheets','لوحات المشروع':'Project sheets',
+'مفيش مشاريع محفوظة على الجهاز ده':'no saved projects on this device','الحفظ على الجهاز ده':'Saving on this device','طباعة':'Print','في نافذة الطباعة اختار':'In the print dialog choose',
+'اللوحة':'sheet','لوحة':'sheet','سيرفر':'server','نفسه':'itself','بيتحدث':'updates','لوحده':'on its own','فيه':'has','الجهاز':'device','ده':'this','أفقي':'landscape',
 'مولّد المخططات':'Plan Generator','نسخة محلية':'local build','نسخة تجريبية':'Demo version','تصدير':'Export','للأوتوكاد':'for AutoCAD','رفع مخطط':'Upload plan','صورة':'image',
 'نوع المشروع':'Project type','فيلا':'Villa','عمارة سكنية':'Apartment building','وحدات قابلة للتعديل':'editable units','القطعة':'Plot','المدينة':'City','قواعد مقفولة':'locked rules',
 'القاهرة الجديدة':'New Cairo','الشيخ زايد':'Sheikh Zayed','أكتوبر':'October','مدينة أخرى':'Other city','أرقامي':'my numbers','شكل القطعة':'Plot shape','مستطيل':'Rectangle',
