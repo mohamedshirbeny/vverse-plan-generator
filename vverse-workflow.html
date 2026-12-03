@@ -1,0 +1,166 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="copyright" content="All rights reserved. No commercial use or copying.">
+<title>Vverse — دورة الترخيص (عرض توضيحي)</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#1b1e24;color:#d8dde6;font:13px/1.5 "Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh}
+#top{background:#2b2f38;border-bottom:1px solid #000;display:flex;align-items:center;gap:10px;padding:6px 12px}
+#top b{color:#fff;letter-spacing:.5px}#top .tag{background:#7a1f1f;color:#fff;padding:1px 8px;border-radius:3px;font-size:11px}
+#top a{color:#8fb6ff;text-decoration:none;font-size:12px;margin-inline-start:auto}
+#demo{max-width:100vw;overflow-wrap:break-word;background:#5a3c00;border-bottom:1px solid #a86a00;color:#ffe6a8;padding:8px 12px;font-size:12px;line-height:1.7}
+#demo b{color:#ffd166}
+#wrap{display:flex;gap:12px;padding:12px;align-items:flex-start;flex-wrap:wrap}
+.card{background:#262a32;border:1px solid #3a3f4a;border-radius:4px;padding:10px 12px}
+#roles{width:210px;flex:none}#act{flex:1;min-width:300px}#tl{width:290px;flex:none}
+h4{margin:0 0 8px;color:#9fb4d4;font-size:12px;border-bottom:1px solid #3a3f4a;padding-bottom:4px}
+button{background:#3a4150;color:#fff;border:1px solid #555d6c;padding:5px 10px;border-radius:3px;cursor:pointer;font:inherit}
+button:hover{background:#4a5366}button.pri{background:#1f6f43;border-color:#2e9a60}button.red{background:#7a1f1f;border-color:#a33}
+button:disabled{opacity:.45;cursor:not-allowed}
+.role{display:flex;justify-content:space-between;gap:6px;padding:6px 8px;border:1px solid #3a3f4a;border-radius:3px;margin:4px 0;cursor:pointer;font-size:12px}
+.role.on{border-color:#4aa3ff;background:#25364d}.role small{color:#8e98aa}
+label{display:block;margin:6px 0 2px;color:#aeb7c6;font-size:12px}
+input,textarea{width:100%;background:#14161a;color:#e8ecf3;border:1px solid #444b58;padding:5px;border-radius:3px;font:inherit}
+.row{display:flex;gap:8px}.row>div{flex:1}
+.st{display:flex;gap:8px;padding:7px 8px;border:1px solid #3a3f4a;border-radius:3px;margin:5px 0;font-size:12px}
+.st .n{width:20px;height:20px;border-radius:50%;background:#3a4150;text-align:center;line-height:20px;flex:none;font-size:11px}
+.st.done{border-color:#2e9a60;background:#1b2a22}.st.done .n{background:#1f6f43}
+.st.active{border-color:#4aa3ff;background:#1e2b3d}.st.active .n{background:#2d6cdf}
+.st.rejected{border-color:#a33;background:#2c1b1b}.st.rejected .n{background:#7a1f1f}
+.st .t{flex:1}.st .t small{display:block;color:#8e98aa}
+.msg{margin-top:8px}.ok{background:#1b3a2a;border:1px solid #3a8;color:#c8f5dc;padding:8px;border-radius:3px}
+.ref{background:#4a1b1b;border:1px solid #a33;color:#ffd0d0;padding:8px;border-radius:3px}
+.warn{background:#4a3c1b;border:1px solid #a82;color:#ffe6a8;padding:8px;border-radius:3px;font-size:12px}
+.files div{border-bottom:1px dashed #3a3f4a;padding:4px 0;font-size:12px}.files small{color:#8e98aa}
+.badge{font-size:11px;padding:1px 6px;border-radius:10px;background:#3a4150}
+.badge.done{background:#1f6f43}.badge.active{background:#2d6cdf}.badge.rejected{background:#7a1f1f}
+</style></head><body>
+<div id="top"><b>VVERSE</b><span class="tag">دورة الترخيص — عرض توضيحي</span><small id="pname"></small><a href="vverse-cad.html">← رجوع لمولّد المخططات</a></div>
+<div id="demo"><b>عرض توضيحي مش نظام حقيقي.</b> مفيش ختم نقابة ولا توقيع إلكتروني ولا ربط بأي حي أو هيئة. <br>كل الاعتمادات والملفات هنا وهمية وبتتخزن على المتصفح ده بس. البرنامج مش بيقدم ترخيص ومش بيغني عن مهندس نقابي أو معمل تربة معتمد.</div>
+<div id="wrap">
+  <div id="roles" class="card"><h4>الأدوار</h4><div id="rolelist"></div>
+    <div class="msg" id="rmsg"></div>
+    <div style="margin-top:10px"><button id="breset" style="width:100%">ابدأ مشروع جديد</button></div>
+  </div>
+  <div id="act" class="card"></div>
+  <div id="tl" class="card"><h4>حالة المشروع</h4><div id="timeline"></div><h4 style="margin-top:12px">ملف المشروع</h4><div id="files" class="files"></div></div>
+</div>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var LS = 'vv_wf_v1';
+  var ROLES = [
+    { k: 'owner', ar: 'صاحب الأرض', d: 'يدخل بيانات القطعة' },
+    { k: 'vverse', ar: 'Vverse (البرنامج)', d: 'يطلع المسودة المعمارية' },
+    { k: 'arch', ar: 'المهندس النقابي', d: 'يراجع ويعتمد المعماري' },
+    { k: 'lab', ar: 'معمل التربة', d: 'يرفع تقرير التربة' },
+    { k: 'struct', ar: 'الاستشاري الإنشائي', d: 'الإنشائي والنوتة الحسابية' },
+    { k: 'mep', ar: 'كهرباء وصحي', d: 'لوحات الكهرباء والصحي' },
+    { k: 'auth', ar: 'الحي / هيئة المجتمعات', d: 'يستلم الملف' }
+  ];
+  var STEPS = [
+    { k: 'data', ar: 'بيانات القطعة', role: 'owner', need: [] },
+    { k: 'draft', ar: 'المسودة المعمارية', role: 'vverse', need: ['data'] },
+    { k: 'arch', ar: 'مراجعة واعتماد المهندس النقابي', role: 'arch', need: ['draft'] },
+    { k: 'soil', ar: 'تقرير التربة', role: 'lab', need: ['arch'] },
+    { k: 'struct', ar: 'التصميم الإنشائي والنوتة', role: 'struct', need: ['soil'] },
+    { k: 'mep', ar: 'كهرباء وصحي', role: 'mep', need: ['struct'] },
+    { k: 'submit', ar: 'تسليم الملف للحي / الهيئة', role: 'auth', need: ['mep'] }
+  ];
+  function blank() { var s = { project: { name: 'مشروع جديد', city: 'newcairo', plot: '20 × 30', area: '', floors: '2', units: '' }, steps: {}, files: [] }; STEPS.forEach(function (x) { s.steps[x.k] = { status: 'todo', by: '', at: '', note: '', file: null }; }); s.steps.data.status = 'active'; return s; }
+  var S = load();
+  var role = 'owner';
+  function load() { try { var v = JSON.parse(localStorage.getItem(LS) || 'null'); if (v && v.steps) return v; } catch (e) { } return blank(); }
+  function save() { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) { msg('مقدرتش أحفظ في المتصفح', true); } }
+  function msg(t, bad) { $('rmsg').innerHTML = t ? '<div class="' + (bad ? 'ref' : 'ok') + '">' + esc(t) + '</div>' : ''; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function step(k) { for (var i = 0; i < STEPS.length; i++) if (STEPS[i].k === k) return STEPS[i]; return null; }
+  function st(k) { return S.steps[k]; }
+  function now() { return new Date().toISOString().slice(0, 16).replace('T', ' '); }
+  function canDo(k) { var s = step(k); for (var i = 0; i < s.need.length; i++) if (st(s.need[i]).status !== 'done') return { ok: false, why: 'لسه ما خلصش: ' + step(s.need[i]).ar }; return { ok: true }; }
+  function doneCount() { return STEPS.filter(function (x) { return st(x.k).status === 'done'; }).length; }
+  function advance(k) {
+    var def = step(k), x = st(k);
+    x.status = 'done'; x.at = now(); x.by = (ROLES.filter(function (r) { return r.k === role; })[0] || {}).ar || '';
+    var idx = STEPS.indexOf(def);
+    if (idx >= 0 && STEPS[idx + 1] && st(STEPS[idx + 1].k).status === 'todo') st(STEPS[idx + 1].k).status = 'active';
+    save(); render();
+  }
+
+  function renderRoles() {
+    $('rolelist').innerHTML = ROLES.map(function (r) {
+      var mine = STEPS.filter(function (x) { return x.role === r.k; });
+      var s = mine.map(function (x) { return st(x.k).status; });
+      var b = s.indexOf('active') >= 0 ? '<span class="badge active">دورك</span>' : s.indexOf('rejected') >= 0 ? '<span class="badge rejected">مرفوض</span>' : (s.length && s.every(function (x) { return x === 'done'; })) ? '<span class="badge done">خلص</span>' : '<span class="badge">مستني</span>';
+      return '<div class="role' + (role === r.k ? ' on' : '') + '" data-r="' + r.k + '"><span>' + esc(r.ar) + '<br><small>' + esc(r.d) + '</small></span>' + b + '</div>';
+    }).join('');
+    [].forEach.call($('rolelist').querySelectorAll('.role'), function (e) { e.onclick = function () { role = e.getAttribute('data-r'); msg(''); render(); }; });
+  }
+  function renderTimeline() {
+    $('timeline').innerHTML = STEPS.map(function (s, i) {
+      var x = st(s.k);
+      return '<div class="st ' + x.status + '"><div class="n">' + (x.status === 'done' ? '✓' : (i + 1)) + '</div><div class="t">' + esc(s.ar) +
+        '<small>' + (x.status === 'done' ? 'اعتمد: ' + esc(x.by) + ' — ' + esc(x.at) : x.status === 'active' ? 'دور ' + esc((ROLES.filter(function (r) { return r.k === s.role; })[0] || {}).ar) : x.status === 'rejected' ? 'مرفوض: ' + esc(x.note) : 'لسه') + '</small></div></div>';
+    }).join('') + '<div style="margin-top:8px"><small>خلص ' + doneCount() + ' من ' + STEPS.length + ' خطوات</small></div>';
+    $('files').innerHTML = S.files.length ? S.files.map(function (f) { return '<div>' + esc(f.name) + '<br><small>' + esc(f.step) + ' — ' + Math.round(f.size / 1024) + ' كيلوبايت — ' + esc(f.at) + '</small></div>'; }).join('') : '<small>مفيش ملفات مرفوعة (كلها وهمية، الأسماء بس)</small>';
+    $('pname').textContent = S.project.name + ' — ' + S.project.city + ' — ' + S.project.plot + ' م';
+  }
+  function actCard() {
+    var mine = STEPS.filter(function (x) { return x.role === role; });
+    var h = '<h4>' + esc((ROLES.filter(function (r) { return r.k === role; })[0] || {}).ar) + '</h4>';
+    if (role === 'owner') {
+      h += '<div class="row"><div><label>اسم المشروع</label><input id="f_name" value="' + esc(S.project.name) + '"></div><div><label>المدينة</label><input id="f_city" value="' + esc(S.project.city) + '"></div></div>' +
+        '<div class="row"><div><label>القطعة (عرض × عمق)</label><input id="f_plot" value="' + esc(S.project.plot) + '"></div><div><label>المساحة م²</label><input id="f_area" value="' + esc(S.project.area) + '"></div></div>' +
+        '<div class="row"><div><label>عدد الأدوار</label><input id="f_floors" value="' + esc(S.project.floors) + '"></div><div><label>وحدات في الدور (لو عمارة)</label><input id="f_units" value="' + esc(S.project.units) + '"></div></div>';
+    }
+    mine.forEach(function (s) {
+      var x = st(s.k); var c = canDo(s.k);
+      h += '<div style="margin-top:10px;border-top:1px solid #3a3f4a;padding-top:8px"><b>' + esc(s.ar) + '</b> <span class="badge ' + x.status + '">' + (x.status === 'done' ? 'معتمد' : x.status === 'active' ? 'مطلوب منك' : x.status === 'rejected' ? 'مرفوض' : 'مستني') + '</span>';
+      if (x.status === 'done') h += '<div class="warn" style="margin-top:6px">اعتمد: ' + esc(x.by) + ' — ' + esc(x.at) + (x.file ? '<br>الملف: ' + esc(x.file) : '') + '</div>';
+      else if (!c.ok) h += '<div class="warn" style="margin-top:6px">' + esc(c.why) + '</div>';
+      else {
+        if (s.k === 'draft') h += '<div style="margin-top:6px"><small>المسودة بتيجي من مولّد المخططات (DXF/PDF). هنا بنسجل إنها اتولدت.</small><br><button class="pri" id="b_' + s.k + '" style="margin-top:6px">ولّد المسودة واعتمدها</button></div>';
+        else if (s.k === 'submit') h += '<div style="margin-top:6px"><small>الملف بيتجمع من كل الخطوات اللي قبلها (وهمي).</small><br><button class="pri" id="b_' + s.k + '" style="margin-top:6px">سلّم الملف للحي</button></div>';
+        else h += '<div style="margin-top:6px"><label>ملف (وهمي — الاسم والحجم بس)</label><input id="f_file_' + s.k + '" placeholder="مثال: تقرير التربة.pdf"><label>ملاحظة</label><input id="f_note_' + s.k + '"><div class="row" style="margin-top:6px"><div><button class="pri" id="b_' + s.k + '" style="width:100%">اعتماد</button></div><div><button class="red" id="r_' + s.k + '" style="width:100%">رفض</button></div></div></div>';
+      }
+      h += '</div>';
+    });
+    $('act').innerHTML = h + '<div class="msg" id="amsg"></div>';
+    wire(mine);
+  }
+  function amsg(t, bad) { $('amsg').innerHTML = t ? '<div class="' + (bad ? 'ref' : 'ok') + '">' + esc(t) + '</div>' : ''; }
+  function wire(mine) {
+    mine.forEach(function (s) {
+      var b = $('b_' + s.k); if (b) b.onclick = function () { go(s.k, false); };
+      var r = $('r_' + s.k); if (r) r.onclick = function () { go(s.k, true); };
+    });
+  }
+  function go(k, reject) {
+    var s = step(k); var c = canDo(k);
+    if (st(k).status === 'done') return amsg('الخطوة دي معتمدة خلاص', true);
+    if (!c.ok) return amsg('مش ينفع: ' + c.why, true);
+    if (k === 'data') {
+      S.project.name = ($('f_name') || {}).value || 'مشروع جديد'; S.project.city = ($('f_city') || {}).value || ''; S.project.plot = ($('f_plot') || {}).value || ''; S.project.area = ($('f_area') || {}).value || ''; S.project.floors = ($('f_floors') || {}).value || ''; S.project.units = ($('f_units') || {}).value || '';
+      if (!S.project.plot) return amsg('اكتب مقاس القطعة الأول', true);
+    }
+    if (k === 'arch' || k === 'soil' || k === 'struct' || k === 'mep') {
+      var fn = (($('f_file_' + k) || {}).value || '').trim(); var nt = (($('f_note_' + k) || {}).value || '').trim();
+      if (reject) {
+        if (!nt) return amsg('لازم تكتب سبب الرفض', true);
+        st(k).status = 'rejected'; st(k).note = nt; st(k).at = now(); st(k).by = (ROLES.filter(function (x) { return x.k === role; })[0] || {}).ar;
+        save(); render(); return amsg('اترفض: ' + nt + ' — صاحب المشروع لازم يعدّل ويعيد الإرسال');
+      }
+      if (!fn) return amsg('ارفع اسم الملف الأول (وهمي)', true);
+      st(k).file = fn; S.files.push({ name: fn, step: s.ar, size: 120000 + fn.length * 1500, at: now() });
+      if (nt) st(k).note = nt;
+    }
+    if (k === 'submit') S.files.push({ name: 'ملف الترخيص الكامل (وهمي).zip', step: s.ar, size: 4200000, at: now() });
+    advance(k);
+    amsg('تم اعتماد: ' + s.ar + (k === 'submit' ? ' — الملف جاهز للحي (وهمي)' : ''));
+  }
+  function render() { renderRoles(); actCard(); renderTimeline(); }
+  $('breset').onclick = function () { if (confirm('تبدأ مشروع جديد من الأول؟ الحالة الحالية هتتمسح.')) { S = blank(); save(); msg('مشروع جديد'); render(); } };
+  window.VVWF = { get state() { return S; }, STEPS: STEPS, ROLES: ROLES, setRole: function (r) { role = r; render(); }, go: go, reset: function () { S = blank(); save(); render(); } };
+  render();
+})();
+</script>
+</body></html>
