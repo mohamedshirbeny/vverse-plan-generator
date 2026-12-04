@@ -32,9 +32,14 @@ input,textarea{width:100%;background:#14161a;color:#e8ecf3;border:1px solid #444
 .files div{border-bottom:1px dashed #3a3f4a;padding:4px 0;font-size:12px}.files small{color:#8e98aa}
 .badge{font-size:11px;padding:1px 6px;border-radius:10px;background:#3a4150}
 .badge.done{background:#1f6f43}.badge.active{background:#2d6cdf}.badge.rejected{background:#7a1f1f}
+
+#sim{margin:0 12px 12px;border-color:#a86a00}#sim .simtag{background:#5a3c00;border:1px solid #a86a00;color:#ffe6a8;padding:6px 10px;border-radius:3px;font-size:12px;margin-bottom:8px}
+#sim table{width:100%;border-collapse:collapse;font-size:12px}#sim td,#sim th{border-bottom:1px solid #3a3f4a;padding:6px 8px;text-align:start}
+#sim th{color:#9fb4d4;font-weight:600}#sim input{width:110px}.sb{font-size:11px;padding:1px 8px;border-radius:10px;background:#3a4150;white-space:nowrap}
+.sb.work{background:#2d6cdf}.sb.ok{background:#1f6f43}
 </style></head><body>
 <div id="top"><b>VVERSE</b><span class="tag">دورة الترخيص — عرض توضيحي</span><small id="pname"></small><a href="vverse-cad.html">← رجوع لمولّد المخططات</a></div>
-<div id="demo"><b>عرض توضيحي مش نظام حقيقي.</b> مفيش ختم نقابة ولا توقيع إلكتروني ولا ربط بأي حي أو هيئة. <br>كل الاعتمادات والملفات هنا وهمية وبتتخزن على المتصفح ده بس. البرنامج مش بيقدم ترخيص ومش بيغني عن مهندس نقابي أو معمل تربة معتمد.</div>
+<div id="demo"><b>عرض توضيحي مش نظام حقيقي.</b> مفيش ختم نقابة ولا توقيع إلكتروني ولا ربط بأي حي أو هيئة. <br>كل الاعتمادات والملفات هنا وهمية وبتتخزن على المتصفح ده بس. البرنامج مش بيقدم ترخيص ومش بيغني عن مهندس نقابي أو معمل تحليل تربة معتمد.</div>
 <div id="wrap">
   <div id="roles" class="card"><h4>الأدوار</h4><div id="rolelist"></div>
     <div class="msg" id="rmsg"></div>
@@ -43,6 +48,11 @@ input,textarea{width:100%;background:#14161a;color:#e8ecf3;border:1px solid #444
   <div id="act" class="card"></div>
   <div id="tl" class="card"><h4>حالة المشروع</h4><div id="timeline"></div><h4 style="margin-top:12px">ملف المشروع</h4><div id="files" class="files"></div></div>
 </div>
+<div id="sim" class="card"><h4>محاكاة الأتعاب والتوقيع</h4>
+  <div class="simtag"><b>محاكاة فقط.</b> مفيش دفع حقيقي ولا توقيع حقيقي ولا ختم. الأتعاب أرقام مثال تقدر تعدّلها، والتوقيع اسم تجريبي بيظهر على الشاشة بس.</div>
+  <table><thead><tr><th>#</th><th>الجهة</th><th>الأتعاب (جنيه، مثال)</th><th>الأتعاب (محاكاة)</th><th>التوقيع (محاكاة)</th><th>الحالة</th></tr></thead><tbody id="simrows"></tbody></table>
+  <div style="margin-top:8px" class="row"><div><button class="pri" id="bsim" style="width:100%">شغّل المحاكاة (بالترتيب)</button></div><div><button id="bsimr" style="width:100%">صفّر المحاكاة</button></div></div>
+  <div id="simsum" class="msg"></div></div>
 <script>
 (function () {
   'use strict';
@@ -52,7 +62,7 @@ input,textarea{width:100%;background:#14161a;color:#e8ecf3;border:1px solid #444
     { k: 'owner', ar: 'صاحب الأرض', d: 'يدخل بيانات القطعة' },
     { k: 'vverse', ar: 'Vverse (البرنامج)', d: 'يطلع المسودة المعمارية' },
     { k: 'arch', ar: 'المهندس النقابي', d: 'يراجع ويعتمد المعماري' },
-    { k: 'lab', ar: 'معمل التربة', d: 'يرفع تقرير التربة' },
+    { k: 'lab', ar: 'معمل تحليل التربة', d: 'يرفع تقرير التربة' },
     { k: 'struct', ar: 'الاستشاري الإنشائي', d: 'الإنشائي والنوتة الحسابية' },
     { k: 'mep', ar: 'كهرباء وصحي', d: 'لوحات الكهرباء والصحي' },
     { k: 'auth', ar: 'الحي / هيئة المجتمعات', d: 'يستلم الملف' }
@@ -160,6 +170,40 @@ input,textarea{width:100%;background:#14161a;color:#e8ecf3;border:1px solid #444
   function render() { renderRoles(); actCard(); renderTimeline(); }
   $('breset').onclick = function () { if (confirm('تبدأ مشروع جديد من الأول؟ الحالة الحالية هتتمسح.')) { S = blank(); save(); msg('مشروع جديد'); render(); } };
   window.VVWF = { get state() { return S; }, STEPS: STEPS, ROLES: ROLES, setRole: function (r) { role = r; render(); }, go: go, reset: function () { S = blank(); save(); render(); } };
+
+  var SIM_FEES = [
+    { k: 'struct', ar: 'الاستشاري الإنشائي', fee: 15000 },
+    { k: 'lab', ar: 'معمل تحليل التربة', fee: 6000 },
+    { k: 'auth', ar: 'جهة الترخيص (الحي / هيئة المجتمعات)', fee: 9000 }
+  ];
+  var SIM = { run: false, rows: SIM_FEES.map(function (x) { return { k: x.k, ar: x.ar, fee: x.fee, inv: 'todo', sig: 'todo', st: 'todo' }; }), tm: null };
+  var SIM_MS = 1100;
+  function simFmt(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function simLabel(v, a, b) { return v === 'done' ? b : v === 'work' ? a : 'لسه'; }
+  function simRender() {
+    $('simrows').innerHTML = SIM.rows.map(function (r, i) {
+      var cls = r.st === 'done' ? 'ok' : r.st === 'work' ? 'work' : '';
+      return '<tr><td>' + (i + 1) + '</td><td>' + esc(r.ar) + '</td><td><input id="sf_' + r.k + '" value="' + r.fee + '"' + (SIM.run ? ' disabled' : '') + '></td><td>' + simLabel(r.inv, 'بتتحسب (محاكاة)', 'فاتورة تجريبية: ' + simFmt(r.fee) + ' جنيه، من غير دفع') + '</td><td>' + simLabel(r.sig, 'بيتوقّع (محاكاة)', 'توقيع تجريبي (مش حقيقي)') + '</td><td><span class="sb ' + cls + '">' + (r.st === 'done' ? 'خلصت (محاكاة)' : r.st === 'work' ? 'شغالة' : 'مستنية') + '</span></td></tr>';
+    }).join('');
+    SIM.rows.forEach(function (r) { var e = $('sf_' + r.k); if (e) e.onchange = function () { var v = parseFloat(e.value); if (!(v >= 0)) { e.value = r.fee; return; } r.fee = v; simRender(); }; });
+    var done = SIM.rows.filter(function (r) { return r.st === 'done'; });
+    var tot = done.reduce(function (a, r) { return a + r.fee; }, 0);
+    $('simsum').innerHTML = done.length ? '<div class="ok">خلص ' + done.length + ' من ' + SIM.rows.length + ' (محاكاة). إجمالي الأتعاب التجريبية: ' + simFmt(tot) + ' جنيه. ده رقم مثال، مش فاتورة ومش دفع.</div>' : '';
+  }
+  function simStep() {
+    var cur = null; for (var i = 0; i < SIM.rows.length; i++) if (SIM.rows[i].st !== 'done') { cur = SIM.rows[i]; break; }
+    if (!cur) { SIM.run = false; simRender(); return; }
+    if (cur.st === 'todo') { cur.st = 'work'; cur.inv = 'work'; }
+    else if (cur.inv === 'work') { cur.inv = 'done'; cur.sig = 'work'; }
+    else if (cur.sig === 'work') { cur.sig = 'done'; cur.st = 'done'; }
+    simRender();
+    SIM.tm = setTimeout(simStep, SIM_MS);
+  }
+  function simStart() { if (SIM.run) return; SIM.rows.forEach(function (r) { if (r.st === 'done') { r.st = 'todo'; r.inv = 'todo'; r.sig = 'todo'; } }); SIM.run = true; simRender(); SIM.tm = setTimeout(simStep, 400); }
+  function simReset() { clearTimeout(SIM.tm); SIM.run = false; SIM.rows.forEach(function (r) { r.inv = 'todo'; r.sig = 'todo'; r.st = 'todo'; }); simRender(); }
+  $('bsim').onclick = simStart; $('bsimr').onclick = simReset;
+  window.VVWF.sim = { get state() { return SIM; }, start: simStart, reset: simReset, setMs: function (n) { SIM_MS = n; } };
+  simRender();
   render();
 })();
 </script>
