@@ -86,6 +86,7 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
 <h4>الطبقات (Layers)</h4><div id="layers"></div>
 <div id="sysbox"><h4>الأنظمة الهندسية (تقدير أولي)</h4><button id="bsys" style="width:100%">تحليل الأنظمة: مياه وخزانات، صحي وصرف، كهرباء، غاز، حريق ومخارج، أساسات وتربة، زلازل، تهوية وإضاءة طبيعية، جراج وأمطار</button><div id="sysres"></div></div>
 <div id="sitewrap"><h4>تحليل الموقع وقرار الاستخدام (استرشادي)</h4><button id="bsite" style="width:100%">تحليل الموقع: خدمات موجودة ونقص، سكان وكثافة، ترشيح استخدام، تكلفة وربح، بيع مقابل إيجار</button><div id="sitebox"></div></div>
+<div id="stwrap"><h4>تصميم إنشائي مبدئي، يحتاج اعتماد مهندس إنشائي</h4><small>مبدئي واسترشادي: مقاسات بقواعد تقريبية شائعة، مش تحليل إنشائي، ومفيش نص كود اتأكد منه. الأحمال والمقاومة وضغط التربة مدخلات منك، والقيم الافتراضية موضوعة مؤقتًا.</small><div class="row"><div><label>حمل حي kN/m²</label><input id="st_live" type="number" value="2" step="0.5"></div><div><label>حمل ميت إضافي kN/m²</label><input id="st_dead" type="number" value="2.5" step="0.5"></div></div><div class="row"><div><label>خرسانة fcu ميجا</label><input id="st_fcu" type="number" value="25" step="5"></div><div><label>حديد fy ميجا</label><input id="st_fy" type="number" value="400" step="50"></div></div><label>ضغط التربة المسموح kPa (محتاج تقرير تربة)</label><input id="st_soil" type="number" value="150" step="25"><button id="bst" style="width:100%;margin-top:6px">احسب التصميم الإنشائي المبدئي</button><button id="bstmd" style="width:100%;margin-top:4px">تحميل ملف المراجعة للمهندس (Markdown)</button><div id="stres"></div></div>
 <h4>المقايسة (كميات، والأسعار اختيارية)</h4><div id="boq"></div><h4>الواجهات (مبسطة)</h4><div id="elev"></div>
 <h4>القطعة والتنفيذ</h4><div id="info"></div>
 </div></div>
@@ -2221,6 +2222,180 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
   const api = { project, editUnit, unitRects };
   V.apt = api; if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof self !== 'undefined' ? self : this);
+</script><script>/* Vverse preliminary structural module (تصميم إنشائي مبدئي).
+   PRELIMINARY / INDICATIVE ONLY. Nothing here is a structural design, and nothing here was designed or checked by an engineer.
+   Every number comes from common rule-of-thumb sizing plus geometry from the plan; steel is a ratio estimate, not bar scheduling.
+   The loads, grades and allowable soil bearing are inputs. Their defaults are placeholders, not code values.
+   (c) all rights reserved */
+(function (root) {
+  'use strict';
+  const V = typeof require !== 'undefined' && typeof module !== 'undefined' ? require('./core.js') : root.VV;
+  const r2 = n => Math.round(n * 100) / 100;
+  const r3 = n => Math.round(n * 1000) / 1000;
+
+  const TITLE_AR = 'تصميم إنشائي مبدئي، يحتاج اعتماد مهندس إنشائي';
+  const TITLE_EN = 'Preliminary structural scheme, needs a structural engineer to approve';
+
+  const DEFAULTS = {
+    live: 2.0,        /* kN/m2, assumed residential live load - placeholder, not taken from a code text */
+    deadExtra: 2.5,   /* kN/m2, finishes + partitions allowance - placeholder */
+    fcu: 25,          /* MPa concrete cube strength - placeholder */
+    fy: 400,          /* MPa steel yield - placeholder */
+    soil: 150,        /* kPa allowable bearing - PLACEHOLDER, needs a soil report */
+    concUnitW: 24,    /* kN/m3 */
+    slabRule: 28,     /* h = span / slabRule (one-way solid, continuous) */
+    beamRule: 12,     /* h = span / beamRule */
+    colStressRatio: 0.30, /* Ac = Nu / (ratio * fcu) - crude, ~1% steel */
+    steelRatios: { col: 140, beam: 120, slab: 90, foot: 70 } /* kg/m3, ratio estimate */
+  };
+
+  const NOTES_AR = [
+    'ده تصميم إنشائي مبدئي واسترشادي، ومحتاج اعتماد مهندس إنشائي قبل أي تنفيذ أو تعاقد.',
+    'الأحمال والمقاومة وضغط التربة مدخلات منك، والقيم الافتراضية موضوعة مؤقتًا ومش مأخوذة من نص كود.',
+    'مفيش تحقق من نصوص الكود هنا: المقاسات بقواعد تقريبية شائعة (بحر/28 للبلاطة، بحر/12 للكمرة، إجهاد تقريبي للأعمدة).',
+    'حديد التسليح نسبة تقديرية لكل متر مكعب، مش جدول أسياخ ولا تفاصيل تسليح.',
+    'القطاعات مربعة ومتساوية لكل عمود، ومفيش تحليل إنشائي ولا توزيع عزوم ولا فحص زلزالي.',
+    'ضغط التربة لازم ييجي من تقرير تربة للموقع، والقيمة الافتراضية مجرد خانة مبدئية.'
+  ];
+  const NOTES_EN = [
+    'This is a preliminary, indicative scheme. A structural engineer must approve it before any execution or contract.',
+    'Loads, material strengths and soil bearing are your inputs. The defaults are placeholders, not values taken from a code text.',
+    'No code text was verified here: sizes follow common rules of thumb (span/28 slab, span/12 beam, a crude column stress ratio).',
+    'Steel is a kg/m3 ratio estimate, not a bar schedule and not reinforcement detailing.',
+    'Columns are square and all the same size. There is no structural analysis, no moment distribution and no seismic check.',
+    'Soil bearing must come from a site soil report; the default is a placeholder field only.'
+  ];
+
+  function refuse(ar, en) { return { ok: false, reason: ar, reasonEn: en, notes: NOTES_AR, notesEn: NOTES_EN, title: TITLE_AR, titleEn: TITLE_EN }; }
+
+  function design(res, cand, o) {
+    o = Object.assign({}, DEFAULTS, o || {});
+    const en = !!(o.en);
+    if (!res || !cand || !cand.floors || !cand.floors.length) return refuse('مفيش تصميم معماري بعد: ولّد تصميم الأول', 'No architectural design yet: generate one first');
+    const live = +o.live, deadExtra = +o.deadExtra, fcu = +o.fcu, fy = +o.fy, soil = +o.soil;
+    if (!(live > 0) || !(deadExtra >= 0)) return refuse('الأحمال لازم تكون أرقام أكبر من صفر', 'Loads must be positive numbers');
+    if (!(fcu >= 20) || !(fy >= 240)) return refuse('مقاومة الخرسانة أو الحديد أقل من الحد المعقول (خرسانة 20 ميجا، حديد 240 ميجا)', 'Concrete or steel strength below a plausible minimum (20 MPa concrete, 240 MPa steel)');
+    if (!(soil > 0)) return refuse('ضغط التربة المسموح لازم يكون أكبر من صفر، ومحتاج تقرير تربة', 'Allowable soil bearing must be greater than zero, and needs a soil report');
+
+    const floors = cand.floors.length;
+    const fit = cand.fit || res.fit || {};
+    const footprint = r2((fit.w || cand.W || 0) * (fit.h || cand.H || 0));
+    if (!(footprint > 0)) return refuse('مش قادر أقرأ بصمة المبنى من التصميم', 'Could not read the building footprint from the design');
+
+    /* column grid: the same grid the drawings already use (positions only; sizes are re-sized here) */
+    const base = V.columnRects ? V.columnRects(cand.floors[0]) : [];
+    const nCol = base.length;
+    if (!nCol) return refuse('مفيش شبكة أعمدة في التصميم', 'No column grid in the design');
+    const trib = r2(footprint / nCol); /* average tributary area, uniform - stated as an assumption */
+
+    /* clear spans between grid lines, from the column spacing on the ground floor */
+    const xs = [...new Set(base.map(c => r2(c.x)))].sort((a, b) => a - b);
+    const ys = [...new Set(base.map(c => r2(c.y)))].sort((a, b) => a - b);
+    const spans = [];
+    for (let i = 1; i < xs.length; i++) spans.push(xs[i] - xs[i - 1]);
+    for (let i = 1; i < ys.length; i++) spans.push(ys[i] - ys[i - 1]);
+    const maxSpan = spans.length ? Math.max.apply(0, spans) : Math.max(cand.W, cand.H);
+    if (!(maxSpan > 0)) return refuse('مفيش بحر واضح بين الأعمدة', 'No clear span between columns');
+
+    /* slab: h = span / rule, rounded up to 25 mm, min 120 */
+    const hSlab = Math.max(120, Math.ceil((maxSpan * 1000 / o.slabRule) / 25) * 25) / 1000; /* m */
+    const selfW = r2(DEFAULTS.concUnitW * hSlab);
+    const dead = r2(selfW + deadExtra);
+    const wServ = r2(dead + live);
+    const wUlt = r2(1.4 * dead + 1.6 * live);
+
+    /* column: Nu = wu * At * floors; Ac = Nu / (ratio*fcu) */
+    const Nu = r2(wUlt * trib * floors);                 /* kN */
+    const AcReq = Nu / (o.colStressRatio * fcu) * 1000;  /* mm2 (kN/MPa = 1000 mm2) */
+    const side = Math.max(250, Math.ceil(Math.sqrt(AcReq) / 50) * 50); /* mm */
+    const colSide = side / 1000;                          /* m */
+    const colM3 = r2(nCol * colSide * colSide * V.LAW.floorH * floors);
+    const colLoadServ = r2(wServ * trib * floors + colSide * colSide * V.LAW.floorH * floors * DEFAULTS.concUnitW);
+
+    /* beams: depth = span / rule, width 250 mm */
+    const beamH = Math.max(300, Math.ceil((maxSpan * 1000 / o.beamRule) / 50) * 50) / 1000;
+    const beamB = 0.25;
+    let beamLen = 0;
+    for (let i = 1; i < xs.length; i++) beamLen += (xs[i] - xs[i - 1]) * ys.length;
+    for (let i = 1; i < ys.length; i++) beamLen += (ys[i] - ys[i - 1]) * xs.length;
+    beamLen = r2(beamLen * floors);
+    const beamM3 = r2(beamLen * beamB * beamH);
+
+    /* slabs: footprint per floor */
+    const slabM3 = r2(footprint * hSlab * floors);
+
+    /* footing: B from service load over allowable bearing */
+    const B = Math.max(1.2, Math.ceil(Math.sqrt(colLoadServ / soil) / 0.1) * 0.1);
+    const tFoot = Math.max(0.30, Math.ceil(((B - colSide) / 3) / 0.05) * 0.05);
+    const footM3 = r2(nCol * B * B * tFoot);
+    const bearingActual = r2(colLoadServ / (B * B));
+
+    const qty = {
+      colM3, beamM3, slabM3, footM3,
+      concM3: r2(colM3 + beamM3 + slabM3 + footM3),
+      steelT: r2((colM3 * o.steelRatios.col + beamM3 * o.steelRatios.beam + slabM3 * o.steelRatios.slab + footM3 * o.steelRatios.foot) / 1000)
+    };
+
+    const warnings = [];
+    if (bearingActual > soil) warnings.push(en ? 'Footing pressure exceeds the assumed bearing: enlarge the footing or get a soil report.' : 'ضغط القاعدة أكبر من ضغط التربة المفترض: كبّر القاعدة أو هات تقرير تربة.');
+    if (maxSpan > 7) warnings.push(en ? 'Clear span above 7 m: the rule-of-thumb sizes get unreliable, an engineer must look at it.' : 'البحر أكبر من 7 م: القواعد التقريبية بتبقى غير موثوقة، لازم مهندس يشوفها.');
+    if (colSide > 0.6) warnings.push(en ? 'Column side above 60 cm from this crude ratio: the section likely needs a proper analysis.' : 'قطاع العمود أكبر من 60 سم بالحساب التقريبي: القطاع محتاج تحليل حقيقي.');
+
+    return {
+      ok: true, title: TITLE_AR, titleEn: TITLE_EN,
+      inputs: { live, deadExtra, fcu, fy, soil, concUnitW: DEFAULTS.concUnitW, floors, footprint, nCol, trib, maxSpan: r2(maxSpan) },
+      slab: { h: r3(hSlab), dead, wServ, wUlt },
+      column: { side: r3(colSide), Nu, AcReq: Math.round(AcReq), count: nCol },
+      beam: { b: beamB, h: r3(beamH), length: beamLen },
+      footing: { B: r3(B), t: r3(tFoot), serviceLoad: colLoadServ, bearingActual, bearingAllowed: soil },
+      qty, warnings, notes: NOTES_AR, notesEn: NOTES_EN
+    };
+  }
+
+  function report(res, cand, o) {
+    const d = design(res, cand, o);
+    const en = !!(o && o.en);
+    if (!d.ok) return (en ? 'Refused: ' : 'مرفوض: ') + (en ? d.reasonEn : d.reason) + '\n';
+    const L = [];
+    const push = s => L.push(s);
+    push('# ' + (en ? d.titleEn : d.title));
+    push('');
+    push(en ? '> Preliminary and indicative only. Not designed or checked by an engineer. Inputs and defaults need an engineer to confirm.' : '> تصميم إنشائي مبدئي واسترشادي فقط. ما اتصممش ولا اتراجع من مهندس. المدخلات والقيم الافتراضية محتاجة تأكيد مهندس.');
+    push('');
+    push(en ? '## Inputs' : '## المدخلات');
+    const i = d.inputs;
+    push((en ? '- Live load: ' : '- حمل حي: ') + i.live + ' kN/m2');
+    push((en ? '- Dead allowance (finishes + partitions): ' : '- حمل ميت إضافي (تشطيبات وحوائط): ') + i.deadExtra + ' kN/m2');
+    push((en ? '- Concrete fcu: ' : '- مقاومة الخرسانة fcu: ') + i.fcu + ' MPa');
+    push((en ? '- Steel fy: ' : '- مقاومة الحديد fy: ') + i.fy + ' MPa');
+    push((en ? '- Allowable soil bearing: ' : '- ضغط التربة المسموح: ') + i.soil + ' kPa');
+    const sep = en ? ', ' : '، ';
+    push((en ? '- Floors: ' : '- عدد الأدوار: ') + i.floors + (en ? ', footprint: ' : '، بصمة المبنى: ') + i.footprint + ' m2' + sep + (en ? 'columns: ' : 'أعمدة: ') + i.nCol + (en ? ', avg tributary: ' : '، مساحة تأثير متوسطة: ') + i.trib + ' m2' + sep + (en ? 'max span: ' : 'أكبر بحر: ') + i.maxSpan + ' m');
+    push('');
+    push(en ? '## Scheme' : '## المقترح');
+    push((en ? '- Slab: h = ' : '- البلاطة: سمك = ') + d.slab.h + ' m' + (en ? ', service load ' : '، حمل خدمة ') + d.slab.wServ + ' kN/m2' + (en ? ', ultimate ' : '، أقصى ') + d.slab.wUlt + ' kN/m2');
+    push((en ? '- Columns: ' : '- الأعمدة: ') + d.column.count + ' × ' + Math.round(d.column.side * 1000) + '×' + Math.round(d.column.side * 1000) + ' mm' + (en ? ', Nu = ' : '، Nu = ') + d.column.Nu + ' kN' + (en ? ', Ac required ' : '، المساحة المطلوبة ') + d.column.AcReq + ' mm2');
+    push((en ? '- Beams: ' : '- الكمرات: ') + Math.round(d.beam.b * 1000) + '×' + Math.round(d.beam.h * 1000) + ' mm' + (en ? ', total length ' : '، طول إجمالي ') + d.beam.length + ' m');
+    push((en ? '- Footings: ' : '- القواعد: ') + d.footing.B.toFixed(1) + '×' + d.footing.B.toFixed(1) + '×' + d.footing.t.toFixed(2) + ' m' + (en ? ', service load ' : '، حمل خدمة ') + d.footing.serviceLoad + ' kN' + (en ? ', pressure ' : '، ضغط ') + d.footing.bearingActual + ' / ' + d.footing.bearingAllowed + ' kPa');
+    push('');
+    push(en ? '## Quantities (from this scheme only)' : '## الكميات (من المقترح ده بس)');
+    push((en ? '- Concrete columns: ' : '- خرسانة أعمدة: ') + d.qty.colM3 + ' m3');
+    push((en ? '- Concrete beams: ' : '- خرسانة كمرات: ') + d.qty.beamM3 + ' m3');
+    push((en ? '- Concrete slabs: ' : '- خرسانة بلاطات: ') + d.qty.slabM3 + ' m3');
+    push((en ? '- Concrete footings: ' : '- خرسانة قواعد: ') + d.qty.footM3 + ' m3');
+    push((en ? '- Concrete total: ' : '- إجمالي الخرسانة: ') + d.qty.concM3 + ' m3');
+    push((en ? '- Steel (ratio estimate): ' : '- حديد (تقدير بنسبة): ') + d.qty.steelT + ' t');
+    push('');
+    if (d.warnings.length) { push(en ? '## Warnings' : '## تحذيرات'); d.warnings.forEach(w => push('- ' + w)); push(''); }
+    push(en ? '## What this is and is not' : '## ده إيه وده مش إيه');
+    (en ? d.notesEn : d.notes).forEach(s => push('- ' + s));
+    return L.join('\n') + '\n';
+  }
+
+  const API = { design, report, DEFAULTS, TITLE_AR, TITLE_EN, NOTES_AR, NOTES_EN };
+  if (typeof module !== 'undefined' && module.exports) module.exports = API;
+  root.VVSTRUCT = API;
+})(typeof window !== 'undefined' ? window : globalThis);
 </script><script>(function () {
   'use strict'; const V = VV; const $ = (id) => document.getElementById(id); const NS = 'http://www.w3.org/2000/svg';
   let res = null, cur = 0, vis = {}, view = { x: -5, y: -5, w: 60, h: 40 }, snapOn = true, orthoOn = false, measure = null, log = [], esel = null;
@@ -2259,6 +2434,7 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
     renderUnitBox(); renderEditBox();
     const k = res.candidates[cur]; $('checks').innerHTML = k.checks.map(x => { const cl = x.f >= 0.999 ? 'ok' : x.f >= 0.6 ? 'mid' : 'no'; return '<div class="ck"><span>' + x.ar + (x.note ? '<br><small>' + x.note + '</small>' : '') + '</span><span class="' + cl + '">' + Math.round(x.f * 100) + '%</span></div>'; }).join('');
     VVBOQ.render($('boq'), res, k); VVELEV.render($('elev'), k);
+    renderStruct();
     info();
   }
   function info() {
@@ -2464,6 +2640,44 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
   $('shape').onchange = () => { $('shapeex').style.display = $('shape').value === 'rect' ? 'none' : 'block'; };
   $('city').onchange = () => { $('man').style.display = $('city').value === 'manual' ? 'block' : 'none'; };
   $('gen').onclick = generate; window.VVUI.generate = generate;
+  /* ---- preliminary structural panel (rule-of-thumb; needs a structural engineer) ---- */
+  function stOpts() { return { live: +$('st_live').value, deadExtra: +$('st_dead').value, fcu: +$('st_fcu').value, fy: +$('st_fy').value, soil: +$('st_soil').value, en: !!(window.VVI18N && VVI18N.lang === 'en') }; }
+  function renderStruct() {
+    const box = $('stres'); if (!box) return; const en = !!(window.VVI18N && VVI18N.lang === 'en');
+    if (!res || !res.candidates) { box.innerHTML = '<small>' + (en ? 'No design yet.' : 'مفيش تصميم لسه.') + '</small>'; return; }
+    const o = stOpts(); const d = VVSTRUCT.design(res, res.candidates[cur], o);
+    if (!d.ok) { box.innerHTML = '<div class="ck no"><span>' + (en ? d.reasonEn : d.reason) + '</span></div>'; return; }
+    const L = en
+      ? { slab: 'Slab h', loads: 'Service / ultimate load', col: 'Columns', beam: 'Beams', foot: 'Footings', qty: 'Quantities', conc: 'Concrete total', steel: 'Steel (ratio estimate)', warn: 'Warnings', notes: 'What this is and is not' }
+      : { slab: 'سمك البلاطة', loads: 'حمل الخدمة / الأقصى', col: 'الأعمدة', beam: 'الكمرات', foot: 'القواعد', qty: 'الكميات', conc: 'إجمالي الخرسانة', steel: 'الحديد (تقدير بنسبة)', warn: 'تحذيرات', notes: 'ده إيه وده مش إيه' };
+    let h = '<div style="background:#3a2a00;color:#ffe6a8;padding:6px;border-radius:3px;font-size:12px;line-height:1.6;margin-bottom:6px">' + (en ? d.titleEn : d.title) + '</div>';
+    h += '<table>';
+    h += '<tr><td>' + L.slab + '</td><td>' + Math.round(d.slab.h * 100) + ' cm</td></tr>';
+    h += '<tr><td>' + L.loads + '</td><td>' + d.slab.wServ + ' / ' + d.slab.wUlt + ' kN/m²</td></tr>';
+    h += '<tr><td>' + L.col + '</td><td>' + d.column.count + ' × ' + Math.round(d.column.side * 1000) + '×' + Math.round(d.column.side * 1000) + ' mm</td></tr>';
+    h += '<tr><td>' + L.beam + '</td><td>' + Math.round(d.beam.b * 1000) + '×' + Math.round(d.beam.h * 1000) + ' mm</td></tr>';
+    h += '<tr><td>' + L.foot + '</td><td>' + d.footing.B.toFixed(1) + '×' + d.footing.B.toFixed(1) + '×' + d.footing.t.toFixed(2) + ' m</td></tr>';
+    h += '<tr><td>' + L.conc + '</td><td>' + d.qty.concM3 + ' m³</td></tr>';
+    h += '<tr><td>' + L.steel + '</td><td>' + d.qty.steelT + ' t</td></tr>';
+    h += '</table>';
+    d.warnings.forEach(w => { h += '<div class="ck no"><span>' + w + '</span></div>'; });
+    h += '<small>' + L.notes + ':<br>' + (en ? d.notesEn : d.notes).map(s => '• ' + s).join('<br>') + '</small>';
+    box.innerHTML = h;
+  }
+  function downloadStruct() {
+    if (!res || !res.candidates) { say('لا يوجد تصميم للتصدير'); return null; }
+    const md = VVSTRUCT.report(res, res.candidates[cur], stOpts());
+    const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = 'vverse-structural-preliminary-' + (+$('w').value || 0) + 'x' + (+$('d').value || 0) + '-design' + (cur + 1) + '.md';
+    document.body.appendChild(a); a.click(); a.remove();
+    say('Structural preliminary report: ' + a.download + ' (' + md.length + ' bytes, needs a structural engineer to approve)');
+    return md;
+  }
+  window.VVUI.renderStruct = renderStruct; window.VVUI.downloadStruct = downloadStruct;
+  if ($('bst')) $('bst').onclick = renderStruct;
+  if ($('bstmd')) $('bstmd').onclick = downloadStruct;
+  ['st_live', 'st_dead', 'st_fcu', 'st_fy', 'st_soil'].forEach(id => { const e = $(id); if (e) e.addEventListener('change', renderStruct); });
   say('Vverse CAD (local build). Type HELP for commands.'); renderLayers(); generate();
 })();
 </script><script>/* Vverse project save / open / share. (c) all rights reserved
@@ -3879,7 +4093,10 @@ const e=!("object"!=typeof process||process+""!="[object process]"||process.vers
 (function () {
   'use strict';
   const D = {
-'تحليل الموقع وقرار الاستخدام (استرشادي)':'Site analysis and use decision (indicative)','تحليل الموقع: خدمات موجودة ونقص، سكان وكثافة، ترشيح استخدام، تكلفة وربح، بيع مقابل إيجار':'Site analysis: existing services and gaps, population and density, use recommendation, cost and profit, sale vs rent',
+'تحليل الموقع وقرار الاستخدام (استرشادي)':'Site analysis and use decision (indicative)',
+'تصميم إنشائي مبدئي، يحتاج اعتماد مهندس إنشائي':'Preliminary structural scheme, needs a structural engineer to approve',
+'مبدئي واسترشادي: مقاسات بقواعد تقريبية شائعة، مش تحليل إنشائي، ومفيش نص كود اتأكد منه. الأحمال والمقاومة وضغط التربة مدخلات منك، والقيم الافتراضية موضوعة مؤقتًا.':'Preliminary and indicative: sizes follow common rules of thumb, this is not a structural analysis, and no code text was verified. Loads, strengths and soil bearing are your inputs; the defaults are placeholders.',
+'حمل حي kN/m²':'Live load kN/m²','حمل ميت إضافي kN/m²':'Extra dead load kN/m²','خرسانة fcu ميجا':'Concrete fcu MPa','حديد fy ميجا':'Steel fy MPa','ضغط التربة المسموح kPa (محتاج تقرير تربة)':'Allowable soil bearing kPa (needs a soil report)','احسب التصميم الإنشائي المبدئي':'Compute the preliminary structural scheme','تحميل ملف المراجعة للمهندس (Markdown)':'Download the engineer review file (Markdown)','تحليل الموقع: خدمات موجودة ونقص، سكان وكثافة، ترشيح استخدام، تكلفة وربح، بيع مقابل إيجار':'Site analysis: existing services and gaps, population and density, use recommendation, cost and profit, sale vs rent',
 'المشروع':'project','ومش':'and does not','وهوامش':'and margins','ومقاس الورق':'and paper size','مفيش':'no','حفظ بصيغة':'save as','حفظ':'Save','مدى حركة الحوائط':'Wall move range','قبل التطبيق':'before applying','أقصر':'shortest','أطول':'longest','مفيش حركة':'no movement','استخدم':'use','أعمدة':'columns','زي ما هي':'unchanged','دلوقتي':'now','دورة الترخيص':'Licensing workflow','ديمو':'demo','المشروع والحفظ':'Project and saving','اسم المشروع':'Project name','اسم المكتب':'Office name','اسم العميل':'Client name','الراسم':'Drawn by','مقاس اللوحة':'Sheet size','حفظ المشروع':'Save project',
 'المشاريع المحفوظة':'Saved projects','لينك المشاركة':'Share link','تنزيل ملف المشروع':'Download project file','استيراد ملف مشروع':'Import project file','لوحات':'sheets','لوحات المشروع':'Project sheets',
 'مفيش مشاريع محفوظة على الجهاز ده':'no saved projects on this device','الحفظ على الجهاز ده':'Saving on this device','طباعة':'Print','في نافذة الطباعة اختار':'In the print dialog choose',
