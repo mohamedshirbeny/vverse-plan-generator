@@ -29,7 +29,8 @@ button.pri{background:#1f6f43;border-color:#2e9a60}button.red{background:#7a1f1f
 table{border-collapse:collapse;width:100%;font-size:11px}td,th{border:1px solid #3a3f4a;padding:2px 4px}.boqchg{cursor:pointer;color:#ffd400;white-space:nowrap}.boqtr td{background:#1e2530;font-size:10px;line-height:1.5;padding:4px 6px}.boqtr td>div{white-space:normal;width:250px;max-width:100%;margin-bottom:4px}.bsec td{background:#2b323d;font-weight:700}.boqas{color:#c9a227}.boqt input{background:#14161a;color:#e8ecf3;border:1px solid #444b58;padding:1px 3px;font-size:11px}
 small{color:#8e98aa}
 html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}html[dir=ltr] #legal{direction:ltr!important}#top button#bdxf{margin-inline-start:auto}#blang{background:#2d6cdf;border-color:#4a8cff}
-#projbox input,#projbox select{font-size:12px}.prow{display:flex;gap:4px;align-items:center;border:1px solid #3a3f4a;border-radius:2px;padding:3px 4px;margin:3px 0}.prow .pname{flex:1;font-size:12px;overflow:hidden;text-overflow:ellipsis}.prow button{padding:2px 6px;font-size:11px}.rr{border:1px solid #3a3f4a;border-radius:3px;padding:5px 6px;margin:4px 0;font-size:12px}.rr b{color:#cfe0ff}.rr .ends{display:flex;justify-content:space-between;gap:6px;margin-top:3px}.rr .e{flex:1;background:#14161a;border:1px solid #333a46;border-radius:2px;padding:3px 5px}.rr .e small{display:block;color:#8e98aa}.rr button{padding:1px 6px;font-size:11px;margin-top:3px}.rr .stp{color:#ffb3b3;margin-top:3px;font-size:11px}.rr .ok{color:#8fe0a8}#pdfov{display:none;position:fixed;inset:0;background:#0d0f12;z-index:50;overflow:auto;direction:rtl}#pdfov .pbar{position:sticky;top:0;background:#2b2f38;padding:6px 10px;display:flex;gap:8px;align-items:center;z-index:2;border-bottom:1px solid #000}#pdfov .pbody{padding:6mm;background:#555;display:flex;flex-direction:column;align-items:center}@media (max-width:760px){body{height:auto;min-height:100vh;overflow:auto;overflow-x:hidden}
+#projbox input,#projbox select{font-size:12px}.prow{display:flex;gap:4px;align-items:center;border:1px solid #3a3f4a;border-radius:2px;padding:3px 4px;margin:3px 0}.prow .pname{flex:1;font-size:12px;overflow:hidden;text-overflow:ellipsis}.prow button{padding:2px 6px;font-size:11px}.rr{border:1px solid #3a3f4a;border-radius:3px;padding:5px 6px;margin:4px 0;font-size:12px}.rr b{color:#cfe0ff}.rr .ends{display:flex;justify-content:space-between;gap:6px;margin-top:3px}.rr .e{flex:1;background:#14161a;border:1px solid #333a46;border-radius:2px;padding:3px 5px}.rr .e small{display:block;color:#8e98aa}.rr button{padding:1px 6px;font-size:11px;margin-top:3px}.rr .stp{color:#ffb3b3;margin-top:3px;font-size:11px}.rr .ok{color:#8fe0a8}#pdfov{display:none;position:fixed;inset:0;background:#0d0f12;z-index:50;overflow:auto;direction:rtl}#pdfov .pbar{position:sticky;top:0;background:#2b2f38;padding:6px 10px;display:flex;gap:8px;align-items:center;z-index:2;border-bottom:1px solid #000}#pdfov .pbody{padding:6mm;background:#555;display:flex;flex-direction:column;align-items:center}#bfit{display:none}
+@media (max-width:760px){body{height:auto;min-height:100vh;overflow:auto;overflow-x:hidden}
 #top{flex-wrap:wrap;height:auto;gap:6px;padding:6px 8px}#top small{flex-basis:100%;order:9}
 #top button,#top a{margin-inline-start:0!important;font-size:12px!important;padding:6px 9px!important}
 #top button#bdxf{margin-inline-start:0!important}
@@ -38,7 +39,7 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
 #left{order:2;width:100%;border-right-width:0;border-top-width:1px;overflow:visible}
 #right{order:3;width:100%;border-left-width:0;border-top-width:1px;overflow:visible}
 .panel{overflow:visible}
-#cv svg{touch-action:pan-y}
+#cv svg{touch-action:none}#bfit{display:block;position:absolute;left:8px;bottom:8px;z-index:3;padding:8px 12px;font-size:13px}
 #legal{font-size:11px!important}}
 </style></head><body>
 <div id="top"><b>VVERSE CAD</b><span class="tag">نسخة تجريبية</span><small id="sub"></small><a href="vverse-workflow.html" id="bwf" style="background:#2d6cdf;color:#fff;text-decoration:none;padding:4px 10px;border-radius:2px;font-size:12px">دورة الترخيص (ديمو)</a><button class="pri" id="bdxf">تصدير DXF للأوتوكاد</button><button class="pri" id="bifc" style="margin-inline-start:4px">تصدير IFC لريفيت</button><button id="blang" style="margin-inline-start:0">English</button><button id="bup">رفع مخطط PDF/صورة</button></div>
@@ -72,7 +73,7 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
 <h4>الشمال</h4><small>الشمال لفوق في الرسم. الشارع (الواجهة) تحت.</small>
 <h4>ملاحظات</h4><small>القواعد المقفولة مأخوذة من كراسة المرحلة 11 (يونيو 2026) وفيها صفوف محتاجة مراجعة. الأبعاد لمحاور الحوائط. البرنامج مش بيقول "مطابق": بيفحص ويشرح.</small>
 </div>
-<div id="cv"><svg id="svg"></svg></div>
+<div id="cv"><svg id="svg"></svg><button id="bfit" type="button" title="Fit / ملاءمة الشاشة">⤢ Fit</button></div>
 <div id="right" class="panel">
 <h4>التصميمات (مرتبة بالدرجة)</h4><div id="cands"></div>
 <h4>الفحوصات</h4><div id="checks"></div>
@@ -2441,7 +2442,7 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
   }
   function renderSide() {
     const c = $('cands'); c.innerHTML = ''; if (!res || !res.candidates) { c.innerHTML = '<small>لا توجد تصميمات</small>'; $('checks').innerHTML = ''; $('boq').innerHTML = ''; $('unitbox').style.display = 'none'; info(); return; }
-    res.candidates.forEach((k, i) => { const d = document.createElement('div'); d.className = 'cand' + (i === cur ? ' sel' : ''); d.innerHTML = '<span>تصميم ' + (i + 1) + (k.name ? ' <small>(' + k.name + ')</small>' : '') + (k.edits && k.edits.length ? ' ✎' : '') + '</span><b>' + k.score + '%</b>'; d.onclick = () => { cur = i; renderSide(); draw(); }; c.appendChild(d); });
+    res.candidates.forEach((k, i) => { const d = document.createElement('div'); d.className = 'cand' + (i === cur ? ' sel' : ''); d.innerHTML = '<span>تصميم ' + (i + 1) + (k.name ? ' <small>(' + k.name + ')</small>' : '') + (k.edits && k.edits.length ? ' ✎' : '') + '</span><b>' + k.score + '%</b>'; d.onclick = () => { cur = i; renderSide(); draw(); if (window.matchMedia && window.matchMedia('(max-width:760px)').matches) { const cvv = $('cv'); if (cvv && cvv.scrollIntoView) cvv.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }; c.appendChild(d); });
     renderUnitBox(); renderEditBox();
     const k = res.candidates[cur]; $('checks').innerHTML = k.checks.map(x => { const cl = x.f >= 0.999 ? 'ok' : x.f >= 0.6 ? 'mid' : 'no'; return '<div class="ck"><span>' + x.ar + (x.note ? '<br><small>' + x.note + '</small>' : '') + '</span><span class="' + cl + '">' + Math.round(x.f * 100) + '%</span></div>'; }).join('');
     VVBOQ.render($('boq'), res, k); VVELEV.render($('elev'), k);
@@ -2489,6 +2490,40 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
   let drag = null; svg.addEventListener('mousedown', (e) => { if (e.button === 1 || e.button === 0 && !measure) drag = { cx: e.clientX, cy: e.clientY, v: Object.assign({}, view) }; if (measure && e.button === 0) { const p = toW(e); if (!measure.a || measure.b) { measure = { a: p }; say('DIST: first point ' + p[0].toFixed(2) + ',' + p[1].toFixed(2)); } else { measure.b = p; say('DIST: ' + Math.hypot(p[0] - measure.a[0], p[1] - measure.a[1]).toFixed(3) + ' m'); measure = null; draw(); } } });
   window.addEventListener('mouseup', () => drag = null);
   svg.addEventListener('mousemove', (e) => { const p = toW(e); $('co').textContent = 'X: ' + p[0].toFixed(2) + '  Y: ' + (-p[1]).toFixed(2); if (drag) { const r = svg.getBoundingClientRect(); const s = Math.min(r.width / view.w, r.height / view.h); view = { x: drag.v.x - (e.clientX - drag.cx) / s, y: drag.v.y - (e.clientY - drag.cy) / s, w: view.w, h: view.h }; draw(); } else if (measure && measure.a && !measure.b) { measure.tmp = p; } });
+  // touch: one finger pans, two fingers pinch-zoom, double tap zooms in. Only active on touch screens (no effect with a mouse).
+  (function () {
+    const wAt = (cx, cy) => { const r = svg.getBoundingClientRect(); const s = Math.min(r.width / view.w, r.height / view.h); const ox = (r.width - view.w * s) / 2, oy = (r.height - view.h * s) / 2; return [view.x + (cx - r.left - ox) / s, view.y + (cy - r.top - oy) / s, s]; };
+    const zoomAt = (cx, cy, k) => { const p = wAt(cx, cy); view = { x: p[0] - (p[0] - view.x) * k, y: p[1] - (p[1] - view.y) * k, w: view.w * k, h: view.h * k }; };
+    let g = null, lastTap = null;
+    const dist = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+    svg.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 2) { const t = e.touches; g = { mode: 'pinch', d: dist(t), v: Object.assign({}, view), moved: true }; e.preventDefault(); }
+      else if (e.touches.length === 1) { const t = e.touches[0]; g = { mode: 'pan', cx: t.clientX, cy: t.clientY, v: Object.assign({}, view), moved: false }; }
+    }, { passive: false });
+    svg.addEventListener('touchmove', (e) => {
+      if (!g) return;
+      if (e.touches.length === 2) {
+        const t = e.touches; if (g.mode !== 'pinch') g = { mode: 'pinch', d: dist(t), v: Object.assign({}, view), moved: true };
+        const k = g.d / Math.max(dist(t), 1); view = Object.assign({}, g.v); const mx = (t[0].clientX + t[1].clientX) / 2, my = (t[0].clientY + t[1].clientY) / 2;
+        zoomAt(mx, my, Math.max(0.02, Math.min(k, 50))); g.d = dist(t); g.v = Object.assign({}, view); draw(); e.preventDefault();
+      } else if (e.touches.length === 1 && g.mode === 'pan') {
+        const t = e.touches[0]; if (!g.moved && Math.hypot(t.clientX - g.cx, t.clientY - g.cy) < 6) return; g.moved = true;
+        const r = svg.getBoundingClientRect(); const s = Math.min(r.width / g.v.w, r.height / g.v.h);
+        view = { x: g.v.x - (t.clientX - g.cx) / s, y: g.v.y - (t.clientY - g.cy) / s, w: g.v.w, h: g.v.h }; draw(); e.preventDefault();
+      }
+    }, { passive: false });
+    svg.addEventListener('touchend', (e) => {
+      if (!g) return;
+      if (g.mode === 'pan' && !g.moved && e.changedTouches.length) {
+        const t = e.changedTouches[0], now = Date.now();
+        if (lastTap && now - lastTap.t < 320 && Math.hypot(t.clientX - lastTap.x, t.clientY - lastTap.y) < 30) { zoomAt(t.clientX, t.clientY, 0.5); draw(); lastTap = null; e.preventDefault(); }
+        else lastTap = { t: now, x: t.clientX, y: t.clientY };
+      } else if (g.moved) e.preventDefault();
+      if (e.touches.length === 0) g = null; else if (e.touches.length === 1) { const t = e.touches[0]; g = { mode: 'pan', cx: t.clientX, cy: t.clientY, v: Object.assign({}, view), moved: true }; }
+    }, { passive: false });
+    svg.addEventListener('touchcancel', () => { g = null; });
+    const fb = $('bfit'); if (fb) fb.onclick = () => { extents(); draw(); };
+  })();
   window.addEventListener('resize', () => { extents(); draw(); });
   $('tsnap').onclick = () => { snapOn = !snapOn; $('tsnap').classList.toggle('on', snapOn); };
   $('tortho').onclick = () => { orthoOn = !orthoOn; $('tortho').classList.toggle('on', orthoOn); say('ORTHO ' + (orthoOn ? 'on' : 'off')); };
