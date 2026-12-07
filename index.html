@@ -1,6 +1,6 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="copyright" content="All rights reserved. No commercial use or copying."><title>Vverse CAD — مولّد مخططات الفلل من قطعة الأرض</title>
-<meta name="description" content="أداة تولّد 8 مخططات فلل من مقاس الأرض وقواعد المدينة، بفحص مطابقة لكل بند وتقرير ملاحظات، وتصدير DXF. Vverse CAD generates villa layouts from a plot and its rules for Egypt, Saudi Arabia and Dubai, runs its checks with the source clause for each one, and exports DXF.">
+<meta name="description" content="أداة تولّد 8 مخططات فلل من مقاس الأرض وقواعد المدينة، مع فحص مختار لبنود محددة ومصدر كل بند، وتقرير ملاحظات، وتصدير DXF. Vverse CAD generates villa layouts from a plot and its rules for Egypt, Saudi Arabia and Dubai, runs its checks with the source clause for each one, and exports DXF.">
 <link rel="canonical" href="https://mohamedshirbeny.github.io/vverse-plan-generator/">
 <meta name="theme-color" content="#0f2a44">
 <meta property="og:type" content="website">
@@ -7654,7 +7654,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
 
     /* what is still not verified, stated as such */
     out.unverified = [
-      ['قدرة التحمل', o.fromReport ? 'من تقرير مرفق: ' + (o.reportName || 'بدون اسم') : 'مش متحقق', o.fromReport ? 'الرقم اللي كتبته أنت، والبرنامج مش بيتحقق من التقرير نفسه. المقاس لسه مبدئي.' : 'مفيش تقرير جسات. الرقم اللي كتبته تقدير منك، والمقاس المبدئي مش صالح للتنفيذ.'],
+      ['قدرة التحمل', 'مش متحقق', o.fromReport ? 'الرقم اللي كتبته أنت، ومصدره المُعلن تقرير جسات (' + (o.reportName || 'بدون اسم ملف') + '). البرنامج مش بيقرا الملف ولا بيتحقق منه، والمقاس لسه مبدئي.' : 'مفيش تقرير جسات. الرقم اللي كتبته تقدير منك، والمقاس المبدئي مش صالح للتنفيذ.'],
       ['الهبوط والتحليل الإنشائي', 'مش متحقق', 'البرنامج مش بيحسب هبوط ولا تحليل إنشائي ولا توزيع عزوم. القاعدة مقاس تقريبي من الحمل على الضغط.'],
       ['نزح المياه الجوفية', (wt > 0 && wt <= df) ? 'مطلوب ومش محسوب' : (wt > 0 ? 'مش متحقق' : 'مفيش منسوب مدخل'), (wt > 0 && wt <= df) ? 'منسوب المياه (' + wt + ' م) أعلى من أو مساوي لمنسوب التأسيس (' + df + ' م): محتاج نزح وتصميم خاص، والتكلفة مش داخلة في الحساب.' : 'لو المياه قريبة، لازم نزح وحماية جوانب الحفر. مفيش تكلفة نزح في البرنامج.'],
       ['سند جوانب الحفر', df > 1.5 ? 'مش متحقق' : 'غالبًا مش مطلوب', df > 1.5 ? 'عمق الحفر أكبر من ١٫٥ م: سند الجوانب محتاج تصميم ومقاول، ومش محسوب هنا.' : 'عمق الحفر صغير، لكن ده تقدير مش تصميم.'],
@@ -7676,9 +7676,8 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
   let ov = null;
   function el(id) { return document.getElementById(id); }
   function statusChip(d) {
-    const v = d.verified ? 'من تقرير (مبدئي)' : 'مبدئي / مش متحقق';
-    const c = d.verified ? '#8fd08a' : '#ff9d6b';
-    return '<span style="background:' + c + '22;border:1px solid ' + c + ';color:' + c + ';border-radius:3px;padding:1px 6px;font-size:11px;font-weight:700">' + v + '</span>';
+    const v = d.verified ? 'أرقام أدخلها المستخدم، مصدرها المُعلن تقرير جسات، غير متحقق' : 'مبدئي / مش متحقق';
+    return '<span style="background:#39424e33;border:1px solid #6b7686;color:#c8d3e2;border-radius:3px;padding:1px 7px;font-size:11px;font-weight:700">' + v + '</span>';
   }
 
   function build() {
@@ -7706,7 +7705,8 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
       fld('soilrepl', 'سمك الإحلال تحت القواعد (متر، اختياري)', c.repl, 0.1, 'لو التقرير طلب إحلال. 0 = مفيش.') +
       '<label style="display:flex;gap:6px;align-items:flex-start;color:#c8d3e2;font-size:12px;margin-top:10px"><input id="soilrep" type="checkbox"' + (c.fromReport ? ' checked' : '') + '> <span>الأرقام دي من تقرير جسات</span></label>' +
       '<input id="soilfile" type="file" accept=".pdf,.jpg,.jpeg,.png" style="width:100%;font-size:11px;color:#c8d3e2;margin-top:6px">' +
-      '<div id="soilfname" style="color:#93a2b5;font-size:11px;margin-top:2px">' + (c.reportName ? 'تقرير محفوظ: ' + c.reportName : 'ارفق التقرير لو موجود (بيتقرأ على جهازك، مفيش رفع لأي مكان).') + '</div>' +
+      '<div style="color:#93a2b5;font-size:11px;margin-top:4px;line-height:1.5">الخانة دي إقرار منك إن الأرقام من التقرير. البرنامج مش بيتحقق من الإقرار.</div>' +
+      '<div id="soilfname" style="color:#93a2b5;font-size:11px;margin-top:2px">' + (c.reportName ? 'تقرير محفوظ بالاسم: ' + c.reportName + ' (اسم الملف بس، مش مقروء ولا مفحوص)' : 'ارفق التقرير لو موجود. بيتسجل الاسم بس، والملف بيتقرأ على جهازك ومش بيترفع، والبرنامج مش بيقرا محتواه.') + '</div>' +
       '<button id="soilgo" style="width:100%;margin-top:10px;background:#e8801f;color:#12161b;border:0;border-radius:4px;padding:8px;font-weight:700">احسب الأساسات</button>' +
       '<div style="color:#ff9d6b;font-size:11px;line-height:1.5;margin-top:8px">البرنامج مش بيحسب قدرة تحمل التربة ولا هبوط. بياخد الرقم منك ويطلع مقاس مبدئي. من غير تقرير جسات كل النتيجة «مبدئي / مش متحقق».</div>' +
       '</div>' +
@@ -7721,7 +7721,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
       const f = ev.target.files && ev.target.files[0]; if (!f) return;
       set('reportName', f.name); set('fromReport', true);
       if (el('soilrep')) el('soilrep').checked = true;
-      el('soilfname').textContent = 'تقرير محفوظ: ' + f.name + ' (الاسم بس، الملف مش بيترفع)';
+      el('soilfname').textContent = 'تقرير محفوظ بالاسم: ' + f.name + ' (اسم الملف بس، مش مقروء ولا مفحوص)';
     };
     el('soilgo').onclick = run;
   }
