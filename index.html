@@ -1,4 +1,14 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<!-- ================= SUPABASE CONFIG =================
+     Fill these two values only, then rebuild. Leave them empty and the page works
+     fully: saving is simply unavailable and says so. The anon key is public by design;
+     row level security is the only gate. Never put a service_role key in this file.
+     ==================================================== -->
+<script>
+  window.SUPABASE_URL = 'https://xsylmoeugrtlnvntyety.supabase.co';
+  window.SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhzeWxtb2V1Z3J0bG52bnR5ZXR5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NTUzMDQsImV4cCI6MjExMjIzMTMwNH0.ff6dIdja6-VVflnvbDKTknGqfshEpqfx-ZjIMX5lafo';
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="copyright" content="All rights reserved. No commercial use or copying."><title>Vverse CAD — مولّد مخططات الفلل من قطعة الأرض</title>
 <meta name="description" content="أداة تولّد 8 مخططات فلل من مقاس الأرض وقواعد المدينة، مع فحص مختار لبنود محددة ومصدر كل بند، وتقرير ملاحظات، وتصدير DXF. Vverse CAD generates villa layouts from a plot and its rules for Egypt, Saudi Arabia and Dubai, runs its checks with the source clause for each one, and exports DXF.">
 <link rel="canonical" href="https://mohamedshirbeny.github.io/vverse-plan-generator/">
@@ -7989,6 +7999,622 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(mount, 1200));
   else setTimeout(mount, 1200);
   root.VVREVIEW = { open, review, SRC };
+})(typeof self !== 'undefined' ? self : this);
+</script><script>/* ================= VVFEAS: plot feasibility for a developer =================
+   Land area, allowed building ratio, floors, sale price and build cost in; saleable
+   area, revenue, cost, margin and the maximum land price that still holds the target
+   margin out.
+
+   Every default is a preliminary editable estimate (December 2026), not a verified
+   number: the sale and build figures come from asking prices published in listings,
+   and the building ratio has no default at all because the real one comes from the
+   site's validity statement (بيان صلاحية الموقع). Nothing here is a valuation or an
+   investment study, and nothing is marked as verified. */
+(function (root) {
+  'use strict';
+  const LS = 'vv_feas_v1';
+  const R2 = (n) => Math.round(n * 100) / 100;
+  const money = (n) => (n == null || !isFinite(n)) ? '—' : Math.round(n).toLocaleString('en-US');
+
+  const DEF = {
+    plot: 0,          /* m2 - the user's own land, no default */
+    ratio: 0,         /* % - no default: comes from بيان صلاحية الموقع */
+    floors: 0,        /* no default: comes from the same statement */
+    eff: 0.85,        /* saleable share of the built area - editable estimate */
+    sale: 16500,      /* EGP/m2 asking-price median, December 2026 - editable estimate */
+    cost: 12000,      /* EGP/m2 build incl. finishing, December 2026 - editable estimate */
+    ask: 0,           /* asking land price, per m2 or total, optional */
+    askMode: 'm2',    /* 'm2' | 'total' */
+    target: 20        /* target margin, % of revenue */
+  };
+
+  const PRESETS = [
+    { id: 'low', ar: 'متحفظ', sale: 15000, cost: 14850 },
+    { id: 'mid', ar: 'متوسط', sale: 16500, cost: 12000 },
+    { id: 'high', ar: 'متفائل', sale: 20000, cost: 10000 }
+  ];
+
+  let S = {};
+  function load() { try { S = JSON.parse(localStorage.getItem(LS) || '{}'); } catch (e) { S = {}; } }
+  function save() { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) { } }
+  function cfg() { load(); return Object.assign({}, DEF, S); }
+  function set(k, v) { load(); S[k] = v; save(); }
+
+  /* ---------- the maths ---------- */
+  function calc(o) {
+    o = Object.assign(cfg(), o || {});
+    const plot = +o.plot, ratio = +o.ratio, floors = +o.floors, eff = +o.eff;
+    const sale = +o.sale, cost = +o.cost, target = +o.target;
+    const ask = +o.ask || 0;
+    const out = { ok: false, refusals: [], warnings: [], notes: [], preliminary: true };
+
+    if (!(plot > 0)) out.refusals.push({ ar: 'مساحة الأرض لازم تكون أكبر من صفر.', src: 'مدخل مطلوب' });
+    if (!(ratio > 0)) out.refusals.push({ ar: 'نسبة البناء المسموحة فاضية. مفيش نسبة افتراضية في البرنامج: الرقم الحقيقي بييجي من بيان صلاحية الموقع من الإدارة الهندسية.', src: 'بيان صلاحية الموقع (محافظة الجيزة / الإدارة الهندسية)' });
+    if (ratio > 100) out.refusals.push({ ar: 'نسبة البناء أكبر من ١٠٠٪ مش منطقية.', src: 'مدخل' });
+    if (!(floors > 0)) out.refusals.push({ ar: 'عدد الأدوار لازم يكون ١ على الأقل.', src: 'مدخل مطلوب' });
+    if (!(eff > 0) || eff > 1) out.refusals.push({ ar: 'معامل الاستغلال لازم يكون بين ١٪ و١٠٠٪ (نسبة مساحة البيع من مساحة البناء).', src: 'مدخل' });
+    if (!(sale > 0) || !(cost > 0)) out.refusals.push({ ar: 'سعر البيع وتكلفة البناء لازم يكونوا أكبر من صفر.', src: 'مدخل مطلوب' });
+    if (!(target >= 0) || target >= 100) out.refusals.push({ ar: 'الهامش المستهدف لازم يكون بين ٠٪ و١٠٠٪.', src: 'مدخل' });
+    if (out.refusals.length) { out.title = 'مرفوض'; return out; }
+
+    const builtArea = R2(plot * (ratio / 100) * floors);
+    const saleable = R2(builtArea * eff);
+    const revenue = R2(saleable * sale);
+    const buildCost = R2(builtArea * cost);
+    const margin = R2(revenue - buildCost);
+    const marginPct = revenue > 0 ? R2(margin / revenue * 100) : 0;
+    const maxLand = R2(revenue * (1 - target / 100) - buildCost);
+    const askTotal = o.askMode === 'total' ? R2(ask) : R2(ask * plot);
+    const askPerM2 = plot > 0 ? R2(askTotal / plot) : 0;
+    const afterLand = R2(margin - askTotal);
+    const afterLandPct = revenue > 0 ? R2(afterLand / revenue * 100) : 0;
+    const hasAsk = askTotal > 0;
+    const verdict = !hasAsk ? 'none' : (askTotal <= maxLand ? 'ok' : 'over');
+    const gap = R2(askTotal - maxLand);
+
+    out.ok = true;
+    out.title = 'جدوى الأرض';
+    out.res = {
+      plot: plot, ratio: ratio, floors: floors, eff: eff, sale: sale, cost: cost, target: target,
+      builtArea: builtArea, saleable: saleable, revenue: revenue, buildCost: buildCost,
+      margin: margin, marginPct: marginPct, maxLand: maxLand,
+      maxLandPerM2: plot > 0 ? R2(maxLand / plot) : 0,
+      askTotal: askTotal, askPerM2: askPerM2, afterLand: afterLand, afterLandPct: afterLandPct,
+      verdict: verdict, gap: gap, hasAsk: hasAsk
+    };
+
+    if (maxLand <= 0) out.warnings.push('الهامش المستهدف مش بيتحقق بأي سعر أرض: الإيراد ناقص التكلفة أقل من الهامش المطلوب. يعني الأرض بالسعر ده مش مجدية بالمدخلات الحالية.');
+    if (floors > 5) out.warnings.push('عدد الأدوار ' + floors + ' أكبر من ٥. الرقم القانوني لازم ييجي من بيان صلاحية الموقع، ومش من الحالة القديمة ولا من إعلان.');
+    if (o.askMode === 'm2' && hasAsk && askPerM2 > 0) { /* per-m2 mode already reported */ }
+    if (hasAsk && verdict === 'over') out.warnings.push('سعر الأرض المطلوب أعلى من أقصى سعر بيحقق الهامش المستهدف بفرق ' + money(gap) + ' ج.م.');
+
+    out.notes = [
+      'الأرقام استرشادية ومبدئية، ومش دراسة جدوى ولا تقييم ولا نصيحة استثمارية.',
+      'الأسعار الافتراضية (بيع ' + money(DEF.sale) + ' وتكلفة ' + money(DEF.cost) + ' ج/م²) أسعار مطلوبة في إعلانات ديسمبر ٢٠٢٦، مش صفقات مسجلة، وقابلة للتعديل.',
+      'نسبة البناء وعدد الأدوار مالهمش قيمة افتراضية: الرقم الحقيقي من بيان صلاحية الموقع.',
+      'الحساب مش شامل: مفيش رسوم تراخيص ولا ضرائب ولا تمويل ولا فترة تنفيذ ولا تكلفة أرض محملة على مراحل، ومفيش هدر.',
+      'مساحة البيع = مساحة البناء × معامل الاستغلال. التكلفة بتتحسب على مساحة البناء كلها، مش على مساحة البيع.'
+    ];
+    return out;
+  }
+
+  /* ---------- panel ---------- */
+  let ov = null;
+  function el(id) { return document.getElementById(id); }
+  function chip() {
+    return '<span style="background:#39424e33;border:1px solid #6b7686;color:#c8d3e2;border-radius:3px;padding:1px 7px;font-size:11px;font-weight:700">تقديري، مش متحقق، ديسمبر ٢٠٢٦</span>';
+  }
+  function fld(id, label, val, step, hint) {
+    return '<label style="display:block;margin:6px 0 2px;color:#c8d3e2;font-size:12px">' + label + '</label>' +
+      '<input id="' + id + '" type="number" step="' + step + '" value="' + val + '" style="width:100%;box-sizing:border-box;background:#171c22;color:#e8edf4;border:1px solid #4b5563;border-radius:3px;padding:5px;font-size:13px">' +
+      (hint ? '<div style="color:#93a2b5;font-size:11px;margin-bottom:2px">' + hint + '</div>' : '');
+  }
+
+  function build() {
+    const c = cfg();
+    ov = document.createElement('div');
+    ov.id = 'feasov';
+    ov.setAttribute('data-notr', '');
+    ov.style.cssText = 'position:fixed;inset:0;z-index:9550;background:rgba(8,10,14,.9);display:none;overflow:auto;direction:rtl';
+    ov.innerHTML =
+      '<div style="max-width:1150px;margin:10px auto;max-width:calc(100% - 12px);box-sizing:border-box;background:#1b2027;border:1px solid #39424e;border-radius:8px;color:#e8edf4;font:13px Tahoma,Arial">' +
+      '<div style="display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid #2c333d;flex-wrap:wrap"><b style="color:#ffb84d">جدوى الأرض</b>' +
+      '<span style="color:#8fa0b4;font-size:12px">من مساحة الأرض لنسبة الهامش وأقصى سعر للأرض</span>' + chip() + '<div style="flex:1"></div>' +
+      '<button id="feasclose" style="background:#2b323c;color:#dfe6ef;border:1px solid #48525f;border-radius:4px;padding:4px 10px">إغلاق ✕</button></div>' +
+      '<div style="display:flex;gap:12px;padding:12px;flex-wrap:wrap;align-items:flex-start">' +
+      '<div style="flex:1 1 300px;min-width:0;background:#232a33;border:1px solid #39424e;border-radius:6px;padding:10px">' +
+      '<div style="color:#ffb84d;font-weight:700;margin-bottom:2px">المدخلات</div>' +
+      fld('fsplot', 'مساحة الأرض (م²)', c.plot, 1, 'مساحة قطعتك.') +
+      fld('fsratio', 'نسبة البناء المسموحة (%)', c.ratio, 1, 'مفيش قيمة افتراضية. الرقم الحقيقي من بيان صلاحية الموقع.') +
+      fld('fsfloors', 'عدد الأدوار', c.floors, 1, 'من بيان صلاحية الموقع كمان.') +
+      fld('fseff', 'معامل الاستغلال (مساحة البيع ÷ مساحة البناء)', c.eff, 0.01, 'قيمة افتراضية ٠٫٨٥ تقديرية وقابلة للتعديل.') +
+      fld('fssale', 'سعر بيع المتر (ج/م²)', c.sale, 100, 'تقديري: وسيط أسعار مطلوبة في إعلانات ديسمبر ٢٠٢٦. عدّله لسعرك.') +
+      fld('fscost', 'تكلفة البناء للمتر (ج/م²)', c.cost, 100, 'تقديري: بناء وتشطيب، ديسمبر ٢٠٢٦. عدّلها.') +
+      fld('fstarget', 'الهامش المستهدف (%)', c.target, 1, 'نسبة من الإيراد.') +
+      '<label style="display:block;margin:8px 0 2px;color:#c8d3e2;font-size:12px">سعر الأرض المطلوب (اختياري)</label>' +
+      '<div style="display:flex;gap:6px">' +
+      '<input id="fsask" type="number" step="100" value="' + c.ask + '" style="flex:1;background:#171c22;color:#e8edf4;border:1px solid #4b5563;border-radius:3px;padding:5px;font-size:13px">' +
+      '<select id="fsaskmode" style="background:#171c22;color:#e8edf4;border:1px solid #4b5563;border-radius:3px;padding:5px;font-size:12px">' +
+      '<option value="m2"' + (c.askMode === 'm2' ? ' selected' : '') + '>للمتر</option>' +
+      '<option value="total"' + (c.askMode === 'total' ? ' selected' : '') + '>إجمالي</option></select></div>' +
+      '<div style="color:#ffb84d;font-weight:700;margin:10px 0 4px">عرض سريع</div>' +
+      '<div style="display:flex;gap:6px">' +
+      PRESETS.map(p => '<button data-preset="' + p.id + '" style="flex:1;background:#2b323c;color:#c8d3e2;border:1px solid #48525f;border-radius:4px;padding:5px;font-size:12px;font-weight:700">' + p.ar + '</button>').join('') +
+      '</div>' +
+      '<div style="color:#93a2b5;font-size:11px;margin-top:4px">كل زرار بيغيّر سعر البيع وتكلفة البناء بس، ويسيب باقي مدخلاتك زي ما هي.</div>' +
+      '<button id="fsgo" style="width:100%;margin-top:10px;background:#e8801f;color:#12161b;border:0;border-radius:4px;padding:8px;font-weight:700">احسب الجدوى</button>' +
+      '<div style="color:#ff9d6b;font-size:11px;line-height:1.5;margin-top:8px">الحساب مبدئي واسترشادي. مش دراسة جدوى ولا تقييم، ومش بديل عن بيان صلاحية الموقع أو محاسب.</div>' +
+      '</div>' +
+      '<div style="flex:2 1 520px;min-width:0"><div id="fsout" style="color:#93a2b5">اكتب مساحة الأرض ونسبة البناء وعدد الأدوار واضغط «احسب الجدوى».</div></div>' +
+      '</div>' +
+      '<div id="fsnotes" style="padding:0 12px 14px"></div>' +
+      '</div>';
+    document.body.appendChild(ov);
+    el('feasclose').onclick = () => { ov.style.display = 'none'; };
+    el('fsgo').onclick = run;
+    ov.querySelectorAll('[data-preset]').forEach(btn => {
+      btn.onclick = () => {
+        const p = PRESETS.filter(x => x.id === btn.getAttribute('data-preset'))[0];
+        if (!p) return;
+        el('fssale').value = String(p.sale); el('fscost').value = String(p.cost);
+        set('sale', p.sale); set('cost', p.cost);
+        run();
+      };
+    });
+  }
+
+  function readInputs() {
+    const num = (id, d) => { const e = el(id); const v = e ? parseFloat(e.value) : d; return isFinite(v) ? v : d; };
+    const o = {
+      plot: num('fsplot', 0), ratio: num('fsratio', 0), floors: num('fsfloors', 0),
+      eff: num('fseff', 0.85), sale: num('fssale', 16500), cost: num('fscost', 12000),
+      target: num('fstarget', 20), ask: num('fsask', 0),
+      askMode: (el('fsaskmode') && el('fsaskmode').value) || 'm2'
+    };
+    Object.keys(o).forEach(k => set(k, o[k]));
+    return o;
+  }
+
+  function run() {
+    const d = calc(readInputs());
+    paint(d);
+    return d;
+  }
+
+  function paint(d) {
+    const box = el('fsout'), notes = el('fsnotes');
+    if (!d.ok) {
+      box.innerHTML = '<div style="color:#ff9d6b;font-weight:700;margin-bottom:6px">مرفوض</div>' +
+        d.refusals.map(r => '<div style="border:1px solid #6b3b2f;background:#2a1d18;border-radius:4px;padding:7px;margin-bottom:6px"><div>' + r.ar + '</div>' + (r.src ? '<small style="color:#c8a08f">المصدر: ' + r.src + '</small>' : '') + '</div>').join('');
+      notes.innerHTML = '';
+      return;
+    }
+    const r = d.res;
+    const line = (l, v, hint) => '<div style="display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed #333c47;padding:4px 2px"><span style="color:#9fb0c4">' + l + '</span><span style="text-align:left"><b>' + v + '</b>' + (hint ? '<br><small style="color:#8fa0b4">' + hint + '</small>' : '') + '</span></div>';
+    let h = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px">';
+    h += '<div>' + line('مساحة البناء', money(r.builtArea) + ' م²', money(r.plot) + ' م² × ' + r.ratio + '% × ' + r.floors + ' دور') +
+      line('مساحة البيع', money(r.saleable) + ' م²', 'معامل استغلال ' + r.eff) +
+      line('الإيراد المتوقع', money(r.revenue) + ' ج.م', money(r.saleable) + ' م² × ' + money(r.sale)) +
+      line('تكلفة البناء', money(r.buildCost) + ' ج.م', money(r.builtArea) + ' م² × ' + money(r.cost)) + '</div>';
+    h += '<div>' + line('الهامش قبل الأرض', money(r.margin) + ' ج.م', r.marginPct + '% من الإيراد') +
+      line('أقصى سعر للأرض عند هامش ' + r.target + '%', money(r.maxLand) + ' ج.م', money(r.maxLandPerM2) + ' ج.م/م²') +
+      (r.hasAsk ? line('سعر الأرض المطلوب', money(r.askTotal) + ' ج.م', money(r.askPerM2) + ' ج.م/م²') : '') +
+      (r.hasAsk ? line('الهامش بعد الأرض', money(r.afterLand) + ' ج.م', r.afterLandPct + '% من الإيراد') : '') + '</div>';
+    h += '</div>';
+
+    if (r.hasAsk) {
+      const ok = r.verdict === 'ok';
+      h += '<div style="margin-top:10px;border:1px solid ' + (ok ? '#4d8a58' : '#8a4d43') + ';background:' + (ok ? '#1d2a20' : '#2a1d18') + ';border-radius:5px;padding:9px">' +
+        '<b>' + (ok ? 'سعر الأرض المطلوب ينفع عند الهامش المستهدف ' + r.target + '٪.' : 'سعر الأرض المطلوب أعلى من اللي بيحقق هامش ' + r.target + '٪.') + '</b>' +
+        '<div style="color:#a9b7c8;margin-top:3px">' + (ok
+          ? 'الفرق المتاح تحت السقف: ' + money(Math.abs(r.gap)) + ' ج.م.'
+          : 'الفرق اللي لازم ينزل فيه السعر: ' + money(Math.abs(r.gap)) + ' ج.م (' + money(r.plot > 0 ? Math.abs(r.gap) / r.plot : 0) + ' ج.م/م²).') +
+        ' أقصى سعر يقبل الهامش: ' + money(r.maxLand) + ' ج.م.</div></div>';
+    } else {
+      h += '<div style="margin-top:10px;color:#8fa0b4;font-size:12px">مفيش سعر أرض مدخل، فمفيش حكم. اكتب السعر المطلوب عشان البرنامج يقولك ينفع ولا لأ.</div>';
+    }
+    if (d.warnings.length) h += '<div style="margin-top:8px;color:#ffd479;font-size:12px">' + d.warnings.map(w => '• ' + w).join('<br>') + '</div>';
+    box.innerHTML = h;
+
+    let n = '<div style="color:#ffb84d;font-weight:700;margin:8px 0 4px">ملاحظات ومصادر</div>' +
+      '<div style="color:#93a2b5;font-size:11px;line-height:1.7">' + d.notes.map(x => '• ' + x).join('<br>') + '</div>';
+    notes.innerHTML = n;
+  }
+
+  function open() {
+    if (!ov) build();
+    ov.style.display = 'block';
+    const c = cfg();
+    if (el('fsplot')) el('fsplot').value = String(c.plot || '');
+    if (c.ratio > 0 && el('fsratio')) el('fsratio').value = String(c.ratio);
+    if (c.floors > 0 && el('fsfloors')) el('fsfloors').value = String(c.floors);
+    if (c.plot > 0 && c.ratio > 0 && c.floors > 0) paint(calc(cfg()));
+  }
+
+  function mount() {
+    const host = document.getElementById('fin') ? document.getElementById('fin').parentNode : document.body;
+    const btn = document.createElement('button');
+    btn.id = 'feasbtn';
+    btn.setAttribute('data-notr', '');
+    btn.textContent = 'جدوى الأرض';
+    btn.style.cssText = 'width:100%;margin:6px 0;background:#2a3138;color:#d8e2ee;border:1px solid #4a5563;border-radius:4px;padding:7px;font-weight:700';
+    btn.onclick = open;
+    host.insertBefore(btn, document.getElementById('fin') || null);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(mount, 1150));
+  else setTimeout(mount, 1150);
+
+  root.VVFEAS = { open, calc, cfg, set, DEF, PRESETS };
+})(typeof self !== 'undefined' ? self : this);
+</script><script>/* ================= VVDB: Supabase layer (auth, saved plans, anonymous events) =================
+   Self-contained: plain fetch against the Supabase REST endpoints, no external script tags.
+   The anon key is public by design; the row level security policies are the only gate, and a
+   service_role key never appears anywhere in this file.
+
+   Everything here is optional and must never break the page. With the two config values empty
+   (or with any request failing) the generator, the feasibility panel and every other module keep
+   working: saving is simply unavailable and the panel says so in one neutral line. No retries
+   beyond one, no blocking, no console noise. */
+(function (root) {
+  'use strict';
+  const LS_SESSION = 'vv_db_session_v1';
+  const LS_ANON = 'vv_anon_id';
+
+  function cfg() {
+    const u = String(root.SUPABASE_URL || '').trim().replace(/\/+$/, '');
+    const k = String(root.SUPABASE_ANON_KEY || '').trim();
+    return { url: u, key: k, on: !!(u && k) };
+  }
+
+  /* ---------- storage helpers (never throw) ---------- */
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function put(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }
+  function del(k) { try { localStorage.removeItem(k); } catch (e) { } }
+  function readSession() { try { return JSON.parse(get(LS_SESSION) || 'null'); } catch (e) { return null; } }
+  function writeSession(s) { if (s) put(LS_SESSION, JSON.stringify(s)); else del(LS_SESSION); }
+  function anonId() {
+    let id = get(LS_ANON);
+    if (!id) {
+      id = 'a-' + Math.random().toString(36).slice(2) + '-' + Date.now().toString(36);
+      put(LS_ANON, id);
+    }
+    return id;
+  }
+  function email() { const s = readSession(); return s && s.email ? s.email : ''; }
+  function signedIn() { const s = readSession(); return !!(s && s.access_token); }
+
+  /* ---------- one short Arabic line for anything that reaches the user ---------- */
+  function arErr(e) {
+    const raw = ((e && e.message) || '') + '';
+    const code = ((e && e.code) || '') + '';
+    const s = (code + ' ' + raw).toLowerCase();
+    const status = e && e.status;
+    if (!e || status === 0 || e.name === 'AbortError' || /failed to fetch|load failed|networkerror|network request failed|timeout|aborted/.test(s)) {
+      return 'مش قادر أوصل للسيرفر، جرب تاني';
+    }
+    if (/invalid_credentials|invalid login credentials|invalid grant|invalid email or password/.test(s)) return 'البريد أو كلمة السر غلط';
+    if (/user_already_exists|email_exists|already registered|user already registered/.test(s)) return 'الإيميل ده متسجل قبل كده';
+    if (/weak_password|password_too_short|password should be at least|password is too short|password.*6 characters/.test(s)) return 'كلمة السر قصيرة، ٦ حروف على الأقل';
+    if (/email_not_confirmed|email not confirmed/.test(s)) return 'لازم تأكد إيميلك الأول من الرسالة اللي جتلك';
+    if (status === 429 || /over_request_rate_limit|over_email_send_rate_limit|too many requests|rate limit/.test(s)) return 'محاولات كتير، استنى شوية وجرب تاني';
+    if (status === 401 || status === 403 || /row-level security|permission denied|42501/.test(s)) return 'مش مسموح بالعملية دي، جرب تعمل دخول تاني';
+    return 'حصلت مشكلة، جرب تاني';
+  }
+
+  /* ---------- raw request ---------- */
+  async function req(path, opts) {
+    const c = cfg();
+    if (!c.on) throw new Error('off');
+    const o = opts || {};
+    const headers = Object.assign({
+      'apikey': c.key,
+      'Content-Type': 'application/json'
+    }, o.headers || {});
+    if (o.token) headers['Authorization'] = 'Bearer ' + o.token;
+    const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = ctl ? setTimeout(() => { try { ctl.abort(); } catch (e) { } }, 12000) : null;
+    try {
+      const r = await fetch(c.url + path, {
+        method: o.method || 'GET',
+        headers: headers,
+        body: o.body ? JSON.stringify(o.body) : undefined,
+        signal: ctl ? ctl.signal : undefined,
+        cache: 'no-store'
+      });
+      if (timer) clearTimeout(timer);
+      const text = await r.text();
+      let data = null;
+      try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
+      if (!r.ok) {
+        const msg = (data && (data.error_description || data.msg || data.message || data.hint)) || ('HTTP ' + r.status);
+        const err = new Error(msg); err.status = r.status;
+        err.code = (data && (data.error_code || data.code)) || '';
+        throw err;
+      }
+      return data;
+    } catch (e) {
+      if (timer) clearTimeout(timer);
+      throw e;
+    }
+  }
+
+  /* ---------- auth ---------- */
+  function sessionFrom(j) {
+    if (!j || !j.access_token) return null;
+    const expiresIn = +j.expires_in || 3600;
+    return {
+      access_token: j.access_token,
+      refresh_token: j.refresh_token || '',
+      expires_at: Date.now() + (expiresIn * 1000) - 30000,
+      user_id: (j.user && j.user.id) || '',
+      email: (j.user && j.user.email) || ''
+    };
+  }
+  async function signUp(mail, pass) {
+    const j = await req('/auth/v1/signup', { method: 'POST', body: { email: mail, password: pass } });
+    const s = sessionFrom(j);
+    if (s) writeSession(s);
+    return { needsConfirm: !s, session: s };
+  }
+  async function signIn(mail, pass) {
+    const j = await req('/auth/v1/token?grant_type=password', { method: 'POST', body: { email: mail, password: pass } });
+    const s = sessionFrom(j);
+    if (!s) throw new Error('no session');
+    writeSession(s);
+    return s;
+  }
+  async function signOut() {
+    const s = readSession();
+    writeSession(null);
+    if (s && s.access_token && cfg().on) { try { await req('/auth/v1/logout', { method: 'POST', token: s.access_token }); } catch (e) { } }
+  }
+  async function freshToken() {
+    const s = readSession();
+    if (!s || !s.access_token) return null;
+    if (s.expires_at && s.expires_at > Date.now()) return s.access_token;
+    if (!s.refresh_token) { writeSession(null); return null; }
+    try {
+      const j = await req('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: s.refresh_token } });
+      const ns = sessionFrom(j);
+      if (!ns) { writeSession(null); return null; }
+      ns.email = ns.email || s.email; ns.user_id = ns.user_id || s.user_id;
+      writeSession(ns);
+      return ns.access_token;
+    } catch (e) { writeSession(null); return null; }
+  }
+
+  /* ---------- plans ---------- */
+  async function savePlan(plan) {
+    const t = await freshToken();
+    if (!t) throw new Error('مش مسجل دخول');
+    const row = {
+      title: plan.title || 'مخطط',
+      plot_area: +plan.plot_area || null,
+      floors: +plan.floors || null,
+      saleable_area: +plan.saleable_area || null,
+      revenue: +plan.revenue || null,
+      cost: +plan.cost || null,
+      margin: +plan.margin || null,
+      payload: plan.payload || {}
+    };
+    return req('/rest/v1/plans', { method: 'POST', token: t, headers: { 'Prefer': 'return=representation' }, body: [row] });
+  }
+  async function listPlans() {
+    const t = await freshToken();
+    if (!t) throw new Error('مش مسجل دخول');
+    return req('/rest/v1/plans?select=id,created_at,title,plot_area,floors,saleable_area,revenue,cost,margin,payload&order=created_at.desc&limit=50', { token: t });
+  }
+  async function deletePlan(id) {
+    const t = await freshToken();
+    if (!t) throw new Error('مش مسجل دخول');
+    return req('/rest/v1/plans?id=eq.' + encodeURIComponent(id), { method: 'DELETE', token: t });
+  }
+
+  /* ---------- anonymous event: one insert, one attempt, never blocks ---------- */
+  function logEvent(info) {
+    const c = cfg();
+    if (!c.on) return;
+    const row = {
+      anon_id: anonId(),
+      plot_area: (info && +info.plot_area) || null,
+      floors: (info && +info.floors) || null
+    };
+    try {
+      fetch(c.url + '/rest/v1/events', {
+        method: 'POST',
+        headers: { 'apikey': c.key, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+        body: JSON.stringify([row]),
+        cache: 'no-store'
+      }).catch(() => { });
+    } catch (e) { }
+  }
+
+  /* ---------- UI ---------- */
+  let ov = null;
+  function el(id) { return document.getElementById(id); }
+  function statusLine() {
+    if (!cfg().on) return 'الحفظ على السيرفر مش متاح في النسخة دي: قاعدة البيانات مش مظبوطة. كل حاجة تانية شغالة عادي.';
+    if (signedIn()) return 'مسجل دخول: ' + email();
+    return 'مش مسجل دخول. تقدر تستخدم البرنامج كله من غير حساب، والحفظ بيتاح بعد الدخول.';
+  }
+  function build() {
+    ov = document.createElement('div');
+    ov.id = 'dbov';
+    ov.setAttribute('data-notr', '');
+    ov.style.cssText = 'position:fixed;inset:0;z-index:9650;background:rgba(8,10,14,.92);display:none;overflow:auto;direction:rtl';
+    ov.innerHTML =
+      '<div style="max-width:980px;margin:10px auto;max-width:calc(100% - 12px);box-sizing:border-box;background:#1b2027;border:1px solid #39424e;border-radius:8px;color:#e8edf4;font:13px Tahoma,Arial">' +
+      '<div style="display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid #2c333d;flex-wrap:wrap"><b style="color:#ffb84d">خططي</b>' +
+      '<span style="color:#8fa0b4;font-size:12px">حفظ الخطط وفتحها تاني</span><div style="flex:1"></div>' +
+      '<button id="dbclose" style="background:#2b323c;color:#dfe6ef;border:1px solid #48525f;border-radius:4px;padding:4px 10px">إغلاق ✕</button></div>' +
+      '<div id="dbstatus" style="padding:10px 12px;color:#c8d3e2;border-bottom:1px solid #2c333d"></div>' +
+      '<div id="dbauth" style="padding:10px 12px"></div>' +
+      '<div id="dbbody" style="padding:0 12px 14px"></div>' +
+      '</div>';
+    document.body.appendChild(ov);
+    el('dbclose').onclick = () => { ov.style.display = 'none'; };
+  }
+  function paint() {
+    if (!ov) return;
+    el('dbstatus').textContent = statusLine();
+    const box = el('dbauth'), body = el('dbbody');
+    const c = cfg();
+    if (!c.on) {
+      box.innerHTML = '';
+      body.innerHTML = '<div style="color:#93a2b5;font-size:12px;line-height:1.7">لما تتظبط قاعدة البيانات، هنا هتلاقي تسجيل الدخول وقايمة خططك المحفوظة. الملف شغال من غيرها بالكامل.</div>';
+      return;
+    }
+    if (!signedIn()) {
+      box.innerHTML =
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end">' +
+        '<div style="flex:1 1 220px"><label style="display:block;color:#c8d3e2;font-size:12px;margin-bottom:2px">البريد</label>' +
+        '<input id="dbmail" type="email" autocomplete="username" style="width:100%;box-sizing:border-box;background:#171c22;color:#e8edf4;border:1px solid #4b5563;border-radius:3px;padding:5px"></div>' +
+        '<div style="flex:1 1 180px"><label style="display:block;color:#c8d3e2;font-size:12px;margin-bottom:2px">كلمة السر</label>' +
+        '<input id="dbpass" type="password" autocomplete="current-password" style="width:100%;box-sizing:border-box;background:#171c22;color:#e8edf4;border:1px solid #4b5563;border-radius:3px;padding:5px"></div>' +
+        '<button id="dbin" style="background:#e8801f;color:#12161b;border:0;border-radius:4px;padding:7px 14px;font-weight:700">دخول</button>' +
+        '<button id="dbup" style="background:#2b323c;color:#c8d3e2;border:1px solid #48525f;border-radius:4px;padding:7px 14px;font-weight:700">حساب جديد</button>' +
+        '</div><div id="dbmsg" style="color:#8fa0b4;font-size:12px;margin-top:6px"></div>';
+      el('dbin').onclick = () => doAuth('in');
+      el('dbup').onclick = () => doAuth('up');
+      body.innerHTML = '';
+      return;
+    }
+    box.innerHTML = '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">' +
+      '<button id="dbsave" style="background:#e8801f;color:#12161b;border:0;border-radius:4px;padding:7px 14px;font-weight:700">احفظ الخطة الحالية</button>' +
+      '<button id="dbreload" style="background:#2b323c;color:#c8d3e2;border:1px solid #48525f;border-radius:4px;padding:7px 14px">تحديث القايمة</button>' +
+      '<button id="dbout" style="background:#2b323c;color:#c8d3e2;border:1px solid #48525f;border-radius:4px;padding:7px 14px">خروج</button>' +
+      '<span id="dbmsg" style="color:#8fa0b4;font-size:12px"></span></div>';
+    el('dbsave').onclick = () => doSave();
+    el('dbreload').onclick = () => loadPlans();
+    el('dbout').onclick = () => { signOut().then(() => { paint(); }); };
+    loadPlans();
+  }
+  function msg(t, bad) { const m = el('dbmsg'); if (m) { m.textContent = t; m.style.color = bad ? '#ff9d6b' : '#8fa0b4'; } }
+
+  async function doAuth(kind) {
+    const mail = (el('dbmail') || {}).value || '';
+    const pass = (el('dbpass') || {}).value || '';
+    if (!mail || !pass) { msg('اكتب البريد وكلمة السر.', true); return; }
+    msg('بنجرب...');
+    try {
+      if (kind === 'up') {
+        const r = await signUp(mail, pass);
+        if (r.needsConfirm) { msg('اتعمل الحساب. افتح رسالة التأكيد على بريدك وبعدها ادخل.'); paint(); return; }
+        msg('اتعمل الحساب وسجلنا دخول.');
+      } else {
+        await signIn(mail, pass);
+        msg('تم الدخول.');
+      }
+      paint();
+    } catch (e) {
+      msg(arErr(e), true);
+    }
+  }
+
+  function currentPlan() {
+    const st = (root.VVUI && root.VVUI.getState) ? root.VVUI.getState() : {};
+    const cand = (st.res && st.res.candidates && typeof st.cur === 'number') ? st.res.candidates[st.cur] : null;
+    const fit = cand && cand.fit ? cand.fit : (st.res && st.res.fit);
+    const fs = (root.VVFEAS && root.VVFEAS.cfg) ? root.VVFEAS.cfg() : {};
+    const fc = (root.VVFEAS && root.VVFEAS.calc) ? root.VVFEAS.calc(fs) : null;
+    const r = fc && fc.ok ? fc.res : null;
+    return {
+      title: 'أرض ' + (fit ? (fit.plotW || '-') + '×' + (fit.plotH || '-') : '') + ' — ' + (cand ? cand.score + '%' : ''),
+      plot_area: fit && fit.plotArea ? fit.plotArea : (st.res && st.res.plot ? st.res.plot.area : null),
+      floors: (st.res && st.res.cand && st.res.cand.floors ? st.res.cand.floors.length : null) || (cand && cand.floors ? cand.floors.length : null),
+      saleable_area: r ? r.saleable : null,
+      revenue: r ? r.revenue : null,
+      cost: r ? r.buildCost : null,
+      margin: r ? r.margin : null,
+      payload: {
+        feasibility: fs,
+        feasibility_out: r,
+        score: cand ? cand.score : null,
+        city: st.res && st.res.rules ? st.res.rules.name : null,
+        generated_at: new Date().toISOString()
+      }
+    };
+  }
+
+  async function doSave() {
+    msg('بنحفظ...');
+    try {
+      await savePlan(currentPlan());
+      msg('اتحفظت.');
+      loadPlans();
+    } catch (e) {
+      msg('الحفظ متمش. ' + arErr(e), true);
+    }
+  }
+
+  async function loadPlans() {
+    const body = el('dbbody');
+    if (!body) return;
+    body.innerHTML = '<div style="color:#93a2b5">بنجيب الخطط...</div>';
+    try {
+      const rows = await listPlans();
+      if (!rows || !rows.length) { body.innerHTML = '<div style="color:#93a2b5">مفيش خطط محفوظة لسه.</div>'; return; }
+      let h = '<table style="width:100%;border-collapse:collapse;font-size:12px"><tr style="color:#9fb0c4;text-align:right"><th style="padding:4px">التاريخ</th><th>العنوان</th><th>الأرض م²</th><th>أدوار</th><th>مساحة البيع</th><th>الهامش</th><th></th></tr>';
+      rows.forEach(p => {
+        const d = new Date(p.created_at);
+        const when = isFinite(d.getTime()) ? d.toLocaleDateString('ar-EG') : '';
+        h += '<tr style="border-top:1px solid #2c333d"><td style="padding:4px">' + when + '</td><td>' + (p.title || '') + '</td><td>' + (p.plot_area || '') + '</td><td>' + (p.floors || '') + '</td><td>' + (p.saleable_area || '') + '</td><td>' + (p.margin != null ? Math.round(p.margin).toLocaleString('en-US') : '') + '</td>' +
+          '<td><button data-open="' + p.id + '" style="background:#2b323c;color:#c8d3e2;border:1px solid #48525f;border-radius:3px;padding:3px 8px">افتح</button></td></tr>';
+      });
+      body.innerHTML = h + '</table>';
+      body.querySelectorAll('[data-open]').forEach(b => {
+        b.onclick = () => {
+          const id = b.getAttribute('data-open');
+          const row = rows.filter(x => String(x.id) === String(id))[0];
+          if (row && row.payload && row.payload.feasibility && root.VVFEAS) {
+            Object.keys(row.payload.feasibility).forEach(k => root.VVFEAS.set(k, row.payload.feasibility[k]));
+            if (root.VVFEAS.open) root.VVFEAS.open();
+            msg('اتفتحت الخطة. عدّل واحسب تاني لو عايز.');
+          }
+        };
+      });
+    } catch (e) {
+      body.innerHTML = '<div style="color:#ff9d6b">القايمة ماجتش. ' + arErr(e) + '</div>';
+    }
+  }
+
+  function open() {
+    if (!ov) build();
+    ov.style.display = 'block';
+    paint();
+  }
+
+  function mount() {
+    const host = document.getElementById('fin') ? document.getElementById('fin').parentNode : document.body;
+    const btn = document.createElement('button');
+    btn.id = 'dbbtn';
+    btn.setAttribute('data-notr', '');
+    btn.textContent = 'خططي';
+    btn.style.cssText = 'width:100%;margin:6px 0;background:#2a3138;color:#d8e2ee;border:1px solid #4a5563;border-radius:4px;padding:7px;font-weight:700';
+    btn.onclick = open;
+    host.insertBefore(btn, document.getElementById('fin') || null);
+
+    /* one anonymous event per generation, never blocking */
+    if (root.VVUI && typeof root.VVUI.generate === 'function') {
+      const gen = root.VVUI.generate;
+      root.VVUI.generate = function () {
+        let out;
+        try { out = gen.apply(this, arguments); } finally {
+          try {
+            const st = root.VVUI.getState ? root.VVUI.getState() : {};
+            const cand = (st.res && st.res.candidates && typeof st.cur === 'number') ? st.res.candidates[st.cur] : null;
+            const fit = (cand && cand.fit) || (st.res && st.res.fit) || {};
+            logEvent({ plot_area: fit.plotArea || null, floors: (st.res && st.res.cand && st.res.cand.floors) ? st.res.cand.floors.length : null });
+          } catch (e) { }
+        }
+        return out;
+      };
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(mount, 1300));
+  else setTimeout(mount, 1300);
+
+  root.VVDB = { open, cfg, signUp, signIn, signOut, signedIn, email, savePlan, listPlans, deletePlan, logEvent, anonId, currentPlan };
 })(typeof self !== 'undefined' ? self : this);
 </script>
 <div id="upm" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:9;align-items:center;justify-content:center;direction:rtl"><div style="background:#262a32;border:1px solid #555;width:1100px;max-width:96vw;height:88vh;display:flex;flex-direction:column;padding:10px">
