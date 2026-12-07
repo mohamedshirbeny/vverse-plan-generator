@@ -218,9 +218,10 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
 <div id="sitewrap"><h4>تحليل الموقع وقرار الاستخدام (استرشادي)</h4><button id="bsite" style="width:100%">تحليل الموقع: خدمات موجودة ونقص، سكان وكثافة، ترشيح استخدام، تكلفة وربح، بيع مقابل إيجار</button><div id="sitebox"></div></div>
 <div id="stwrap"><h4>تصميم إنشائي مبدئي، يحتاج اعتماد مهندس إنشائي</h4><small>مبدئي واسترشادي: مقاسات بقواعد تقريبية شائعة، مش تحليل إنشائي، ومفيش نص كود اتأكد منه. الأحمال والمقاومة وضغط التربة مدخلات منك، والقيم الافتراضية موضوعة مؤقتًا.</small><div class="row"><div><label>حمل حي kN/m²</label><input id="st_live" type="number" value="2" step="0.5"></div><div><label>حمل ميت إضافي kN/m²</label><input id="st_dead" type="number" value="2.5" step="0.5"></div></div><div class="row"><div><label>خرسانة fcu ميجا</label><input id="st_fcu" type="number" value="25" step="5"></div><div><label>حديد fy ميجا</label><input id="st_fy" type="number" value="400" step="50"></div></div><label>ضغط التربة المسموح kPa (محتاج تقرير تربة)</label><input id="st_soil" type="number" value="150" step="25"><button id="bst" style="width:100%;margin-top:6px">احسب التصميم الإنشائي المبدئي</button><button id="bstmd" style="width:100%;margin-top:4px">تحميل ملف المراجعة للمهندس (Markdown)</button><div id="stres"></div></div>
 <h4>المقايسة (كميات، والأسعار اختيارية)</h4><div id="boq"></div><h4>الواجهات (مبسطة)</h4><div id="elev"></div>
-<h4>القطعة والتنفيذ</h4><div id="info"></div>
+<h4>التشطيبات (من الطوب الأحمر للمفتاح)</h4><div id="fin"></div><h4>القطعة والتنفيذ</h4><div id="info"></div>
 </div></div>
-<div id="pdfov"></div>
+<div id="pdfov"></div><div id="finov"></div><style>#finov{display:none;position:fixed;inset:0;background:rgba(6,10,16,.86);z-index:60;padding:14px;overflow:auto}#finov .fwrap{background:#0f1620;color:#e6edf5;border:1px solid #2b3a4d;border-radius:10px;max-width:1280px;margin:0 auto;padding:12px}#finov .fhead{display:flex;align-items:center;gap:10px;margin-bottom:8px}#finov .fspace{flex:1}#finov .fbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0;font-size:12px}#finov .fopt{display:flex;align-items:center;gap:4px;background:#16202c;border:1px solid #2b3a4d;border-radius:6px;padding:3px 7px}#finov .fcards{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}#finov .fcard{flex:1;min-width:150px;background:#16202c;border:1px solid #2b3a4d;border-radius:8px;padding:8px}#finov .fcard span{display:block;font-size:11px;color:#93a4b8}#finov .fcard b{font-size:17px;color:#f2a052}#finov .fms{font-size:12px;margin:8px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}#finov .fmsi{display:flex;align-items:center;gap:4px}#finov .ftable{max-height:58vh;overflow:auto;border:1px solid #2b3a4d;border-radius:8px}#finov table{width:100%;border-collapse:collapse;font-size:12px}#finov th{position:sticky;top:0;background:#1b2734;text-align:right;padding:5px;border-bottom:1px solid #2b3a4d}#finov td{padding:4px 5px;border-bottom:1px solid #1e2a38;vertical-align:middle}#finov tr.fstage td{background:#182533;font-weight:700;color:#cfe0f0}#finov tr.fdone td{background:#122a1c}#finov tr.fwip td{background:#2a2413}
+        #finov tr.fnp td{color:#8fa2b6;background:#141c26}#finov td.fsrc{font-size:10px;color:#8fa2b6;max-width:260px}#finov input[data-note]{width:100%;background:#0c131b;border:1px solid #2b3a4d;color:#e6edf5;border-radius:4px;padding:2px 4px;font-size:11px}#finov select{background:#0c131b;color:#e6edf5;border:1px solid #2b3a4d;border-radius:4px;padding:2px}#finov .fnote{font-size:11px;color:#93a4b8;margin-top:8px;line-height:1.6}#finov button{background:#1e2c3b;color:#e6edf5;border:1px solid #35506b;border-radius:6px;padding:5px 10px;cursor:pointer}#finov button:hover{background:#28405a}#fin .fsum{background:#16202c;border:1px solid #2b3a4d;border-radius:8px;padding:8px;font-size:12px}#fin .fsum b{color:#f2a052;font-size:15px}#fin .fnote{font-size:11px;color:#93a4b8}</style>
 <div id="tabs"><div class="on">Model</div><div>Layout1</div><div>Layout2</div></div>
 <div id="log"></div>
 <div id="cmd"><span>Command:</span><input id="cli" placeholder="ZOOM E | DIST | LAYER | DXF | IFC | BOQ | ELEV | HELP"><button id="run">Enter</button></div>
@@ -2911,7 +2912,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     res.candidates.forEach((k, i) => { const d = document.createElement('div'); d.className = 'cand' + (i === cur ? ' sel' : ''); d.innerHTML = '<span>تصميم ' + (i + 1) + (k.name ? ' <small>(' + k.name + ')</small>' : '') + (k.edits && k.edits.length ? ' ✎' : '') + '</span><b>' + k.score + '%</b>'; d.onclick = () => { cur = i; renderSide(); draw(); if (isMob()) { setStep(2); } else { const cvv = $('cv'); if (cvv && cvv.scrollIntoView) cvv.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }; c.appendChild(d); });
     renderUnitBox(); renderEditBox();
     const k = res.candidates[cur]; renderChecks(k); paintScore();
-    VVBOQ.render($('boq'), res, k); VVELEV.render($('elev'), k);
+    VVBOQ.render($('boq'), res, k); VVELEV.render($('elev'), k); try { if (window.VVFIN) VVFIN.render(); } catch (e) { }
     renderStruct();
     info();
   }
@@ -4495,7 +4496,8 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
 #v3dbody{flex:1;display:flex;min-height:0;position:relative;direction:ltr}
 #v3dc{flex:1;min-width:0;height:100%;display:block;background:#262b33;touch-action:none}
 #v3dside{width:290px;flex:none;background:#2a2f37;border-left:1px solid #1c2026;overflow:auto;padding:10px;direction:rtl}
-#v3dside h5{margin:0 0 6px;font-size:12px;color:#a7bcd8;border-bottom:1px solid #3d444f;padding-bottom:3px}
+#v3dside h5{margin:0 0 6px;font-size:12px;color:#a7bcd8;border-bottom:1px solid #3d444f;padding-bottom:3px;direction:rtl;text-align:right}
+#v3dmat{overflow:hidden;margin-bottom:10px}
 #v3dside .big{font-size:22px;font-weight:700;color:#8fe0a8;line-height:1.1}
 #v3dside .row2{display:flex;gap:6px;margin:6px 0}
 #v3dside .row2 button{flex:1;background:#3d4452;border:1px solid #59616f;color:#fff;padding:7px 8px;border-radius:3px;cursor:pointer;font:inherit}
@@ -4540,6 +4542,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
 <div id="v3dhint">اسحب = لف ودوران · عجلة الماوس = تقريب · اضغط على أوضة تشوف مساحتها</div>
 <div id="v3dwalk"><button data-mv="f">▲</button><button data-mv="l">◀</button><button data-mv="b">▼</button><button data-mv="r">▶</button></div>
 <div id="v3dside">
+<h5>خامات التشطيب</h5><div id="v3dmat"></div>
 <h5>الأوضة المختارة</h5><div id="v3droom"><small>اضغط على أي أوضة في المجسم أو في الرسم.</small></div>
 <div id="v3dcost"></div>
 <h5>تعديل</h5><div id="v3dact"></div>
@@ -4549,18 +4552,110 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
 
   /* ---------- state ---------- */
   let res = null, cand = null, model = null, sel = null, lastSig = '', raf = 0;
-  let mode = 'orbit', floor = 0, allFloors = false;
+  let mode = 'orbit', floor = 0, allFloors = false, overall = 0;
   const cam = { yaw: -0.9, pitch: 0.55, dist: 30, tx: 0, ty: 0, tz: 3 };
   const eye = { x: 2, y: 2, z: 1.6, yaw: 0, pitch: 0 };
   const cvs = $('v3dc'), ctx = cvs.getContext('2d');
   let projRooms = [];
 
+  /* ---------- finishing materials: colours and simple patterns, never photographs ---------- */
+  const MATS = {
+    floor: [
+      { id: 'ceramic', ar: 'سيراميك بيج ٦٠×٦٠', en: 'Beige ceramic 60x60', c: '#d7cdb8', alt: '#cdc2ab', tile: 1 },
+      { id: 'porcelain', ar: 'بورسلان رمادي ٦٠×١٢٠', en: 'Grey porcelain 60x120', c: '#cbced0', alt: '#c0c4c7', tile: 1 },
+      { id: 'marble', ar: 'رخام كريم', en: 'Cream marble', c: '#efe8dc', alt: '#e1d6c5', tile: 1 },
+      { id: 'parquet', ar: 'باركيه بلوط', en: 'Oak parquet', c: '#b07f42', alt: '#a0713a', tile: 0 },
+      { id: 'epoxy', ar: 'إيبوكسي رمادي', en: 'Grey epoxy', c: '#8b949b', alt: '#848d94', tile: 0 },
+    ],
+    wall: [
+      { id: 'paint', ar: 'دهان أوف وايت', en: 'Off-white paint', c: '#f0efe9' },
+      { id: 'jotun', ar: 'دهان بيج', en: 'Beige paint', c: '#e9e1d1' },
+      { id: 'marble', ar: 'رخام حوائط', en: 'Marble walls', c: '#e7e2d6' },
+      { id: 'wood', ar: 'بانوهات جوز', en: 'Walnut panels', c: '#8d6242' },
+      { id: 'stone', ar: 'حجر طبيعي', en: 'Natural stone', c: '#c7c0af' },
+    ],
+    ceil: [
+      { id: 'gypsum', ar: 'جبس بورد', en: 'Gypsum board', c: '#f1f3f5' },
+      { id: 'paint', ar: 'دهان أسقف', en: 'Ceiling paint', c: '#f7f8fa' },
+      { id: 'wood', ar: 'خشب أسقف', en: 'Wood ceiling', c: '#bd9459' },
+    ],
+    bath: [
+      { id: 'white', ar: 'حمامات أبيض', en: 'White bath tile', c: '#edf2f5', alt: '#e1e9ee', tile: 1 },
+      { id: 'beige', ar: 'حمامات بيج', en: 'Beige bath tile', c: '#e7dece', alt: '#dbd0bd', tile: 1 },
+      { id: 'grey', ar: 'حمامات رمادي', en: 'Grey bath tile', c: '#d2d7da', alt: '#c6ccd0', tile: 1 },
+    ],
+    door: [
+      { id: 'hdf', ar: 'HDF بلوط فاتح', en: 'Light oak HDF', c: '#c19a6b' },
+      { id: 'oak', ar: 'خشب زان', en: 'Beech wood', c: '#a9773f' },
+      { id: 'white', ar: 'أبيض لاكيه', en: 'White lacquer', c: '#eef0f2' },
+    ],
+  };
+  const MKEY = 'vvmat';
+  const MDEF = { floor: 'ceramic', wall: 'paint', ceil: 'gypsum', bath: 'white', door: 'hdf', furn: 0 };
+  let MS = (() => { try { return Object.assign({}, MDEF, JSON.parse(localStorage.getItem(MKEY) || '{}')); } catch (e) { return Object.assign({}, MDEF); } })();
+  const msave = () => { try { localStorage.setItem(MKEY, JSON.stringify(MS)); } catch (e) { } };
+  const mopt = (k) => { const a = MATS[k] || []; return a.filter(o => o.id === MS[k])[0] || a[0] || { c: '#cccccc' }; };
+  const VVMAT = {
+    list: (k) => MATS[k] || [],
+    get: (k) => MS[k],
+    set: (k, v) => { MS[k] = v; msave(); },
+    on: (k) => !!MS[k],
+    opt: mopt,
+    color: (k) => mopt(k).c,
+  };
+  window.VVMAT = VVMAT;
   const fmt = (n) => Math.round(n).toLocaleString('en-US');
   const say = (m) => { try { VVUI.say(m); } catch (e) { } };
 
+
+  /* ---------- simple furniture: boxes only, enough to read the finished flat ---------- */
+  function furnish(q, fi, fl, z0) {
+    const box = (x0, y0, x1, y1, h, color, o) => {
+      const z1 = z0 + h, op = Object.assign({ furn: 1, floor: fi }, o || {});
+      q([x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1], color, op);
+      q([x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1], color, op);
+      q([x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1], color, op);
+      q([x1, y1, z0], [x0, y1, z0], [x0, y1, z1], [x1, y1, z1], color, op);
+      q([x0, y1, z0], [x0, y0, z0], [x0, y0, z1], [x0, y1, z1], color, op);
+    };
+    const C = { bed: '#8b7a64', sofa: '#3f5566', wood: '#7a4a22', counter: '#b3ab9c', white: '#fbfdfe', dark: '#22262b', soft: '#6b7784' };
+    fl.rooms.forEach(rm => {
+      if (rm.spine) return;
+      const o = { room: rm.id }, x0 = rm.x, y0 = rm.y, x1 = rm.x + rm.w, y1 = rm.y + rm.h;
+      const w = rm.w, h = rm.h, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+      const t = rm.type;
+      if (t === 'bed' || t === 'masterBed' || t === 'kidsBed') {
+        const bw = Math.min(1.7, w * 0.6), bl = Math.min(2.05, h * 0.55);
+        box(cx - bw / 2, y0 + 0.25, cx + bw / 2, y0 + 0.25 + bl, 0.45, C.bed, o);
+        box(cx - bw / 2, y0 + 0.2, cx + bw / 2, y0 + 0.3, 1.0, C.wood, o);
+        if (w > 2.6) { box(x0 + 0.15, y0 + 0.25, x0 + 0.6, y0 + 0.7, 0.5, C.wood, o); box(x1 - 0.6, y0 + 0.25, x1 - 0.15, y0 + 0.7, 0.5, C.wood, o); }
+        if (h > 2.8) box(x1 - 0.65, y1 - 2.3, x1 - 0.05, y1 - 0.2, 2.2, C.soft, o);
+      } else if (t === 'living' || t === 'salon') {
+        const sw = Math.min(2.4, w * 0.7);
+        box(cx - sw / 2, y1 - 1.0, cx + sw / 2, y1 - 0.15, 0.75, C.sofa, o);
+        box(cx - 0.55, cy - 0.3, cx + 0.55, cy + 0.3, 0.4, C.wood, o);
+        box(cx - 0.8, y0 + 0.15, cx + 0.8, y0 + 0.55, 0.5, C.dark, o);
+      } else if (t === 'dining') {
+        box(cx - 0.8, cy - 0.45, cx + 0.8, cy + 0.45, 0.75, C.wood, o);
+        box(cx - 1.25, cy - 0.22, cx - 0.85, cy + 0.22, 0.45, C.soft, o);
+        box(cx + 0.85, cy - 0.22, cx + 1.25, cy + 0.22, 0.45, C.soft, o);
+      } else if (t === 'kitchen') {
+        box(x0 + 0.1, y0 + 0.1, x1 - 0.1, y0 + 0.7, 0.9, C.counter, o);
+        box(x0 + 0.1, y0 + 0.1, x0 + 0.7, y1 - 0.1, 0.9, C.counter, o);
+        box(x0 + 0.1, y0 + 0.1, x1 - 0.1, y0 + 0.7, 1.65, C.soft, o);
+      } else if (t === 'bath' || t === 'masterBath' || t === 'wc') {
+        box(x0 + 0.2, y0 + 0.2, x0 + 0.8, y0 + 0.75, 0.42, C.white, o);
+        box(x0 + 0.2, y1 - 0.75, x0 + 0.85, y1 - 0.25, 0.85, C.white, o);
+        if (t !== 'wc') box(x1 - 1.0, y1 - 1.0, x1 - 0.1, y1 - 0.1, 0.06, C.white, o);
+      } else if (t === 'storage' || t === 'laundry') {
+        box(x0 + 0.15, y0 + 0.15, x1 - 0.15, y0 + 0.75, 1.8, C.soft, o);
+      }
+    });
+  }
   /* ---------- geometry from the plan ---------- */
   function buildModel(r, c) {
     const faces = [], rooms = [];
+    const CW = VVMAT.color('wall'), CD = VVMAT.color('door'), CC = VVMAT.color('ceil');
     const nF = c.floors.length;
     const W = c.W, H = c.H;
     const push = (pts, color, o) => faces.push(Object.assign({ pts, color }, o || {}));
@@ -4573,7 +4668,8 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
       for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) {
         const ax = x0 + (x1 - x0) * i / nx, bx = x0 + (x1 - x0) * (i + 1) / nx;
         const ay = y0 + (y1 - y0) * j / ny, by = y0 + (y1 - y0) * (j + 1) / ny;
-        q([ax, ay, z], [bx, ay, z], [bx, by, z], [ax, by, z], color, o);
+        const cc = (o && o.alt && ((i + j) % 2)) ? o.alt : color;
+        q([ax, ay, z], [bx, ay, z], [bx, by, z], [ax, by, z], cc, o);
       }
     };
 
@@ -4586,12 +4682,11 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
       /* slab */
       hquad(0, 0, fl.W, fl.H, z0 - SLAB, '#8d949e', { slab: 1, floor: fi }, 2);
       /* rooms: floor tint + record */
-      const TINT = { bath: '#a9c4cf', masterBath: '#a9c4cf', wc: '#a9c4cf', kitchen: '#b9c6b0', laundry: '#b9c6b0',
-        bed: '#c9bfae', masterBed: '#c9bfae', kidsBed: '#c9bfae', living: '#c3b7a6', salon: '#c3b7a6', dining: '#c3b7a6',
-        corridor: '#9aa2ad', stair: '#b0a894', storage: '#a8aeb6', entryHall: '#b6bdc7' };
+      const WET = { bath: 1, masterBath: 1, wc: 1 };
+      const mFloor = mopt('floor'), mBath = mopt('bath');
       fl.rooms.forEach(rm => {
-        const tint = rm.spine ? '#9aa2ad' : (TINT[rm.type] || '#b3bcc6');
-        hquad(rm.x, rm.y, rm.x + rm.w, rm.y + rm.h, z0 + 0.005, tint, { room: rm.id, floor: fi }, 2.2);
+        const m = rm.spine ? { c: '#9aa2ad' } : (WET[rm.type] ? mBath : mFloor);
+        hquad(rm.x, rm.y, rm.x + rm.w, rm.y + rm.h, z0 + 0.005, m.c, { room: rm.id, floor: fi, alt: m.alt || m.c }, m.tile ? 1.1 : 2.2);
         rooms.push({ id: rm.id, floor: fi, type: rm.type, x: rm.x, y: rm.y, w: rm.w, h: rm.h, unit: rm.unit, spine: rm.spine, area: rm.w * rm.h });
       });
       /* walls, deduped, with door and window openings cut out */
@@ -4639,15 +4734,15 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
           const mid = (a + b) / 2;
           const op = ops.find(o => mid > o.a - 1e-6 && mid < o.b + 1e-6);
           if (!op) {
-            q(P(a, z0), P(b, z0), P(b, z1), P(a, z1), '#eef1f5', { wall: 1, floor: fi });
+            q(P(a, z0), P(b, z0), P(b, z1), P(a, z1), CW, { wall: 1, floor: fi });
           } else if (op.kind === 'door') {
             const dz = z0 + DOORH;
-            q(P(a, dz), P(b, dz), P(b, z1), P(a, z1), '#eef1f5', { wall: 1, floor: fi });
-            q(P(a, z0), P(b, z0), P(b, dz), P(a, dz), '#7a4f28', { door: 1, floor: fi });
+            q(P(a, dz), P(b, dz), P(b, z1), P(a, z1), CW, { wall: 1, floor: fi });
+            q(P(a, z0), P(b, z0), P(b, dz), P(a, dz), CD, { door: 1, floor: fi });
           } else {
             const s1 = z0 + SILL, h1 = z0 + HEAD;
-            q(P(a, z0), P(b, z0), P(b, s1), P(a, s1), '#eef1f5', { wall: 1, floor: fi });
-            q(P(a, h1), P(b, h1), P(b, z1), P(a, z1), '#eef1f5', { wall: 1, floor: fi });
+            q(P(a, z0), P(b, z0), P(b, s1), P(a, s1), CW, { wall: 1, floor: fi });
+            q(P(a, h1), P(b, h1), P(b, z1), P(a, z1), CW, { wall: 1, floor: fi });
             q(P(a, s1), P(b, s1), P(b, h1), P(a, h1), '#7fc4e8', { glass: 1, alpha: 0.5, floor: fi });
           }
         }
@@ -4662,8 +4757,22 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
           else q([j[0], j[1], z0], [j[0], j[3], z0], [j[0], j[3], z1], [j[0], j[1], z1], '#cfd6de', { wall: 1, floor: fi });
         });
       });
+      /* columns marked on an imported or hand-drawn plan */
+      const COLS = (c.cols && c.cols.length) ? c.cols : (r.cols || []);
+      if (COLS.length) {
+        COLS.forEach(cl => {
+          const x0 = cl.x - 0.15, x1 = cl.x + 0.15, y0 = cl.y - 0.15, y1 = cl.y + 0.15;
+          q([x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1], '#9aa2ad', { col: 1, floor: fi });
+          q([x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1], '#8f98a4', { col: 1, floor: fi });
+          q([x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1], '#8f98a4', { col: 1, floor: fi });
+          q([x1, y1, z0], [x0, y1, z0], [x0, y1, z1], [x1, y1, z1], '#8f98a4', { col: 1, floor: fi });
+          q([x0, y1, z0], [x0, y0, z0], [x0, y0, z1], [x0, y1, z1], '#8f98a4', { col: 1, floor: fi });
+        });
+      }
+      /* furniture, only when the user asks for it */
+      if (VVMAT.on('furn')) furnish(q, fi, fl, z0);
       /* ceiling (walk mode only) */
-      hquad(0, 0, fl.W, fl.H, z1, '#eceff3', { ceil: 1, floor: fi }, 2);
+      hquad(0, 0, fl.W, fl.H, z1, CC, { ceil: 1, floor: fi }, 2);
       /* balconies */
       (fl.balconies || []).forEach(b => {
         q([b.x, b.y, z0], [b.x + b.w, b.y, z0], [b.x + b.w, b.y + b.h, z0], [b.x, b.y + b.h, z0], '#9aa2ad', { slab: 1, floor: fi });
@@ -4676,6 +4785,8 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     const top = nF * FH;
     const fl0 = c.floors[nF - 1];
     q([0, 0, top], [fl0.W, 0, top], [fl0.W, fl0.H, top], [0, fl0.H, top], '#c2c9d2', { slab: 1, floor: nF - 1, roof: 1 });
+    /* finished overall view: walls turn see-through so the furnished rooms read from outside */
+    if (overall) faces.forEach(fc => { if (fc.wall) fc.alpha = 0.2; if (fc.glass) fc.alpha = 0.18; if (fc.door) fc.alpha = 0.45; });
     return { faces, rooms, W: c.W, H: c.H, nF, totalH: top };
   }
 
@@ -4783,6 +4894,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
       ctx.fillStyle = d.isSel ? '#e8801f' : shade(fc.color, fc.pts);
       ctx.fill();
       if (fc.glass || fc.rail) { ctx.globalAlpha = 0.85; ctx.strokeStyle = fc.glass ? '#a8dcf5' : '#c2cad4'; ctx.lineWidth = 1.2; ctx.stroke(); }
+      else if (fc.furn) { ctx.globalAlpha = 0.75; ctx.strokeStyle = '#2a2f36'; ctx.lineWidth = 0.8; ctx.stroke(); }
       else if (fc.wall) { ctx.globalAlpha = 0.5; ctx.strokeStyle = '#8f98a4'; ctx.lineWidth = 0.7; ctx.stroke(); }
       ctx.globalAlpha = 1;
     });
@@ -4807,6 +4919,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
   /* ---------- camera fit ---------- */
   function fit() {
     if (!model) return;
+    if (overall && cand) model = buildModel(res, cand);
     cam.tx = model.W / 2; cam.ty = model.H / 2; cam.tz = model.totalH * 0.45;
     const w = cvs.clientWidth || 1, h = cvs.clientHeight || 1;
     const f = Math.min(w, h) * 1.25;
@@ -4999,6 +5112,43 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     redraw();
   }
 
+  /* ---------- materials panel ---------- */
+  const MLBL = [['floor', 'الأرضيات', 'Floors'], ['wall', 'الحوائط', 'Walls'], ['ceil', 'الأسقف', 'Ceilings'], ['bath', 'الحمامات', 'Bathrooms'], ['door', 'الأبواب', 'Doors']];
+  function paintMats() {
+    const box = $('v3dmat'); if (!box) return;
+    let h = '';
+    MLBL.forEach(([k, ar, en]) => {
+      const o = VVMAT.list(k).map(x => '<option value="' + x.id + '"' + (VVMAT.get(k) === x.id ? ' selected' : '') + '>' + (EN() ? x.en : x.ar) + '</option>').join('');
+      h += '<div class="row2" style="align-items:center;gap:6px"><span style="min-width:52px;color:#a7bcd8;font-size:12px">' + (EN() ? en : ar) + '</span>' +
+        '<span class="msw" data-sw="' + k + '" style="width:18px;height:18px;flex:none;border:1px solid #6a7482;border-radius:2px;background:' + VVMAT.color(k) + '"></span>' +
+        '<select data-mk="' + k + '" style="flex:1;background:#1d2128;color:#e8ecf3;border:1px solid #4b525f;padding:5px;border-radius:3px">' + o + '</select></div>';
+    });
+    h += '<div class="row2" style="align-items:center"><label style="flex:1;color:#c8d3e2;font-size:12px"><input type="checkbox" id="v3dfurn"' + (VVMAT.on('furn') ? ' checked' : '') + '> ' + T('عفش وأثاث', 'Furniture') + '</label></div>';
+    h += '<div class="row2"><button id="v3doverall" class="pri2">' + T('منظر عام بعد التشطيب', 'Finished overall view') + '</button></div>';
+    h += '<small style="color:#9aa5b5;display:block;margin:4px 0 10px">' + T('كل خامة باسمها الحقيقي ولونها القريب منها. الرسم بيوضّح الشكل والألوان، مش صورة فوتوغرافية للمادة.', 'Each material is named and coloured close to the real one. The model shows shape and colour, not a photograph of the material.') + '</small>';
+    box.innerHTML = h;
+    box.querySelectorAll('select[data-mk]').forEach(s => s.onchange = () => {
+      const k = s.getAttribute('data-mk');
+      VVMAT.set(k, s.value);
+      const sw = box.querySelector('.msw[data-sw="' + k + '"]');
+      if (sw) sw.style.background = VVMAT.color(k);
+      if (cand) { model = buildModel(res, cand); redraw(); }
+      say('3D material: ' + s.getAttribute('data-mk') + ' = ' + s.value);
+    });
+    const fb = $('v3dfurn');
+    if (fb) fb.onchange = () => { VVMAT.set('furn', fb.checked ? 1 : 0); if (!fb.checked) overall = 0; if (cand) { model = buildModel(res, cand); redraw(); } };
+    const ov = $('v3doverall');
+    if (ov) ov.onclick = () => {
+      VVMAT.set('furn', 1);
+      overall = 1;
+      if (cand) { model = buildModel(res, cand); }
+      if (mode === 'walk') setMode('orbit');
+      allFloors = false; $('v3dall').classList.remove('on'); $('v3dall').textContent = T('كل الأدوار', 'All floors');
+      paintMats(); fit(); redraw();
+      say('3D: finished overall view');
+    };
+  }
+
   /* floor buttons */
   function paintFloors() {
     const box = $('v3dfl'); if (!model) return;
@@ -5024,7 +5174,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     model = buildModel(res, cand);
     $('v3dtitle').textContent = T('تصميم ' + (s.cur + 1) + ' من ' + res.candidates.length, 'Design ' + (s.cur + 1) + ' of ' + res.candidates.length);
     if (!keepSel) { sel = null; $('v3droom').innerHTML = '<small>' + T('اضغط على أي أوضة في المجسم.', 'Tap any room in the model.') + '</small>'; $('v3dcost').innerHTML = ''; $('v3dact').innerHTML = ''; }
-    paintFloors();
+    paintFloors(); paintMats();
     if (mode === 'walk') { const fl = cand.floors[Math.min(floor, cand.floors.length - 1)]; floor = Math.min(floor, cand.floors.length - 1); eye.x = fl.W / 2; eye.y = fl.H / 2; eye.z = floor * FH + 1.6; }
     return true;
   }
@@ -5050,7 +5200,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     redraw();
   };
   $('v3dmode').onclick = () => setMode(mode === 'walk' ? 'orbit' : 'walk');
-  window.addEventListener('vvlang', () => { if (!root.classList.contains('on')) return; rebuild(true); if (sel) selectRoom(sel.floor, sel.id); paintFloors(); redraw(); });
+  window.addEventListener('vvlang', () => { if (!root.classList.contains('on')) return; rebuild(true); if (sel) selectRoom(sel.floor, sel.id); paintFloors(); paintMats(); redraw(); });
 
   /* keep in sync while open (regenerate / switch design / edit from the 2D panel) */
   setInterval(() => {
@@ -5070,15 +5220,608 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     b.textContent = T('شوف البيت 3D', 'See it in 3D');
     b.onclick = open;
   }
-  window.VV3D = { open, close, select: (fi, id) => selectRoom(fi, id), isOpen: () => root.classList.contains('on') };
+  function refresh() { if (cand) { model = buildModel(res, cand); redraw(); } }
+  window.VV3D = { open, close, select: (fi, id) => selectRoom(fi, id), isOpen: () => root.classList.contains('on'),
+    refresh: refresh, setOverall: (v) => { overall = v ? 1 : 0; refresh(); } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', injectEntry); else injectEntry();
   window.addEventListener('vvlang', injectEntry);
+})();
+</script><script>/* Vverse Gulf price data per profile. Two sources, both dated 2026-12-07:
+   items = published material prices (GASTAT/AECOM/trade pages), fin = published finishing
+   rates (contractor and supplier commercial pages, lower confidence), tiers = cost/m2 bands.
+   p is the published string verbatim; n is the first number in it, used for arithmetic only.
+   n is null when the source had no published price. Nothing here is invented. */
+(function (root) {
+  'use strict';
+  const D = {
+    saudi: { cur: 'SAR', asof: '2026-12-07', note: "أسعار منشورة فقط؛ البنود بقيمة null معناها مش منشور — لا تخمين.", finnote: "أسعار تشطيبات منشورة (مواد + مصنعية حيث نُشرت كذلك). null = مش منشور، بدون تخمين.", items: {
+      conc_rc: {"p": "195.7 – 224.9 (250K/350K عادي ومقاوم)", "n": 195.7, "u": "م³", "b": "توريد فقط", "c": "منشور", "l": "الهيئة العامة للإحصاء (GASTAT) — متوسط أسعار السلع والخدمات، أكتوبر 2026، جدول المواد الإنشائية", "url": "https://www.stats.gov.sa/documents/d/guest/apgstables-oct2026-ar-en", "dt": "منشور: أكتوبر 2026", "nt": "GASTAT يوليو 2026: عادي 250K 195.7، عادي 350K 215.4، مقاوم 250K 203.7، مقاوم 350K 224.9. متوسط أكتوبر 2026 = 207.26. T&T: 30MPa بـ290 ر.س توريد لكمية 1500 م³.", "vat": "سعر GASTAT غير معلن الضريبة؛ دبي غير معلن"},
+      conc_plain: {"p": null, "n": null, "u": "م³", "b": "توريد", "c": "مش منشور / مؤشر", "l": "Construclytic — أدلة GCC (خرسانة/حديد/أسمنت/بلوك/فيلا)", "url": "https://construclytic.com/guides/gcc", "dt": "منشور: أكتوبر–نوفمبر 2026", "nt": "GASTAT ما بتنشرش خرسانة عادية منفصلة. رقم دبي مؤشر مرجعي معلن من GCCPricing عبر Construclytic.", "vat": "غير معلن"},
+      rebar: {"p": "3,122.9 (12مم) / 3,119.1 (16مم) وطني", "n": 3122.9, "u": "طن", "b": "توريد فقط (بدون حدادة)", "c": "منشور", "l": "الهيئة العامة للإحصاء (GASTAT) — متوسط أسعار السلع والخدمات، أكتوبر 2026، جدول المواد الإنشائية", "url": "https://www.stats.gov.sa/documents/d/guest/apgstables-oct2026-ar-en", "dt": "منشور: أكتوبر 2026", "nt": "تجزئة الرياض: حديد سابك 3,250 شامل 15% (7 نوفمبر 2026). CPT الرياض 2,800 (30 سبتمبر 2026). تجزئة دبي 4,469.", "vat": "GASTAT غير معلن؛ الإمارات 2,921 غير شامل 5%"},
+      mason_ext: {"p": "1,736.82 لكل 1000 بلوك 20 سم", "n": 1736.82, "u": "م³", "b": "توريد بلوك", "c": "منشور", "l": "الهيئة العامة للإحصاء (GASTAT) — متوسط أسعار السلع والخدمات، أكتوبر 2026، جدول المواد الإنشائية", "url": "https://www.stats.gov.sa/documents/d/guest/apgstables-oct2026-ar-en", "dt": "منشور: أكتوبر 2026", "nt": "المولّد بيحسب بالمتر المكعب؛ لازم تحويل: م² × 0.25 م للجدار 25 سم. AECOM: بلوك 200مم بـ51 ر.س/م² (الرياض) و38 دولار/م² (دبي) — مؤشر Q3 2024.", "vat": "GASTAT غير معلن؛ دبي غير شامل 5%"},
+      mason_int: {"p": "1,677.78 لكل 1000 بلوك 15 سم", "n": 1677.78, "u": "م²", "b": "توريد بلوك", "c": "منشور", "l": "الهيئة العامة للإحصاء (GASTAT) — متوسط أسعار السلع والخدمات، أكتوبر 2026، جدول المواد الإنشائية", "url": "https://www.stats.gov.sa/documents/d/guest/apgstables-oct2026-ar-en", "dt": "منشور: أكتوبر 2026", "nt": "سعر البلوك توريد فقط؛ المصنعية مش داخلة. AECOM بلوك داخلي: 51 ر.س/م² الرياض، 38 دولار/م² دبي (مؤشر).", "vat": "GASTAT غير معلن؛ دبي غير شامل 5%"},
+      plaster_int: {"p": "63.75 (17 دولار × 3.75)", "n": 63.75, "u": "م²", "b": "توريد وتركيب", "c": "مؤشر", "l": "AECOM — Middle East Property & Construction Handbook، جدول Major measured unit rates", "url": "https://publications.aecom.com/MEH/static/139fc9b5b274c6caf1d87e3b50d09986/d27cf1d4b4d53952da9145c18188bcfa.pdf", "dt": "مؤشر: أساس Q3 2024", "nt": "AECOM: محارة 12.5 مم. مؤشر أساس Q3 2024 — يحتاج تعديل تضخم (السعودية +5.4%، الإمارات +3.3% سنويًا).", "vat": "غير شامل الضريبة"},
+      plaster_ext: {"p": null, "n": null, "u": "م²", "b": "—", "c": "مش منشور", "l": "", "url": "", "dt": "", "nt": "مفيش سعر منشور لمحارة الواجهات في المصادر اللي اتفتحت.", "vat": "—"},
+      floor: {"p": "45 – 130 (بورسلان توريد وتركيب)", "n": 45.0, "u": "م²", "b": "توريد وتركيب", "c": "منشور", "l": "SouqHouse — تكلفة الأرضيات للمتر في الرياض ودبي", "url": "https://souqhouse.com/ar/guides/costs/", "dt": "منشور: 30 نوفمبر 2026", "nt": "دبي تفصيل: مصنعية 45–65، بلاط 25–80، إجمالي سيراميك 85–175 (Domeco). AECOM: تلييس 300×300 بـ64 ر.س/م² الرياض و41 دولار/م² دبي.", "vat": "غير معلن"},
+      paint: {"p": "18 – 24 (بلاستيك محلي) / 28 – 38 (جوتن)", "n": 18.0, "u": "م²", "b": "توريد وتركيب", "c": "منشور", "l": "Mashatib — أسعار الدهانات في الرياض 2026", "url": "https://mashatib.com/blog/paint-prices-riyadh", "dt": "منشور: 4 أغسطس 2026", "nt": "AECOM: دهان مستحلب 14 ر.س/م² الرياض، 8 دولار/م² دبي (Q3 2024).", "vat": "غير معلن"},
+      door_int: {"p": "1,200 – 2,000 اقتصادي / 2,000 – 3,500 متوسط", "n": 1200.0, "u": "عدد", "b": "توريد (وتركيب في مؤشر AECOM)", "c": "منشور / مؤشر", "l": "الهزازي — أسعار أبواب خشب للغرف بالرياض", "url": "https://al-hazazi.com/", "dt": "منشور: 10 أبريل 2026", "nt": "AECOM باب داخلي: 1,230 دولار الرياض = 4,612 ر.س، 1,362 دولار دبي = 5,000 درهم.", "vat": "غير معلن"},
+      door_entry: {"p": "3,500 (سعر متجر، تصميم حسب الطلب)", "n": 3500.0, "u": "عدد", "b": "توريد", "c": "منشور (سعر رفّ)", "l": "عامر ديكور — باب حديد مصفح (سعر متجر، تصميم حسب الطلب)", "url": "https://amerdecor.store/products/armored-steel-doors-custom", "dt": "سعر متجر: ديسمبر 2026", "nt": "سعر متجر واحد مش مواصفة قياسية؛ الأسعار الحقيقية بعروض.", "vat": "غير معلن"},
+      window: {"p": "550 – 850 عادي / 950 – 1,600 ثيرمال بريك", "n": 550.0, "u": "م²", "b": "توريد وتركيب", "c": "منشور", "l": "مصنع ماجيكو — أسعار شبابيك الألمنيوم بالسعودية 2026", "url": "https://magico-sa.com/blog/aluminum-window-prices-ksa-2026-guide/", "dt": "منشور: 18 مايو 2026", "nt": "مصادر تجارية (مصانع/مقاولين) بأرقام 2026، مش نشرة رسمية.", "vat": "غير معلن"},
+      stair: {"p": null, "n": null, "u": "عدد", "b": "—", "c": "مش منشور", "l": "", "url": "", "dt": "", "nt": "التسعير بيتم عادةً بالمتر المكعب خرسانة + تشطيب؛ مفيش سعر منشور للقلبة.", "vat": "—"},
+      excav: {"p": "37.5 (10 دولار × 3.75)", "n": 37.5, "u": "م³", "b": "توريد وتركيب", "c": "مؤشر", "l": "AECOM — Middle East Property & Construction Handbook، جدول Major measured unit rates", "url": "https://publications.aecom.com/MEH/static/139fc9b5b274c6caf1d87e3b50d09986/d27cf1d4b4d53952da9145c18188bcfa.pdf", "dt": "مؤشر: أساس Q3 2024", "nt": "AECOM حفر خنادق أساسات عمق 1–2 م.", "vat": "غير شامل الضريبة"},
+      backfill: {"p": "75 (20 دولار × 3.75) — ردم مستورد", "n": 75.0, "u": "م³", "b": "توريد وتركيب", "c": "مؤشر", "l": "AECOM — Middle East Property & Construction Handbook، جدول Major measured unit rates", "url": "https://publications.aecom.com/MEH/static/139fc9b5b274c6caf1d87e3b50d09986/d27cf1d4b4d53952da9145c18188bcfa.pdf", "dt": "مؤشر: أساس Q3 2024", "nt": "AECOM: Filling — imported fill.", "vat": "غير شامل الضريبة"},
+      insul_wet: {"p": null, "n": null, "u": "م²", "b": "—", "c": "مش منشور", "l": "", "url": "", "dt": "", "nt": "مفيش سعر منشور للعزل المائي للحمامات/المطابخ في المصادر اللي اتفتحت.", "vat": "—"},
+      insul_roof: {"p": "18 – 75 (فوم من 18، بيتومين من 25، ألواح حرارية لحد 75)", "n": 18.0, "u": "م²", "b": "توريد وتركيب", "c": "منشور", "l": "البرق — أسعار عزل الأسطح بالرياض 2026", "url": "https://albaarq.com/", "dt": "منشور: 5 مايو 2026", "nt": "مصدر مقاول محلي بالرياض.", "vat": "غير معلن"},
+      elec_point: {"p": "75 – 110 مع المواد (مصنعية فقط 25 – 40)", "n": 75.0, "u": "عدد", "b": "توريد وتركيب", "c": "منشور (تقدير متداول)", "l": "فولتيات — تكلفة تأسيس الكهرباء لمنزل جديد في السعودية 2026", "url": "https://www.voltiat.com/cost-electricity-connection-new-house-saudi-arabia-2026/", "dt": "منشور: 2 نوفمبر 2026", "nt": "الصفحة بتسميها «تقديرات استرشادية متداولة» — مش نشرة رسمية.", "vat": "غير معلن"},
+      plumb_room: {"p": null, "n": null, "u": "عدد", "b": "—", "c": "مش منشور", "l": "", "url": "", "dt": "", "nt": "الصفحات المتاحة بتتكلم عن مكونات وليس سعر رقمي معلن لكل حمام.", "vat": "—"},
+      hvac_unit: {"p": "1,599 (سعر رفّ إنفرتر)", "n": 1599.0, "u": "عدد", "b": "توريد فقط", "c": "منشور (سعر رفّ)", "l": "نون السعودية — مكيف سبليت 1.5 طن إنفرتر (سعر رفّ)", "url": "https://www.noon.com/saudi-ar/", "dt": "سعر رفّ: ديسمبر 2026", "nt": "سعر رفّ تجزئة؛ العقود بأسعار أقل. التركيب مش داخل.", "vat": "غير معلن"},
+      fence_m: {"p": "~245 (مرجع سعودي)", "n": 245.0, "u": "م.ط", "b": "توريد وتركيب", "c": "منشور / مؤشر", "l": "Construclytic — أدلة GCC (خرسانة/حديد/أسمنت/بلوك/فيلا)", "url": "https://construclytic.com/guides/gcc", "dt": "منشور: أكتوبر–نوفمبر 2026", "nt": "الرقم السعودي مرجع واحد مش نطاق سوق كامل.", "vat": "غير معلن"},
+      gate: {"p": null, "n": null, "u": "عدد", "b": "—", "c": "مش منشور", "l": "", "url": "", "dt": "", "nt": "مفيش سعر منشور لبوابة حديد خارجية بمواصفة واضحة.", "vat": "—"},
+      extworks: {"p": "23.80 توريد (6 سم) / 45 مركّب", "n": 23.8, "u": "م²", "b": "توريد أو توريد وتركيب", "c": "منشور", "l": "Construclytic — أدلة GCC (خرسانة/حديد/أسمنت/بلوك/فيلا)", "url": "https://construclytic.com/guides/gcc", "dt": "منشور: أكتوبر–نوفمبر 2026", "nt": "مقروء 8 نوفمبر 2026.", "vat": "غير معلن"},
+      wtank_g: {"p": "~650 (خزان 1000 لتر بـ650 ر.س)", "n": 650.0, "u": "م³", "b": "توريد", "c": "منشور (سعر متجر)", "l": "الزامل — خزان أفقي 1000 لتر (سعر متجر)", "url": "https://store.zamilco.com/saudi-made/zamil-water-tanks/alzamil-horizontal-tank-water-1000-liter", "dt": "سعر متجر: ديسمبر 2026", "nt": "سعر خزان أفقي 1000 لتر من متجر الزامل؛ مفيش سعر منشور لدبي.", "vat": "غير معلن"},
+      wpump: {"p": "من أقل من 200 ريال (مضخات سطحية اقتصادية) وصولًا لأكثر من 2,000 (أنظمة تعزيز ضغط)", "n": 200.0, "u": "عدد", "b": "توريد", "c": "منشور (نطاق متجر)", "l": "الزامل — أسعار مضخات المياه المنزلية في السعودية", "url": "https://zamilco.com/blog/", "dt": "منشور: 1 ديسمبر 2026", "nt": "النطاق واسع جدًا؛ محتاج تحديد القدرة قبل الاستخدام في المقايسة.", "vat": "غير معلن"},
+      cable_m: {"p": "67.12 (متوسط وطني)", "n": 67.12, "u": "م.ط", "b": "توريد", "c": "منشور", "l": "الهيئة العامة للإحصاء (GASTAT) — متوسط أسعار السلع والخدمات، أكتوبر 2026، جدول المواد الإنشائية", "url": "https://www.stats.gov.sa/documents/d/guest/apgstables-oct2026-ar-en", "dt": "منشور: أكتوبر 2026", "nt": "GASTAT «الكيابل الكهربائية» لكل متر — المواصفة (مقطع الكابل) مش محددة في النشرة.", "vat": "غير معلن"},
+      drain_m: {"p": "7.90 (سعر متجر)", "n": 7.9, "u": "م.ط", "b": "توريد", "c": "منشور (سعر متجر)", "l": "Samek — ماسورة PVC 110 مم (سعر متجر)", "url": "https://store.samek.sa/products/pvc-pipe-110mm", "dt": "سعر متجر: ديسمبر 2026", "nt": "سعر متجر واحد؛ التوصيلات والمصنعية مش داخلة.", "vat": "غير معلن"},
+      fire_ext: {"p": "110 شامل الضريبة", "n": 110.0, "u": "عدد", "b": "توريد", "c": "منشور (سعر متجر)", "l": "Nebco KSA — طفاية بودرة 6 كجم (سعر متجر)", "url": "https://nebcoksa.com/en/dry-powder-fire-extinguisher-6-kg/p1732550900", "dt": "سعر متجر: ديسمبر 2026", "nt": "سعر متجر واحد.", "vat": "شامل الضريبة"},
+    }, fin: {
+      plaster_int: {"p": "22 – 30 (مواد ومصنعية)؛ مصنعية فقط 12 – 18", "n": 22.0, "u": "م²", "b": "توريد وتنفيذ", "c": "منشور (السعودية) / مؤشر (دبي)", "l": "arabs-services — سعر متر اللياسة 2026 (السعودية)", "url": "https://arabs-services.com/%d8%b3%d8%b9%d8%b1-%d9%85%d8%aa%d8%b1-%d8%a7%d9%84%d9%84%d9%8a%d8%a7%d8%b3%d8%a9/", "dt": "26 مايو 2026", "nt": "الصفحة السعودية بتسميها «أسعار متداولة». AECOM: 16 دولار/م² دبي و17 دولار الرياض (محارة 12.5 مم، Q3 2024).", "vat": "غير معلن"},
+      plaster_ext: {"p": null, "n": null, "u": "م²", "b": "—", "c": "مش منشور", "l": "", "url": "", "dt": "", "nt": "مفيش سعر منشور لمحارة الواجهات في البلدين.", "vat": "—"},
+      paint_wall: {"p": "18 – 24 (بلاستيك محلي) / 25 – 34 (الجزيرة) / 28 – 38 (جوتن)", "n": 18.0, "u": "م²", "b": "توريد وتنفيذ", "c": "منشور", "l": "Mashatib — أسعار الدهانات في الرياض 2026", "url": "https://mashatib.com/blog/paint-prices-riyadh", "dt": "4 أغسطس 2026", "nt": "دبي: نطاق مقاولين 2026. AECOM: 14 ر.س الرياض و8 دولار دبي (Q3 2024).", "vat": "غير معلن"},
+      paint_ceiling: {"p": "نفس سعر الحوائط (مفيش سعر منشور منفصل)", "n": null, "u": "م²", "b": "توريد وتنفيذ", "c": "منشور", "l": "Mashatib — أسعار الدهانات في الرياض 2026", "url": "https://mashatib.com/blog/paint-prices-riyadh", "dt": "4 أغسطس 2026", "nt": "المصادر بتسعّر الحوائط والأسقف مع بعض.", "vat": "غير معلن"},
+      gypsum_flat: {"p": "45 – 70 (جدة) / 45 – 65 (الرياض)", "n": 45.0, "u": "م²", "b": "توريد وتركيب", "c": "منشور", "l": "greenservicejeddah — أسعار الجبس بورد في جدة 2026", "url": "https://greenservicejeddah.com/%d8%a7%d8%b3%d8%b9%d8%a7%d8%b1-%d9%85%d8%aa%d8%b1-%d8%a7%d9%84%d8%ac%d8%a8%d8%b3-%d8%a8%d9%88%d8%b1%d8%af-%d8%ac%d8%af%d8%a9/", "dt": "22 أكتوبر 2026", "nt": "دبي: Eco Formax 85 درهم/م². الدهان مش داخل.", "vat": "غير معلن"},
+      gypsum_moist: {"p": "60 – 90", "n": 60.0, "u": "م²", "b": "توريد وتركيب", "c": "منشور", "l": "greenservicejeddah — أسعار الجبس بورد في جدة 2026", "url": "https://greenservicejeddah.com/%d8%a7%d8%b3%d8%b9%d8%a7%d8%b1-%d9%85%d8%aa%d8%b1-%d8%a7%d9%84%d8%ac%d8%a8%d8%b3-%d8%a8%d9%88%d8%b1%d8%af-%d8%ac%d8%af%d8%a9/", "dt": "22 أكتوبر 2026", "nt": "", "vat": "غير معلن"},
+      gypsum_fire: {"p": "70 – 100", "n": 70.0, "u": "م²", "b": "توريد وتركيب", "c": "منشور", "l": "greenservicejeddah — أسعار الجبس بورد في جدة 2026", "url": "https://greenservicejeddah.com/%d8%a7%d8%b3%d8%b9%d8%a7%d8%b1-%d9%85%d8%aa%d8%b1-%d8%a7%d9%84%d8%ac%d8%a8%d8%b3-%d8%a8%d9%88%d8%b1%d8%af-%d8%ac%d8%af%d8%a9/", "dt": "22 أكتوبر 2026", "nt": "", "vat": "غير معلن"},
+      gypsum_cove: {"p": "80 – 140", "n": 80.0, "u": "م²", "b": "توريد وتركيب", "c": "منشور", "l": "greenservicejeddah — أسعار الجبس بورد في جدة 2026", "url": "https://greenservicejeddah.com/%d8%a7%d8%b3%d8%b9%d8%a7%d8%b1-%d9%85%d8%aa%d8%b1-%d8%a7%d9%84%d8%ac%d8%a8%d8%b3-%d8%a8%d9%88%d8%b1%d8%af-%d8%ac%d8%af%d8%a9/", "dt": "22 أكتوبر 2026", "nt": "الإضاءة نفسها مش داخلة في الاتنين.", "vat": "غير معلن"},
+      gypsum_multi: {"p": "120 – 200+", "n": 120.0, "u": "م²", "b": "توريد وتركيب", "c": "منشور", "l": "greenservicejeddah — أسعار الجبس بورد في جدة 2026", "url": "https://greenservicejeddah.com/%d8%a7%d8%b3%d8%b9%d8%a7%d8%b1-%d9%85%d8%aa%d8%b1-%d8%a7%d9%84%d8%ac%d8%a8%d8%b3-%d8%a8%d9%88%d8%b1%d8%af-%d8%ac%d8%af%d8%a9/", "dt": "22 أكتوبر 2026", "nt": "", "vat": "غير معلن"},
+      gypsum_partition: {"p": "70 – 130", "n": 70.0, "u": "م²", "b": "توريد وتركيب", "c": "منشور", "l": "greenservicejeddah — أسعار الجبس بورد في جدة 2026", "url": "https://greenservicejeddah.com/%d8%a7%d8%b3%d8%b9%d8%a7%d8%b1-%d9%85%d8%aa%d8%b1-%d8%a7%d9%84%d8%ac%d8%a8%d8%b3-%d8%a8%d9%88%d8%b1%d8%af-%d8%ac%d8%af%d8%a9/", "dt": "22 أكتوبر 2026", "nt": "", "vat": "غير معلن"},
+      tiling_floor: {"p": "45 – 130 (الرياض، توريد وتركيب)؛ مصنعية جدة 25 – 55", "n": 45.0, "u": "م²", "b": "توريد وتركيب", "c": "منشور", "l": "SouqHouse — تكلفة الأرضيات للمتر في الرياض ودبي", "url": "https://souqhouse.com/ar/guides/costs/", "dt": "30 نوفمبر 2026", "nt": "دبي: مصنعية 45 – 65 والبلاط 25 – 80 منفصلين. AECOM: 64 ر.س الرياض و41 دولار دبي (Q3 2024).", "vat": "غير معلن"},
+      tiling_wall: {"p": null, "n": null, "u": "م²", "b": "توريد وتركيب", "c": "منشور", "l": "Domeco — Tiling cost in Dubai 2026", "url": "https://domeco.ae/blog/tiling-cost-dubai-2026-per-sqm-rates.html", "dt": "11 أكتوبر 2026", "nt": "", "vat": "غير معلن"},
+      tiling_bath: {"p": null, "n": null, "u": "م²", "b": "توريد وتركيب", "c": "منشور", "l": "Domeco — Tiling cost in Dubai 2026", "url": "https://domeco.ae/blog/tiling-cost-dubai-2026-per-sqm-rates.html", "dt": "11 أكتوبر 2026", "nt": "شامل العزل وجراوت إيبوكسي.", "vat": "غير معلن"},
+      door_int: {"p": "1,200 – 2,000 اقتصادي / 2,000 – 3,500 متوسط / 3,500 – 6,000+ فاخر", "n": 1200.0, "u": "عدد", "b": "توريد (والتركيب حسب المورد)", "c": "منشور (السعودية) / مؤشر (دبي)", "l": "الهزازي — أسعار أبواب خشب للغرف بالرياض", "url": "https://al-hazazi.com/", "dt": "10 أبريل 2026", "nt": "AECOM: باب قياسي 900 مم بتركيب — 1,230 دولار الرياض (4,612 ر.س) و1,362 دولار دبي.", "vat": "غير معلن"},
+      window_alu: {"p": "550 – 850", "n": 550.0, "u": "م²", "b": "توريد وتركيب", "c": "منشور", "l": "ماجيكو — أسعار شبابيك الألمنيوم بالسعودية 2026", "url": "https://magico-sa.com/blog/aluminum-window-prices-ksa-2026-guide/", "dt": "18 مايو 2026", "nt": "مصانع/مقاولون بأرقام 2026.", "vat": "غير معلن"},
+      window_thermal: {"p": "950 – 1,600", "n": 950.0, "u": "م²", "b": "توريد وتركيب", "c": "منشور", "l": "ماجيكو — أسعار شبابيك الألمنيوم بالسعودية 2026", "url": "https://magico-sa.com/blog/aluminum-window-prices-ksa-2026-guide/", "dt": "18 مايو 2026", "nt": "", "vat": "غير معلن"},
+      kitchen_lm: {"p": "650 – 1,800 (ألمنيوم، الرياض)", "n": 650.0, "u": "م.ط", "b": "توريد وتركيب", "c": "منشور", "l": "Servixo — سعر متر مطبخ الألمنيوم في الرياض 2026 (مقارنة 8 موردين)", "url": "https://servixoksa.com/taklifat-tarkib-matbakh-aluminium-riyadh/", "dt": "22 يونيو 2026", "nt": "السعودية: مقارنة 8 موردين، الألومنتال من 750 والأكريليك 1,500 – 1,800. دبي: أسعار بداية من مورد واحد.", "vat": "دبي: غير شامل 5%"},
+      wardrobe_lm: {"p": null, "n": null, "u": "م.ط", "b": "توريد وتركيب", "c": "منشور (دبي) / مش منشور (السعودية)", "l": "Al Rudhwan — Custom wardrobe price in Dubai 2026", "url": "https://alrudhwancarpentry.ae/custom-wardrobe-price-in-dubai/", "dt": "8 نوفمبر 2026", "nt": "دبي: حسب النوع والتشطيب؛ مورد آخر يعلن «من 1,800 درهم/م».", "vat": "غير معلن"},
+      sanitary_set: {"p": "1,200 – 3,500 (السعر المحلي)", "n": 1200.0, "u": "عدد", "b": "توريد", "c": "منشور", "l": "رغدان العقارية — أطقم الحمامات: السعر المحلي 2026", "url": "https://raghdan.sa/ar/news/how-to-save-half-your-finishing-cost-complete-guide-to-importing-doors-windows-kitchens-and-ceramics-from-china-for-large-property-owners-in-2026/", "dt": "19 أبريل 2026", "nt": "دبي عندها سعر حمام كامل بتركيب وليس طقم فقط — شوف bath_full.", "vat": "غير معلن"},
+      bath_full: {"p": null, "n": null, "u": "عدد", "b": "توريد وتنفيذ", "c": "منشور", "l": "Malmö Interiors — Bathroom renovation cost Dubai 2026", "url": "https://www.malmo-interiors.com/blog/bathroom-renovation-dubai-guide", "dt": "23 نوفمبر 2026", "nt": "عروض أسعار 2026 من مقاول دبي.", "vat": "غير معلن"},
+      elec_light: {"p": "75 – 110 (النقطة مع المواد)؛ مصنعية فقط 25 – 40", "n": 75.0, "u": "عدد", "b": "توريد وتركيب", "c": "منشور", "l": "فولتيات — سعر نقطة الكهرباء في السعودية 2026", "url": "https://www.voltiat.com/cost-electricity-connection-new-house-saudi-arabia-2026/", "dt": "2 نوفمبر 2026", "nt": "السعودية: «تقديرات استرشادية متداولة». دبي: نطاقات إرشادية من مقاول MEP.", "vat": "غير معلن"},
+      ac_install: {"p": "199 (أجرة عمل، بدون قطع)", "n": 199.0, "u": "عدد", "b": "أجرة عمل", "c": "منشور", "l": "Fixkeeping — تركيب مكيف سبليت بالرياض 199 ريال (أجرة عمل)", "url": "https://fixkeeping.com/blogs/ac-service-prices-riyadh", "dt": "17 نوفمبر 2026", "nt": "", "vat": "غير معلن"},
+      ac_supply: {"p": "1,599 (سعر رفّ إنفرتر)", "n": 1599.0, "u": "عدد", "b": "توريد فقط", "c": "منشور (سعر رفّ)", "l": "نون السعودية — مكيف سبليت 1.5 طن إنفرتر (سعر رفّ)", "url": "https://www.noon.com/saudi-ar/", "dt": "ديسمبر 2026", "nt": "أسعار رفّ تجزئة؛ عقود المشاريع أقل.", "vat": "غير معلن"},
+      curtain_m2: {"p": "45 شير / 85 بلاك آوت / 90 كتان", "n": 45.0, "u": "م²", "b": "توريد", "c": "منشور", "l": "لاقيني — أسعار الستائر في الرياض (عن ستيري، سبتمبر 2026)", "url": "https://laqeeni.sa/interior-design/curtains-roller-zebra-wave/", "dt": "سبتمبر 2026", "nt": "الرياض: «تبدأ من» من محل واحد (ستيري، سبتمبر 2026). دبي: القماش بالمتر الطولي وليس م² — الوحدات مختلفة.", "vat": "غير معلن"},
+      curtain_window: {"p": null, "n": null, "u": "عدد", "b": "توريد وتركيب", "c": "منشور", "l": "A5renova — Curtain price in Dubai 2026", "url": "https://a5renova.com/en/blog/curtain-price-in-dubai", "dt": "24 سبتمبر 2026", "nt": "", "vat": "غير معلن"},
+      clean_postcon: {"p": "380 – 600 للشقة حسب المساحة (100–150 م² من 500 ر.س؛ 150–250 م² من 600 ر.س)", "n": 380.0, "u": "م²", "b": "خدمة", "c": "منشور", "l": "نقاء للتنظيف — سعر تنظيف الشقة بعد التشطيب بالرياض", "url": "https://www.naqaa-cleaning.com/blog/apartment-after-finishing-cleaning-price-riyadh/", "dt": "سبتمبر 2026", "nt": "السعودية بتسعّر بالشقة مش بالمتر — الوحدة مختلفة. إزالة مخلفات متوسطة +150 ر.س، كبيرة +300.", "vat": "غير معلن"},
+    } },
+    dubai: { cur: 'AED', asof: '2026-12-07', note: "أسعار منشورة فقط؛ البنود بقيمة null معناها مش منشور — لا تخمين.", finnote: "أسعار تشطيبات منشورة (مواد + مصنعية حيث نُشرت كذلك). null = مش منشور، بدون تخمين.", items: {
+      conc_rc: {"p": "300 (30MPa توريد) / 407.14 (متوسط دبي الرسمي)", "n": 300.0, "u": "م³", "b": "توريد فقط", "c": "منشور", "l": "إحصاءات دبي (Dubai Data & Statistics Establishment) — متوسط أسعار مواد البناء شهريًا، سبتمبر 2026", "url": "https://www.menafirms.com/data/construction-material-prices", "dt": "منشور: سبتمبر 2026", "nt": "GASTAT يوليو 2026: عادي 250K 195.7، عادي 350K 215.4، مقاوم 250K 203.7، مقاوم 350K 224.9. متوسط أكتوبر 2026 = 207.26. T&T: 30MPa بـ290 ر.س توريد لكمية 1500 م³.", "vat": "سعر GASTAT غير معلن الضريبة؛ دبي غير معلن"},
+      conc_plain: {"p": "240 (C20/25 مرجع GCCPricing)", "n": 240.0, "u": "م³", "b": "توريد", "c": "مش منشور / مؤشر", "l": "Construclytic — أدلة GCC (خرسانة/حديد/أسمنت/بلوك/فيلا)", "url": "https://construclytic.com/guides/gcc", "dt": "منشور: أكتوبر–نوفمبر 2026", "nt": "GASTAT ما بتنشرش خرسانة عادية منفصلة. رقم دبي مؤشر مرجعي معلن من GCCPricing عبر Construclytic.", "vat": "غير معلن"},
+      rebar: {"p": "2,921 (Emirates Steel ex-works) / 3,202.50 (متوسط دبي الرسمي)", "n": 2921.0, "u": "طن", "b": "توريد فقط (بدون حدادة)", "c": "منشور", "l": "إحصاءات دبي (Dubai Data & Statistics Establishment) — متوسط أسعار مواد البناء شهريًا، سبتمبر 2026", "url": "https://www.menafirms.com/data/construction-material-prices", "dt": "منشور: سبتمبر 2026", "nt": "تجزئة الرياض: حديد سابك 3,250 شامل 15% (7 نوفمبر 2026). CPT الرياض 2,800 (30 سبتمبر 2026). تجزئة دبي 4,469.", "vat": "GASTAT غير معلن؛ الإمارات 2,921 غير شامل 5%"},
+      mason_ext: {"p": "4.50 درهم للبلوك 8 بوصة (حمولة تريلا)", "n": 4.5, "u": "م³", "b": "توريد بلوك", "c": "منشور", "l": "الهيئة العامة للإحصاء (GASTAT) — متوسط أسعار السلع والخدمات، أكتوبر 2026، جدول المواد الإنشائية", "url": "https://www.stats.gov.sa/documents/d/guest/apgstables-oct2026-ar-en", "dt": "منشور: أكتوبر 2026", "nt": "المولّد بيحسب بالمتر المكعب؛ لازم تحويل: م² × 0.25 م للجدار 25 سم. AECOM: بلوك 200مم بـ51 ر.س/م² (الرياض) و38 دولار/م² (دبي) — مؤشر Q3 2024.", "vat": "GASTAT غير معلن؛ دبي غير شامل 5%"},
+      mason_int: {"p": "4.30 درهم للبلوك 6 بوصة", "n": 4.3, "u": "م²", "b": "توريد بلوك", "c": "منشور", "l": "الهيئة العامة للإحصاء (GASTAT) — متوسط أسعار السلع والخدمات، أكتوبر 2026، جدول المواد الإنشائية", "url": "https://www.stats.gov.sa/documents/d/guest/apgstables-oct2026-ar-en", "dt": "منشور: أكتوبر 2026", "nt": "سعر البلوك توريد فقط؛ المصنعية مش داخلة. AECOM بلوك داخلي: 51 ر.س/م² الرياض، 38 دولار/م² دبي (مؤشر).", "vat": "GASTAT غير معلن؛ دبي غير شامل 5%"},
+      plaster_int: {"p": "62.4 (17 دولار × 3.67)", "n": 62.4, "u": "م²", "b": "توريد وتركيب", "c": "مؤشر", "l": "AECOM — Middle East Property & Construction Handbook، جدول Major measured unit rates", "url": "https://publications.aecom.com/MEH/static/139fc9b5b274c6caf1d87e3b50d09986/d27cf1d4b4d53952da9145c18188bcfa.pdf", "dt": "مؤشر: أساس Q3 2024", "nt": "AECOM: محارة 12.5 مم. مؤشر أساس Q3 2024 — يحتاج تعديل تضخم (السعودية +5.4%، الإمارات +3.3% سنويًا).", "vat": "غير شامل الضريبة"},
+      plaster_ext: {"p": null, "n": null, "u": "م²", "b": "—", "c": "مش منشور", "l": "", "url": "", "dt": "", "nt": "مفيش سعر منشور لمحارة الواجهات في المصادر اللي اتفتحت.", "vat": "—"},
+      floor: {"p": "110 – 340 (بورسلان مركّب)", "n": 110.0, "u": "م²", "b": "توريد وتركيب", "c": "منشور", "l": "SouqHouse — تكلفة الأرضيات للمتر في الرياض ودبي", "url": "https://souqhouse.com/ar/guides/costs/", "dt": "منشور: 30 نوفمبر 2026", "nt": "دبي تفصيل: مصنعية 45–65، بلاط 25–80، إجمالي سيراميك 85–175 (Domeco). AECOM: تلييس 300×300 بـ64 ر.س/م² الرياض و41 دولار/م² دبي.", "vat": "غير معلن"},
+      paint: {"p": "15 – 28", "n": 15.0, "u": "م²", "b": "توريد وتركيب", "c": "منشور", "l": "Al Sekoun — Painting cost per m² in Dubai", "url": "https://alsekoun.ae/blogs/painting-cost-per-square-meter/", "dt": "منشور: 9 سبتمبر 2026", "nt": "AECOM: دهان مستحلب 14 ر.س/م² الرياض، 8 دولار/م² دبي (Q3 2024).", "vat": "غير معلن"},
+      door_int: {"p": "5,000 (AECOM: 1,362 دولار، باب قياسي بتركيب)", "n": 5000.0, "u": "عدد", "b": "توريد (وتركيب في مؤشر AECOM)", "c": "منشور / مؤشر", "l": "AECOM — Middle East Property & Construction Handbook، جدول Major measured unit rates", "url": "https://publications.aecom.com/MEH/static/139fc9b5b274c6caf1d87e3b50d09986/d27cf1d4b4d53952da9145c18188bcfa.pdf", "dt": "مؤشر: أساس Q3 2024", "nt": "AECOM باب داخلي: 1,230 دولار الرياض = 4,612 ر.س، 1,362 دولار دبي = 5,000 درهم.", "vat": "غير معلن"},
+      door_entry: {"p": null, "n": null, "u": "عدد", "b": "توريد", "c": "منشور (سعر رفّ)", "l": "عامر ديكور — باب حديد مصفح (سعر متجر، تصميم حسب الطلب)", "url": "https://amerdecor.store/products/armored-steel-doors-custom", "dt": "سعر متجر: ديسمبر 2026", "nt": "سعر متجر واحد مش مواصفة قياسية؛ الأسعار الحقيقية بعروض.", "vat": "غير معلن"},
+      window: {"p": "550 – 950 عادي / 900 – 1,600 ثيرمال بريك", "n": 550.0, "u": "م²", "b": "توريد وتركيب", "c": "منشور", "l": "RePear — Aluminium window cost Dubai 2026", "url": "https://repear.ae/articles/aluminium-window-cost-dubai-2026-price-guide", "dt": "منشور: نوفمبر 2026", "nt": "مصادر تجارية (مصانع/مقاولين) بأرقام 2026، مش نشرة رسمية.", "vat": "غير معلن"},
+      stair: {"p": null, "n": null, "u": "عدد", "b": "—", "c": "مش منشور", "l": "", "url": "", "dt": "", "nt": "التسعير بيتم عادةً بالمتر المكعب خرسانة + تشطيب؛ مفيش سعر منشور للقلبة.", "vat": "—"},
+      excav: {"p": "29.36 (8 دولار × 3.67)", "n": 29.36, "u": "م³", "b": "توريد وتركيب", "c": "مؤشر", "l": "AECOM — Middle East Property & Construction Handbook، جدول Major measured unit rates", "url": "https://publications.aecom.com/MEH/static/139fc9b5b274c6caf1d87e3b50d09986/d27cf1d4b4d53952da9145c18188bcfa.pdf", "dt": "مؤشر: أساس Q3 2024", "nt": "AECOM حفر خنادق أساسات عمق 1–2 م.", "vat": "غير شامل الضريبة"},
+      backfill: {"p": "51.38 (14 دولار × 3.67)", "n": 51.38, "u": "م³", "b": "توريد وتركيب", "c": "مؤشر", "l": "AECOM — Middle East Property & Construction Handbook، جدول Major measured unit rates", "url": "https://publications.aecom.com/MEH/static/139fc9b5b274c6caf1d87e3b50d09986/d27cf1d4b4d53952da9145c18188bcfa.pdf", "dt": "مؤشر: أساس Q3 2024", "nt": "AECOM: Filling — imported fill.", "vat": "غير شامل الضريبة"},
+      insul_wet: {"p": null, "n": null, "u": "م²", "b": "—", "c": "مش منشور", "l": "", "url": "", "dt": "", "nt": "مفيش سعر منشور للعزل المائي للحمامات/المطابخ في المصادر اللي اتفتحت.", "vat": "—"},
+      insul_roof: {"p": null, "n": null, "u": "م²", "b": "توريد وتركيب", "c": "منشور", "l": "البرق — أسعار عزل الأسطح بالرياض 2026", "url": "https://albaarq.com/", "dt": "منشور: 5 مايو 2026", "nt": "مصدر مقاول محلي بالرياض.", "vat": "غير معلن"},
+      elec_point: {"p": null, "n": null, "u": "عدد", "b": "توريد وتركيب", "c": "منشور (تقدير متداول)", "l": "فولتيات — تكلفة تأسيس الكهرباء لمنزل جديد في السعودية 2026", "url": "https://www.voltiat.com/cost-electricity-connection-new-house-saudi-arabia-2026/", "dt": "منشور: 2 نوفمبر 2026", "nt": "الصفحة بتسميها «تقديرات استرشادية متداولة» — مش نشرة رسمية.", "vat": "غير معلن"},
+      plumb_room: {"p": null, "n": null, "u": "عدد", "b": "—", "c": "مش منشور", "l": "", "url": "", "dt": "", "nt": "الصفحات المتاحة بتتكلم عن مكونات وليس سعر رقمي معلن لكل حمام.", "vat": "—"},
+      hvac_unit: {"p": "2,630 – 3,099 (O General)", "n": 2630.0, "u": "عدد", "b": "توريد فقط", "c": "منشور (سعر رفّ)", "l": "O General Dubai — قائمة أسعار 2026 (مكيفات سبليت)", "url": "https://ogeneralacuae.com/o-general-ac-dubai-price/", "dt": "منشور: 12 نوفمبر 2026", "nt": "سعر رفّ تجزئة؛ العقود بأسعار أقل. التركيب مش داخل.", "vat": "غير معلن"},
+      fence_m: {"p": "550 – 1,400", "n": 550.0, "u": "م.ط", "b": "توريد وتركيب", "c": "منشور / مؤشر", "l": "Construclytic — أدلة GCC (خرسانة/حديد/أسمنت/بلوك/فيلا)", "url": "https://construclytic.com/guides/gcc", "dt": "منشور: أكتوبر–نوفمبر 2026", "nt": "الرقم السعودي مرجع واحد مش نطاق سوق كامل.", "vat": "غير معلن"},
+      gate: {"p": null, "n": null, "u": "عدد", "b": "—", "c": "مش منشور", "l": "", "url": "", "dt": "", "nt": "مفيش سعر منشور لبوابة حديد خارجية بمواصفة واضحة.", "vat": "—"},
+      extworks: {"p": "35 توريد (60 مم رمادي) / 75 مركّب", "n": 35.0, "u": "م²", "b": "توريد أو توريد وتركيب", "c": "منشور", "l": "Construclytic — أدلة GCC (خرسانة/حديد/أسمنت/بلوك/فيلا)", "url": "https://construclytic.com/guides/gcc", "dt": "منشور: أكتوبر–نوفمبر 2026", "nt": "مقروء 8 نوفمبر 2026.", "vat": "غير معلن"},
+      wtank_g: {"p": null, "n": null, "u": "م³", "b": "توريد", "c": "منشور (سعر متجر)", "l": "الزامل — خزان أفقي 1000 لتر (سعر متجر)", "url": "https://store.zamilco.com/saudi-made/zamil-water-tanks/alzamil-horizontal-tank-water-1000-liter", "dt": "سعر متجر: ديسمبر 2026", "nt": "سعر خزان أفقي 1000 لتر من متجر الزامل؛ مفيش سعر منشور لدبي.", "vat": "غير معلن"},
+      wpump: {"p": null, "n": null, "u": "عدد", "b": "توريد", "c": "منشور (نطاق متجر)", "l": "الزامل — أسعار مضخات المياه المنزلية في السعودية", "url": "https://zamilco.com/blog/", "dt": "منشور: 1 ديسمبر 2026", "nt": "النطاق واسع جدًا؛ محتاج تحديد القدرة قبل الاستخدام في المقايسة.", "vat": "غير معلن"},
+      cable_m: {"p": null, "n": null, "u": "م.ط", "b": "توريد", "c": "منشور", "l": "الهيئة العامة للإحصاء (GASTAT) — متوسط أسعار السلع والخدمات، أكتوبر 2026، جدول المواد الإنشائية", "url": "https://www.stats.gov.sa/documents/d/guest/apgstables-oct2026-ar-en", "dt": "منشور: أكتوبر 2026", "nt": "GASTAT «الكيابل الكهربائية» لكل متر — المواصفة (مقطع الكابل) مش محددة في النشرة.", "vat": "غير معلن"},
+      drain_m: {"p": null, "n": null, "u": "م.ط", "b": "توريد", "c": "منشور (سعر متجر)", "l": "Samek — ماسورة PVC 110 مم (سعر متجر)", "url": "https://store.samek.sa/products/pvc-pipe-110mm", "dt": "سعر متجر: ديسمبر 2026", "nt": "سعر متجر واحد؛ التوصيلات والمصنعية مش داخلة.", "vat": "غير معلن"},
+      fire_ext: {"p": null, "n": null, "u": "عدد", "b": "توريد", "c": "منشور (سعر متجر)", "l": "Nebco KSA — طفاية بودرة 6 كجم (سعر متجر)", "url": "https://nebcoksa.com/en/dry-powder-fire-extinguisher-6-kg/p1732550900", "dt": "سعر متجر: ديسمبر 2026", "nt": "سعر متجر واحد.", "vat": "شامل الضريبة"},
+    }, fin: {
+      plaster_int: {"p": null, "n": null, "u": "م²", "b": "توريد وتنفيذ", "c": "منشور (السعودية) / مؤشر (دبي)", "l": "AECOM — Major measured unit rates (محارة/دهان/بلاط/أبواب، أساس Q3 2024)", "url": "https://publications.aecom.com/MEH/static/139fc9b5b274c6caf1d87e3b50d09986/d27cf1d4b4d53952da9145c18188bcfa.pdf", "dt": "مؤشر Q3 2024", "nt": "الصفحة السعودية بتسميها «أسعار متداولة». AECOM: 16 دولار/م² دبي و17 دولار الرياض (محارة 12.5 مم، Q3 2024).", "vat": "غير معلن"},
+      plaster_ext: {"p": null, "n": null, "u": "م²", "b": "—", "c": "مش منشور", "l": "", "url": "", "dt": "", "nt": "مفيش سعر منشور لمحارة الواجهات في البلدين.", "vat": "—"},
+      paint_wall: {"p": "15 – 28", "n": 15.0, "u": "م²", "b": "توريد وتنفيذ", "c": "منشور", "l": "Mashatib — أسعار الدهانات في الرياض 2026", "url": "https://mashatib.com/blog/paint-prices-riyadh", "dt": "4 أغسطس 2026", "nt": "دبي: نطاق مقاولين 2026. AECOM: 14 ر.س الرياض و8 دولار دبي (Q3 2024).", "vat": "غير معلن"},
+      paint_ceiling: {"p": "نفس نطاق الحوائط", "n": null, "u": "م²", "b": "توريد وتنفيذ", "c": "منشور", "l": "Mashatib — أسعار الدهانات في الرياض 2026", "url": "https://mashatib.com/blog/paint-prices-riyadh", "dt": "4 أغسطس 2026", "nt": "المصادر بتسعّر الحوائط والأسقف مع بعض.", "vat": "غير معلن"},
+      gypsum_flat: {"p": "75 – 120 (مسطح جاهز للدهان)", "n": 75.0, "u": "م²", "b": "توريد وتركيب", "c": "منشور", "l": "Domeco — Gypsum ceiling Dubai 2026 costs", "url": "https://domeco.ae/blog/gypsum-ceiling-designs-dubai-cost-2026.html", "dt": "22 أغسطس 2026", "nt": "دبي: Eco Formax 85 درهم/م². الدهان مش داخل.", "vat": "غير معلن"},
+      gypsum_moist: {"p": null, "n": null, "u": "م²", "b": "توريد وتركيب", "c": "منشور", "l": "greenservicejeddah — أسعار الجبس بورد في جدة 2026", "url": "https://greenservicejeddah.com/%d8%a7%d8%b3%d8%b9%d8%a7%d8%b1-%d9%85%d8%aa%d8%b1-%d8%a7%d9%84%d8%ac%d8%a8%d8%b3-%d8%a8%d9%88%d8%b1%d8%af-%d8%ac%d8%af%d8%a9/", "dt": "22 أكتوبر 2026", "nt": "", "vat": "غير معلن"},
+      gypsum_fire: {"p": null, "n": null, "u": "م²", "b": "توريد وتركيب", "c": "منشور", "l": "greenservicejeddah — أسعار الجبس بورد في جدة 2026", "url": "https://greenservicejeddah.com/%d8%a7%d8%b3%d8%b9%d8%a7%d8%b1-%d9%85%d8%aa%d8%b1-%d8%a7%d9%84%d8%ac%d8%a8%d8%b3-%d8%a8%d9%88%d8%b1%d8%af-%d8%ac%d8%af%d8%a9/", "dt": "22 أكتوبر 2026", "nt": "", "vat": "غير معلن"},
+      gypsum_cove: {"p": "130 – 240 (كوف/تري)", "n": 130.0, "u": "م²", "b": "توريد وتركيب", "c": "منشور", "l": "Domeco — Gypsum ceiling Dubai 2026 costs", "url": "https://domeco.ae/blog/gypsum-ceiling-designs-dubai-cost-2026.html", "dt": "22 أغسطس 2026", "nt": "الإضاءة نفسها مش داخلة في الاتنين.", "vat": "غير معلن"},
+      gypsum_multi: {"p": "200 – 320 (متعدد) / أعلى للمنحني", "n": 200.0, "u": "م²", "b": "توريد وتركيب", "c": "منشور", "l": "Domeco — Gypsum ceiling Dubai 2026 costs", "url": "https://domeco.ae/blog/gypsum-ceiling-designs-dubai-cost-2026.html", "dt": "22 أغسطس 2026", "nt": "", "vat": "غير معلن"},
+      gypsum_partition: {"p": null, "n": null, "u": "م²", "b": "توريد وتركيب", "c": "منشور", "l": "greenservicejeddah — أسعار الجبس بورد في جدة 2026", "url": "https://greenservicejeddah.com/%d8%a7%d8%b3%d8%b9%d8%a7%d8%b1-%d9%85%d8%aa%d8%b1-%d8%a7%d9%84%d8%ac%d8%a8%d8%b3-%d8%a8%d9%88%d8%b1%d8%af-%d8%ac%d8%af%d8%a9/", "dt": "22 أكتوبر 2026", "nt": "", "vat": "غير معلن"},
+      tiling_floor: {"p": "سيراميك كامل 85 – 175؛ بورسلان 60×60 100 – 160؛ لارج فورمات 180 – 300", "n": 85.0, "u": "م²", "b": "توريد وتركيب", "c": "منشور", "l": "Domeco — Tiling cost in Dubai 2026", "url": "https://domeco.ae/blog/tiling-cost-dubai-2026-per-sqm-rates.html", "dt": "11 أكتوبر 2026", "nt": "دبي: مصنعية 45 – 65 والبلاط 25 – 80 منفصلين. AECOM: 64 ر.س الرياض و41 دولار دبي (Q3 2024).", "vat": "غير معلن"},
+      tiling_wall: {"p": "100 – 190 (قياسي)", "n": 100.0, "u": "م²", "b": "توريد وتركيب", "c": "منشور", "l": "Domeco — Tiling cost in Dubai 2026", "url": "https://domeco.ae/blog/tiling-cost-dubai-2026-per-sqm-rates.html", "dt": "11 أكتوبر 2026", "nt": "", "vat": "غير معلن"},
+      tiling_bath: {"p": "190 – 330 لكل م² مسطح مبلط", "n": 190.0, "u": "م²", "b": "توريد وتركيب", "c": "منشور", "l": "Domeco — Tiling cost in Dubai 2026", "url": "https://domeco.ae/blog/tiling-cost-dubai-2026-per-sqm-rates.html", "dt": "11 أكتوبر 2026", "nt": "شامل العزل وجراوت إيبوكسي.", "vat": "غير معلن"},
+      door_int: {"p": null, "n": null, "u": "عدد", "b": "توريد (والتركيب حسب المورد)", "c": "منشور (السعودية) / مؤشر (دبي)", "l": "AECOM — Major measured unit rates (محارة/دهان/بلاط/أبواب، أساس Q3 2024)", "url": "https://publications.aecom.com/MEH/static/139fc9b5b274c6caf1d87e3b50d09986/d27cf1d4b4d53952da9145c18188bcfa.pdf", "dt": "مؤشر Q3 2024", "nt": "AECOM: باب قياسي 900 مم بتركيب — 1,230 دولار الرياض (4,612 ر.س) و1,362 دولار دبي.", "vat": "غير معلن"},
+      window_alu: {"p": "550 – 950", "n": 550.0, "u": "م²", "b": "توريد وتركيب", "c": "منشور", "l": "RePear — Aluminium window cost Dubai 2026", "url": "https://repear.ae/articles/aluminium-window-cost-dubai-2026-price-guide", "dt": "نوفمبر 2026", "nt": "مصانع/مقاولون بأرقام 2026.", "vat": "غير معلن"},
+      window_thermal: {"p": "900 – 1,600", "n": 900.0, "u": "م²", "b": "توريد وتركيب", "c": "منشور", "l": "RePear — Aluminium window cost Dubai 2026", "url": "https://repear.ae/articles/aluminium-window-cost-dubai-2026-price-guide", "dt": "نوفمبر 2026", "nt": "", "vat": "غير معلن"},
+      kitchen_lm: {"p": "2,400 لامينيت / 3,800 لاكيه أو قشرة / 5,500 بريميوم", "n": 2400.0, "u": "م.ط", "b": "توريد وتركيب", "c": "منشور", "l": "Bait Al Ebdaa — Kitchen cabinet cost Dubai per linear metre", "url": "https://www.baitalebdaa.com/en/media/kitchen-cabinet-cost-dubai", "dt": "16 أكتوبر 2026", "nt": "السعودية: مقارنة 8 موردين، الألومنتال من 750 والأكريليك 1,500 – 1,800. دبي: أسعار بداية من مورد واحد.", "vat": "دبي: غير شامل 5%"},
+      wardrobe_lm: {"p": "1,100 – 4,500", "n": 1100.0, "u": "م.ط", "b": "توريد وتركيب", "c": "منشور (دبي) / مش منشور (السعودية)", "l": "Al Rudhwan — Custom wardrobe price in Dubai 2026", "url": "https://alrudhwancarpentry.ae/custom-wardrobe-price-in-dubai/", "dt": "8 نوفمبر 2026", "nt": "دبي: حسب النوع والتشطيب؛ مورد آخر يعلن «من 1,800 درهم/م».", "vat": "غير معلن"},
+      sanitary_set: {"p": null, "n": null, "u": "عدد", "b": "توريد", "c": "منشور", "l": "رغدان العقارية — أطقم الحمامات: السعر المحلي 2026", "url": "https://raghdan.sa/ar/news/how-to-save-half-your-finishing-cost-complete-guide-to-importing-doors-windows-kitchens-and-ceramics-from-china-for-large-property-owners-in-2026/", "dt": "19 أبريل 2026", "nt": "دبي عندها سعر حمام كامل بتركيب وليس طقم فقط — شوف bath_full.", "vat": "غير معلن"},
+      bath_full: {"p": "18,000 – 35,000 (5 – 8 م² متوسط) / 35,000 – 70,000 (ماستر فيلا) / من 12,000 (ضيوف)", "n": 18000.0, "u": "عدد", "b": "توريد وتنفيذ", "c": "منشور", "l": "Malmö Interiors — Bathroom renovation cost Dubai 2026", "url": "https://www.malmo-interiors.com/blog/bathroom-renovation-dubai-guide", "dt": "23 نوفمبر 2026", "nt": "عروض أسعار 2026 من مقاول دبي.", "vat": "غير معلن"},
+      elec_light: {"p": "60 – 130 (إنارة) / 70 – 160 (مخرج/مفتاح)", "n": 60.0, "u": "عدد", "b": "توريد وتركيب", "c": "منشور", "l": "SKN Technical Services — MEP indicative 2026 pricing, Dubai", "url": "https://www.skntechnicalservices.com/mep-electromechanical/electromechanical", "dt": "2026", "nt": "السعودية: «تقديرات استرشادية متداولة». دبي: نطاقات إرشادية من مقاول MEP.", "vat": "غير معلن"},
+      ac_install: {"p": "300 – 600 (بدون توريد الجهاز)", "n": 300.0, "u": "عدد", "b": "أجرة عمل", "c": "منشور", "l": "Warrior Technical — AC installation cost Dubai 2026", "url": "https://warriortechnicalservices.com/services/ac-maintenance/ac-installation/", "dt": "2026", "nt": "", "vat": "غير معلن"},
+      ac_supply: {"p": "2,630 – 3,099 (O General)", "n": 2630.0, "u": "عدد", "b": "توريد فقط", "c": "منشور (سعر رفّ)", "l": "نون السعودية — مكيف سبليت 1.5 طن إنفرتر (سعر رفّ)", "url": "https://www.noon.com/saudi-ar/", "dt": "ديسمبر 2026", "nt": "أسعار رفّ تجزئة؛ عقود المشاريع أقل.", "vat": "غير معلن"},
+      curtain_m2: {"p": "35 – 90 (شير) وفئات أعلى للدم-out — سعر القماش للمتر الطولي", "n": 35.0, "u": "م²", "b": "توريد", "c": "منشور", "l": "A5renova — Curtain price in Dubai 2026", "url": "https://a5renova.com/en/blog/curtain-price-in-dubai", "dt": "24 سبتمبر 2026", "nt": "الرياض: «تبدأ من» من محل واحد (ستيري، سبتمبر 2026). دبي: القماش بالمتر الطولي وليس م² — الوحدات مختلفة.", "vat": "غير معلن"},
+      curtain_window: {"p": "1,800 – 3,500 (قماش متوسط)؛ فوق 8,000 مع موتور", "n": 1800.0, "u": "عدد", "b": "توريد وتركيب", "c": "منشور", "l": "A5renova — Curtain price in Dubai 2026", "url": "https://a5renova.com/en/blog/curtain-price-in-dubai", "dt": "24 سبتمبر 2026", "nt": "", "vat": "غير معلن"},
+      clean_postcon: {"p": "8 – 15 (شقق) / 10 – 18 (فلل)", "n": 8.0, "u": "م²", "b": "خدمة", "c": "منشور", "l": "Cleaning Service Dubai — post-construction cleaning per m²", "url": "https://cleaningservicedubai.ae/faq/cleaning-price-per-sqm-dubai", "dt": "2026", "nt": "السعودية بتسعّر بالشقة مش بالمتر — الوحدة مختلفة. إزالة مخلفات متوسطة +150 ر.س، كبيرة +300.", "vat": "غير معلن"},
+    } },
+  };
+  root.VVFINPRICES = D;
+})(typeof window !== 'undefined' ? window : this);
+</script><script>/* Vverse finishing works (التشطيبات): from red-brick shell to turnkey.
+   Every row is itemized (quantity from the plan, unit, guide price, source label).
+   Progress tracking is per item and saved on this device. Prices are guide prices,
+   marked with their source or flagged as an estimate; nothing here is a contract price. */
+(function () {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const finSay = (m) => { try { if (window.VVUI && VVUI.say) VVUI.say(m); } catch (e) { } };
+  const FCSS = document.createElement('style');
+  FCSS.textContent = '.fmat{background:#1d2128;border:1px solid #3a4250;border-radius:4px;padding:8px;margin:2px 0 8px;max-width:100%;box-sizing:border-box}'
+    + '.fmat>b{display:block;color:#e8801f;font-size:12px;margin-bottom:6px;direction:rtl;text-align:right;white-space:normal}'
+    + '.fmatrow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;min-width:0;max-width:100%}'
+    + '.fmatrow label{display:flex;align-items:center;gap:4px;font-size:11px;color:#cfd8e4}'
+    + '.fmatrow select{background:#11151b;color:#e8ecf3;border:1px solid #4b525f;padding:3px;border-radius:3px;width:150px;font-size:11px}'
+    + '.fsw{width:14px;height:14px;border:1px solid #6a7482;border-radius:2px;display:inline-block}'
+    + '.fchk{color:#cfd8e4}.fmat small{display:block;color:#9aa5b5;margin-top:5px;font-size:11px}'
+    + '@media(max-width:560px){.fmat{padding:6px}.fmatrow{gap:6px}.fmatrow label{width:100%}.fmatrow select{flex:1;width:auto;max-width:100%}.fmatrow button{flex:1 1 45%}}';
+  document.head.appendChild(FCSS);
+  const LS = 'vv_fin_v1';
+  const r0 = (n) => Math.round(n);
+  const r2 = (n) => Math.round(n * 100) / 100;
+  const num = (n) => (n >= 0 ? r0(n).toLocaleString('en-US') : '0');
+  const U = { m2: 'م²', lm: 'م.ط', pc: 'عدد', lump: 'مقطوع', apt: 'شقة' };
+  const un = (u) => U[u] || u;
+
+  const LEVELS = {
+    eco: { ar: 'اقتصادي', mul: 0.85 },
+    std: { ar: 'متوسط', mul: 1 },
+    lux: { ar: 'فاخر', mul: 1.45 },
+  };
+  const ST = [
+    { v: 0, ar: 'لم يبدأ' },
+    { v: 1, ar: 'جاري' },
+    { v: 2, ar: 'تم' },
+  ];
+
+  /* guide prices (EGP). pk = reuse the BOQ guide price table (has a source and a date).
+     Otherwise p is a guide number written here and labelled as an estimate. */
+  const P = {
+    inspect: { p: 12, u: 'm2', ar: 'فحص واستلام على الطوب الأحمر (عيوب وفتحات ورطوبة)', est: 1 },
+    demolish: { p: 2500, u: 'lump', ar: 'تكسير وترميم وفتحات وشدات مؤقتة', est: 1 },
+    roughElec: { p: 210, u: 'pc', ar: 'تأسيس كهرباء: مواسير وعلب وخراطيم (سعر النقطة المنشور شامل التشطيب)', est: 1 },
+    roughPlumb: { p: 4200, u: 'pc', ar: 'تأسيس سباكة وصرف (لكل حمام/مطبخ)', est: 1 },
+    roughAc: { p: 1100, u: 'pc', ar: 'تأسيس تكييف: مواسير نحاس وكابلات وصرف', est: 1 },
+    pint: { pk: 'plaster_int', u: 'm2', ar: 'محارة داخلية (بياض) للحوائط والأسقف' },
+    pext: { pk: 'plaster_ext', u: 'm2', ar: 'محارة خارجية (واجهات)' },
+    flr: { pk: 'floor', u: 'm2', ar: 'أرضيات سيراميك/بلاط بالتركيب' },
+    skirting: { p: 120, u: 'lm', ar: 'وزرة (اسكيرتنج) وقطع وتكسير', est: 1 },
+    waterp: { p: 240, u: 'm2', ar: 'عزل مائي للحمامات والمطابخ قبل البلاط', est: 1 },
+    gypsum: { p: 320, u: 'm2', ar: 'أسقف جبس بورد (بما فيها الكرانيش والإضاءة المخفية)', est: 1 },
+    paint: { pk: 'paint', u: 'm2', ar: 'دهانات للحوائط والأسقف (معجون كامل + وجهين)' },
+    doorInt: { pk: 'door_int', u: 'pc', ar: 'باب داخلي HDF بالحلق والتركيب' },
+    doorEntry: { pk: 'door_entry', u: 'pc', ar: 'باب مدخل رئيسي مصفح' },
+    win: { p: 1900, u: 'm2', ar: 'شبابيك ألوميتال ودبل جلاس (حسب مساحة الشبابيك)', est: 1 },
+    kitchen: { p: 9000, u: 'lm', ar: 'مطبخ ألمنيوم/بولي لاك (لكل متر طول)', est: 1 },
+    wardrobe: { p: 7200, u: 'lm', ar: 'دولاب غرفة نوم (لكل متر طول)', est: 1 },
+    bathset: { p: 11500, u: 'pc', ar: 'طقم حمام كامل: قاعدة ومسطح وحوض وخلاطات', est: 1 },
+    sink: { p: 4500, u: 'pc', ar: 'حوض مطبخ ستانلس وخلاط', est: 1 },
+    heater: { p: 5200, u: 'pc', ar: 'سخان كهربائي/غاز وتركيبه', est: 1 },
+    elecFin: { p: 175, u: 'pc', ar: 'تشطيب كهرباء: مفتاح/بريزة/مخرج (داخل في سعر النقطة، مفيش سعر منشور منفصل)', est: 1 },
+    panel: { p: 4800, u: 'pc', ar: 'لوحة كهرباء وقواطع واختبار', est: 1 },
+    light: { p: 150, u: 'pc', ar: 'إضاءة: سبوت/لمبات LED (مفيش سعر منشور للنقطة)', est: 1 },
+    ac: { p: 27000, u: 'pc', ar: 'تكييف سبليت 1.5 حصان توريد وتركيب', est: 1 },
+    curtain: { p: 900, u: 'lm', ar: 'ستائر (قماش وتركيب) لكل متر عرض', est: 1 },
+    pintCeil: { p: 170, u: 'm2', ar: 'محارة الأسقف لوحدها (مفيش سعر منشور منفصل)' },
+    paintCeil: { p: 180, u: 'm2', ar: 'دهان الأسقف لوحده (مفيش سعر منشور منفصل)' },
+    acInstall: { p: 700, u: 'pc', ar: 'تركيب التكييف (أجرة عمل، بدون الجهاز)', est: 1 },
+    clean: { p: 22, u: 'm2', ar: 'نظافة بعد التشطيب وتلميع', est: 1 },
+    handover: { p: 4000, u: 'lump', ar: 'تسليم ومتابعة العميل وقائمة ملاحظات', est: 1 },
+  };
+
+  const CUR = { egypt: { c: 'EGP', s: '\u062c' }, saudi: { c: 'SAR', s: '\u0631.\u0633' }, dubai: { c: 'AED', s: '\u062f.\u0625' } };
+  /* which published Gulf rate covers each finishing row (source files: prices-sa / prices-ae, 2026-12-07) */
+  const GMAP = {
+    pint: 'plaster_int', pext: 'plaster_ext', flr: 'floor', paint: 'paint',
+    doorInt: 'door_int', doorEntry: 'door_entry', win: 'window',
+    roughElec: 'elec_point',
+    roughPlumb: 'plumb_room', bathset: 'plumb_room', heater: 'plumb_room',
+    waterp: 'insul_wet', ac: 'hvac_unit',
+  };
+  /* published finishing rates (materials + labour where published) per row */
+  const FINMAP = {
+    pint: 'plaster_int', pintCeil: 'plaster_ceiling', pext: 'plaster_ext',
+    paint: 'paint_wall', paintCeil: 'paint_ceiling', gypsum: 'gypsum_flat',
+    flr: 'tiling_floor', doorInt: 'door_int', doorEntry: 'door_int',
+    win: 'window_alu', kitchen: 'kitchen_lm', wardrobe: 'wardrobe_lm',
+    bathset: 'sanitary_set', ac: 'ac_supply', acInstall: 'ac_install',
+    clean: 'clean_postcon', curtain: 'curtain_m2',
+  };
+  /* cost-per-m2 bands the three levels map to (published, for comparison only) */
+  const TIERS = {
+    saudi: {
+      eco: '800 – 1,300 ر.س/م² (تشطيب فقط)',
+      std: '1,500 – 2,500 ر.س/م² (تسليم مفتاح متوسط)',
+      lux: '1,400 – 2,200 ر.س/م² (VIP حسب المصدر، وده أقل من شريط التسليم المتوسط — تناقض في المصدر نفسه)',
+      src: 'بوادر الاحتراف 13 يوليو 2026 ومكتب العضيب 15 يوليو 2026',
+    },
+    dubai: {
+      eco: '2,368 – 4,844 د.إ/م² (Cat A أساسي)',
+      std: '3,014 – 6,458 د.إ/م² (Cat B)',
+      lux: '6,458 – 9,687 د.إ/م² (بريميوم)',
+      src: 'Domeco، 5 أغسطس 2026',
+    },
+  };
+  function profile() {
+    const e = document.getElementById('prof');
+    const v = e && e.value;
+    return v === 'saudi' || v === 'dubai' ? v : 'egypt';
+  }
+  function curOf(prof) { return CUR[prof] || CUR.egypt; }
+  function priceOf(k, prof) {
+    const e = P[k];
+    if (!e) return null;
+    if (prof === 'egypt') {
+      if (e.pk && window.VVPRICES && VVPRICES.items && VVPRICES.items[e.pk]) {
+        const d = VVPRICES.items[e.pk];
+        return { p: d.p, src: d.s, url: d.u, est: !!d.est, asof: VVPRICES.asof };
+      }
+      return { p: e.p, src: '', est: true };
+    }
+    const tbl = window.VVFINPRICES && VVFINPRICES[prof];
+    if (!tbl) return null;
+    const fk = FINMAP[k];
+    if (fk && tbl.fin && tbl.fin[fk] && tbl.fin[fk].n != null) {
+      const d = tbl.fin[fk];
+      return { p: d.n, src: d.l, url: d.url, dt: d.dt, basis: d.b, conf: d.c, ps: d.p, pub: true, low: true, asof: tbl.asof };
+    }
+    const g = GMAP[k];
+    if (!g || !tbl.items || !tbl.items[g] || tbl.items[g].n == null) return null;
+    const d = tbl.items[g];
+    return { p: d.n, src: d.l, url: d.url, dt: d.dt, basis: d.b, conf: d.c, ps: d.p, pub: true, asof: tbl.asof };
+  }
+
+  function load() {
+    try {
+      const o = JSON.parse(localStorage.getItem(LS) || '{}');
+      return { use: o.use || 'res', level: o.level || 'std', opts: Object.assign({ gypsum: 1, kitchen: 1, wardrobe: 1, ac: 1, curtain: 0 }, o.opts || {}), st: o.st || {}, notes: o.notes || {}, pay: o.pay || {} };
+    } catch (e) { return { use: 'res', level: 'std', opts: { gypsum: 1, kitchen: 1, wardrobe: 1, ac: 1, curtain: 0 }, st: {}, notes: {}, pay: {} }; }
+  }
+  let S = load();
+  function save() { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) { } }
+
+  function ctx() {
+    const ui = window.VVUI && VVUI.getState ? VVUI.getState() : null;
+    const res = ui && ui.res, cur = ui ? ui.cur : 0;
+    if (!res || !res.candidates || !res.candidates.length) return null;
+    const cand = res.candidates[cur || 0];
+    if (!cand) return null;
+    let boq = { items: [], rooms: [] };
+    try { boq = VVBOQ.compute(res, cand) || boq; } catch (e) { }
+    const q = {};
+    (boq.items || []).forEach((it) => {
+      const k = String(it.id).replace(/[0-9]+$/, '');
+      q[k] = (q[k] || 0) + (it.qty || 0);
+    });
+    const rooms = [];
+    (cand.floors || []).forEach((fl) => (fl.rooms || []).forEach((r) => rooms.push(r.type)));
+    const count = (t) => rooms.filter((x) => x === t).length;
+    const area = res.fit && res.fit.area ? res.fit.area : (cand.area || 0);
+    const wet = count('bath') + count('masterBath') + count('wc') + count('kitchen');
+    return {
+      res, cand, area, floors: (cand.floors || []).length,
+      kitchen: Math.max(1, count('kitchen')), baths: count('bath') + count('masterBath') + count('wc'),
+      beds: count('masterBed') + count('bed') + count('kidsBed'),
+      wet: Math.max(1, wet), pts: Math.round(q.elec || 0), acN: Math.round(q.hvac || 0),
+      pint: q.pint || 0, pext: q.pext || 0, flr: q.flr || 0, paintA: (q.pwall || 0) + (q.pceil || 0),
+      doors: Math.round(q.door || 0), winA: q.win || 0,
+    };
+  }
+
+  /* one schedule row: k = price key, qty = quantity, lv = scaled by finishing level */
+  function build(c) {
+    const L = LEVELS[S.level] || LEVELS.std;
+    const prof = profile();
+    const rows = [];
+    const add = (stage, k, qty, opt) => {
+      const pr = priceOf(k, prof);
+      const qy = r2(Math.max(0, qty));
+      const unit = (k === 'clean' && prof === 'saudi') ? 'apt' : (k === 'curtain' && prof !== 'egypt') ? (prof === 'dubai' ? 'lm' : 'm2') : P[k].u;
+      if (!pr) { rows.push({ stage, k, ar: P[k].ar, unit, qty: qy, p: null, total: 0, np: true }); return; }
+      const mul = opt && opt.fixed ? 1 : (prof === 'egypt' ? L.mul : 1);
+      rows.push({ stage, k, ar: P[k].ar, unit, qty: qy, p: r2(pr.p * mul), total: r2(qy * pr.p * mul), src: pr.src, est: pr.est, asof: pr.asof, pub: pr.pub, low: pr.low, basis: pr.basis, conf: pr.conf, dt: pr.dt, ps: pr.ps });
+    };
+    const o = S.opts;
+    // 1 handover of the shell
+    add('shell', 'inspect', c.area);
+    add('shell', 'demolish', 1, { fixed: 1 });
+    add('shell', 'roughElec', c.pts);
+    add('shell', 'roughPlumb', c.wet);
+    add('shell', 'roughAc', c.acN);
+    // 2 plaster
+    if (c.pint) add('plaster', 'pint', c.pint);
+    add('plaster', 'pintCeil', 0);
+    if (c.pext) add('plaster', 'pext', c.pext);
+    // 3 floors
+    if (c.flr) add('floor', 'flr', c.flr);
+    add('floor', 'skirting', c.pint * 0.12);
+    add('floor', 'waterp', c.wet * 12);
+    // 4 ceilings
+    if (o.gypsum) add('ceiling', 'gypsum', c.flr * 0.75);
+    // 5 paint
+    if (c.paintA) add('paint', 'paint', c.paintA);
+    add('paint', 'paintCeil', 0);
+    // 6 carpentry
+    add('carp', 'doorEntry', 1);
+    if (c.doors > 1) add('carp', 'doorInt', c.doors - 1);
+    if (c.winA) add('carp', 'win', c.winA);
+    if (o.kitchen) add('carp', 'kitchen', c.kitchen * 3);
+    if (o.wardrobe) add('carp', 'wardrobe', c.beds * 2.4);
+    // 7 sanitary
+    add('sanitary', 'bathset', c.baths);
+    add('sanitary', 'sink', c.kitchen);
+    add('sanitary', 'heater', c.baths);
+    // 8 electrical finishing
+    add('elecfin', 'elecFin', c.pts);
+    add('elecfin', 'panel', 1, { fixed: 1 });
+    add('elecfin', 'light', c.pts);
+    // 9 hvac + curtains
+    if (o.ac) { add('ac', 'ac', c.acN); if (prof !== 'egypt') add('ac', 'acInstall', c.acN); }
+    if (o.curtain) add('ac', 'curtain', prof === 'dubai' ? Math.round(c.winA / 1.3) : c.winA);
+    // 10 handover
+    add('final', 'clean', prof === 'saudi' ? 1 : c.area);
+    add('final', 'handover', 1, { fixed: 1 });
+    return rows;
+  }
+
+  const STAGES = [
+    { id: 'shell', ar: '١. استلام على الطوب الأحمر والتأسيس' },
+    { id: 'plaster', ar: '٢. المحارة والبياض' },
+    { id: 'floor', ar: '٣. الأرضيات والسيراميك والعزل' },
+    { id: 'ceiling', ar: '٤. الأسقف الجبس' },
+    { id: 'paint', ar: '٥. الدهانات' },
+    { id: 'carp', ar: '٦. الأبواب والشبابيك والمطابخ والدواليب' },
+    { id: 'sanitary', ar: '٧. الأدوات الصحية والخلاطات' },
+    { id: 'elecfin', ar: '٨. تشطيب الكهرباء والإضاءة' },
+    { id: 'ac', ar: '٩. التكييف والستائر' },
+    { id: 'final', ar: '١٠. التشطيب النهائي والتسليم' },
+  ];
+
+  function totals(rows) {
+    const total = rows.reduce((s, r) => s + (r.total || 0), 0);
+    const done = rows.filter((r) => S.st[r.stage + ':' + r.k] === 2).reduce((s, r) => s + (r.total || 0), 0);
+    const run = rows.filter((r) => S.st[r.stage + ':' + r.k] === 1).reduce((s, r) => s + (r.total || 0), 0);
+    const prog = total > 0 ? (done + run * 0.5) / total : 0;
+    const np = rows.filter((r) => r.np).length;
+    return { total: r2(total), done: r2(done), run: r2(run), prog, np };
+  }
+
+  const MILESTONES = [
+    { id: 'm1', ar: 'توقيع العقد ودفعة الحجز', pc: 10 },
+    { id: 'm2', ar: 'بدء العمل والتأسيس', pc: 25 },
+    { id: 'm3', ar: 'منتصف التشطيب (محارة وأرضيات)', pc: 30 },
+    { id: 'm4', ar: 'قبل التسليم (تشطيبات نهائية)', pc: 25 },
+    { id: 'm5', ar: 'بعد التسليم والاستلام', pc: 10 },
+  ];
+
+  function render() {
+    const box = $('fin');
+    if (!box) return;
+    const c = ctx();
+    if (!c) { box.innerHTML = '<div class="fnote">ولّد تصميم أولاً، وبعدها مديول التشطيبات يبني الجدول من كميات التصميم.</div>'; return; }
+    const rows = build(c);
+    const t = totals(rows);
+    const pf = profile(), cu = curOf(pf).s;
+    box.innerHTML =
+      '<div class="fsum"><b>' + num(t.total) + ' ' + cu + '</b> ' +
+      (pf === 'egypt' ? 'استرشادي لـ ' + num(c.area) + ' م² (' + num(t.total / Math.max(1, c.area)) + ' ' + cu + '/م²)'
+        : 'للبنود اللي ليها سعر منشور (' + (rows.length - t.np) + ' من ' + rows.length + ' بند)') +
+      (t.np ? '<br><small>' + t.np + ' بند مفيش له سعر منشور، مش داخل في الرقم.</small>' : '') + '<br>' +
+      '<small>مستوى ' + (LEVELS[S.level] || LEVELS.std).ar + ' — ' + rows.length + ' بند في ' + STAGES.length + ' مراحل — إنجاز ' + Math.round(t.prog * 100) + '%</small></div>' +
+      '<button id="bfin" style="width:100%;margin-top:6px">افتح مديول التشطيبات</button>';
+    const b = $('bfin'); if (b) b.onclick = open;
+  }
+
+  function open() {
+    const c = ctx();
+    const ov = $('finov');
+    if (!ov) return;
+    if (!c) { ov.style.display = 'flex'; ov.innerHTML = '<div class="fwrap"><div class="fhead"><b>مديول التشطيبات</b><button class="fclose">إغلاق</button></div><div class="fnote">مفيش تصميم حالي. ولّد تصميم أولاً.</div></div>'; bindClose(); return; }
+    const rows = build(c);
+    const t = totals(rows);
+    const prof = profile(), cu = curOf(prof).s;
+    const basisLine = prof === 'egypt'
+      ? 'مصر: الأسعار استرشادية بالجنيه من جدول أسعار البرنامج، وبتاريخ كل مصدر.'
+      : (prof === 'saudi' ? 'السعودية' : 'دبي') + ': الأسعار المنشورة بالريال/الدرهم من ملف أسعار الخليج بتاريخ 2026-12-07، وأغلبها توريد أو توريد وتركيب حسب كل بند. البنود اللي مفيش لها سعر منشور بتظهر «مفيش سعر منشور» ومش داخلة في الإجمالي. المستوى بيأثر على أسعار مصر بس.';
+    const lv = Object.keys(LEVELS).map((k) => '<option value="' + k + '"' + (S.level === k ? ' selected' : '') + '>' + LEVELS[k].ar + '</option>').join('');
+    const opt = (k, ar) => '<label class="fopt"><input type="checkbox" data-opt="' + k + '"' + (S.opts[k] ? ' checked' : '') + '> ' + ar + '</label>';
+    let h = '<div class="fwrap"><div class="fhead"><b>مديول التشطيبات: من الطوب الأحمر للمفتاح</b>' +
+      '<span class="fspace"></span><select id="flvl">' + lv + '</select><button class="fclose">إغلاق</button></div>' +
+      '<div class="fbar">' + opt('gypsum', 'أسقف جبس') + opt('kitchen', 'مطبخ') + opt('wardrobe', 'دواليب') + opt('ac', 'تكييف') + opt('curtain', 'ستائر') +
+      '<span class="fspace"></span><button id="f3d">الخامات في 3D</button><button id="fcsv">تصدير CSV</button><button id="fprt">طباعة / PDF</button><button id="freset">تصفير المتابعة</button></div>' +
+      '<div class="fnote" style="margin:2px 0 6px">' + basisLine + '</div>' +
+      useStrip() +
+      matStrip() +
+      (prof !== 'egypt' && TIERS[prof] ? '<div class="fnote" style="margin:2px 0 6px">مرجع المستوى ' + (LEVELS[S.level] || LEVELS.std).ar + ' في ' + (prof === 'saudi' ? 'السعودية' : 'دبي') + ': ' + TIERS[prof][S.level] + ' — ' + TIERS[prof].src + '. للمقارنة بالمتر المربع، مش تسعير بند بند.</div>' : '') +
+      '<div class="fcards">' +
+      '<div class="fcard"><span>الإجمالي ' + (prof === 'egypt' ? 'الاسترشادي' : '(البنود اللي ليها سعر منشور)') + '</span><b>' + num(t.total) + ' ' + cu + '</b></div>' +
+      (prof === 'egypt'
+        ? '<div class="fcard"><span>للمتر المربع</span><b>' + num(t.total / Math.max(1, c.area)) + ' ' + cu + '/م²</b></div>'
+        : '<div class="fcard"><span>بنود مسعّرة</span><b>' + (rows.length - t.np) + ' من ' + rows.length + '</b></div>') +
+      '<div class="fcard"><span>نسبة الإنجاز (بالقيمة)</span><b>' + Math.round(t.prog * 100) + '%</b></div>' +
+      '<div class="fcard"><span>' + (t.np ? 'بنود بدون سعر منشور' : 'تم / جاري') + '</span><b>' + (t.np ? t.np + ' بند' : num(t.done) + ' / ' + num(t.run) + ' ' + cu) + '</b></div>' +
+      '</div>';
+    // payment milestones
+    h += '<div class="fms"><b>الدفعات:</b> ';
+    MILESTONES.forEach((m) => {
+      const amt = r2(t.total * m.pc / 100);
+      h += '<label class="fmsi"><input type="checkbox" data-pay="' + m.id + '"' + (S.pay[m.id] ? ' checked' : '') + '> ' + m.ar + ' (' + m.pc + '% = ' + num(amt) + ' ' + cu + ')</label>';
+    });
+    h += '</div>';
+    // table
+    h += '<div class="ftable"><table><thead><tr><th>البند</th><th>الوحدة</th><th>الكمية</th><th>سعر الوحدة</th><th>الإجمالي</th><th>المصدر</th><th>الحالة</th><th>ملاحظة</th></tr></thead><tbody>';
+    STAGES.forEach((sg) => {
+      const sr = rows.filter((r) => r.stage === sg.id);
+      if (!sr.length) return;
+      const sub = sr.reduce((s, r) => s + (r.total || 0), 0);
+      const snp = sr.filter((r) => r.np).length;
+      h += '<tr class="fstage"><td colspan="4">' + sg.ar + '</td><td>' + num(sub) + ' ' + cu + (snp ? ' (+' + snp + ' بدون سعر)' : '') + '</td><td colspan="3"></td></tr>';
+      sr.forEach((r) => {
+        const id = r.stage + ':' + r.k;
+        const st = S.st[id] || 0;
+        const src = r.np ? 'مفيش سعر منشور'
+          : r.pub ? (r.low ? 'سعر مقاول/مورد تجاري، مش نشرة رسمية — ' : '') + (r.conf ? r.conf + ' — ' : '') + (r.basis ? r.basis + ' — ' : '') + (r.src || '') + (r.dt ? ' — ' + r.dt : '')
+            : r.src ? (r.est ? 'تقديري: ' : '') + r.src : 'تقدير مبدئي (مش سعر منشور)';
+        const pt = r.np ? '—' : num(r.p);
+        const tt = r.np ? '—' : num(r.total);
+        h += '<tr class="fitem' + (st === 2 ? ' fdone' : st === 1 ? ' fwip' : '') + (r.np ? ' fnp' : '') + '">' +
+          '<td>' + r.ar + '</td><td>' + un(r.unit) + '</td><td>' + num(r.qty) + '</td><td>' + pt + '</td><td>' + tt + '</td>' +
+          '<td class="fsrc"' + (r.ps ? ' title="النطاق المنشور: ' + String(r.ps).replace(/"/g, '') + '"' : '') + '>' + src + '</td>' +
+          '<td><select data-st="' + id + '">' + ST.map((s) => '<option value="' + s.v + '"' + (st === s.v ? ' selected' : '') + '>' + s.ar + '</option>').join('') + '</select></td>' +
+          '<td><input data-note="' + id + '" value="' + (S.notes[id] || '').replace(/"/g, '&quot;') + '" placeholder="ملاحظة/تاريخ"></td></tr>';
+      });
+    });
+    h += '</tbody></table></div>' +
+      '<div class="fnote">الأسعار استرشادية وبعملة البلد المختار وبتاريخ مصادرها، ومش عرض سعر ولا تعهد. الكميات من التصميم الحالي. البنود المعلّمة «تقدير مبدئي» أو «مفيش سعر منشور» مش من سعر منشور، راجعها قبل التعاقد. المديول مش بديل عن مهندس أو مقاول مرخّص.</div>' +
+      '</div>';
+    ov.innerHTML = h;
+    ov.style.display = 'flex';
+    bind(rows, t);
+  }
+
+  function bindClose() {
+    const ov = $('finov');
+    const c = ov && ov.querySelector('.fclose'); if (c) c.onclick = () => { ov.style.display = 'none'; render(); };
+  }
+
+  /* the finishing choices that also drive the 3D view (same state object VV3D reads) */
+  const MSURF = [['floor', 'الأرضيات'], ['wall', 'الحوائط والدهانات'], ['ceil', 'الأسقف'], ['bath', 'الحمامات'], ['door', 'الأبواب']];
+  function matStrip() {
+    const M = window.VVMAT;
+    if (!M) return '';
+    let h = '<div class="fmat"><b>خامات التشطيب اللي بتظهر في 3D</b><div class="fmatrow">';
+    MSURF.forEach(([k, ar]) => {
+      h += '<label><span class="fsw" data-fsw="' + k + '" style="background:' + M.color(k) + '"></span>' + ar +
+        '<select data-fmk="' + k + '">' + M.list(k).map((o) => '<option value="' + o.id + '"' + (M.get(k) === o.id ? ' selected' : '') + '>' + o.ar + '</option>').join('') + '</select></label>';
+    });
+    h += '<label class="fchk"><input type="checkbox" id="f3dfurn"' + (M.on('furn') ? ' checked' : '') + '> عفش وأثاث في المنظر العام</label>';
+    h += '</div><small>الخامة المختارة هنا هي اللي بتترسم على نفس السطح في المجسم، وكل اسم مكتوب بالمادة الحقيقية ولونها القريب منها.</small></div>';
+    return h;
+  }
+
+  /* the unit we are finishing: an existing flat, a shop, an office, or the generator's own design */
+  const USES = [['res', 'سكني'], ['shop', 'محل تجاري'], ['office', 'مكتب / إداري']];
+  function useStrip() {
+    let h = '<div class="fmat"><b>الوحدة اللي بنشطبها</b><div class="fmatrow">';
+    h += '<label>الاستخدام<select id="fuse">' + USES.map(([v, ar]) => '<option value="' + v + '"' + ((S.use || 'res') === v ? ' selected' : '') + '>' + ar + '</option>').join('') + '</select></label>';
+    h += '<label>العرض م<input id="fuw" type="number" step="0.5" min="3" style="width:70px" placeholder="م"></label>';
+    h += '<label>العمق م<input id="fud" type="number" step="0.5" min="3" style="width:70px" placeholder="م"></label>';
+    h += '<label>الأدوار<input id="fufl" type="number" step="1" min="1" max="4" style="width:60px" placeholder="1"></label>';
+    h += '<button id="fugen">اعمل الوحدة بالمقاسات</button><button id="fuimp">ارفع رسمة جاهزة</button>';
+    h += '</div><small>الوحدة الموجودة بتتحوّل لمخطط بنفس المحرّك: ارفع رسمة (صورة أو PDF) والبرنامج يكتشف الغرف وتصحّحها، أو اكتب المقاسات، أو عدّل الغرف في 2D بعد التوليد. الرسم بالإيد على الورق مش بيتحوّل تلقائي؛ بيترسم مرة واحدة بإدخال المقاسات أو بالرسمة المرفوعة. المحل أو المكتب بيقفل بنود المطبخ والدواليب والستائر تلقائي، وباقي بنود التشطيب بتتحسب زي ما هي.</small></div>';
+    return h;
+  }
+
+  function bind(rows, t) {
+    const ov = $('finov');
+    bindClose();
+    const lvl = $('flvl'); if (lvl) lvl.onchange = () => { S.level = lvl.value; save(); open(); };
+    ov.querySelectorAll('[data-opt]').forEach((el) => { el.onchange = () => { S.opts[el.getAttribute('data-opt')] = el.checked ? 1 : 0; save(); open(); }; });
+    ov.querySelectorAll('[data-pay]').forEach((el) => { el.onchange = () => { S.pay[el.getAttribute('data-pay')] = el.checked ? 1 : 0; save(); }; });
+    ov.querySelectorAll('[data-st]').forEach((el) => {
+      el.onchange = () => {
+        S.st[el.getAttribute('data-st')] = +el.value; save();
+        const tr = el.closest('tr'); if (tr) tr.className = 'fitem' + (+el.value === 2 ? ' fdone' : +el.value === 1 ? ' fwip' : '');
+        refreshCards(); render();
+      };
+    });
+    ov.querySelectorAll('[data-note]').forEach((el) => { el.onchange = () => { S.notes[el.getAttribute('data-note')] = el.value; save(); }; });
+    const fu = $('fuse');
+    if (fu) fu.onchange = () => {
+      S.use = fu.value;
+      const com = S.use !== 'res';
+      if (com) { S.opts.kitchen = 0; S.opts.wardrobe = 0; S.opts.curtain = 0; }
+      save(); open();
+      finSay('FIN UNIT: ' + S.use);
+    };
+    const ug = $('fugen');
+    if (ug) ug.onclick = () => {
+      const w = +($('fuw') || {}).value, d = +($('fud') || {}).value, nf = +($('fufl') || {}).value;
+      const setV = (id, v) => { const e = document.getElementById(id); if (e && v) { e.value = v; if (typeof e.onchange === 'function') e.onchange(); } };
+      if (w >= 3) setV('w', w);
+      if (d >= 3) setV('d', d);
+      if (nf >= 1) setV('fl', Math.min(4, nf));
+      if (!(w >= 3) && !(d >= 3)) { finSay('FIN UNIT: enter width and depth first'); return; }
+      VVUI.generate();
+      open();
+      finSay('FIN UNIT: unit generated ' + (w || '?') + 'x' + (d || '?') + ' m');
+    };
+    const ui = $('fuimp');
+    if (ui) ui.onclick = () => {
+      const c = ov.querySelector('.fclose'); if (c) c.click();
+      const b = document.getElementById('bup'); if (b) b.click();
+    };
+    const b3 = $('f3d'); if (b3) b3.onclick = () => { const c = ov.querySelector('.fclose'); if (c) c.click(); if (window.VV3D) VV3D.open(); };
+    const M = window.VVMAT;
+    if (M) {
+      ov.querySelectorAll('select[data-fmk]').forEach((s) => { s.onchange = () => {
+        const k = s.getAttribute('data-fmk'); M.set(k, s.value);
+        const sw = ov.querySelector('.fsw[data-fsw="' + k + '"]'); if (sw) sw.style.background = M.color(k);
+        if (window.VV3D && VV3D.isOpen()) VV3D.refresh();
+      }; });
+      const f3f = $('f3dfurn');
+      if (f3f) f3f.onchange = () => { M.set('furn', f3f.checked ? 1 : 0); if (window.VV3D && VV3D.isOpen()) VV3D.setOverall(f3f.checked ? 1 : 0); };
+    }
+    const rs = $('freset'); if (rs) rs.onclick = () => { S.st = {}; S.notes = {}; S.pay = {}; save(); open(); };
+    const cs = $('fcsv'); if (cs) cs.onclick = () => exportCSV(rows);
+    const pr = $('fprt'); if (pr) pr.onclick = () => printSheet();
+    function refreshCards() {
+      const tt = totals(rows);
+      const cards = ov.querySelectorAll('.fcard b');
+      if (cards.length === 4) { cards[2].textContent = Math.round(tt.prog * 100) + '%'; cards[3].textContent = num(tt.done) + ' / ' + num(tt.run) + ' ج'; }
+    }
+  }
+
+  function exportCSV(rows) {
+    const head = ['المرحلة', 'البند', 'الوحدة', 'الكمية', 'سعر الوحدة', 'الإجمالي', 'المصدر', 'الحالة', 'ملاحظة'];
+    const lines = [head.join(',')];
+    rows.forEach((r) => {
+      const sg = (STAGES.find((s) => s.id === r.stage) || {}).ar || r.stage;
+      const id = r.stage + ':' + r.k;
+      const st = (ST.find((s) => s.v === (S.st[id] || 0)) || {}).ar || '';
+      const q = (x) => '"' + String(x).replace(/"/g, '""') + '"';
+      lines.push([sg, r.ar, un(r.unit), r.qty, r.np ? '' : r.p, r.np ? '' : r.total, r.np ? 'مفيش سعر منشور' : (r.src || 'تقدير مبدئي'), st, S.notes[id] || ''].map(q).join(','));
+    });
+    const blob = new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'vverse-finishing.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  function printSheet() {
+    const ov = $('finov'); if (!ov) return;
+    const w = window.open('', '_blank');
+    if (!w) return;
+    w.document.write('<!doctype html><html dir="rtl"><head><meta charset="utf-8"><title>Vverse - جدول التشطيبات</title>' +
+      '<style>body{font-family:Arial,sans-serif;padding:18px;color:#111}table{width:100%;border-collapse:collapse;font-size:11px}td,th{border:1px solid #bbb;padding:4px}th{background:#eee}.fstage td{background:#f6f6f6;font-weight:700}.fcards,.fbar,.fhead button{display:none}h3{margin:0 0 8px}</style></head><body>' +
+      '<h3>جدول التشطيبات: من الطوب الأحمر للمفتاح (استرشادي)</h3>' + ov.querySelector('.fcards').outerHTML + ov.querySelector('.fms').outerHTML + ov.querySelector('.ftable').innerHTML +
+      '<p style="font-size:10px;color:#555">أسعار استرشادية بالجنيه المصري، مش عرض سعر. راجعها قبل التعاقد.</p></body></html>');
+    w.document.close(); w.focus(); w.print();
+  }
+
+  window.VVFIN = { render, open, build, ctx };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(render, 600));
+  else setTimeout(render, 600);
+  window.addEventListener('vvlang', () => setTimeout(render, 60));
 })();
 </script>
 <div id="upm" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:9;align-items:center;justify-content:center;direction:rtl"><div style="background:#262a32;border:1px solid #555;width:1100px;max-width:96vw;height:88vh;display:flex;flex-direction:column;padding:10px">
 <div style="display:flex;justify-content:space-between;align-items:center"><b>رفع مخطط (PDF / PNG / JPG) وتحويله لرسم قابل للتعديل</b><button id="upclose" class="red">إغلاق</button></div>
-<div style="display:flex;gap:8px;align-items:end;margin:8px 0;flex-wrap:wrap"><div><label>الملف</label><input id="upfile" type="file" accept=".pdf,image/*" style="width:230px"></div><div><label>عرض المبنى الكلي (م)</label><input id="upwidth" type="number" value="12" step="0.1" style="width:90px"></div><div><label>أو مسافة معلومة بنقطتين (م)</label><input id="upknown" type="number" step="0.01" style="width:110px"></div><button id="updet" class="pri">اكتشف الغرف</button><button id="upadd">+ غرفة</button><button id="upsplitv">قسّم |</button><button id="upsplith">قسّم —</button><button id="upmerge">دمج مع المحددة</button><button id="upconv" class="pri">حوّل لمخطط</button></div>
-<div id="upmsg" style="color:#ffd27a;font-size:12px;min-height:34px">اختار ملف مخطط (أبيض وأسود بحوائط واضحة يطلع أحسن).</div>
+<div style="display:flex;gap:8px;align-items:end;margin:8px 0;flex-wrap:wrap"><div><label>الملف</label><input id="upfile" type="file" accept=".pdf,image/*" style="width:230px"></div><div><label>عرض المبنى الكلي (م)</label><input id="upwidth" type="number" value="12" step="0.1" style="width:90px"></div><div><label>أو مسافة معلومة بنقطتين (م)</label><input id="upknown" type="number" step="0.01" style="width:110px"></div><button id="updet" class="pri">اكتشف الغرف</button><button id="upman">رسم يدوي (بدون اكتشاف)</button><button id="upcol">+ عمود</button><button id="upcolclr">مسح الأعمدة</button><button id="upadd">+ غرفة</button><button id="upsplitv">قسّم |</button><button id="upsplith">قسّم —</button><button id="upmerge">دمج مع المحددة</button><button id="upconv" class="pri">حوّل لمخطط</button></div>
+<div id="upmsg" style="color:#ffd27a;font-size:12px;min-height:34px">اختار ملف مخطط (أبيض وأسود بحوائط واضحة يطلع أحسن). للرسمة اليدوية: ارفع صورة الرسمة، اكتب عرض المبنى بالمتر، واضغط «رسم يدوي»، وبعدها ضيف الغرف واكتب أطوال الحوائط في خانات x/y/w/h، وحدّد أماكن العمدان بزرار «+ عمود».</div>
 <div id="upfbox" style="display:none;background:#1f3a2a;border:1px solid #3c8;padding:8px;margin-bottom:6px;font-size:13px">اتحوّل المخطط لدور واحد. <b>كام دور عايز في العمارة؟</b> (1 = دور واحد زي المرفوع، 5 أو 10 أو أكتر لو برج). القواعد بتحدد الحد الأقصى لو المدينة مقفولة (المدينة من القائمة الجانبية).
 <input id="upnfl" type="number" min="1" max="40" value="5" style="width:70px"> <button id="upbuild" class="pri">ابني العمارة من المخطط</button> <button id="upskip">كفاية دور واحد</button> <div id="upfmsg" style="color:#ffd27a;margin-top:4px"></div></div>
 <div style="flex:1;display:flex;gap:8px;min-height:0"><div style="flex:1;background:#fff;position:relative"><svg id="upsvg" style="position:absolute;inset:0;width:100%;height:100%;background:#fff;cursor:crosshair"></svg></div><div id="uplist" style="width:420px;overflow:auto;font-size:11px;direction:ltr"></div></div></div></div>
@@ -5202,17 +5945,38 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     else { const bmp = await new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej('صورة غير مدعومة'); im.src = URL.createObjectURL(f); }); const sc = Math.min(1, 1600 / Math.max(bmp.width, bmp.height)); canvas.width = Math.round(bmp.width * sc); canvas.height = Math.round(bmp.height * sc); const ctx = canvas.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height); ctx.drawImage(bmp, 0, 0, canvas.width, canvas.height); }
     const id = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height); id.url = canvas.toDataURL('image/png'); return id;
   }
-  function showImage() { scalePts = []; det = null; rooms = []; draw(); }
+  let cols = [], colMode = false;
+  function showImage() { scalePts = []; det = null; rooms = []; cols = []; colMode = false; draw(); }
   function draw() {
     const svg = $('upsvg'); svg.innerHTML = ''; if (!img) return;
     if (!det) { svg.setAttribute('viewBox', '0 0 ' + img.width + ' ' + img.height); el('image', { href: img.url, x: 0, y: 0, width: img.width, height: img.height }, svg); scalePts.forEach(p => el('circle', { cx: p[0], cy: p[1], r: 5, fill: '#f0f' }, svg)); if (scalePts.length === 2) el('line', { x1: scalePts[0][0], y1: scalePts[0][1], x2: scalePts[1][0], y2: scalePts[1][1], stroke: '#f0f', 'stroke-width': 2 }, svg); return; }
     const W = det.W + 1, H = det.H + 1; svg.setAttribute('viewBox', (-0.5) + ' ' + (-0.5) + ' ' + W + ' ' + H);
     el('image', { href: img.url, x: -det.ox / det.ppm, y: -det.oy / det.ppm, width: img.width / det.ppm, height: img.height / det.ppm, opacity: 0.45 }, svg);
+    cols.forEach(c => { el('rect', { x: c[0] - 0.15, y: c[1] - 0.15, width: 0.3, height: 0.3, fill: '#e8801f', stroke: '#7a3f00', 'stroke-width': 0.03 }, svg); });
     rooms.forEach((r, i) => { const g = el('g', {}, svg); const rc = el('rect', { x: r.x, y: r.y, width: r.w, height: r.h, fill: i === sel ? 'rgba(80,160,255,.35)' : 'rgba(255,200,0,.18)', stroke: entries.includes(i) ? '#0f0' : '#fc0', 'stroke-width': i === sel ? 0.08 : 0.04 }, g); rc.onclick = (ev) => { if (splitMode || mergeMode) return; ev.stopPropagation(); sel = i; draw(); list(); }; const t = el('text', { x: r.x + r.w / 2, y: r.y + r.h / 2, 'font-size': 0.35, fill: '#fff', 'text-anchor': 'middle', 'pointer-events': 'none' }, g); t.textContent = V.ROOMS[r.type].ar + ' ' + (r.w * r.h).toFixed(1); });
   }
   const roomAt = (px, py) => { for (let i = rooms.length - 1; i >= 0; i--) { const r = rooms[i]; if (px >= r.x && px <= r.x + r.w && py >= r.y && py <= r.y + r.h) return i; } return -1; };
   const toMeters = (e) => { const svg = $('upsvg'); const r = svg.getBoundingClientRect(); const W = det.W + 1, H = det.H + 1; const s = Math.min(r.width / W, r.height / H); const ox = (r.width - W * s) / 2, oy = (r.height - H * s) / 2; return [(e.clientX - r.left - ox) / s - 0.5, (e.clientY - r.top - oy) / s - 0.5]; };
+  $('upman').onclick = () => {
+    if (!img) { $('upmsg').textContent = 'ارفع صورة الرسمة الأول.'; return; }
+    const wM = +$('upwidth').value;
+    if (!(wM > 0)) { $('upmsg').textContent = 'اكتب عرض المبنى بالمتر الأول (مثال 12)، وبعدها اضغط رسم يدوي.'; return; }
+    const ppm = img.width / wM, H = Math.round((img.height / ppm) * 20) / 20;
+    det = { ok: true, W: wM, H: H, ppm: ppm, ox: 0, oy: 0, rooms: [], manual: 1 };
+    rooms = []; entries = []; sel = -1; splitMode = null; mergeMode = null;
+    $('upmsg').textContent = 'رسم يدوي: الشبكة ' + wM + ' × ' + H + ' م على الصورة. ضيف غرفة (+ غرفة) واكتب أطوالها في خانات x / y / w / h، وحدّد المدخل بزرار M، وأماكن العمدان بـ «+ عمود».';
+    say('IMPORT: manual grid ' + wM + 'x' + H + ' m');
+    draw(); list();
+  };
+  $('upcol').onclick = () => {
+    if (!det) { $('upmsg').textContent = 'اعمل اكتشاف أو رسم يدوي الأول.'; return; }
+    colMode = !colMode;
+    $('upmsg').textContent = colMode ? 'اضغط على الرسمة مكان العمود (كل ضغطة تضيف عمود). اضغط الزرار تاني للخروج من وضع الأعمدة.' : 'خروج من وضع الأعمدة. عدد الأعمدة: ' + cols.length + '.';
+    $('upcol').className = colMode ? 'pri' : '';
+  };
+  $('upcolclr').onclick = () => { cols = []; colMode = false; $('upcol').className = ''; $('upmsg').textContent = 'اتمسحت الأعمدة.'; draw(); };
   $('upsvg').onclick = (e) => {
+    if (img && det && colMode) { const [cx, cy] = toMeters(e); if (cx >= 0 && cy >= 0 && cx <= det.W && cy <= det.H) { cols.push([Math.round(cx * 20) / 20, Math.round(cy * 20) / 20]); $('upmsg').textContent = 'عمود في ' + cols[cols.length - 1][0].toFixed(2) + ' , ' + cols[cols.length - 1][1].toFixed(2) + ' م. العدد: ' + cols.length + '.'; draw(); } return; }
     if (img && det && (splitMode || mergeMode)) { const [px, py] = toMeters(e); const hit = roomAt(px, py);
       if (splitMode) { const i = hit >= 0 ? hit : sel; if (i < 0) { splitMode = null; draw(); return; } const r = rooms[i];
         if (splitMode === 'v') { const rw = px - r.x; if (rw < 0.6 || r.w - rw < 0.6) { $('upmsg').textContent = 'مكان القص قريب من الحرف — جرب نص الغرفة.'; } else { rooms.splice(i, 1, { x: r.x, y: r.y, w: Math.round(rw * 20) / 20, h: r.h, type: r.type, fill: 1 }, { x: Math.round((r.x + rw) * 20) / 20, y: r.y, w: Math.round((r.w - rw) * 20) / 20, h: r.h, type: 'living', fill: 1 }); entries = entries.map(x => x > i ? x + 1 : x); sel = i; $('upmsg').textContent = 'اتقسمت. عدّل الأنواع من القائمة.'; } }
@@ -5246,7 +6010,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
   $('upmerge').onclick = () => { if (!det || sel < 0) { $('upmsg').textContent = 'اختار غرفة الأول من الرسم أو القائمة، وبعدين "دمج" واضغط على الغرفة التانية.'; return; } mergeMode = true; splitMode = null; $('upmsg').textContent = 'اضغط على الغرفة اللي عايز تدمجها مع المحددة (هيتعمل مستطيل محيط بالاتنين).'; };
   function toPlan() {
     const W = Math.round(Math.max.apply(0, rooms.map(r => r.x + r.w)) * 20) / 20, H = Math.round(Math.max.apply(0, rooms.map(r => r.y + r.h)) * 20) / 20;
-    const fl = { index: 0, W, H, rooms: rooms.map((r, i) => ({ id: 'r' + i, type: r.type, x: r.x, y: r.y, w: r.w, h: r.h, floor: 0, imported: 1 })), doors: [], windows: [], opens: [], noStairOK: true };
+    const fl = { index: 0, W, H, rooms: rooms.map((r, i) => ({ id: 'r' + i, type: r.type, x: r.x, y: r.y, w: r.w, h: r.h, floor: 0, imported: 1 })), doors: [], windows: [], opens: [], noStairOK: true, cols: cols.map(c => ({ x: c[0], y: c[1] })) };
     const R = fl.rooms; const st = R.find(r => r.type === 'stair'); if (st) fl.stairId = st.id; const hub = (r) => r.type === 'corridor' || r.type === 'entryHall';
     const adj = (a, b) => { const e = V.shareEdge(a, b); return e && e.hi - e.lo >= 1.0 ? e : null; };
     const extEdge = (r) => { if (Math.abs(r.y + r.h - H) < 0.1) return { orient: 'h', pos: H, c: r.x + r.w / 2 }; if (r.x < 0.1) return { orient: 'v', pos: 0, c: r.y + r.h / 2 }; if (Math.abs(r.x + r.w - W) < 0.1) return { orient: 'v', pos: W, c: r.y + r.h / 2 }; if (r.y < 0.1) return { orient: 'h', pos: 0, c: r.x + r.w / 2 }; return null; };
@@ -5260,7 +6024,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     entryRooms.concat([E]).filter(er => er && er.type === 'entryHall').forEach(er => R.filter(hub).forEach(h => { if (h !== er && adj(h, er)) fl.opens.push({ a: er.id, b: h.id }); }));
     V.placeWindows(fl);
     const cand = V.assemble(W, H, [fl], { seed: 0, t: 0, imported: 1 }); const poly = [[0, 0], [W + 4, 0], [W + 4, H + 4], [0, H + 4]];
-    const res = { poly, rules: { name: 'مخطط مرفوع (مش من قواعد مدينة)', locked: false, cov: 1, floors: 1, setb: { front: 0, rear: 0, side: 0 }, src: 'مستورد من صورة/PDF، الأبعاد من المقياس اللي دخلته' }, refusals: [], warnings: ['مخطط مستورد: الأبواب والشبابيك اتحطت تلقائيًا، راجعها. القواعد الرسمية لم تُطبق على المدينة.'].concat(noExt.length ? ['⚠ مفيش باب مدخل اتعمل: غرفة المدخل اللي اخترتها مش واصلة لحيطة خارجية. اختار غرفة على وش المبنى (زرار M) أو حركها، وإلا فحص المدخل والوصول هيظهر أحمر.'] : []), fit: { ok: true, x: 2, y: 2, w: W, h: H, area: W * H, plotArea: (W + 4) * (H + 4), unused: 0, coverage: 1, available: { x: 2, y: 2, w: W, h: H } }, candidates: [cand], parking: { need: 0, bays: [], ok: true }, imported: true };
+    const res = { cols: cols.map(c => ({ x: c[0], y: c[1] })), poly, rules: { name: 'مخطط مرفوع (مش من قواعد مدينة)', locked: false, cov: 1, floors: 1, setb: { front: 0, rear: 0, side: 0 }, src: 'مستورد من صورة/PDF، الأبعاد من المقياس اللي دخلته' }, refusals: [], warnings: ['مخطط مستورد: الأبواب والشبابيك اتحطت تلقائيًا، راجعها. القواعد الرسمية لم تُطبق على المدينة.'].concat(noExt.length ? ['⚠ مفيش باب مدخل اتعمل: غرفة المدخل اللي اخترتها مش واصلة لحيطة خارجية. اختار غرفة على وش المبنى (زرار M) أو حركها، وإلا فحص المدخل والوصول هيظهر أحمر.'] : []), fit: { ok: true, x: 2, y: 2, w: W, h: H, area: W * H, plotArea: (W + 4) * (H + 4), unused: 0, coverage: 1, available: { x: 2, y: 2, w: W, h: H } }, candidates: [cand], parking: { need: 0, bays: [], ok: true }, imported: true };
     return res;
   }
   let lastRes = null;
@@ -5286,7 +6050,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     const r = buildMulti(lastRes, N); if (r.err) { $('upfmsg').textContent = r.err; say('IMPORT MULTI REFUSED: ' + N + ' floors'); return; }
     VVUI.setResult(r.res); $('upm').style.display = 'none'; say('IMPORT MULTI: ' + N + ' floors, score ' + r.res.candidates[0].score + '%'); };
   $('upskip').onclick = () => { $('upm').style.display = 'none'; };
-  window.VVUP = { _debug: () => ({ rooms, det }), toPlan, load: async (f) => { img = await loadFile(f); det = null; } };
+  window.VVUP = { _debug: () => ({ rooms, det, cols }), toPlan, load: async (f) => { img = await loadFile(f); det = null; } };
 })();
 </script>
 <script>/* Vverse bilingual layer: Arabic source text is translated to English at display time. (c) all rights reserved */
@@ -5375,9 +6139,8 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
 "مش ممكن تدمج أو تفتح حائط بين وحدتين مختلفتين: كل وحدة ملك مستقل":"You cannot merge rooms or open a wall between two different units: each unit is separately owned","التعديل ده هيحرك حائط بيشترك مع وحدة تانية أو مع الممر أو النواة. في العمارات التعديل لازم يفضل جوه الوحدة نفسها":"This edit would move a wall shared with another unit, the corridor or the core. In buildings an edit must stay inside the unit itself","قاعدة البرنامج: تعديل الوحدة بيأثر على الوحدة دي بس":"Program rule: a unit edit affects that unit only","في العمارات التعديل على غرف الوحدة بس (مش الممر ولا النواة ولا السلم)":"In buildings only unit rooms can be edited (not the corridor, core or stair)","الدور الأرضي في العمارة جراج ومدخل: مقفول للتعديل":"The ground floor of a building is garage and entry: locked for editing","قاعدة البرنامج: دور الجراج":"Program rule: garage floor","توسيع المبنى كله مش متاح في العمارات (البصمة والنواة والوحدات مترتبة عليها). عدّل مقاس الوحدة من \"تعديل وحدة\"":"Growing the whole building is not available for apartment buildings (footprint, core and units depend on it). Edit the unit from \"Edit unit\"",
 "توسيع / تصغير المبنى كله من جدار خارجي (كل الأدوار)":"Grow / shrink the whole building from an exterior wall (all floors)","اليمين":"Right","اليسار":"Left","الخلفي":"Rear","الواجهة":"Front","تطبيق على المبنى":"Apply to building",
 'نزّل المخطط':'Download the plan','صيغ التنزيل':'Download formats','DXF للأوتوكاد':'DXF for AutoCAD','IFC لريفيت':'IFC for Revit','PDF للوحات':'PDF for the sheets','DXF للواجهات':'DXF for elevations','طباعة A3 / A4':'print A3 / A4','4 واجهات':'4 elevations','المزيد':'More','أدوات تانية':'Other tools','سطر الأوامر (Command line)':'Command line','الأرض':'The plot','اعمل المخطط':'Make the plan','خيارات متقدمة':'Advanced options','جاهزية':'Readiness','كل الفحوصات':'All checks','السابق':'Back','التالي':'Next','شوف البيت 3D':'See it in 3D','توسيع / تصغير المبنى كله من جدار خارجي (كل الأدوار)':'Grow / shrink the whole building from an exterior wall (all floors)','تطبيق على المبنى':'Apply to building',
-'هيطلعلك 8 تصميمات مرتبة بالدرجة. باقي الإعدادات في «خيارات متقدمة» تحت.':'You get 8 designs ranked by score. The rest of the settings are under "Advanced options" below.','هيطلعلك تصميم العمارة بالوحدات. باقي الإعدادات في «خيارات متقدمة» تحت.':'You get the building design with its units. The rest of the settings are under "Advanced options" below.'
-
-  };
+'هيطلعلك 8 تصميمات مرتبة بالدرجة. باقي الإعدادات في «خيارات متقدمة» تحت.':'You get 8 designs ranked by score. The rest of the settings are under "Advanced options" below.','هيطلعلك تصميم العمارة بالوحدات. باقي الإعدادات في «خيارات متقدمة» تحت.':'You get the building design with its units. The rest of the settings are under "Advanced options" below.',
+  'البند':'Item','الكمية':'Qty','سعر الوحدة':'Unit price','الحالة':'Status','ملاحظة':'Note','تصدير CSV':'Export CSV','طباعة / PDF':'Print / PDF','تصفير المتابعة':'Reset tracking','افتح مديول التشطيبات':'Open the finishing module','اقتصادي':'Economy','متوسط':'Standard','فاخر':'Luxury','لم يبدأ':'Not started','جاري':'In progress','تم':'Done','أسقف جبس':'Gypsum ceilings','دواليب':'Wardrobes','تكييف':'Air conditioning','ستائر':'Curtains','مديول التشطيبات: من الطوب الأحمر للمفتاح':'Finishing module: red-brick shell to turnkey','التشطيبات (من الطوب الأحمر للمفتاح)':'Finishing works (red-brick shell to turnkey)','الإجمالي الاسترشادي':'Indicative total','للمتر المربع':'Per square metre','نسبة الإنجاز (بالقيمة)':'Progress (by value)','تم / جاري':'Done / in progress','الدفعات:':'Payments:','توقيع العقد ودفعة الحجز':'Contract signature and reservation payment','بدء العمل والتأسيس':'Start of work and rough-in','منتصف التشطيب (محارة وأرضيات)':'Mid finishing (plaster and floors)','قبل التسليم (تشطيبات نهائية)':'Before handover (final finishes)','بعد التسليم والاستلام':'After handover and acceptance','١. استلام على الطوب الأحمر والتأسيس':'1. Handover as red-brick shell and rough-in','٢. المحارة والبياض':'2. Plaster','٣. الأرضيات والسيراميك والعزل':'3. Floors, tiles and waterproofing','٤. الأسقف الجبس':'4. Gypsum ceilings','٥. الدهانات':'5. Painting','٦. الأبواب والشبابيك والمطابخ والدواليب':'6. Doors, windows, kitchens and wardrobes','٧. الأدوات الصحية والخلاطات':'7. Sanitary ware and mixers','٨. تشطيب الكهرباء والإضاءة':'8. Electrical finishing and lighting','٩. التكييف والستائر':'9. Air conditioning and curtains','١٠. التشطيب النهائي والتسليم':'10. Final finishing and handover','ولّد تصميم أولاً، وبعدها مديول التشطيبات يبني الجدول من كميات التصميم.':'Generate a design first; the finishing module builds its schedule from the design quantities.','مفيش تصميم حالي. ولّد تصميم أولاً.':'No current design. Generate a design first.','مديول التشطيبات':'Finishing module',};
   const AR = /[\u0600-\u06FF]/;
   const keys = Object.keys(D).sort((a, b) => b.length - a.length);
   const esc = s => s.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&');
