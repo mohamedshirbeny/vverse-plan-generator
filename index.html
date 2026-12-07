@@ -7547,6 +7547,449 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
   function open() { if (!ov) build(); ov.style.display = 'block'; if (last) draw(cv, last); else draw(cv, null); }
   root.VVTOPO = { open, parsePoints, detectSystem, surface, run };
 })(typeof self !== 'undefined' ? self : this);
+</script><script>/* ================= VVSOIL: soil inputs, preliminary foundation sizing, cut/fill =================
+   What this is: a place to put the numbers from a geotechnical report (allowable bearing,
+   water table, foundation depth), and a preliminary footing size, excavation/backfill
+   quantities and a cost from the program's own guide prices.
+
+   What this is NOT: a geotechnical or structural design. No bearing capacity is calculated
+   from soil parameters, no settlement, no dewatering design, no shoring. The bearing value
+   is an input. If the user has no report, every output is marked preliminary and not
+   verified, and the program says so instead of filling the gap with an invented number. */
+(function (root) {
+  'use strict';
+  const R2 = (n) => Math.round(n * 100) / 100;
+  const LS = 'vv_soil_v1';
+  const DEF = { qa: 0, wt: 0, df: 1.5, gamma: 18, repl: 0, fromReport: false, reportName: '' };
+  const WORK = 0.3;      /* m working space each side of a footing */
+  const BLIND = 0.10;    /* m blinding (plain concrete) under a footing */
+
+  let S = {};
+  function load() { try { S = JSON.parse(localStorage.getItem(LS) || '{}'); } catch (e) { S = {}; } }
+  function save() { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) { } }
+  function cfg() { load(); return Object.assign({}, DEF, S); }
+  function set(k, v) { load(); S[k] = v; save(); }
+
+  function priceOf(pk) {
+    const P = root.VVPRICES;
+    return (P && P.items && P.items[pk]) || null;
+  }
+  function costLine(pk, qty, label) {
+    const p = priceOf(pk);
+    const P = root.VVPRICES || {};
+    return {
+      label: label, pk: pk, qty: R2(qty),
+      price: p ? p.p : null, src: p ? p.s : '', url: p ? p.u : '', est: !!(p && p.est),
+      total: p ? Math.round(p.p * qty) : null, asof: P.asof || ''
+    };
+  }
+
+  /* ---------- the calculation ---------- */
+  function pick(res, cur) { return (typeof cur === 'number' && res && res.candidates) ? res.candidates[cur] : cur; }
+
+  function calc(res, cand, o) {
+    o = Object.assign(cfg(), o || {});
+    cand = pick(res, cand);
+    const qa = +o.qa, df = +o.df, wt = +o.wt, gm = +o.gamma, repl = +o.repl;
+    const out = { ok: false, preliminary: true, verified: !!o.fromReport, refusals: [], warnings: [], notes: [], items: [], cost: [], total: 0 };
+
+    if (!(qa > 0)) {
+      out.refusals.push({ ar: 'مفيش قدرة تحمل مدخلة. الأساسات بتتحسب من تقرير جسات الموقع، والبرنامج مش بيحط قيمة تربة من نفسه.', src: 'مدخل مطلوب: قدرة التحمل المسموحة من تقرير الجسات' });
+    }
+    if (!(df > 0)) out.refusals.push({ ar: 'عمق التأسيس لازم يكون أكبر من صفر.', src: 'مدخل مطلوب' });
+    if (qa > 0 && qa > 800) out.warnings.push('قدرة تحمل ' + qa + ' كيلو باسكال عالية جدًا لمبانٍ سكنية معتادة في مصر. راجع الرقم في التقرير (غالبًا بالميجا باسكال أو بوحدة تانية).');
+    if (out.refusals.length) { out.title = 'مرفوض'; return out; }
+
+    if (!res || !cand || !cand.floors || !cand.floors.length) {
+      out.refusals.push({ ar: 'مفيش تصميم معماري بعد: ولّد تصميم الأول عشان البرنامج يقرأ الأحمال والأعمدة.', src: '' });
+      return out;
+    }
+    const ST = root.VVSTRUCT;
+    if (!ST) { out.refusals.push({ ar: 'موديول التصميم الإنشائي مش محمّل.', src: '' }); return out; }
+
+    /* net allowable pressure: the soil above the foundation level already carries its own weight */
+    const qNet = R2(qa - gm * df);
+    if (!(qNet > 0)) {
+      out.refusals.push({ ar: 'قدرة التحمل (' + qa + ' كيلو باسكال) أقل من وزن التربة فوق منسوب التأسيس (' + R2(gm * df) + ' كيلو باسكال). الرقم مش منطقي أو التأسيس عميق جدًا.', src: 'حساب صافي ضغط التربة = قدرة التحمل − (وزن وحدة الحجم × عمق التأسيس)' });
+      return out;
+    }
+
+    const sd = ST.design(res, cand, { soil: qNet });
+    if (!sd || !sd.ok) { out.refusals.push({ ar: 'التصميم الإنشائي المبدئي اترفض: ' + ((sd && sd.reason) || 'سبب غير معروف'), src: 'VVSTRUCT' }); return out; }
+
+    const n = sd.column.count;
+    const B = sd.footing.B, t = sd.footing.t;
+    const pitA = Math.pow(B + 2 * WORK, 2);
+    const excavV = R2(n * pitA * df);
+    const blindV = R2(n * Math.pow(B + 0.2, 2) * BLIND);
+    const footV = sd.qty.footM3;
+    const replV = repl > 0 ? R2(n * pitA * repl) : 0;
+    const backV = Math.max(0, R2(excavV - footV - blindV));
+
+    out.ok = true;
+    out.title = 'أساسات مبدئية';
+    out.inputs = { qa: qa, qNet: qNet, df: df, wt: wt, gamma: gm, repl: repl, fromReport: !!o.fromReport, reportName: o.reportName || '' };
+    out.items = [
+      ['نوع الأساس', B <= 3.5 ? 'قواعد منفصلة' : 'قواعد كبيرة (راجع لبشة)', B <= 3.5 ? 'مقاس القاعدة في حدود القواعد المنفصلة' : 'مقاس القاعدة أكبر من ٣٫٥ م: القواعد المنفصلة بتبقى متلاصقة، واللبشة أنسب'],
+      ['مقاس القاعدة', B.toFixed(2) + ' × ' + B.toFixed(2) + ' × ' + t.toFixed(2) + ' م', 'من حمل العمود على صافي ضغط التربة'],
+      ['عدد القواعد', String(n), 'عدد أعمدة الدور الأرضي'],
+      ['حمل العمود (خدمة)', sd.footing.serviceLoad + ' كيلو نيوتن', 'من الأحمال الافتراضية في الموديول الإنشائي'],
+      ['ضغط التربة الفعلي', sd.footing.bearingActual + ' من ' + qNet + ' كيلو باسكال', 'لازم يفضل أقل من الصافي المسموح'],
+      ['حفر', excavV + ' م³', 'حجم الحفر لكل القواعد مع مساحة شغل ' + WORK + ' م من كل جانب'],
+      ['خرسانة عادية (نظافة)', blindV + ' م³', 'طبقة ' + BLIND + ' م تحت كل قاعدة'],
+      ['خرسانة القواعد', footV + ' م³', 'من التصميم الإنشائي المبدئي'],
+      ['ردم', backV + ' م³', 'حجم الحفر ناقص الخرسانة'],
+      ['إحلال', replV > 0 ? replV + ' م³' : 'مفيش', repl > 0 ? 'سمك إحلال ' + repl + ' م تحت القواعد (مدخل منك)' : 'مفيش سمك إحلال مدخل']
+    ];
+
+    out.cost = [
+      costLine('excav', excavV, 'حفر'),
+      costLine('backfill', backV, 'ردم'),
+      costLine('conc_plain', blindV, 'خرسانة عادية (نظافة)'),
+      costLine('conc_rc', footV, 'خرسانة مسلحة للقواعد'),
+      costLine('rebar', footV * 70 / 1000, 'حديد القواعد (تقدير ٧٠ كجم/م³)')
+    ];
+    if (replV > 0) out.cost.push(costLine('backfill', replV, 'إحلال تحت القواعد'));
+    out.total = out.cost.reduce((s, c) => s + (c.total || 0), 0);
+
+    /* what is still not verified, stated as such */
+    out.unverified = [
+      ['قدرة التحمل', o.fromReport ? 'من تقرير مرفق: ' + (o.reportName || 'بدون اسم') : 'مش متحقق', o.fromReport ? 'الرقم اللي كتبته أنت، والبرنامج مش بيتحقق من التقرير نفسه. المقاس لسه مبدئي.' : 'مفيش تقرير جسات. الرقم اللي كتبته تقدير منك، والمقاس المبدئي مش صالح للتنفيذ.'],
+      ['الهبوط والتحليل الإنشائي', 'مش متحقق', 'البرنامج مش بيحسب هبوط ولا تحليل إنشائي ولا توزيع عزوم. القاعدة مقاس تقريبي من الحمل على الضغط.'],
+      ['نزح المياه الجوفية', (wt > 0 && wt <= df) ? 'مطلوب ومش محسوب' : (wt > 0 ? 'مش متحقق' : 'مفيش منسوب مدخل'), (wt > 0 && wt <= df) ? 'منسوب المياه (' + wt + ' م) أعلى من أو مساوي لمنسوب التأسيس (' + df + ' م): محتاج نزح وتصميم خاص، والتكلفة مش داخلة في الحساب.' : 'لو المياه قريبة، لازم نزح وحماية جوانب الحفر. مفيش تكلفة نزح في البرنامج.'],
+      ['سند جوانب الحفر', df > 1.5 ? 'مش متحقق' : 'غالبًا مش مطلوب', df > 1.5 ? 'عمق الحفر أكبر من ١٫٥ م: سند الجوانب محتاج تصميم ومقاول، ومش محسوب هنا.' : 'عمق الحفر صغير، لكن ده تقدير مش تصميم.'],
+      ['تسليح القواعد', 'تقدير بنسبة', 'الحديد نسبة كجم/م³، مش جدول أسياخ ولا تفاصيل. محتاج مهندس إنشائي.'],
+      ['أسعار الوحدات', 'استرشادية بتاريخ ' + ((root.VVPRICES || {}).asof || '-'), 'الأسعار من جدول البرنامج ومصادره، وتتراجع قبل التعاقد. أي سعر معلّم تقديري مش مقتبس من نشرة.']
+    ];
+
+    out.notes = [
+      'ده مقاس أساس مبدئي، مش تصميم. الاعتماد محتاج مهندس إنشائي وتقرير جسات معتمد.',
+      'البرنامج مش بيحسب قدرة تحمل التربة من معاملات التربة: بياخد قدرة التحمل منك ويحسب عليها.',
+      'الأحمال الافتراضية (حي وميت وخرسانة) قيم شغل مبدئية في الموديول الإنشائي، مش من نص كود.',
+      'الكميات من هندسة الحفر بس: مفيش هدر ولا بروز ولا خسائر تنفيذ، ومفيش تكلفة نزح أو سند جوانب.',
+      'التكلفة بأسعار البرنامج الاسترشادية، ومش عقد ولا عرض سعر.'
+    ];
+    return out;
+  }
+
+  /* ---------- the panel ---------- */
+  let ov = null;
+  function el(id) { return document.getElementById(id); }
+  function statusChip(d) {
+    const v = d.verified ? 'من تقرير (مبدئي)' : 'مبدئي / مش متحقق';
+    const c = d.verified ? '#8fd08a' : '#ff9d6b';
+    return '<span style="background:' + c + '22;border:1px solid ' + c + ';color:' + c + ';border-radius:3px;padding:1px 6px;font-size:11px;font-weight:700">' + v + '</span>';
+  }
+
+  function build() {
+    ov = document.createElement('div');
+    ov.id = 'soilov';
+    ov.setAttribute('data-notr', '');
+    ov.style.cssText = 'position:fixed;inset:0;z-index:9500;background:rgba(8,10,14,.9);display:none;overflow:auto;direction:rtl';
+    const c = cfg();
+    const fld = (id, label, val, step, hint) =>
+      '<label style="display:block;margin:6px 0 2px;color:#c8d3e2;font-size:12px">' + label + '</label>' +
+      '<input id="' + id + '" type="number" step="' + step + '" value="' + val + '" style="width:100%;box-sizing:border-box;background:#171c22;color:#e8edf4;border:1px solid #4b5563;border-radius:3px;padding:5px;font-size:13px">' +
+      (hint ? '<div style="color:#93a2b5;font-size:11px;margin-bottom:2px">' + hint + '</div>' : '');
+    ov.innerHTML =
+      '<div style="max-width:1150px;margin:10px auto;max-width:calc(100% - 12px);box-sizing:border-box;background:#1b2027;border:1px solid #39424e;border-radius:8px;color:#e8edf4;font:13px Tahoma,Arial">' +
+      '<div style="display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid #2c333d;flex-wrap:wrap"><b style="color:#ffb84d">التربة والأساسات</b>' +
+      '<span style="color:#8fa0b4;font-size:12px">قدرة تحمل من تقرير جسات ← مقاس أساس مبدئي وحفر وردم وتكلفة</span><div style="flex:1"></div>' +
+      '<button id="soilclose" style="background:#2b323c;color:#dfe6ef;border:1px solid #48525f;border-radius:4px;padding:4px 10px">إغلاق ✕</button></div>' +
+      '<div style="display:flex;gap:12px;padding:12px;flex-wrap:wrap;align-items:flex-start">' +
+      '<div style="flex:1 1 300px;min-width:0;background:#232a33;border:1px solid #39424e;border-radius:6px;padding:10px">' +
+      '<div style="color:#ffb84d;font-weight:700;margin-bottom:4px">مدخلات التربة</div>' +
+      fld('soilqa', 'قدرة التحمل المسموحة (كيلو باسكال)', c.qa, 10, 'من تقرير الجسات. مفيش قيمة افتراضية في البرنامج.') +
+      fld('soildf', 'عمق التأسيس (متر)', c.df, 0.1, 'من منسوب الأرض الطبيعية.') +
+      fld('soilwt', 'منسوب المياه الجوفية (متر تحت الأرض)', c.wt, 0.5, 'اكتب 0 لو مش عارف. لو أعلى من التأسيس البرنامج بيقول إن نزح المياه مطلوب.') +
+      fld('soilgm', 'وزن وحدة حجم التربة (كيلو نيوتن/م³)', c.gamma, 0.5, 'قيمة شغل مبدئية ١٨. غيّرها لو التقرير قال غير كده.') +
+      fld('soilrepl', 'سمك الإحلال تحت القواعد (متر، اختياري)', c.repl, 0.1, 'لو التقرير طلب إحلال. 0 = مفيش.') +
+      '<label style="display:flex;gap:6px;align-items:flex-start;color:#c8d3e2;font-size:12px;margin-top:10px"><input id="soilrep" type="checkbox"' + (c.fromReport ? ' checked' : '') + '> <span>الأرقام دي من تقرير جسات</span></label>' +
+      '<input id="soilfile" type="file" accept=".pdf,.jpg,.jpeg,.png" style="width:100%;font-size:11px;color:#c8d3e2;margin-top:6px">' +
+      '<div id="soilfname" style="color:#93a2b5;font-size:11px;margin-top:2px">' + (c.reportName ? 'تقرير محفوظ: ' + c.reportName : 'ارفق التقرير لو موجود (بيتقرأ على جهازك، مفيش رفع لأي مكان).') + '</div>' +
+      '<button id="soilgo" style="width:100%;margin-top:10px;background:#e8801f;color:#12161b;border:0;border-radius:4px;padding:8px;font-weight:700">احسب الأساسات</button>' +
+      '<div style="color:#ff9d6b;font-size:11px;line-height:1.5;margin-top:8px">البرنامج مش بيحسب قدرة تحمل التربة ولا هبوط. بياخد الرقم منك ويطلع مقاس مبدئي. من غير تقرير جسات كل النتيجة «مبدئي / مش متحقق».</div>' +
+      '</div>' +
+      '<div style="flex:2 1 520px;min-width:0">' +
+      '<div id="soilout" style="color:#93a2b5">اكتب قدرة التحمل واضغط «احسب الأساسات».</div>' +
+      '</div></div>' +
+      '<div id="soilunv" style="padding:0 12px 14px"></div>' +
+      '</div>';
+    document.body.appendChild(ov);
+    el('soilclose').onclick = () => { ov.style.display = 'none'; };
+    el('soilfile').onchange = (ev) => {
+      const f = ev.target.files && ev.target.files[0]; if (!f) return;
+      set('reportName', f.name); set('fromReport', true);
+      if (el('soilrep')) el('soilrep').checked = true;
+      el('soilfname').textContent = 'تقرير محفوظ: ' + f.name + ' (الاسم بس، الملف مش بيترفع)';
+    };
+    el('soilgo').onclick = run;
+  }
+
+  function run() {
+    const read = (id, d) => { const e = el(id); const v = e ? parseFloat(e.value) : d; return isFinite(v) ? v : d; };
+    const o = {
+      qa: read('soilqa', 0), df: read('soildf', 1.5), wt: read('soilwt', 0),
+      gamma: read('soilgm', 18), repl: read('soilrepl', 0),
+      fromReport: !!(el('soilrep') && el('soilrep').checked),
+      reportName: (cfg().reportName || '')
+    };
+    ['qa', 'df', 'wt', 'gamma', 'repl', 'fromReport', 'reportName'].forEach(k => set(k, o[k]));
+    const st = root.VVUI && root.VVUI.getState ? root.VVUI.getState() : {};
+    const d = calc(st.res, st.cur, o);
+    /* keep one bearing number in the program: the structural panel reads the same net pressure */
+    if (d.ok && d.inputs) {
+      const f = el('st_soil');
+      if (f) { f.value = String(d.inputs.qNet); try { f.dispatchEvent(new Event('change', { bubbles: true })); } catch (e) { } }
+    }
+    paint(d);
+    return d;
+  }
+
+  function paint(d) {
+    const box = el('soilout'), unv = el('soilunv');
+    if (!d.ok) {
+      box.innerHTML = '<div style="color:#ff9d6b;font-weight:700;margin-bottom:6px">مرفوض</div>' +
+        d.refusals.map(r => '<div style="border:1px solid #6b3b2f;background:#2a1d18;border-radius:4px;padding:7px;margin-bottom:6px"><div>' + r.ar + '</div>' + (r.src ? '<small style="color:#c8a08f">المصدر: ' + r.src + '</small>' : '') + '</div>').join('');
+      unv.innerHTML = '';
+      return;
+    }
+    const th = '<tr style="color:#9fb0c4;text-align:right"><th style="padding:4px">البند</th><th>القيمة</th><th>التفصيل</th></tr>';
+    let h = '<div style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><b style="color:#ffb84d">' + d.title + '</b>' + statusChip(d) + '</div>';
+    h += '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px">' + th;
+    d.items.forEach(r => { h += '<tr style="border-top:1px solid #2c333d"><td style="padding:4px">' + r[0] + '</td><td><b>' + r[1] + '</b></td><td style="color:#a9b7c8">' + r[2] + '</td></tr>'; });
+    h += '</table></div>';
+    h += '<div style="margin-top:10px"><b style="color:#ffb84d">التكلفة المبدئية</b><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px;margin-top:4px">' +
+      '<tr style="color:#9fb0c4;text-align:right"><th style="padding:4px">البند</th><th>الكمية</th><th>سعر الوحدة</th><th>الإجمالي (ج.م)</th><th>المصدر</th></tr>';
+    d.cost.forEach(c => {
+      h += '<tr style="border-top:1px solid #2c333d"><td style="padding:4px">' + c.label + '</td><td>' + c.qty + '</td><td>' + (c.price != null ? c.price.toLocaleString('en-US') : '—') + '</td><td>' + (c.total != null ? c.total.toLocaleString('en-US') : '—') + '</td><td style="color:#8fa0b4;font-size:11px">' + (c.est ? 'تقديري: ' : '') + (c.src || '—') + '</td></tr>';
+    });
+    h += '<tr style="border-top:2px solid #48525f"><td colspan="3" style="padding:4px"><b>الإجمالي</b></td><td><b>' + d.total.toLocaleString('en-US') + '</b></td><td style="color:#8fa0b4;font-size:11px">أسعار استرشادية بتاريخ ' + ((root.VVPRICES || {}).asof || '-') + '</td></tr></table></div></div>';
+    if (d.warnings.length) h += '<div style="margin-top:8px;color:#ffd479;font-size:12px">' + d.warnings.map(w => '• ' + w).join('<br>') + '</div>';
+    h += '<div style="margin-top:8px;color:#93a2b5;font-size:11px;line-height:1.6">' + d.notes.map(n => '• ' + n).join('<br>') + '</div>';
+    box.innerHTML = h;
+    let u = '<table style="width:100%;border-collapse:collapse;font-size:12px"><tr style="color:#9fb0c4;text-align:right"><th style="padding:4px">البند</th><th>الحالة</th><th>التفصيل</th></tr>';
+    d.unverified.forEach(r => {
+      const bad = r[1] !== 'محسوب';
+      u += '<tr style="border-top:1px solid #2c333d"><td style="padding:4px">' + r[0] + '</td><td style="color:' + (bad ? '#ff9d6b' : '#8fd08a') + ';font-weight:700">' + r[1] + '</td><td style="color:#a9b7c8">' + r[2] + '</td></tr>';
+    });
+    unv.innerHTML = '<div style="color:#ffb84d;font-weight:700;margin:6px 0 4px">إيه اللي لسه مش متحقق</div>' + u + '</table>';
+  }
+
+  function open() {
+    if (!ov) build();
+    ov.style.display = 'block';
+    const st = root.VVUI && root.VVUI.getState ? root.VVUI.getState() : {};
+    if (st.res) paint(calc(st.res, st.cur, cfg()));
+  }
+  function mount() {
+    const host = document.getElementById('fin') ? document.getElementById('fin').parentNode : document.body;
+    const btn = document.createElement('button');
+    btn.id = 'soilbtn';
+    btn.setAttribute('data-notr', '');
+    btn.textContent = 'التربة والأساسات';
+    btn.style.cssText = 'width:100%;margin:6px 0;background:#2a3138;color:#d8e2ee;border:1px solid #4a5563;border-radius:4px;padding:7px;font-weight:700';
+    btn.onclick = open;
+    host.insertBefore(btn, document.getElementById('fin') || null);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(mount, 1100));
+  else setTimeout(mount, 1100);
+  root.VVSOIL = { open, calc, cfg, set, pick, DEF };
+})(typeof self !== 'undefined' ? self : this);
+</script><script>/* ================= VVREVIEW: an automated checklist, not a consultant's review =================
+   One page that puts every check the program can make in one place, plus the ones it cannot,
+   each with its rule, its source and a status. The point is honesty about coverage: an item
+   the program cannot verify is written «مش متحقق» with what would be needed, never "pass".
+
+   This is NOT a review by an engineering office and it is NOT an approval. */
+(function (root) {
+  'use strict';
+  const V = root.VV;
+  const SRC = {
+    doors: 'اللائحة التنفيذية 144/2009، باب الفتحات (عرض باب المحل 100 سم، الغرف والمكاتب 90 سم)',
+    h15: 'قانون البناء 119 لسنة 2008، م.15: الارتفاع الكلي ≤ 1.5 × عرض الشارع بحد أقصى 36 م',
+    fire: 'الكود المصري لحماية المنشآت من أخطار الحريق — النص الكامل لم يُفحص هنا',
+    ida: 'قوائم مراجعة الاشتراطات الفنية للحماية المدنية، الهيئة العامة للتنمية الصناعية، بند 1.3: عرض سلالم الهروب لا يقل عن 110 سم (منشور رسمي، اطُّلع عليه 7 ديسمبر 2026)',
+    egress: 'قانون البناء 119/2008، م.135 (مسالك الهروب) — من نسخة منشورة، لم تُقابل بالأصل',
+    prog: 'قاعدة البرنامج (قيمة شغل، مش من نص كود)',
+    need: 'محتاج مراجعة مهندس / جهة الترخيص'
+  };
+
+  function stairWidth(cand) {
+    const fl = cand && cand.floors && cand.floors[0];
+    if (!fl || !fl.rooms) return null;
+    const st = fl.rooms.filter(r => r.type === 'stair')[0];
+    return st ? Math.min(st.w, st.h) : null;
+  }
+  function colSpans(cand) {
+    const fl = cand && cand.floors && cand.floors[0];
+    if (!fl || !V.columnRects) return null;
+    const base = V.columnRects(fl);
+    if (!base || !base.length) return null;
+    const xs = [...new Set(base.map(c => Math.round(c.x * 100) / 100))].sort((a, b) => a - b);
+    const ys = [...new Set(base.map(c => Math.round(c.y * 100) / 100))].sort((a, b) => a - b);
+    const sp = [];
+    for (let i = 1; i < xs.length; i++) sp.push(xs[i] - xs[i - 1]);
+    for (let i = 1; i < ys.length; i++) sp.push(ys[i] - ys[i - 1]);
+    return sp.length ? Math.max.apply(0, sp) : null;
+  }
+  const ck = (cand, id) => cand && cand.checks ? cand.checks.filter(x => x.id === id)[0] : null;
+  function fromCheck(cand, id, fallbackAr) {
+    const c = ck(cand, id);
+    if (!c) return { st: 'unk', note: 'البند مش محسوب في التصميم ده', src: SRC.prog, ar: fallbackAr };
+    const st = c.st ? (c.st === 'pass' ? 'pass' : c.st === 'fail' ? 'fail' : 'unk') : (c.f >= 0.999 ? 'pass' : 'fail');
+    const note = c.note || (c.f != null && c.f < 0.999 ? 'النسبة عند البرنامج: ' + Math.round(c.f * 100) + '%' : '');
+    return { st: st, note: note, src: c.src || SRC.prog, ar: c.ar || fallbackAr };
+  }
+
+  function pick(res, cur) { return (typeof cur === 'number' && res && res.candidates) ? res.candidates[cur] : cur; }
+
+  function review(res, cand) {
+    cand = pick(res, cand);
+    const items = [];
+    const add = (group, ar, rule, src, st, note) => items.push({ group: group, ar: ar, rule: rule, src: src, st: st, note: note || '' });
+
+    if (!res || !cand) {
+      return { ok: false, reason: 'مفيش تصميم بعد. ولّد تصميم الأول وبعدين افتح الفحص.', items: [] };
+    }
+
+    /* ---- إنشائي ---- */
+    const span = colSpans(cand);
+    add('إنشائي', 'البحر الأكبر بين الأعمدة', 'البحر حتى 7 م تفضل معاه القواعد التقريبية معقولة', SRC.prog,
+      span == null ? 'unk' : (span <= 7 ? 'pass' : 'fail'),
+      span == null ? 'مش قادر أقرأ شبكة الأعمدة' : 'أكبر بحر ' + span.toFixed(2) + ' م' + (span > 7 ? ': القواعد التقريبية بتبقى غير موثوقة' : ''));
+    add('إنشائي', 'قطاع الأعمدة والكمرات والبلاطات', 'محتاج تحليل إنشائي وتفاصيل تسليح', SRC.need, 'unk',
+      'البرنامج بيستخدم قواعد تقريبية (بحر/28 للبلاطة، بحر/12 للكمرة، نسبة إجهاد للأعمدة) وحديد بنسبة كجم/م³. مفيش تحليل ولا توزيع عزوم.');
+    add('إنشائي', 'التربة والأساسات', 'قدرة تحمل من تقرير جسات الموقع', SRC.need, 'unk',
+      'البرنامج بياخد قدرة التحمل منك في موديول «التربة والأساسات». من غير تقرير، المقاس مبدئي ومش صالح للتنفيذ.');
+    add('إنشائي', 'الهبوط والزلازل والفواصل', 'محتاج تحليل ومتطلبات كود الزلازل', SRC.need, 'unk', 'مش محسوب في البرنامج خالص.');
+
+    /* ---- حريق ومسالك هروب ---- */
+    const sw = stairWidth(cand);
+    const need = (V && V.stairWidth) ? V.stairWidth(1) : 1.1;
+    add('حريق ومسالك هروب', 'عرض بئر السلم لا يقل عن 110 سم', 'عرض سلالم الهروب كافٍ حسب حمل الإشغال ولا يقل عن 110 سم', SRC.ida,
+      sw == null ? 'unk' : (sw >= 1.1 ? 'pass' : 'fail'),
+      sw == null ? 'مفيش سلم في التصميم' : 'عرض بئر السلم في التصميم ' + sw.toFixed(2) + ' م (قاعدة البرنامج ' + need.toFixed(2) + ' م). عرض القلبة الصافي مش محسوب: راجعه على رسم السلم.');
+    add('حريق ومسالك هروب', 'عرض القلبة الصافي وعدد الدرجات', 'عرض القلبة الصافي وحساب الدرجات على ارتفاع الدور', SRC.need, 'unk',
+      'البرنامج بيرسم السلم على قاعدة ارتفاع قلبة 17 سم ودرجة 27 سم، لكن مش بيطلع عرض القلبة الصافي ولا عدد الدرجات لكل دور في الفحص.');
+    add('حريق ومسالك هروب', 'عدد سلالم الهروب حسب حمل الإشغال', 'عدد السلالم والمخارج يُحسب من حمل الإشغال الكلي', SRC.egress, 'unk',
+      'البرنامج مش بيحسب حمل إشغال (شخص/م²) ولا بيطلع عدد المخارج المطلوب. محتاج الكود وحساب الإشغال.');
+    add('حريق ومسالك هروب', 'عرض باب الخروج والممر على مسار الهروب', 'عروض الأبواب والممرات على مسار الهروب تُحسب على حمل الإشغال', SRC.egress, 'unk',
+      'عرض أبواب الغرف بيتفحص في بنود تانية، لكن باب الخروج نفسه وعرض مسار الهروب مش محسوبين.');
+    add('حريق ومسالك هروب', 'مسلك هروب بديل / مخرج تانٍ', 'مخرجان متباعدان لما المسافة أو الارتفاع يعدّي الحد', SRC.fire, 'unk', 'مش محسوب: محتاج حدود الكود للمسافات والارتفاعات.');
+    add('حريق ومسالك هروب', 'مقاومة الحريق للهيكل والفواصل', 'مقاومة الحريق المطلوبة حسب نوع الإشغال والارتفاع', SRC.fire, 'unk', 'مش محسوب.');
+    add('حريق ومسالك هروب', 'إنذار الحريق والكواشف', 'نظام إنذار حسب نوع الإشغال والمساحة', SRC.fire, 'unk', 'مش محسوب. البرنامج عنده بند تكلفة لكاشف وطفاية في المقايسة، وده سعر مش تصميم.');
+    add('حريق ومسالك هروب', 'مكافحة الحريق (طفايات/راشر/صنابير)', 'متطلبات المكافحة حسب نوع الإشغال', SRC.fire, 'unk', 'مش محسوب.');
+    add('حريق ومسالك هروب', 'إضاءة الطوارئ ولافتات الخروج', 'إضاءة مسالك الهروب ولافتات مخارج', SRC.fire, 'unk', 'مش محسوب.');
+    add('حريق ومسالك هروب', 'مخارج الدخان وتهوية السلم', 'تهوية السلم ومخارج الدخان', SRC.fire, 'unk', 'مش محسوب.');
+    add('حريق ومسالك هروب', 'مواد التشطيب ومقاومة انتشار اللهب', 'تصنيف مواد التشطيب على مسارات الهروب', SRC.fire, 'unk', 'مش محسوب.');
+
+    /* ---- كود ومباني ---- */
+    const rules = res.rules || {};
+    const fit = cand.fit || res.fit || {};
+    add('كود ومباني', 'الارتدادات ونسبة البناء', 'ارتدادات ومسطح بناء داخل حدود اللائحة', rules.src || SRC.prog,
+      fit && fit.ok ? 'pass' : 'fail',
+      fit && fit.ok ? 'البصمة ' + (fit.w || '-') + ' × ' + (fit.h || '-') + ' م، مساحة ' + (fit.area || '-') + ' م²' : 'التصميم مش داخل الحدود');
+    const h = fromCheck(cand, 'eg_h', 'الارتفاع الكلي مقابل 1.5 × عرض الشارع');
+    add('كود ومباني', 'الارتفاع الكلي مقابل 1.5 × عرض الشارع', 'الارتفاع ≤ 1.5 × عرض الشارع بحد أقصى 36 م', h.src || SRC.h15, h.st, h.note || (h.st === 'unk' ? 'اكتب عرض الشارع عشان البند يتحسب' : ''));
+    const win = fromCheck(cand, 'win', 'فتحات الإضاءة والتهوية');
+    add('كود ومباني', 'الإضاءة والتهوية الطبيعية', 'نسبة فتحات الإضاءة والتهوية لكل غرفة', win.src, win.st, win.note);
+    const wd = fromCheck(cand, 'wetdoor', 'الحمام لا يفتح على الريسبشن أو المدخل');
+    add('كود ومباني', 'الحمام لا يفتح على الريسبشن أو المدخل', 'حمامات لا تفتح على أماكن المعيشة', wd.src, wd.st, wd.note);
+    const corr = fromCheck(cand, 'corr', 'الممر متصل من الطرفين وبالعرض المطلوب');
+    add('كود ومباني', 'الممرات', 'الممر متصل وبعرض كافٍ', corr.src, corr.st, corr.note);
+    const stairs = fromCheck(cand, 'stair', 'مقاس السلم مناسب');
+    add('كود ومباني', 'مقاس السلم (قلبة ودرجات)', 'ارتفاع القلبة 17 سم والدرجة 27 سم كقاعدة برنامج', stairs.src, stairs.st, stairs.note);
+    add('كود ومباني', 'أبعاد الأبواب', 'عرض باب الغرفة والحمام حسب اللائحة', SRC.doors, 'unk',
+      'البرنامج بيرسم أبواب بعرض 80 سم للغرف و70 سم للحمامات في التصميم، لكن مفيش بند فحص مستقل للعرض في القائمة دي.');
+    const pk = res.parking;
+    add('كود ومباني', 'مواقف السيارات', 'عدد المواقف المطلوب حسب عدد الوحدات', (rules.src || SRC.prog),
+      pk && pk.ok != null ? (pk.ok ? 'pass' : 'fail') : 'unk',
+      pk ? ('مطلوب ' + (pk.need != null ? pk.need : '-') + ' ومتوفر ' + (pk.have != null ? pk.have : '-')) : 'مش محسوب في التصميم ده');
+    add('كود ومباني', 'المصعد', 'مصعد إجباري فوق حد أدوار/ارتفاع معين', SRC.need, 'unk', 'البرنامج بيرسم بئر مصعد لو اخترته، لكن الحد الإجباري مش متحقق من نص الكود.');
+    add('كود ومباني', 'إتاحة ذوي الاحتياجات', 'منحدرات وأبعاد أبواب وحمامات متاحة', SRC.need, 'unk', 'مش محسوب.');
+
+    const counts = { pass: 0, fail: 0, unk: 0 };
+    items.forEach(i => counts[i.st]++);
+    return { ok: true, items: items, counts: counts, total: items.length };
+  }
+
+  /* ---------- the panel ---------- */
+  let ov = null;
+  function el(id) { return document.getElementById(id); }
+  const LBL = { pass: 'متحقق', fail: 'مخالف', unk: 'مش متحقق' };
+  const COL = { pass: '#8fd08a', fail: '#ff7a6b', unk: '#ffb84d' };
+
+  function build() {
+    ov = document.createElement('div');
+    ov.id = 'revov';
+    ov.setAttribute('data-notr', '');
+    ov.style.cssText = 'position:fixed;inset:0;z-index:9600;background:rgba(8,10,14,.92);display:none;overflow:auto;direction:rtl';
+    ov.innerHTML =
+      '<div style="max-width:1150px;margin:10px auto;max-width:calc(100% - 12px);box-sizing:border-box;background:#1b2027;border:1px solid #39424e;border-radius:8px;color:#e8edf4;font:13px Tahoma,Arial">' +
+      '<div style="display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid #2c333d;flex-wrap:wrap"><b style="color:#ffb84d">الفحص الاستشاري</b>' +
+      '<span style="color:#8fa0b4;font-size:12px">كل بند بقاعدته ومصدره وحالته</span><div style="flex:1"></div>' +
+      '<button id="revclose" style="background:#2b323c;color:#dfe6ef;border:1px solid #48525f;border-radius:4px;padding:4px 10px">إغلاق ✕</button></div>' +
+      '<div style="margin:10px 12px;border:1px solid #6b5a2f;background:#2a2519;border-radius:6px;padding:9px;line-height:1.6">' +
+      '<b style="color:#ffd479">ده فحص آلي على القواعد المكتوبة في البرنامج، مش مراجعة مكتب استشاري.</b> ' +
+      'البرنامج بيقرأ التصميم ويقارنه بقواعده، وبيقدر يقول «متحقق» أو «مخالف» أو «مش متحقق». الاعتماد والترخيص محتاج مهندس وجهة الترخيص، ومفيش هنا أي شهادة أو اعتماد.</div>' +
+      '<div id="revsum" style="padding:0 12px 6px"></div>' +
+      '<div id="revbody" style="padding:0 12px 14px"></div>' +
+      '</div>';
+    document.body.appendChild(ov);
+    el('revclose').onclick = () => { ov.style.display = 'none'; };
+  }
+
+  function paint(r) {
+    const sum = el('revsum'), body = el('revbody');
+    if (!r.ok) { sum.innerHTML = '<div style="color:#ff9d6b">' + r.reason + '</div>'; body.innerHTML = ''; return; }
+    sum.innerHTML = '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px">' +
+      ['pass', 'fail', 'unk'].map(k => '<span style="border:1px solid ' + COL[k] + ';background:' + COL[k] + '22;color:' + COL[k] + ';border-radius:4px;padding:3px 9px;font-weight:700">' + LBL[k] + ': ' + r.counts[k] + '</span>').join('') +
+      '<span style="color:#8fa0b4">إجمالي البنود: ' + r.total + '</span></div>';
+    const groups = [];
+    r.items.forEach(i => { if (groups.indexOf(i.group) < 0) groups.push(i.group); });
+    let h = '';
+    groups.forEach(g => {
+      h += '<div style="color:#ffb84d;font-weight:700;margin:10px 0 4px">' + g + '</div>';
+      h += '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px">' +
+        '<tr style="color:#9fb0c4;text-align:right"><th style="padding:4px">البند</th><th>الحالة</th><th>القاعدة</th><th>التفصيل</th><th>المصدر</th></tr>';
+      r.items.filter(i => i.group === g).forEach(i => {
+        h += '<tr style="border-top:1px solid #2c333d">' +
+          '<td style="padding:4px">' + i.ar + '</td>' +
+          '<td style="color:' + COL[i.st] + ';font-weight:700;white-space:nowrap">' + LBL[i.st] + '</td>' +
+          '<td style="color:#a9b7c8">' + i.rule + '</td>' +
+          '<td style="color:#a9b7c8">' + (i.note || '') + '</td>' +
+          '<td style="color:#8fa0b4;font-size:11px">' + i.src + '</td></tr>';
+      });
+      h += '</table></div>';
+    });
+    h += '<div style="margin-top:12px;color:#93a2b5;font-size:11px;line-height:1.7">' +
+      '• البنود اللي مكتوب عليها «مش متحقق» معناها إن البرنامج مش بيملك البيانات أو القاعدة اللي يتحقق منها، مش إن التصميم سليم فيها.<br>' +
+      '• مصادر الحماية المدنية منشورة رسميًا واتذكر تاريخ الاطلاع. النص الكامل للكود المصري للحريق لم يُفحص هنا، والبنود اللي محتاجة أرقام منه مكتوب عليها «مش متحقق».<br>' +
+      '• مفيش هنا أي بند بيقول إن التصميم مستوفي أو معتمد، ومفيش شهادة.</div>';
+    body.innerHTML = h;
+  }
+
+  function open() {
+    if (!ov) build();
+    ov.style.display = 'block';
+    const st = root.VVUI && root.VVUI.getState ? root.VVUI.getState() : {};
+    paint(review(st.res, st.cur));
+  }
+  function mount() {
+    const host = document.getElementById('fin') ? document.getElementById('fin').parentNode : document.body;
+    const btn = document.createElement('button');
+    btn.id = 'revbtn';
+    btn.setAttribute('data-notr', '');
+    btn.textContent = 'الفحص الاستشاري';
+    btn.style.cssText = 'width:100%;margin:6px 0;background:#2a3138;color:#d8e2ee;border:1px solid #4a5563;border-radius:4px;padding:7px;font-weight:700';
+    btn.onclick = open;
+    host.insertBefore(btn, document.getElementById('fin') || null);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(mount, 1200));
+  else setTimeout(mount, 1200);
+  root.VVREVIEW = { open, review, SRC };
+})(typeof self !== 'undefined' ? self : this);
 </script>
 <div id="upm" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:9;align-items:center;justify-content:center;direction:rtl"><div style="background:#262a32;border:1px solid #555;width:1100px;max-width:96vw;height:88vh;display:flex;flex-direction:column;padding:10px">
 <div style="display:flex;justify-content:space-between;align-items:center"><b>رفع مخطط (PDF / PNG / JPG) وتحويله لرسم قابل للتعديل</b><button id="upclose" class="red">إغلاق</button></div>
