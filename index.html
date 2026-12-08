@@ -8961,7 +8961,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     ATTRS.forEach(a => { if (!e.hasAttribute || !e.hasAttribute(a)) return; let m = origAttr.get(e); m = m || (origAttr.set(e, m = {}), m); let o = m[a]; const v = e.getAttribute(a); if (o && v !== o.t) o = undefined; if (!o) { if (!AR.test(v)) return; o = m[a] = { s: v, t: v }; } const w = lang === 'en' ? tr(o.s) : o.s; if (v !== w) e.setAttribute(a, w); o.t = w; });
   }
   function walk(root) {
-    if (root.nodeType === 3) { doText(root); return; }
+    if (root.nodeType === 3) { if (!(root.parentNode && root.parentNode.closest && root.parentNode.closest('[data-notr]'))) doText(root); return; }
     if (root.nodeType !== 1 && root.nodeType !== 9 && root.nodeType !== 11) return;
     if (root.nodeType === 1) { if (/^(SCRIPT|STYLE)$/.test(root.tagName)) return; doEl(root); }
     const w = document.createTreeWalker(root, 5); let n; while ((n = w.nextNode())) { if (n.nodeType === 3) { if (!(n.parentNode && /^(SCRIPT|STYLE)$/.test(n.parentNode.tagName)) && !(n.parentNode.closest && n.parentNode.closest('[data-notr]'))) doText(n); } else doEl(n); }
