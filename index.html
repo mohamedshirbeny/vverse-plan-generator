@@ -276,13 +276,13 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     garage:     { ar: 'جراج', en: 'Garage', minA: 11.5, minW: 2.3, tA: 11.5, win: 0, rank: 0 }
   };
   V.ROOMS = ROOMS;
-  V.LAW = { floorH: 2.7, door: 0.8, doorWet: 0.7, stairW: 1.1, riser: 0.17, tread: 0.27, winPct: 0.08, winPctWet: 0.10, winMinArea: 0.5, wallExt: 0.25, wallInt: 0.12, bay: [2.3, 5.0],
+  V.LAW = { floorH: 3.0, door: 0.8, doorWet: 0.7, stairW: 1.1, riser: 0.17, tread: 0.27, winPct: 0.08, winPctWet: 0.10, winMinArea: 0.5, wallExt: 0.25, wallInt: 0.12, bay: [2.3, 5.0],
     src: 'اللائحة التنفيذية 144/2009 مواد 93-108' };
   /* عرض الصعود (م.100): 110 سم لو الوحدات بالدور 4 أو أقل، و130 سم لو أكثر */
   V.stairWidth = (units) => (+units > 4 ? 1.3 : 1.1);
 
   /* Max length/width ratio per room type (tester Mohamed Yasser note 1, Dec 2026). Long thin rooms are rejected. Corridor/stair/balcony/shaft/lift are exempt. */
-  const RATIO = { salon: 2, living: 2, dining: 2, lounge: 2, kitchen: 2.5, masterBed: 2, bed: 2, kidsBed: 2, study: 2.2, maid: 2.2, entryHall: 2.5, bath: 2.5, masterBath: 2.5, wc: 2.5, laundry: 2.5, storage: 2.5, garage: 3 };
+  const RATIO = { salon: 2, living: 2, dining: 2, lounge: 2, kitchen: 2.5, masterBed: 2, bed: 2, kidsBed: 2, study: 2.2, maid: 2.2, entryHall: 2.5, bath: 2, masterBath: 2, wc: 2, laundry: 2, storage: 2.5, garage: 3 };
   V.RATIO = RATIO;
 
   /* ---------- Locked rules (not editable on the page). NUCA Beit El-Watan phase 11 booklet, June 2026 (rows transcribed from booklet images: re-check before quoting) ---------- */
@@ -765,7 +765,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
       const st = sw > 0 ? (h <= lim + 1e-6 ? 'pass' : 'fail') : 'unk';
       c.checks = c.checks.filter(x => x.id !== 'eg_h');
       c.checks.push({ id: 'eg_h', ar: 'الارتفاع الكلي مقابل 1.5 × عرض الشارع', w: 8, f: st === 'pass' ? 1 : 0, st,
-        note: sw > 0 ? 'ارتفاع محسوب ' + r2(h) + ' م = ' + nF + ' × 2.70 م (صافي ارتفاع الدور، لائحة م.93). الحد 1.5 × ' + sw + ' م = ' + r2(lim) + ' م، وبسقف 36 م.' : 'عرض الشارع مش مدخل، فحد الارتفاع مش متحقق. اكتب عرض الشارع في الخانة.',
+        note: sw > 0 ? 'ارتفاع محسوب ' + r2(h) + ' م = ' + nF + ' × ' + V.LAW.floorH.toFixed(2) + ' م (ارتفاع الدور من بلاطة لبلاطة). الحد 1.5 × ' + sw + ' م = ' + r2(lim) + ' م، وبسقف 36 م.' : 'عرض الشارع مش مدخل، فحد الارتفاع مش متحقق. اكتب عرض الشارع في الخانة.',
         src: 'قانون البناء 119 لسنة 2008 م.15: الارتفاع الكلي ≤ 1.5 × عرض الشارع بحد أقصى 36 م + ' + GIZA_SRC + '. ده حد أقصى للمناطق اللي ملهاش اشتراطات، مش قاعدة تصميم.' });
       let s = 0, tw = 0; c.checks.forEach(x => { if (x.st === 'unk' || !x.w) return; s += x.w * x.f; tw += x.w; });
       let sc = tw ? Math.round(100 * s / tw) : 0;
@@ -1338,6 +1338,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
 
     const storeyIds = []; const storeyElemIds = []; const storeySpaceIds = [];
     const extWallIds = [], intWallIds = [];
+    const allWalls = [], allDoors = [], allWins = [], allSlabs = [], allCols = [], allSpaces = [], stairIds = [];
     let nWalls = 0, nCols = 0, nDoors = 0, nWins = 0, nSpaces = 0, nSlabs = 0;
 
     cand.floors.forEach((fl) => {
@@ -1349,9 +1350,10 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
       const elp = () => lp(lpStorey, 0, 0, 0);
 
       /* floor slab */
-      elIds.push(add('IFCSLAB(' + guid() + ',' + oh + ',' + enc('Slab ' + F(FH * 100) + 'cm floor ' + fl.index) + ',$,$,' + elp() + ',' + bodyBox(0, 0, fl.W, fl.H, -0.25, 0.25) + ',$,.FLOOR.)')); nSlabs++;
+      const floorSlab = add('IFCSLAB(' + guid() + ',' + oh + ',' + enc('Slab ' + F(FH * 100) + 'cm floor ' + fl.index) + ',$,$,' + elp() + ',' + bodyBox(0, 0, fl.W, fl.H, -0.25, 0.25) + ',$,.FLOOR.)');
+      elIds.push(floorSlab); allSlabs.push(floorSlab); nSlabs++;
       /* balcony slabs (upper floors) */
-      (fl.balconies || []).forEach(b => { elIds.push(add('IFCSLAB(' + guid() + ',' + oh + ',' + enc('Balcony') + ',$,$,' + elp() + ',' + bodyBox(b.x, b.y, b.w, b.h, -0.15, 0.15) + ',$,.FLOOR.)')); nSlabs++; });
+      (fl.balconies || []).forEach(b => { const bs = add('IFCSLAB(' + guid() + ',' + oh + ',' + enc('Balcony') + ',$,$,' + elp() + ',' + bodyBox(b.x, b.y, b.w, b.h, -0.15, 0.15) + ',$,.FLOOR.)'); elIds.push(bs); allSlabs.push(bs); nSlabs++; });
 
       /* walls (uncut) + hosted openings */
       const segs = wallSegs(fl, L);
@@ -1362,7 +1364,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
         const pds = add('IFCPRODUCTDEFINITIONSHAPE($,$,(' + axr + ',' + bodyr + '))');
         const wname = (s.ext ? 'Ext wall 25cm' : 'Int wall 12cm') + ' #' + (i + 1);
         const id = add('IFCWALLSTANDARDCASE(' + guid() + ',' + oh + ',' + enc(wname) + ',$,$,' + elp() + ',' + pds + ',' + enc('W' + fl.index + '-' + (i + 1)) + ')');
-        elIds.push(id); nWalls++; (s.ext ? extWallIds : intWallIds).push(id);
+        elIds.push(id); allWalls.push(id); nWalls++; (s.ext ? extWallIds : intWallIds).push(id);
         return Object.assign({ id }, s);
       });
 
@@ -1392,22 +1394,41 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
         if (fillKind === 'door') { fillId = add('IFCDOOR(' + guid() + ',' + oh + ',' + enc('Door ' + Math.round(o.w * 100) + 'cm') + ',$,$,' + elp() + ',' + bodyBox(fx, fy, fw, fh2, 0, Math.min(hgt, 2.1)) + ',$,' + F(Math.min(hgt, 2.1)) + ',' + F(o.w) + ')'); nDoors++; }
         else { fillId = add('IFCWINDOW(' + guid() + ',' + oh + ',' + enc('Window ' + Math.round(o.w * 100) + 'cm') + ',$,$,' + elp() + ',' + bodyBox(fx, fy, fw, fh2, 0, hgt) + ',$,' + F(hgt) + ',' + F(o.w) + ')'); nWins++; }
         add('IFCRELFILLSELEMENT(' + guid() + ',' + oh + ',$,$,' + voidId + ',' + fillId + ')');
-        elIds.push(fillId);
+        elIds.push(fillId); (fillKind === 'door' ? allDoors : allWins).push(fillId);
       }
       fl.doors.forEach(d => opening(d, 2.1, 0, 'door'));
       fl.windows.forEach(wn => opening(wn, 1.3, 0.9, 'window'));
 
       /* columns */
-      V.columnRects(fl).forEach((c, i) => {
-        elIds.push(add('IFCCOLUMN(' + guid() + ',' + oh + ',' + enc('Column 25x60 #' + (i + 1)) + ',$,$,' + elp() + ',' + bodyBox(c.x, c.y, c.w, c.h, 0, FH) + ',' + enc('C' + fl.index + '-' + (i + 1)) + ')')); nCols++;
+      V.columnRects(fl).forEach((c0, i) => {
+        /* one orientation rule for every floor: long axis along Y, centred on the same point,
+           so a column never rotates against the one below it */
+        const c = (c0.w > c0.h) ? { x: c0.x + (c0.w - c0.h) / 2, y: c0.y + (c0.h - c0.w) / 2, w: c0.h, h: c0.w } : c0;
+        const cid = add('IFCCOLUMN(' + guid() + ',' + oh + ',' + enc('Column ' + Math.round(Math.min(c.w, c.h) * 100) + 'x' + Math.round(Math.max(c.w, c.h) * 100) + ' #' + (i + 1)) + ',$,$,' + elp() + ',' + bodyBox(c.x, c.y, c.w, c.h, 0, FH) + ',' + enc('C' + fl.index + '-' + (i + 1)) + ')');
+        elIds.push(cid); allCols.push(cid); nCols++;
       });
+
+      /* stair as a real element (IfcStair + two flights), not only a room */
+      const stairRoom = fl.rooms.filter(r => r.type === 'stair' && !r.spine)[0];
+      if (stairRoom) {
+        const riser = 0.17, tread = 0.27, nR = Math.max(2, Math.round(FH / riser));
+        const halfR = Math.max(1, Math.round(nR / 2));
+        const flights = [0, 1].map(k => add('IFCSTAIRFLIGHT(' + guid() + ',' + oh + ',' + enc('Stair flight ' + (k + 1)) + ',$,$,' + elp() + ',' +
+          bodyBox(stairRoom.x + k * stairRoom.w / 2, stairRoom.y, stairRoom.w / 2, stairRoom.h, 0, FH / 2) + ',$,' +
+          halfR + ',' + (halfR - 1) + ',' + F(riser) + ',' + F(tread) + ')'));
+        const stair = add('IFCSTAIR(' + guid() + ',' + oh + ',' + enc('Stair floor ' + fl.index) + ',$,$,' + elp() + ',' +
+          bodyBox(stairRoom.x, stairRoom.y, stairRoom.w, stairRoom.h, 0, FH) + ',$,.STRAIGHT_RUN_STAIR.,' + nR + ',' + (nR - 1) + ',' + F(riser) + ',' + F(tread) + ')');
+        elIds.push(stair); stairIds.push(stair);
+        add('IFCRELAGGREGATES(' + guid() + ',' + oh + ',' + enc('Stair to flights') + ',$,' + stair + ',(' + flights.join(',') + '))');
+      }
 
       /* spaces: NOT in RelContainedInSpatialStructure (WR31); they aggregate to the storey (WR41) */
       const spaceIds = [];
       fl.rooms.forEach(r => {
         if (r.spine) return;
         const T = (V.ROOMS[r.type] || {}).ar || r.type;
-        spaceIds.push(add('IFCSPACE(' + guid() + ',' + oh + ',' + enc(T) + ',$,$,' + elp() + ',' + bodyBox(r.x, r.y, r.w, r.h, 0, FH) + ',$,.ELEMENT.,.INTERNAL.,$)')); nSpaces++;
+        const sid = add('IFCSPACE(' + guid() + ',' + oh + ',' + enc(T) + ',$,$,' + elp() + ',' + bodyBox(r.x, r.y, r.w, r.h, 0, FH) + ',$,.ELEMENT.,.INTERNAL.,$)');
+        spaceIds.push(sid); allSpaces.push(sid); nSpaces++;
       });
 
       storeyElemIds.push({ storey, elIds }); storeySpaceIds.push({ storey, spaceIds });
@@ -1419,19 +1440,70 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     if (extWallIds.length) add('IFCRELASSOCIATESMATERIAL(' + guid() + ',' + oh + ',' + enc('External wall 25cm') + ',$,(' + extWallIds.join(',') + '),' + mkUsage(L.wallExt) + ')');
     if (intWallIds.length) add('IFCRELASSOCIATESMATERIAL(' + guid() + ',' + oh + ',' + enc('Internal wall 12cm') + ',$,(' + intWallIds.join(',') + '),' + mkUsage(L.wallInt) + ')');
 
+    /* roof slab over the top storey */
+    const topFl = cand.floors[cand.floors.length - 1];
+    if (topFl) {
+      const lpRoof = lp(lpBld, 0, 0, cand.floors.length * FH);
+      const roof = add('IFCSLAB(' + guid() + ',' + oh + ',' + enc('Roof slab 25cm') + ',$,$,' + lpRoof + ',' +
+        bodyBox(0, 0, topFl.W, topFl.H, -0.25, 0.25) + ',$,.ROOF.)');
+      allSlabs.push(roof);
+      if (storeyElemIds.length) storeyElemIds[storeyElemIds.length - 1].elIds.push(roof);
+    }
+
+    /* structural grid: axes taken from the ground-floor column lines */
+    const g0 = V.columnRects(cand.floors[0]);
+    const gxs = [...new Set(g0.map(c => Math.round((c.x + c.w / 2) * 2) / 2))].sort((a, b) => a - b);
+    const gys = [...new Set(g0.map(c => Math.round((c.y + c.h / 2) * 2) / 2))].sort((a, b) => a - b);
+    const gx0 = gxs.length ? gxs[0] : 0, gx1 = gxs.length ? gxs[gxs.length - 1] : 1;
+    const gy0 = gys.length ? gys[0] : 0, gy1 = gys.length ? gys[gys.length - 1] : 1;
+    const AX = (a, b) => add('IFCGRIDAXIS(' + enc(a) + ',' + add('IFCPOLYLINE((' + b[0] + ',' + b[1] + '))') + ',.T.)');
+    const uAxes = gxs.map((x, i) => AX(String(i + 1), [pt(x, -gy0), pt(x, -gy1)]));
+    const vAxes = gys.map((y, i) => AX(String.fromCharCode(65 + (i % 26)), [pt(gx0, -y), pt(gx1, -y)]));
+    let gridId = null;
+    if (uAxes.length || vAxes.length) {
+      gridId = add('IFCGRID(' + guid() + ',' + oh + ',' + enc('Structural grid') + ',$,$,' + lpBld + ',$,$,(' + uAxes.join(',') + '),(' + vAxes.join(',') + '),$)');
+    }
+
+    /* property sets: what makes Revit show real categories with data instead of bare geometry */
+    function pset(name, ids, props) {
+      if (!ids.length || !props.length) return;
+      const pv = props.map(pr => add('IFCPROPERTYSINGLEVALUE(' + enc(pr[0]) + ',$,' +
+        (pr[2] === 'num' ? 'IFCREAL(' + F(pr[1]) + ')' : pr[2] === 'bool' ? 'IFCBOOLEAN(' + (pr[1] ? '.T.' : '.F.') + ')' : 'IFCLABEL(' + enc(pr[1]) + ')') + ',$)'));
+      const ps = add('IFCPROPERTYSET(' + guid() + ',' + oh + ',' + enc(name) + ',$,(' + pv.join(',') + '))');
+      add('IFCRELDEFINESBYPROPERTIES(' + guid() + ',' + oh + ',$,$,(' + ids.join(',') + '),' + ps + ')');
+    }
+    const ruleSrc = ((res && res.rules && res.rules.src) || '') + '';
+    const ruleName = ((res && res.rules && res.rules.name) || '') + '';
+    pset('Pset_WallCommon', extWallIds, [['Reference', 'Concrete block 25cm'], ['IsExternal', true, 'bool'], ['LoadBearing', false, 'bool'], ['FireRating', '0']]);
+    pset('Pset_WallCommon', intWallIds, [['Reference', 'Concrete block 12cm'], ['IsExternal', false, 'bool'], ['LoadBearing', false, 'bool'], ['FireRating', '0']]);
+    pset('Pset_SlabCommon', allSlabs, [['Reference', 'RC slab 25cm'], ['IsExternal', false, 'bool'], ['LoadBearing', true, 'bool'], ['FireRating', '0']]);
+    pset('Pset_ColumnCommon', allCols, [['Reference', 'RC column'], ['LoadBearing', true, 'bool'], ['Slope', 0, 'num']]);
+    pset('Pset_DoorCommon', allDoors, [['Reference', 'Door'], ['IsExternal', false, 'bool'], ['FireRating', '0']]);
+    pset('Pset_WindowCommon', allWins, [['Reference', 'Window'], ['IsExternal', true, 'bool']]);
+    pset('Pset_SpaceCommon', allSpaces, [['OccupancyType', 'Dwelling'], ['IsPublic', false, 'bool']]);
+    const tagged = allWalls.concat(allCols).concat(allSlabs);
+    pset('Pset_VverseRules', tagged, [['RuleSet', ruleName || 'n/a'], ['RuleSource', ruleSrc || 'n/a'], ['DataStatus', 'indicative, not verified']]);
+
+    /* type objects so Revit shows a family/type name instead of a generic object */
+    const doorStyle = add('IFCDOORSTYLE(' + guid() + ',' + oh + ',' + enc('Door 90cm single') + ',$,$,$,.SINGLE_SWING_LEFT.,.NOTDEFINED.,.F.,.F.)');
+    const winStyle = add('IFCWINDOWSTYLE(' + guid() + ',' + oh + ',' + enc('Window standard') + ',$,$,$,.SINGLE_PANEL.,.NOTDEFINED.,.F.,.F.)');
+    if (allDoors.length) add('IFCRELDEFINESBYTYPE(' + guid() + ',' + oh + ',$,$,(' + allDoors.join(',') + '),' + doorStyle + ')');
+    if (allWins.length) add('IFCRELDEFINESBYTYPE(' + guid() + ',' + oh + ',$,$,(' + allWins.join(',') + '),' + winStyle + ')');
+
     /* relationships */
     add('IFCRELAGGREGATES(' + guid() + ',' + oh + ',' + enc('Project to site') + ',$,' + proj + ',(' + site + '))');
     add('IFCRELAGGREGATES(' + guid() + ',' + oh + ',' + enc('Site to building') + ',$,' + site + ',(' + bld + '))');
     add('IFCRELAGGREGATES(' + guid() + ',' + oh + ',' + enc('Building to storeys') + ',$,' + bld + ',(' + storeyIds.join(',') + '))');
     storeySpaceIds.forEach(ss => { if (ss.spaceIds.length) add('IFCRELAGGREGATES(' + guid() + ',' + oh + ',' + enc('Storey to spaces') + ',$,' + ss.storey + ',(' + ss.spaceIds.join(',') + '))'); });
     storeyElemIds.forEach(se => { if (se.elIds.length) add('IFCRELCONTAINEDINSPATIALSTRUCTURE(' + guid() + ',' + oh + ',$,$,(' + se.elIds.join(',') + '),' + se.storey + ')'); });
+    if (gridId) add('IFCRELCONTAINEDINSPATIALSTRUCTURE(' + guid() + ',' + oh + ',$,$,(' + gridId + '),' + bld + ')');
 
     const now = new Date().toISOString().replace(/\.\d+Z$/, '');
     const hdr = ['ISO-10303-21;', 'HEADER;',
       "FILE_DESCRIPTION(('ViewDefinition [CoordinationView_V2.0]'),'2;1');",
       "FILE_NAME('vverse.ifc','" + now + "',('Vverse CAD'),('Vverse'),'Vverse CAD','Vverse CAD','');",
       "FILE_SCHEMA(('IFC2X3'));", 'ENDSEC;', 'DATA;'].join('\n');
-    return { text: hdr + '\n' + lines.join('\n') + '\nENDSEC;\nEND-ISO-10303-21;\n', stats: { walls: nWalls, columns: nCols, doors: nDoors, windows: nWins, spaces: nSpaces, slabs: nSlabs, storeys: storeyIds.length, entities: nid } };
+    return { text: hdr + '\n' + lines.join('\n') + '\nENDSEC;\nEND-ISO-10303-21;\n', stats: { walls: nWalls, columns: nCols, doors: nDoors, windows: nWins, spaces: nSpaces, slabs: nSlabs, stairs: stairIds.length, grids: gridId ? 1 : 0, psets: 1, storeys: storeyIds.length, entities: nid } };
   }
 
   const api = { toIFC, __test: { guid, enc, wallSegs } };
@@ -8989,5 +9061,364 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
   window.VVI18N = { tr, setLang, get lang() { return lang; }, missing() { const out = new Set(); const w = document.createTreeWalker(document.body, 4); let n; while ((n = w.nextNode())) { if (/^(SCRIPT|STYLE)$/.test(n.parentNode.tagName)) continue; if (AR.test(n.nodeValue)) out.add(n.nodeValue.trim()); } return [...out]; } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+</script>
+
+
+
+
+
+<script>
+/* ================= VVDELIVER: «تسليم للمكتب» — one printable A4 RTL handover document ============
+   Built only from numbers the page already computes. Anything the page does not have is printed
+   as «غير متاح», never guessed. Printing goes through the browser's own print dialog
+   ("Save as PDF"); the page never writes a file by itself. */
+(function (root) {
+  'use strict';
+  const NA = 'غير متاح';
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const isNum = (v) => typeof v === 'number' && isFinite(v);
+  const r2 = (v) => Math.round(v * 100) / 100;
+  const fmt = (v, d) => isNum(v) ? v.toLocaleString('en-US', { minimumFractionDigits: d == null ? 0 : d, maximumFractionDigits: d == null ? 2 : d }) : NA;
+  const txt = (v) => (v == null || v === '') ? NA : String(v);
+
+  function state() { try { return (root.VVUI && root.VVUI.getState) ? root.VVUI.getState() : {}; } catch (e) { return {}; } }
+  function fitOf(res, cand) {
+    const c = cand && cand.fit, r = res && res.fit;
+    if (c && (isNum(c.w) || isNum(c.area))) return c;
+    if (r && (isNum(r.w) || isNum(r.area))) return r;
+    return c || r || {};
+  }
+  function candOf(s) {
+    const r = s && s.res;
+    if (!r || !r.candidates || !r.candidates.length) return null;
+    return r.candidates[(typeof s.cur === 'number' && r.candidates[s.cur]) ? s.cur : 0] || null;
+  }
+
+  /* ---------- plan drawing: the page's own primitives -> SVG in millimetres ---------- */
+  function primSVG(P, box) {
+    const g = P.filter(p => p.t !== 'text' && p.t !== 'dim');
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    const up = (x, y) => { if (x < x0) x0 = x; if (y < y0) y0 = y; if (x > x1) x1 = x; if (y > y1) y1 = y; };
+    g.forEach(p => {
+      if (p.t === 'line' || p.t === 'dim') { up(p.x1, p.y1); up(p.x2, p.y2); }
+      else if (p.t === 'rect') { up(p.x, p.y); up(p.x + p.w, p.y + p.h); }
+      else if (p.t === 'poly') p.pts.forEach(q => up(q[0], q[1]));
+      else if (p.t === 'arc') { up(p.cx - p.r, p.cy - p.r); up(p.cx + p.r, p.cy + p.r); }
+    });
+    if (!(x1 > x0) || !(y1 > y0)) return '<div class="na">' + NA + '</div>';
+    const bw = Math.max(x1 - x0, 0.3), bh = Math.max(y1 - y0, 0.3);
+    const k = Math.min(box.w / bw, box.h / bh);
+    const ox = box.x + (box.w - bw * k) / 2 - x0 * k, oy = box.y + (box.h - bh * k) / 2 - y0 * k;
+    const X = (x) => r2(ox + x * k), Y = (y) => r2(oy + y * k);
+    const fs = (h) => Math.max(1.7, Math.min(3.1, (isNum(h) ? h : 0.3) * k * 1.05));
+    const out = [];
+    P.forEach(p => {
+      if (p.t === 'line' || p.t === 'dim') out.push('<line x1="' + X(p.x1) + '" y1="' + Y(p.y1) + '" x2="' + X(p.x2) + '" y2="' + Y(p.y2) + '" stroke="' + (p.t === 'dim' ? '#777' : '#111') + '" stroke-width="' + (p.t === 'dim' ? 0.15 : 0.22) + '"' + (p.t === 'dim' ? ' stroke-dasharray="1 0.8"' : '') + '/>');
+      else if (p.t === 'rect') out.push('<rect x="' + X(p.x) + '" y="' + Y(p.y) + '" width="' + r2(p.w * k) + '" height="' + r2(p.h * k) + '" ' + (p.fill ? 'fill="#111" fill-opacity="' + (p.fill > 0.8 ? 1 : 0.72) + '" stroke="none"' : 'fill="none" stroke="#111" stroke-width="0.2"') + '/>');
+      else if (p.t === 'poly') out.push('<polygon points="' + p.pts.map(q => X(q[0]) + ',' + Y(q[1])).join(' ') + '" fill="none" stroke="#111" stroke-width="0.2"/>');
+      else if (p.t === 'arc') {
+        const a0 = p.a0 * Math.PI / 180, a1 = p.a1 * Math.PI / 180;
+        out.push('<path d="M ' + X(p.cx + p.r * Math.cos(a0)) + ' ' + Y(p.cy + p.r * Math.sin(a0)) + ' A ' + r2(p.r * k) + ' ' + r2(p.r * k) + ' 0 0 1 ' + X(p.cx + p.r * Math.cos(a1)) + ' ' + Y(p.cy + p.r * Math.sin(a1)) + '" fill="none" stroke="#111" stroke-width="0.2"/>');
+      } else if (p.t === 'text' && (p.sar || p.s)) {
+        /* long site annotations cannot be read at plan scale on an A4 page: they turn into a
+           smudge of broken letters. The same numbers are in the table under the drawing. */
+        const label = String(p.sar || p.s);
+        if (p.layer === 'A-SITE' || p.layer === 'A-ANNO-DIMS' || label.length > 26) return;
+        out.push('<text x="' + X(p.x) + '" y="' + Y(p.y) + '" font-size="' + r2(fs(p.h)) + '" text-anchor="middle" dominant-baseline="middle" fill="#111">' + esc(label) + '</text>');
+      }
+    });
+    return '<svg viewBox="0 0 ' + box.w + ' ' + box.h + '" width="' + box.w + 'mm" height="' + box.h + 'mm" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><rect width="' + box.w + '" height="' + box.h + '" fill="#fff"/>' + out.join('') + '</svg>';
+  }
+
+  function floorSVG(cand, fi, box) {
+    const fl = cand && cand.floors && cand.floors[fi];
+    if (!fl || !root.VV || !root.VV.floorPrims) return '<div class="na">' + NA + '</div>';
+    let P = [];
+    try { P = root.VV.floorPrims(fl, 0, 0, { nFloors: cand.floors.length }); } catch (e) { P = []; }
+    if (!P.length) return '<div class="na">' + NA + '</div>';
+    return primSVG(P, box);
+  }
+
+  /* ---------- sections ---------- */
+  function coverRows(res, cand) {
+    const fit = fitOf(res, cand);
+    const rules = (res && res.rules) || {};
+    const plot = (res && res.plot) || {};
+    const rows = [];
+    rows.push(['اسم المشروع', rules.name ? ('مشروع سكني — ' + rules.name) : NA]);
+    rows.push(['مساحة الأرض', isNum(fit.plotArea) ? fmt(fit.plotArea) + ' م²' : (isNum(plot.area) ? fmt(plot.area) + ' م²' : NA)]);
+    let pw = fit.plotW, ph = fit.plotH;
+    if (!isNum(pw) || !isNum(ph)) {
+      if (isNum(plot.w) && isNum(plot.d)) { pw = plot.w; ph = plot.d; }
+      else if (Array.isArray(res.poly) && res.poly.length) {
+        const xs = res.poly.map(q => q[0]), ys = res.poly.map(q => q[1]);
+        const w = Math.max.apply(0, xs) - Math.min.apply(0, xs), h = Math.max.apply(0, ys) - Math.min.apply(0, ys);
+        if (w > 0 && h > 0) { pw = w; ph = h; }
+      }
+    }
+    rows.push(['أبعاد الأرض', (isNum(pw) && isNum(ph)) ? fmt(pw) + ' × ' + fmt(ph) + ' م' : NA]);
+    rows.push(['عدد الأدوار', (cand && cand.floors && cand.floors.length) ? cand.floors.length : NA]);
+    rows.push(['المدينة / النظام', rules.name || NA]);
+    rows.push(['تاريخ التسليم', new Date().toLocaleDateString('ar-EG')]);
+    return rows;
+  }
+
+  function planNumbers(res, cand) {
+    const fit = fitOf(res, cand);
+    const rows = [];
+    rows.push(['الدرجة الآلية للتصميم', (cand && isNum(cand.score)) ? cand.score + '%' : NA]);
+    rows.push(['البصمة المستخدمة', (isNum(fit.w) && isNum(fit.h)) ? fmt(fit.w) + ' × ' + fmt(fit.h) + ' م' : NA]);
+    rows.push(['مساحة البصمة', isNum(fit.area) ? fmt(fit.area) + ' م²' : NA]);
+    rows.push(['نسبة البناء المحققة', isNum(fit.coverage) ? Math.round(fit.coverage * 100) + '%' : NA]);
+    rows.push(['مساحة غير مستغلة', isNum(fit.unused) ? fmt(fit.unused) + ' م²' : NA]);
+    if (cand && cand.floors) {
+      cand.floors.forEach((fl, i) => {
+        const a = (fl.rooms || []).reduce((s, r) => s + (isNum(r.w) && isNum(r.h) ? r.w * r.h : 0), 0);
+        rows.push(['مساحة غرف ' + (i === 0 ? 'الدور الأرضي' : 'الدور ' + i), a > 0 ? fmt(a) + ' م²' : NA]);
+      });
+    }
+    return rows;
+  }
+
+  function boqRows(res, cand) {
+    let items = [];
+    try { items = (root.VVBOQ && VVBOQ.compute) ? VVBOQ.compute(res, cand).items : []; } catch (e) { items = []; }
+    const U = (root.VVBOQ && VVBOQ.UNIT) || {};
+    const S = (root.VVBOQ && VVBOQ.SEC) || {};
+    const rows = []; let sec = null;
+    items.forEach(it => {
+      if (it.sec !== sec) { sec = it.sec; rows.push({ t: 'sec', ar: (S[sec] && S[sec].ar) || sec || NA }); }
+      rows.push({ t: 'it', ar: txt(it.ar), unit: (U[it.unit] && U[it.unit].ar) || NA, qty: isNum(it.qty) ? fmt(it.qty) : NA, note: it.note || '', assum: !!it.assum });
+    });
+    let grand = null;
+    try { grand = (root.VVBOQ && VVBOQ.grand) ? VVBOQ.grand(res, cand) : null; } catch (e) { grand = null; }
+    return { rows: rows, grand: (isNum(grand) && grand > 0) ? grand : null, count: items.length };
+  }
+
+  function ruleRows(res, cand) {
+    const rules = (res && res.rules) || {};
+    const fit = fitOf(res, cand);
+    const rows = [];
+    rows.push(['المدينة والنظام المطبّق', txt(rules.name), txt(rules.src)]);
+    rows.push(['نسبة البناء المسموحة', isNum(rules.cov) ? Math.round(rules.cov * 100) + '%' : NA, txt(rules.src)]);
+    rows.push(['أقصى عدد أدوار في النظام', isNum(rules.floors) ? String(rules.floors) : NA, txt(rules.src)]);
+    const sb = rules.setb;
+    if (sb && typeof sb === 'object') {
+      const map = { front: 'الارتداد الأمامي', rear: 'الارتداد الخلفي', side: 'الارتداد الجانبي', sideL: 'الارتداد الجانبي (شمال)', sideR: 'الارتداد الجانبي (يمين)', l: 'الارتداد الجانبي (شمال)', r: 'الارتداد الجانبي (يمين)', f: 'الارتداد الأمامي', b: 'الارتداد الخلفي' };
+      Object.keys(sb).forEach(k => {
+        const v = sb[k];
+        rows.push([map[k] || ('ارتداد ' + k), isNum(v) ? fmt(v) + ' م' : txt(v), txt(rules.src)]);
+      });
+    } else {
+      rows.push(['الارتدادات', txt(sb), txt(rules.src)]);
+    }
+    rows.push(['البصمة الناتجة بعد الارتدادات', (isNum(fit.w) && isNum(fit.h)) ? fmt(fit.w) + ' × ' + fmt(fit.h) + ' م' : NA, 'قاعدة البرنامج']);
+    rows.push(['مساحة البناء المسموحة (حد أعلى)', isNum(fit.maxCoverArea) ? fmt(fit.maxCoverArea) + ' م²' : NA, 'قاعدة البرنامج']);
+    rows.push(['نسبة البناء المحققة', isNum(fit.coverage) ? Math.round(fit.coverage * 100) + '%' : NA, 'قاعدة البرنامج']);
+    if (res && res.parking) {
+      const pk = res.parking;
+      rows.push(['مواقف السيارات', (pk.need != null || pk.have != null) ? ('مطلوب ' + txt(pk.need) + ' / متوفر ' + txt(pk.have)) : NA, txt(rules.src)]);
+    } else rows.push(['مواقف السيارات', NA, '']);
+    rows.push(['القواعد مقفولة في البرنامج', rules.locked ? 'نعم' : 'لا', 'قاعدة البرنامج']);
+    return rows;
+  }
+
+  function reviewRows(res, cand) {
+    let r = null;
+    try { r = (root.VVREVIEW && VVREVIEW.review) ? VVREVIEW.review(res, cand) : null; } catch (e) { r = null; }
+    if (!r || !r.ok) return { rows: [], counts: null };
+    return { rows: r.items, counts: r.counts };
+  }
+
+  /* ---------- the document ---------- */
+  function tbl(rows, head, cls) {
+    let h = '<table class="t ' + (cls || '') + '"><thead><tr>' + head.map(x => '<th>' + esc(x) + '</th>').join('') + '</tr></thead><tbody>';
+    rows.forEach(r => { h += '<tr>' + r.map((c, i) => '<td' + (i === 0 ? ' class="k"' : '') + '>' + (c == null || c === '' ? NA : esc(c)) + '</td>').join('') + '</tr>'; });
+    return h + '</tbody></table>';
+  }
+
+  function build() {
+    const s = state();
+    const res = s.res, cand = candOf(s);
+    if (!res || !cand) return { ok: false, reason: 'مفيش تصميم بعد. ولّد تصميم الأول وبعدين اطبع التسليم.' };
+
+    const cv = coverRows(res, cand);
+    const pn = planNumbers(res, cand);
+    const bq = boqRows(res, cand);
+    const rr = ruleRows(res, cand);
+    const rv = reviewRows(res, cand);
+
+    let h = '';
+    /* ---- 1. cover ---- */
+    h += '<section class="pg">' +
+      '<div class="hd"><div class="brand">Vverse CAD</div><div class="sub">تسليم للمكتب — مستند استرشادي</div></div>' +
+      '<h1>تسليم مشروع للمكتب</h1>' +
+      '<div class="warn"><b>كل الأرقام في المستند تقديرية.</b> المستند ده مش بديل عن مهندس مرخّص ولا عن جهة الترخيص، ومش شهادة اعتماد. القواعد المطبّقة مكتوبة في القسم الرابع، والبنود اللي البرنامج مش قادر يتحقق منها مكتوبة «مش متحقق» في القسم الخامس.</div>' +
+      tbl(cv, ['البيان', 'القيمة'], 'kv') +
+      '<div class="note">المصدر: البرنامج نفسه، من بيانات الأرض والاشتراطات المدخلة والتصميم المختار. أي خانة مكتوب فيها «غير متاح» معناها إن البرنامج مش عنده الرقم ده، ومحاولناش نقدّره.</div>' +
+      '<div class="ft">صفحة ١</div></section>';
+
+    /* ---- 2. the chosen plan ---- */
+    const floors = cand.floors || [];
+    const showF = floors.length > 1 ? [0, 1] : [0];
+    let planHtml = '';
+    showF.forEach((fi, k) => {
+      if (!floors[fi]) return;
+      const w = showF.length > 1 ? 84 : 170, hh = showF.length > 1 ? 118 : 150;
+      planHtml += '<div class="planbox" style="width:' + w + 'mm">' + floorSVG(cand, fi, { x: 0, y: 0, w: w, h: hh }) +
+        '<div class="cap">' + (fi === 0 ? 'الدور الأرضي' : 'الدور ' + fi) + '</div></div>';
+    });
+    h += '<section class="pg">' +
+      '<div class="hd2"><b>٢ — التصميم المختار</b><span>' + esc(txt((res.rules || {}).name)) + '</span></div>' +
+      '<div class="plans">' + planHtml + '</div>' +
+      '<div class="note">الرسم من مخرجات البرنامج لنفس التصميم المختار. الأبعاد لمحاور الحوائط، والمساحات إجمالية مش صافي، والأعمدة شبكة تقديرية مش تصميم إنشائي.</div>' +
+      tbl(pn, ['البيان', 'القيمة'], 'kv') +
+      '<div class="ft">صفحة ٢</div></section>';
+
+    /* ---- 3. BOQ ---- */
+    let bqHtml = '<table class="t boq"><thead><tr><th>البند</th><th class="u">الوحدة</th><th class="q">الكمية</th></tr></thead><tbody>';
+    bq.rows.forEach(r => {
+      if (r.t === 'sec') bqHtml += '<tr class="sec"><td colspan="3">' + esc(r.ar) + '</td></tr>';
+      else bqHtml += '<tr><td>' + esc(r.ar) + (r.assum ? ' <span class="as">(افتراض)</span>' : '') + (r.note ? '<div class="nt">' + esc(r.note) + '</div>' : '') + '</td><td class="u">' + esc(r.unit) + '</td><td class="q">' + esc(r.qty) + '</td></tr>';
+    });
+    bqHtml += '</tbody></table>';
+    h += '<section class="pg flow"><div class="hd2"><b>٣ — جدول الكميات</b><span>' + (bq.count ? bq.count + ' بند' : NA) + '</span></div>' +
+      (bq.rows.length ? bqHtml : '<div class="na">' + NA + '</div>') +
+      '<div class="tot">الإجمالي التقديري: ' + (bq.grand != null ? fmt(bq.grand, 0) + ' ج.م' : NA) + '</div>' +
+      '<div class="note">الكميات محسوبة من التصميم المعروض. الأسعار استرشادية وتُراجع قبل التعاقد؛ لو مفيش سعر للبند يبقى الإجمالي «غير متاح». الكميات لا تشمل أعمالاً خارج نطاق البرنامج.</div>' +
+      '<div class="ft2">Vverse CAD — تسليم للمكتب — جدول الكميات (تكملة)</div></section>';
+
+    /* ---- 4. rules ---- */
+    h += '<section class="pg"><div class="hd2"><b>٤ — الاشتراطات المستخدمة</b><span>القيم اللي التصميم اتبنى عليها</span></div>' +
+      tbl(rr, ['البند', 'القيمة', 'المصدر'], 'rules') +
+      '<div class="note">القيم دي هي اللي البرنامج طبّقها فعلاً على الأرض والتصميم المعروض. المصدر مكتوب لكل بند؛ لو المصدر «غير متاح» يبقى القيمة قاعدة برنامج مش من نص لائحة.</div>' +
+      '<div class="ft">صفحة ٤</div></section>';
+
+    /* ---- 5. numbers review ---- */
+    let rvHtml = '';
+    if (rv.counts) {
+      rvHtml = '<div class="cnt"><span class="ok">متحقق: ' + rv.counts.pass + '</span><span class="bad">مخالف: ' + rv.counts.fail + '</span><span class="unk">مش متحقق: ' + rv.counts.unk + '</span><span>إجمالي البنود: ' + rv.rows.length + '</span></div>';
+      let cur = '';
+      rv.rows.forEach(i => {
+        if (i.group !== cur) { cur = i.group; rvHtml += '<div class="grp">' + esc(cur) + '</div>'; }
+        const L = i.st === 'pass' ? 'متحقق' : i.st === 'fail' ? 'مخالف' : 'مش متحقق';
+        rvHtml += '<div class="chk ' + i.st + '"><div class="ca">' + esc(i.ar) + ' — <b>' + L + '</b></div>' +
+          '<div class="cr">القاعدة: ' + esc(txt(i.rule)) + '</div>' +
+          (i.note ? '<div class="cn">' + esc(i.note) + '</div>' : '') +
+          '<div class="cs">المصدر: ' + esc(txt(i.src)) + '</div></div>';
+      });
+    } else rvHtml = '<div class="na">' + NA + '</div>';
+    h += '<section class="pg flow"><div class="hd2"><b>٥ — مراجعة الأرقام</b><span>اللي اتحقق واللي لم يتحقق</span></div>' + rvHtml +
+      '<div class="note">«متحقق» معناها إن البرنامج قارن الرقم بقاعدته وطلع مطابق. «مخالف» معناها إن فيه بند مش مطابق. «مش متحقق» معناها إن البرنامج مش عنده البيانات أو القاعدة، مش إن التصميم سليم. الاعتماد محتاج مهندس وجهة الترخيص.</div>' +
+      '<div class="ft2">Vverse CAD — تسليم للمكتب — مراجعة الأرقام (تكملة)</div></section>';
+
+    return { ok: true, html: h, count: 5 };
+  }
+
+  const CSS = '@page{size:A4 portrait;margin:0}' +
+    '*{box-sizing:border-box}' +
+    '.pg{width:210mm;min-height:296.5mm;padding:14mm 13mm 16mm;background:#fff;color:#111;position:relative;page-break-after:always;break-after:page;font-family:Tahoma,Arial,sans-serif;direction:rtl;font-size:10.2pt;line-height:1.55}' +
+    '.pg:last-child{page-break-after:auto;break-after:auto}' +
+    '.pg.flow{height:auto;min-height:0}' +
+    '.pg.flow .ft2{border-top:.2mm solid #999;margin-top:4mm;padding-top:1.4mm;font-size:8pt;color:#555}' +
+    'table.t tr{page-break-inside:avoid;break-inside:avoid}table.t thead{display:table-header-group}' +
+    '.hd2{page-break-after:avoid;break-after:avoid}' +
+    '.hd{display:flex;justify-content:space-between;align-items:baseline;border-bottom:.4mm solid #111;padding-bottom:2mm;margin-bottom:5mm}' +
+    '.hd .brand{font-weight:700;font-size:12pt}.hd .sub{font-size:9pt;color:#444}' +
+    'h1{font-size:20pt;margin:6mm 0 4mm}' +
+    '.hd2{display:flex;justify-content:space-between;align-items:baseline;border-bottom:.3mm solid #111;padding-bottom:1.6mm;margin-bottom:4mm}' +
+    '.hd2 b{font-size:14pt}.hd2 span{font-size:9pt;color:#444}' +
+    '.warn{border:.3mm solid #111;background:#f2f2f2;padding:3mm;margin-bottom:5mm;font-size:9.6pt}' +
+    'table.t{width:100%;border-collapse:collapse;margin-bottom:3mm}' +
+    'table.t th,table.t td{border:.2mm solid #666;padding:1.4mm 2mm;text-align:right;vertical-align:top}' +
+    'table.t th{background:#e9e9e9;font-size:9.4pt}' +
+    'table.kv td.k{width:52mm;background:#f7f7f7;font-weight:700}' +
+    'table.boq td.u,table.boq td.q{text-align:center;width:20mm;font-family:Consolas,monospace}' +
+    'table.boq tr.sec td{background:#e4e4e4;font-weight:700}' +
+    'table.boq .nt{font-size:8.2pt;color:#444}.as{font-size:8pt;color:#666}' +
+    'table.rules td:nth-child(2){width:34mm;text-align:center;font-weight:700}' +
+    'table.rules td:nth-child(3){font-size:8.2pt;color:#333}' +
+    '.tot{margin-top:3mm;border-top:.4mm solid #111;padding-top:2mm;font-weight:700;font-size:11pt}' +
+    '.note{font-size:8.6pt;color:#333;margin-top:3mm;border-right:.6mm solid #999;padding-right:2.5mm}' +
+    '.plans{display:flex;gap:4mm;justify-content:center;margin-bottom:4mm}' +
+    '.planbox{border:.2mm solid #999;padding:1mm}' +
+    '.planbox svg{display:block}' +
+    '.cap{text-align:center;font-size:8.6pt;color:#333;margin-top:.6mm}' +
+    '.cnt{display:flex;gap:4mm;flex-wrap:wrap;margin-bottom:3mm;font-size:9.4pt}' +
+    '.cnt span{border:.2mm solid #666;padding:.8mm 2.4mm}' +
+    '.cnt .ok{background:#e8f5e4}.cnt .bad{background:#fde9e6}.cnt .unk{background:#fdf4e3}' +
+    '.grp{font-weight:700;margin:3mm 0 1.4mm;border-bottom:.2mm solid #999}' +
+    '.chk{border:.2mm solid #bbb;padding:1.6mm 2mm;margin-bottom:1.4mm;page-break-inside:avoid;break-inside:avoid}' +
+    '.chk .ca{font-size:9.4pt}.chk .cr,.chk .cn,.chk .cs{font-size:8.2pt;color:#333}' +
+    '.chk.pass{border-right:1.2mm solid #2e7d32}.chk.fail{border-right:1.2mm solid #c62828}.chk.unk{border-right:1.2mm solid #ef6c00}' +
+    '.na{color:#666;font-style:normal;border:.2mm dashed #999;padding:2mm;margin:2mm 0}' +
+    '.ft{position:absolute;bottom:7mm;left:13mm;right:13mm;border-top:.2mm solid #999;padding-top:1.4mm;font-size:8pt;color:#555;display:flex;justify-content:space-between}' +
+    '@media screen{.pg{margin:0 auto 6mm;box-shadow:0 0 0 .3mm #999}}' +
+    '@media print{body{margin:0}.pg{box-shadow:none;margin:0}}';
+
+  function docHTML(inner) {
+    return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>تسليم للمكتب — Vverse CAD</title><style>' + CSS + '</style></head><body>' + inner + '</body></html>';
+  }
+
+  function printHTML(html) {
+    const f = document.createElement('iframe');
+    f.setAttribute('style', 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden');
+    document.body.appendChild(f);
+    const d = f.contentWindow.document; d.open(); d.write(html); d.close();
+    const go = () => { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) { } setTimeout(() => f.remove(), 60000); };
+    if (d.readyState === 'complete') setTimeout(go, 400); else f.onload = () => setTimeout(go, 400);
+    return f;
+  }
+
+  let ov = null;
+  function build_ov() {
+    ov = document.createElement('div');
+    ov.id = 'delov';
+    ov.setAttribute('data-notr', '');
+    ov.style.cssText = 'position:fixed;inset:0;z-index:9700;background:rgba(8,10,14,.94);display:none;overflow:auto;direction:rtl';
+    ov.innerHTML = '<div id="delbar" style="position:sticky;top:0;z-index:2;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 12px;background:#141a21;border-bottom:1px solid #2c333d;color:#e8edf4;font:13px Tahoma,Arial">' +
+      '<b style="color:#ffb84d">تسليم للمكتب</b><span style="color:#8fa0b4;font-size:12px">مستند A4 جاهز للطباعة أو الحفظ PDF</span>' +
+      '<button id="delprint" style="background:#e8801f;color:#12161b;border:0;border-radius:4px;padding:6px 12px;font-weight:700">طباعة / حفظ PDF</button>' +
+      '<button id="delclose" style="background:#2b323c;color:#dfe6ef;border:1px solid #48525f;border-radius:4px;padding:6px 12px">إغلاق ✕</button>' +
+      '<div style="flex:1"></div><small style="color:#8fa0b4">في نافذة الطباعة اختار A4 وهوامش None و«حفظ بصيغة PDF»</small></div>' +
+      '<div id="delbody" style="padding:10px 0"></div>';
+    document.body.appendChild(ov);
+    document.getElementById('delclose').onclick = () => { ov.style.display = 'none'; ov.innerHTML = ''; ov = null; };
+    document.getElementById('delprint').onclick = () => { const b = build(); if (b.ok) printHTML(docHTML(b.html)); };
+  }
+
+  function open() {
+    const out = build();
+    if (!ov) build_ov();
+    ov.style.display = 'block';
+    const body = document.getElementById('delbody');
+    if (!out.ok) { body.innerHTML = '<div style="color:#ff9d6b;font:14px Tahoma,Arial;padding:20px">' + esc(out.reason) + '</div>'; return out; }
+    body.innerHTML = '';
+    const f = document.createElement('iframe');
+    f.id = 'delframe';
+    f.setAttribute('data-notr', '');
+    f.style.cssText = 'width:210mm;height:297mm;border:0;display:block;margin:0 auto;background:#fff';
+    f.onload = () => { try { const h = f.contentWindow.document.body.scrollHeight; f.style.height = (h + 24) + 'px'; } catch (e) { } };
+    f.srcdoc = docHTML(out.html);
+    body.appendChild(f);
+    return out;
+  }
+
+  function mount() {
+    const host = document.getElementById('fin') ? document.getElementById('fin').parentNode : document.body;
+    const btn = document.createElement('button');
+    btn.id = 'delbtn';
+    btn.setAttribute('data-notr', '');
+    btn.textContent = 'تسليم للمكتب';
+    btn.style.cssText = 'width:100%;margin:6px 0;background:#2f3a45;color:#e3ecf6;border:1px solid #55616e;border-radius:4px;padding:7px;font-weight:700';
+    btn.onclick = open;
+    host.insertBefore(btn, document.getElementById('fin') || null);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(mount, 1250));
+  else setTimeout(mount, 1250);
+
+  root.VVDELIVER = { open, build, docHTML, printHTML, CSS };
+})(typeof self !== 'undefined' ? self : this);
+
 </script>
 </body></html>
