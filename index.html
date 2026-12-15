@@ -88,7 +88,7 @@ details.adv[open]>summary{border-bottom:1px solid #3d444f;margin-bottom:6px}
 .ref{background:#3b2b2b;border:1px solid #8d5a5a;padding:8px;margin:6px 0;border-radius:3px;color:#f0d4d4}
 .ok{color:#7ec99a}.bad{color:#dfb0a9}.mid{color:#e0c78f}#sitebox details summary{cursor:pointer}#sitebox table{border-collapse:collapse;width:100%}#sitebox td,#sitebox th{border:1px solid #3d444f;padding:3px 6px;font-size:12px;text-align:start}.warn{background:#3f3a26;border:1px solid #97803f;padding:6px;margin:6px 0;border-radius:3px;color:#f0e0b4;font-size:12px}
 #tabs{display:flex;background:#2a2f37;direction:ltr;border-top:1px solid #1c2026}#tabs div{padding:3px 14px;border-right:1px solid #1c2026;color:#aab;cursor:pointer}#tabs .on{background:#23272e;color:#fff}
-table{border-collapse:collapse;width:100%;font-size:11px}td,th{border:1px solid #3d444f;padding:2px 4px}.boqchg{cursor:pointer;color:#ffd400;white-space:nowrap}.boqtr td{background:#262d36;font-size:10px;line-height:1.5;padding:4px 6px}.boqtr td>div{white-space:normal;width:250px;max-width:100%;margin-bottom:4px}.bsec td{background:#323a45;font-weight:700}.boqas{color:#c9a227}.boqt input{background:#1d2128;color:#e8ecf3;border:1px solid #4b525f;padding:1px 3px;font-size:11px}
+table{border-collapse:collapse;width:100%;font-size:11px}td,th{border:1px solid #3d444f;padding:2px 4px}.boqt td.boqsrc{max-width:190px;font-size:10px;line-height:1.45;word-break:break-word}.boqt td.boqdt{white-space:nowrap;font-size:10px;color:#9fb0c2}.boqchg{cursor:pointer;color:#ffd400;white-space:nowrap}.boqtr td{background:#262d36;font-size:10px;line-height:1.5;padding:4px 6px}.boqtr td>div{white-space:normal;width:250px;max-width:100%;margin-bottom:4px}.bsec td{background:#323a45;font-weight:700}.boqas{color:#c9a227}.boqt input{background:#1d2128;color:#e8ecf3;border:1px solid #4b525f;padding:1px 3px;font-size:11px}
 small{color:#95a0b1}
 html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}html[dir=ltr] #legal{direction:ltr!important}
 #blang{background:#3d4452;border-color:#5b7fa5}#blang:hover{background:#4b5464}
@@ -142,6 +142,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
 <a href="mailto:mohamedshirbeny@gmail.com?subject=Vverse%20CAD%20-%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%B9%D9%84%D9%89%20%D9%82%D8%B7%D8%B9%D8%A9" id="bcontactmail">كلّمني بالإيميل</a>
 <a href="https://www.linkedin.com/in/mohamed-elsharabasy-917658327/" target="_blank" rel="noopener" id="bcontact">كلّمني على لينكد إن</a>
 <button id="bcli">سطر الأوامر (Command line)</button>
+<a href="#" id="bterms">شروط الاستخدام والخصوصية</a>
 </div></div>
 <button id="blang">English</button>
 </div></div>
@@ -226,7 +227,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
 <h4>الطبقات (Layers)</h4><div id="layers"></div>
 <div id="sysbox"><h4>الأنظمة الهندسية (تقدير أولي)</h4><button id="bsys" style="width:100%">تحليل الأنظمة: مياه وخزانات، صحي وصرف، كهرباء، غاز، حريق ومخارج، أساسات وتربة، زلازل، تهوية وإضاءة طبيعية، جراج وأمطار</button><div id="sysres"></div></div>
 <div id="sitewrap"><h4>تحليل الموقع وقرار الاستخدام (استرشادي)</h4><button id="bsite" style="width:100%">تحليل الموقع: خدمات موجودة ونقص، سكان وكثافة، ترشيح استخدام، تكلفة وربح، بيع مقابل إيجار</button><div id="sitebox"></div></div>
-<div id="stwrap"><h4>تصميم إنشائي مبدئي، يحتاج اعتماد مهندس إنشائي</h4><small>مبدئي واسترشادي: مقاسات بقواعد تقريبية شائعة، مش تحليل إنشائي، ومفيش نص كود اتأكد منه. الأحمال والمقاومة وضغط التربة مدخلات منك، والقيم الافتراضية موضوعة مؤقتًا.</small><div class="row"><div><label>حمل حي kN/m²</label><input id="st_live" type="number" value="2" step="0.5"></div><div><label>حمل ميت إضافي kN/m²</label><input id="st_dead" type="number" value="2.5" step="0.5"></div></div><div class="row"><div><label>خرسانة fcu ميجا</label><input id="st_fcu" type="number" value="25" step="5"></div><div><label>حديد fy ميجا</label><input id="st_fy" type="number" value="400" step="50"></div></div><label>ضغط التربة المسموح kPa (محتاج تقرير تربة)</label><input id="st_soil" type="number" value="150" step="25"><button id="bst" style="width:100%;margin-top:6px">احسب التصميم الإنشائي المبدئي</button><button id="bstmd" style="width:100%;margin-top:4px">تحميل ملف المراجعة للمهندس (Markdown)</button><div id="stres"></div></div>
+<div id="stwrap"><h4>تقدير كميات إنشائية (مش تصميم إنشائي)، يحتاج اعتماد مهندس إنشائي</h4><small>تقدير استرشادي: مقاسات بقواعد تقريبية شائعة، مش تحليل إنشائي، ومفيش نص كود اتأكد منه. الأحمال والمقاومة وضغط التربة مدخلات منك، والقيم الافتراضية موضوعة مؤقتًا. الرقم اللي تحت هو نفسه اللي في المقايسة.</small><div class="row"><div><label>حمل حي kN/m²</label><input id="st_live" type="number" value="2" step="0.5"></div><div><label>حمل ميت إضافي kN/m²</label><input id="st_dead" type="number" value="2.5" step="0.5"></div></div><div class="row"><div><label>خرسانة fcu ميجا</label><input id="st_fcu" type="number" value="25" step="5"></div><div><label>حديد fy ميجا</label><input id="st_fy" type="number" value="400" step="50"></div></div><label>ضغط التربة المسموح kPa (محتاج تقرير تربة)</label><input id="st_soil" type="number" value="150" step="25"><button id="bst" style="width:100%;margin-top:6px">احسب تقدير الكميات الإنشائية</button><button id="bstmd" style="width:100%;margin-top:4px">تحميل ملف المراجعة للمهندس (Markdown)</button><div id="stres"></div></div>
 <h4>المقايسة (كميات، والأسعار اختيارية)</h4><div id="boq"></div><h4>الواجهات (مبسطة)</h4><div id="elev"></div>
 <h4>التشطيبات (من الطوب الأحمر للمفتاح)</h4><div id="fin"></div><h4>القطعة والتنفيذ</h4><div id="info"></div>
 </div></div>
@@ -291,30 +292,36 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
      The total built area ratio is shown next to it in the info panel, and it is not a booklet number. */
   const BOOK = 'كراسة بيت الوطن المرحلة 11 (يونيو 2026)، جدول الاشتراطات البنائية ص.4';
   const BOOK_ROW = 'الارتدادات من صف المدينة نفسه في نفس الجدول، ومحتاجة تأكيد من نسخة الكراسة الأصلية';
+  const BOOK_EN = 'Bait Al Watan booklet, Phase 11 (June 2026), building requirements table p.4';
+  const BOOK_ROW_EN = 'setbacks from the same city row of the same table, and they need confirming against the original booklet';
   const CITIES = {
-    newcairo: { ar: 'القاهرة الجديدة (الحي الرابع - الامتداد الشرقي)', cov: 0.50, floors: 4, setb: { front: 3, rear: 5, side: 3 }, src: BOOK + ': 50% وG+3', code: 'G+3' },
-    south:    { ar: 'القاهرة الجديدة - الامتداد الجنوبي', cov: 0.50, floors: 6, setb: { front: 3, rear: 5, side: 3 }, src: BOOK + ': 50% وG+5', code: 'G+5' },
-    green:    { ar: 'الحزام الأخضر (حوض 21-22)', cov: 0.40, floors: 3, setb: { front: 3, rear: 5, side: 3 }, src: BOOK + ': 40% وG+2. ' + BOOK_ROW, code: 'G+2' },
-    zayed:    { ar: 'الشيخ زايد (توسعات المدينة - قرار 77)', cov: 0.50, floors: 3, setb: { front: 3, rear: 5, side: 3 }, src: BOOK + ': 50% وG+2', code: 'G+2' },
-    zayed13:  { ar: 'الشيخ زايد - الحي 13 مجاورة 6', cov: 0.40, floors: 2, setb: { front: 3, rear: 5, side: 3 }, src: BOOK + ': 40% وG+1. ' + BOOK_ROW, code: 'G+1' },
-    zayed11:  { ar: 'الشيخ زايد - الحي 11 مجاورة 2', cov: 0.50, floors: 3, setb: { front: 2.5, rear: 5, side: 2.5 }, src: BOOK + ': 50% وG+2 بارتدادات 2.5/5/2.5', code: 'G+2' },
-    october:  { ar: '6 أكتوبر', cov: 0.40, floors: 3, setb: { front: 4, rear: 6, side: 3 }, src: BOOK + ': 40% وG+2', code: 'G+2' }
+    newcairo: { ar: 'القاهرة الجديدة (الحي الرابع - الامتداد الشرقي)', en: 'New Cairo (Fourth District - Eastern Extension)', cov: 0.50, floors: 4, setb: { front: 3, rear: 5, side: 3 }, src: BOOK + ': 50% وG+3', srcEn: BOOK_EN + ': 50% and G+3', code: 'G+3' },
+    south:    { ar: 'القاهرة الجديدة - الامتداد الجنوبي', en: 'New Cairo - Southern Extension', cov: 0.50, floors: 6, setb: { front: 3, rear: 5, side: 3 }, src: BOOK + ': 50% وG+5', srcEn: BOOK_EN + ': 50% and G+5', code: 'G+5' },
+    green:    { ar: 'الحزام الأخضر (حوض 21-22)', en: 'Green Belt (basin 21-22)', cov: 0.40, floors: 3, setb: { front: 3, rear: 5, side: 3 }, src: BOOK + ': 40% وG+2. ' + BOOK_ROW, srcEn: BOOK_EN + ': 40% and G+2. ' + BOOK_ROW_EN, code: 'G+2' },
+    zayed:    { ar: 'الشيخ زايد (توسعات المدينة - قرار 77)', en: 'Sheikh Zayed (city extensions - decision 77)', cov: 0.50, floors: 3, setb: { front: 3, rear: 5, side: 3 }, src: BOOK + ': 50% وG+2', srcEn: BOOK_EN + ': 50% and G+2', code: 'G+2' },
+    zayed13:  { ar: 'الشيخ زايد - الحي 13 مجاورة 6', en: 'Sheikh Zayed - District 13, neighbourhood 6', cov: 0.40, floors: 2, setb: { front: 3, rear: 5, side: 3 }, src: BOOK + ': 40% وG+1. ' + BOOK_ROW, srcEn: BOOK_EN + ': 40% and G+1. ' + BOOK_ROW_EN, code: 'G+1' },
+    zayed11:  { ar: 'الشيخ زايد - الحي 11 مجاورة 2', en: 'Sheikh Zayed - District 11, neighbourhood 2', cov: 0.50, floors: 3, setb: { front: 2.5, rear: 5, side: 2.5 }, src: BOOK + ': 50% وG+2 بارتدادات 2.5/5/2.5', srcEn: BOOK_EN + ': 50% and G+2 with setbacks 2.5/5/2.5', code: 'G+2' },
+    october:  { ar: '6 أكتوبر', en: '6th of October', cov: 0.40, floors: 3, setb: { front: 4, rear: 6, side: 3 }, src: BOOK + ': 40% وG+2', srcEn: BOOK_EN + ': 40% and G+2', code: 'G+2' }
   };
   V.CITIES = CITIES;
   const GIZA_SRC = 'قرارا محافظ الجيزة 266 لسنة 2026 (أوسيم) و267 لسنة 2026 (كرداسة) + قانون البناء 119/2008 م.15';
+  const GIZA_SRC_EN = 'Giza governor decisions 266/2026 (Awsim) and 267/2026 (Kerdasa) + Building Law 119/2008 art. 15';
   function rulesFor(cityId, manual, frontage) {
     if (cityId === 'gulf' && manual && manual.gulf && V.gulf) return V.gulf.rules(manual.gulf);
     if (cityId && CITIES[cityId]) {
       const c = CITIES[cityId]; const s = Object.assign({}, c.setb);
       if (frontage != null && frontage < 22.5) s.side = Math.min(s.side, 2.5);
-      return { locked: true, city: cityId, name: c.ar, cov: c.cov, covGiven: c.cov, covBasis: 'footprint', covTotal: null, floors: c.floors, setb: s, src: c.src,
-        covSrc: c.src + '. النسبة دي بصمة دور زي ما البرنامج بيقراها من الأول؛ الكراسة مابتعرّفش النسبة ومابتحددش إجمالي المسطحات.' };
+      return { locked: true, city: cityId, name: c.ar, nameEn: c.en, cov: c.cov, covGiven: c.cov, covBasis: 'footprint', covTotal: null, floors: c.floors, setb: s, src: c.src, srcEn: c.srcEn,
+        covSrc: c.src + '. النسبة دي بصمة دور زي ما البرنامج بيقراها من الأول؛ الكراسة مابتعرّفش النسبة ومابتحددش إجمالي المسطحات.',
+        covSrcEn: c.srcEn + '. The program reads this ratio as a per-floor footprint ratio, as it always has; the booklet does not define the ratio and does not set a total built-area figure.' };
     }
     const m = Object.assign({ cov: 0.80, floors: 3, front: 1.5, rear: 1.5, side: 1.5 }, manual || {});
     const fl = Math.max(1, m.floors || 3); const tot = m.cov;
-    return { locked: false, city: 'manual', name: 'مدينة أخرى (أرقام المستخدم)', cov: tot / fl, covGiven: tot, covBasis: 'total', covTotal: tot, floors: m.floors, setb: { front: m.front, rear: m.rear, side: m.side },
+    return { locked: false, city: 'manual', name: 'مدينة أخرى (أرقام المستخدم)', nameEn: 'Other city (your numbers)', cov: tot / fl, covGiven: tot, covBasis: 'total', covTotal: tot, floors: m.floors, setb: { front: m.front, rear: m.rear, side: m.side },
       src: 'أرقام أدخلها المستخدم. الافتراضي مبني على قرارا الجيزة 266 و267 لسنة 2026 (نسبة إجمالي المسطحات 80%، ارتداد أدنى 1.5 م)، وقابل للتعديل.',
-      covSrc: GIZA_SRC + ': النسبة البنائية 80–100% معناها إجمالي المسطحات ÷ مساحة الأرض، والبرنامج بيحوّلها لبصمة دور = النسبة ÷ عدد الأدوار (' + tot + '% ÷ ' + fl + ' = ' + Math.round(tot / fl * 100) + '%).' };
+      srcEn: 'Numbers you entered. The default follows Giza decisions 266 and 267 of 2026 (total built-area ratio 80%, minimum setback 1.5 m), and every number can be edited.',
+      covSrc: GIZA_SRC + ': النسبة البنائية 80–100% معناها إجمالي المسطحات ÷ مساحة الأرض، والبرنامج بيحوّلها لبصمة دور = النسبة ÷ عدد الأدوار (' + tot + '% ÷ ' + fl + ' = ' + Math.round(tot / fl * 100) + '%).',
+      covSrcEn: GIZA_SRC_EN + ': a building ratio of 80-100% means total built area divided by plot area, and the program converts it to a per-floor footprint ratio = the ratio divided by the number of floors (' + tot + '% / ' + fl + ' = ' + Math.round(tot / fl * 100) + '%).' };
   }
   V.rulesFor = rulesFor;
 
@@ -610,6 +617,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
   V.placeWindows = placeWindows; V.placeOpenings = placeOpenings;
   /* ---------- Checks (14 + parking) ---------- */
   function checkFloor(fl) {
+    const notesEn = {};
     if (fl.garage) { const ok = { entry: 1, reach: 1, minA: 1, minW: 1, win: 1, bedwin: 1, wetdoor: 1, stair: 1, corr: 1, kitdin: 1, baths: 1, prop: 1, util: 1, shaft: 1 }; const r0 = fl.rooms.filter(r => r.type === 'stair').length ? 1 : 0; ok.stair = r0; return { res: ok, notes: {} }; }
     const L = V.LAW; const res = { entry: 1, reach: 1, minA: 1, minW: 1, win: 1, bedwin: 1, wetdoor: 1, stair: 1, corr: 1, kitdin: 1, baths: 1, prop: 1, util: 1, shaft: 1 }; const notes = {};
     const rooms = fl.rooms.filter(r => !r.spine && r.type !== 'corridor' && r.type !== 'shaft'); const corr = fl.rooms.find(r => r.spine) || fl.rooms.find(r => r.type === 'corridor') || { id: '-', w: 0, h: 0 };
@@ -618,11 +626,11 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     fl.doors.filter(d => d.kind !== 'balcony').concat(fl.opens).forEach(d => { adj[d.a].push(d.b); adj[d.b].push(d.a); });
     const seen = new Set(); const q = []; const startFrom = fl.index === 0 ? 'out' : fl.stairId; q.push(startFrom); seen.add(startFrom);
     while (q.length) { const c = q.shift(); (adj[c] || []).forEach(n => { if (!seen.has(n)) { seen.add(n); q.push(n); } }); }
-    const unreachable = rooms.filter(r => !seen.has(r.id)); res.reach = 1 - unreachable.length / rooms.length; if (unreachable.length) notes.reach = unreachable.map(r => ROOMS[r.type].ar).join('، ');
+    const unreachable = rooms.filter(r => !seen.has(r.id)); res.reach = 1 - unreachable.length / rooms.length; if (unreachable.length) { notes.reach = unreachable.map(r => ROOMS[r.type].ar).join('، '); notesEn.reach = unreachable.map(r => ROOMS[r.type].en).join(', '); }
     res.entry = fl.index === 0 ? (fl.doors.some(d => d.kind === 'entry') ? 1 : 0) : 1;
-    let badA = 0, badW = 0, badAsp = 0; const nA = [], nW = [];
-    rooms.forEach(r => { const T = ROOMS[r.type]; const a = r.w * r.h, mw = Math.min(r.w, r.h); if (T.minA && a + 1e-6 < T.minA) { badA++; nA.push(T.ar); } if (T.minW && mw + 1e-6 < T.minW) { badW++; nW.push(T.ar); } const rmax = RATIO[r.type]; const asp = Math.max(r.w, r.h) / mw; if ((rmax && asp > rmax + 1e-6) || (!rmax && (T.hab || T.kit) && asp > 2.7)) badAsp++; });
-    res.minA = 1 - badA / rooms.length; res.minW = 1 - badW / rooms.length; res.prop = 1 - badAsp / rooms.length; if (nA.length) notes.minA = nA.join('، '); if (nW.length) notes.minW = nW.join('، ');
+    let badA = 0, badW = 0, badAsp = 0; const nA = [], nW = [], nAE = [], nWE = [];
+    rooms.forEach(r => { const T = ROOMS[r.type]; const a = r.w * r.h, mw = Math.min(r.w, r.h); if (T.minA && a + 1e-6 < T.minA) { badA++; nA.push(T.ar); nAE.push(T.en); } if (T.minW && mw + 1e-6 < T.minW) { badW++; nW.push(T.ar); nWE.push(T.en); } const rmax = RATIO[r.type]; const asp = Math.max(r.w, r.h) / mw; if ((rmax && asp > rmax + 1e-6) || (!rmax && (T.hab || T.kit) && asp > 2.7)) badAsp++; });
+    res.minA = 1 - badA / rooms.length; res.minW = 1 - badW / rooms.length; res.prop = 1 - badAsp / rooms.length; if (nA.length) { notes.minA = nA.join('، '); notesEn.minA = nAE.join(', '); } if (nW.length) { notes.minW = nW.join('، '); notesEn.minW = nWE.join(', '); }
     // windows
     let need = 0, bad = 0, badBed = 0, nBed = 0;
     rooms.forEach(r => { const T = ROOMS[r.type]; if (!T.win) return; need++; const got = fl.windows.filter(w => w.room === r.id).reduce((s, w) => s + w.w * 1.3, 0); const req = Math.max(L.winMinArea, r.w * r.h * (T.kit ? L.winPctWet : L.winPct)); if (got + 1e-6 < req) bad++; if (T.bed) { nBed++; if (!got) badBed++; } });
@@ -634,27 +642,29 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     const reqW = V.stairWidth(fl.unitsPerFloor || 0); const sq = stairQuantities(); const perFlight = Math.ceil(sq.risers / 2);
     const stairOK = !!(st && Math.min(st.w, st.h) >= Math.max(reqW, 2.2) - 1e-6 && perFlight <= 14);
     res.stair = (stairOK || (!st && fl.noStairOK)) ? 1 : 0;
-    if (st && !stairOK) notes.stair = 'عرض السلم ' + r2(Math.min(st.w, st.h)) + ' م (المطلوب ' + reqW + ' م، وحد البرنامج لسلم بقلبتين 2.2 م) — ' + perFlight + ' قائمة في القلبة (الحد 14)';
+    if (st && !stairOK) { notes.stair = 'عرض السلم ' + r2(Math.min(st.w, st.h)) + ' م (المطلوب ' + reqW + ' م، وحد البرنامج لسلم بقلبتين 2.2 م) — ' + perFlight + ' قائمة في القلبة (الحد 14)';
+      notesEn.stair = 'Stair width ' + r2(Math.min(st.w, st.h)) + ' m (required ' + reqW + ' m, and the program limits a two-flight stair to 2.2 m) - ' + perFlight + ' risers per flight (limit 14)'; }
     // مناور (م.98): أدنى بُعد 2.5 م ومساحة 7.5 م² للمنور الخدمي
     const shs = fl.rooms.filter(r => r.type === 'shaft');
     const badSh = shs.filter(s => Math.min(s.w, s.h) < 2.5 - 1e-6 || s.w * s.h < 7.5 - 1e-6);
     res.shaft = shs.length ? (badSh.length ? 1 - badSh.length / shs.length : 1) : 1;
-    if (badSh.length) notes.shaft = badSh.slice(0, 3).map(s => r2(s.w) + '×' + r2(s.h) + ' م (' + r2(s.w * s.h) + ' م²)').join('، ');
+    if (badSh.length) { notes.shaft = badSh.slice(0, 3).map(s => r2(s.w) + '×' + r2(s.h) + ' م (' + r2(s.w * s.h) + ' م²)').join('، ');
+      notesEn.shaft = badSh.slice(0, 3).map(s => r2(s.w) + '×' + r2(s.h) + ' m (' + r2(s.w * s.h) + ' m2)').join(', '); }
     // corridor not a dead end: both ends ok if corridor has >=2 doors and connects stair
     const cd = fl.doors.filter(d => d.b === corr.id || d.a === corr.id).length; res.corr = corr.id === '-' ? 1 : (cd >= 2 && Math.min(corr.w, corr.h) >= L.stairW + 0.1 ? 1 : 0.5);
     // kitchen next to dining or salon/living (ground)
-    if (fl.index === 0) { const k = rooms.find(r => r.type === 'kitchen'); if (k) { const dn = rooms.find(r => r.type === 'dining'); res.kitdin = dn && shareEdge(k, dn) ? 1 : 0.4; if (res.kitdin < 1) notes.kitdin = 'المطبخ مش لاصق في السفرة'; } }
+    if (fl.index === 0) { const k = rooms.find(r => r.type === 'kitchen'); if (k) { const dn = rooms.find(r => r.type === 'dining'); res.kitdin = dn && shareEdge(k, dn) ? 1 : 0.4; if (res.kitdin < 1) { notes.kitdin = 'المطبخ مش لاصق في السفرة'; notesEn.kitdin = 'The kitchen is not next to the dining area'; } } }
     // baths
     const beds = rooms.filter(r => ROOMS[r.type].bed).length; const baths = rooms.filter(r => r.type === 'bath' || r.type === 'masterBath').length; res.baths = beds ? Math.min(1, baths / Math.ceil(beds / 2)) : 1; if (fl.index === 0) res.baths = rooms.some(r => r.type === 'wc') ? 1 : 0;
     // utilisation: circulation + stair share
     const tot = fl.W * fl.H; const circ = corr.w * corr.h; res.util = circ / tot <= 0.14 ? 1 : clamp(1 - (circ / tot - 0.14) * 5, 0, 1);
-    return { res, notes };
+    return { res, notes, notesEn };
   }
   const CHECKS = [
-    ['entry', 'باب مدخل', 10], ['reach', 'كل الغرف يتوصل لها', 14], ['minA', 'الحد الأدنى للمساحات (اللائحة)', 12], ['minW', 'الحد الأدنى للعرض (اللائحة)', 8],
-    ['win', 'فتحات إضاءة وتهوية 8% (10% مطبخ)', 10], ['bedwin', 'كل غرفة نوم لها شباك', 8], ['wetdoor', 'الحمام مش بيفتح على المدخل أو الريسبشن', 8], ['stair', 'السلم مناسب', 5],
-    ['corr', 'الممر مش مقفول', 6], ['kitdin', 'المطبخ جنب السفرة', 4], ['baths', 'عدد الحمامات', 5], ['prop', 'نسب الغرف معقولة', 6], ['util', 'استغلال المساحة (الممرات قليلة)', 4],
-    ['shaft', 'المنور النظامي (لائحة 144/2009 م.98)', 6]
+    ['entry', 'باب مدخل', 10, 'Entry door'], ['reach', 'كل الغرف يتوصل لها', 14, 'Every room can be reached'], ['minA', 'الحد الأدنى للمساحات (اللائحة)', 12, 'Minimum room areas (regulation)'], ['minW', 'الحد الأدنى للعرض (اللائحة)', 8, 'Minimum room widths (regulation)'],
+    ['win', 'فتحات إضاءة وتهوية 8% (10% مطبخ)', 10, 'Light and ventilation openings 8% (10% for a kitchen)'], ['bedwin', 'كل غرفة نوم لها شباك', 8, 'Every bedroom has a window'], ['wetdoor', 'الحمام مش بيفتح على المدخل أو الريسبشن', 8, 'No bathroom opens onto the entry or the reception'], ['stair', 'السلم مناسب', 5, 'Stair is adequate'],
+    ['corr', 'الممر مش مقفول', 6, 'Corridor is not a dead end'], ['kitdin', 'المطبخ جنب السفرة', 4, 'Kitchen next to the dining area'], ['baths', 'عدد الحمامات', 5, 'Number of bathrooms'], ['prop', 'نسب الغرف معقولة', 6, 'Room proportions are reasonable'], ['util', 'استغلال المساحة (الممرات قليلة)', 4, 'Space use (little circulation)'],
+    ['shaft', 'المنور النظامي (لائحة 144/2009 م.98)', 6, 'Service lightwell (regulation 144/2009 art. 98)']
   ];
   V.CHECKS = CHECKS; V.CHECKSRC = {
     minA: 'لائحة 144/2009 م.94: الحد الأدنى لمساحة الغرف',
@@ -673,8 +683,8 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     return assemble(W, H, floors, cand);
   }
   function assemble(W, H, floors, cand) {
-    const nFloors = floors.length; const agg = {}; const notes = {}; floors.forEach(fl => { const c = checkFloor(fl); fl.checks = c; for (const k in c.res) agg[k] = (agg[k] || 0) + c.res[k] / nFloors; for (const k in c.notes) notes[k] = (notes[k] ? notes[k] + ' | ' : '') + 'دور ' + (fl.index) + ': ' + c.notes[k]; });
-    let s = 0, tw = 0; const list = CHECKS.map(([k, ar, w]) => { s += w * agg[k]; tw += w; return { id: k, ar, w, f: agg[k], note: notes[k] }; });
+    const nFloors = floors.length; const agg = {}; const notes = {}; const notesEn = {}; floors.forEach(fl => { const c = checkFloor(fl); fl.checks = c; for (const k in c.res) agg[k] = (agg[k] || 0) + c.res[k] / nFloors; for (const k in c.notes) notes[k] = (notes[k] ? notes[k] + ' | ' : '') + 'دور ' + (fl.index) + ': ' + c.notes[k]; for (const k in (c.notesEn || {})) notesEn[k] = (notesEn[k] ? notesEn[k] + ' | ' : '') + 'floor ' + (fl.index) + ': ' + c.notesEn[k]; });
+    let s = 0, tw = 0; const list = CHECKS.map(([k, ar, w, en]) => { s += w * agg[k]; tw += w; return { id: k, ar, en: en || ar, w, f: agg[k], note: notes[k], noteEn: notesEn[k] }; });
     let score = Math.round(100 * s / tw); if (agg.minA < 1 || agg.minW < 1 || agg.reach < 1 || agg.entry < 1) score = Math.min(score, 74);
     return { W, H, floors, cand, score, checks: list };
   }
@@ -765,8 +775,11 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
       const st = sw > 0 ? (h <= lim + 1e-6 ? 'pass' : 'fail') : 'unk';
       c.checks = c.checks.filter(x => x.id !== 'eg_h');
       c.checks.push({ id: 'eg_h', ar: 'الارتفاع الكلي مقابل 1.5 × عرض الشارع', w: 8, f: st === 'pass' ? 1 : 0, st,
+        en: 'Total height against 1.5 × the street width',
         note: sw > 0 ? 'ارتفاع محسوب ' + r2(h) + ' م = ' + nF + ' × ' + V.LAW.floorH.toFixed(2) + ' م (ارتفاع الدور من بلاطة لبلاطة). الحد 1.5 × ' + sw + ' م = ' + r2(lim) + ' م، وبسقف 36 م.' : 'عرض الشارع مش مدخل، فحد الارتفاع مش متحقق. اكتب عرض الشارع في الخانة.',
-        src: 'قانون البناء 119 لسنة 2008 م.15: الارتفاع الكلي ≤ 1.5 × عرض الشارع بحد أقصى 36 م + ' + GIZA_SRC + '. ده حد أقصى للمناطق اللي ملهاش اشتراطات، مش قاعدة تصميم.' });
+        noteEn: sw > 0 ? 'Computed height ' + r2(h) + ' m = ' + nF + ' × ' + V.LAW.floorH.toFixed(2) + ' m (storey height, slab to slab). The limit is 1.5 × ' + sw + ' m = ' + r2(lim) + ' m, capped at 36 m.' : 'No street width entered, so the height limit is not verified. Type the street width in the field.',
+        src: 'قانون البناء 119 لسنة 2008 م.15: الارتفاع الكلي ≤ 1.5 × عرض الشارع بحد أقصى 36 م + ' + GIZA_SRC + '. ده حد أقصى للمناطق اللي ملهاش اشتراطات، مش قاعدة تصميم.',
+        srcEn: 'Building Law 119/2008 art. 15: total height ≤ 1.5 × the street width, with a 36 m cap + ' + GIZA_SRC_EN + '. This is a ceiling for areas with no special requirements, not a design rule.' });
       let s = 0, tw = 0; c.checks.forEach(x => { if (x.st === 'unk' || !x.w) return; s += x.w * x.f; tw += x.w; });
       let sc = tw ? Math.round(100 * s / tw) : 0;
       const hard = c.checks.some(x => x.st !== 'unk' && x.id && /^(minA|minW|reach|entry|eg_h)$/.test(x.id) && x.f < 0.999);
@@ -1740,8 +1753,18 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
       push('extw', 'hardscape', 'تنسيق حدائق وبردورات (60% من المساحة غير المبنية)', 'Hardscape (60% of unbuilt area)', 'm2', garden * 0.6, 'افتراض: 60% من مساحة ' + r1(garden) + ' م² غير مبنية', 'assumed: 60% of ' + r1(garden) + ' m2 unbuilt area', true, 'extworks');
     }
 
-    /* rebar estimate over all concrete (columns, slabs, beams, footings, tie beams) */
-    push('steel', 'rebar', 'حديد تسليح تقديري لكل الخرسانة المسلحة', 'Estimated rebar for all RC', 'ton', concM3 * REBAR_KG_M3 / 1000, 'افتراض ' + REBAR_KG_M3 + ' كجم/م³ خرسانة — عدّل الكمية في الإكسل حسب التصميم الإنشائي', 'assumed ' + REBAR_KG_M3 + ' kg/m3 of concrete - adjust in Excel per structural design', true, 'rebar');
+    /* Rebar: ONE number for the whole app. The structural quantity estimate is the basis (element-wise
+       kg/m3: columns 140, beams 120, slabs 90, footings 70) and this line reads its steel total, so the BOQ
+       and the structural panel can never disagree. The blanket kg/m3 of the BOQ's own concrete is used only
+       when that estimate cannot run (no column grid, e.g. an imported plan) and says so. */
+    const stEst = (root.VVSTRUCT && root.VVSTRUCT.design)
+      ? root.VVSTRUCT.design(res, cand, (root.VVUI && root.VVUI.stOpts) ? root.VVUI.stOpts() : {})
+      : null;
+    if (stEst && stEst.ok) {
+      push('steel', 'rebar', 'حديد تسليح تقديري (من تقدير الكميات)', 'Reinforcement steel estimate (from the structural quantity estimate)', 'ton', stEst.qty.steelT, 'الرقم من تقدير الكميات الإنشائية: 140 كجم/م³ أعمدة، 120 كمرات، 90 بلاطات، 70 قواعد — تقدير نسبة، مش جدول أسياخ', 'taken from the structural quantity estimate: 140 kg/m3 columns, 120 beams, 90 slabs, 70 footings - a ratio estimate, not a bar schedule', true, 'rebar');
+    } else {
+      push('steel', 'rebar', 'حديد تسليح تقديري لكل الخرسانة المسلحة', 'Estimated rebar for all RC', 'ton', concM3 * REBAR_KG_M3 / 1000, 'افتراض ' + REBAR_KG_M3 + ' كجم/م³ خرسانة — تقدير الكميات الإنشائية مش متاح للمخطط ده', 'assumed ' + REBAR_KG_M3 + ' kg/m3 of concrete - the structural quantity estimate is not available for this plan', true, 'rebar');
+    }
 
     if (typeof window !== 'undefined' && window.VVSYS && VVSYS.boqExtra) { try { VVSYS.boqExtra(res, cand).forEach(it => items.push(it)); } catch (e) { } }
     const order = Object.keys(SEC);
@@ -1765,13 +1788,14 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     lines.push([q('مقايسة كميات - Vverse CAD'), q('BOQ quantities - Vverse CAD'), '', '', '', '', '', '', ''].join(','));
     lines.push([q('الأسعار استرشادية بتاريخ ' + asof + ' وتُراجع قبل التعاقد'), q('Guide prices as of ' + asof + ' - verify before contracting'), '', '', '', '', '', '', ''].join(','));
     if (cand.edits && cand.edits.length) lines.push([q('التصميم معدّل يدوياً: ' + cand.edits.length + ' تعديل. الكميات من الخطة المعدّلة'), q('Plan edited by hand: ' + cand.edits.length + ' edits. Quantities are from the edited plan'), '', '', '', '', '', '', ''].join(','));
-    lines.push([q('البند'), q('Item'), q('الوحدة'), q('الكمية'), q('سعر الوحدة'), q('الإجمالي'), q('سعر معدّل؟'), q('مصدر السعر'), q('ملاحظات')].join(','));
+    lines.push([q('البند'), q('Item'), q('الوحدة'), q('الكمية'), q('سعر الوحدة'), q('الإجمالي'), q('سعر معدّل؟'), q('مصدر السعر'), q('تاريخ السعر'), q('ملاحظات')].join(','));
     let curSec = '';
     b.items.forEach(it => {
       if (it.sec !== curSec) { curSec = it.sec; lines.push([q(SEC[it.sec].ar), q(SEC[it.sec].en), '', '', '', '', '', '', ''].join(',')); }
       const e = effPrice(it, prices); const tot = e ? r2(e.p * it.qty) : '';
       const srcTxt = e ? (e.user ? 'سعر مدخل يدوياً / user-entered' : ((e.est ? 'تقديري: ' : '') + (e.src || '') + (e.url ? ' | ' + e.url : ''))) : '';
-      lines.push([q(it.ar + (it.assum ? ' (افتراض)' : '')), q(it.en + (it.assum ? ' (assumed)' : '')), q(UNIT[it.unit].ar), it.qty, (e ? e.p : ''), tot, q(e ? (e.user ? 'يدوي' : 'افتراضي') : ''), q(srcTxt), q(it.note)].join(','));
+      const dtTxt = e ? (e.user ? '' : (PRICES && PRICES.asof ? PRICES.asof : '')) : '';
+      lines.push([q(it.ar + (it.assum ? ' (افتراض)' : '')), q(it.en + (it.assum ? ' (assumed)' : '')), q(UNIT[it.unit].ar), it.qty, (e ? e.p : ''), tot, q(e ? (e.user ? 'يدوي' : 'افتراضي') : ''), q(srcTxt), q(dtTxt), q(it.note)].join(','));
     });
     lines.push('');
     lines.push([q('جدول الغرف'), q('Room schedule'), '', '', '', '', ''].join(','));
@@ -1815,17 +1839,27 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     const b = compute(res, cand);
     const en = lang() === 'en';
     let h = '<div style="margin-bottom:4px"><button id="bboqcsv" style="font-size:11px">' + T('تصدير المقايسة CSV', 'Export BOQ CSV') + '</button> <small style="color:#8aa">' + T('الأسعار اختيارية: اكتب سعر الوحدة لأي بند', 'Prices optional: fill any unit price') + '</small></div>';
-    h += '<table class="boqt"><tr><th>' + T('البند', 'Item') + '</th><th>' + T('الوحدة', 'Unit') + '</th><th>' + T('الكمية', 'Qty') + '</th><th>' + T('سعر الوحدة', 'Unit price') + '</th><th>' + T('الإجمالي', 'Total') + '</th></tr>';
+    h += '<table class="boqt"><tr><th>' + T('البند', 'Item') + '</th><th>' + T('الوحدة', 'Unit') + '</th><th>' + T('الكمية', 'Qty') + '</th><th>' + T('سعر الوحدة', 'Unit price') + '</th><th>' + T('الإجمالي', 'Total') + '</th><th>' + T('مصدر السعر', 'Price source') + '</th><th>' + T('تاريخ السعر', 'Price date') + '</th></tr>';
     let curSec = ''; let grand = 0;
     b.items.forEach(it => {
-      if (it.sec !== curSec) { curSec = it.sec; h += '<tr class="bsec"><td colspan="5">' + (en ? SEC[it.sec].en : SEC[it.sec].ar) + '</td></tr>'; }
+      if (it.sec !== curSec) { curSec = it.sec; h += '<tr class="bsec"><td colspan="7">' + (en ? SEC[it.sec].en : SEC[it.sec].ar) + '</td></tr>'; }
       const e = effPrice(it, prices); const tot = e ? r2(e.p * it.qty) : null; if (tot) grand += tot;
       const pv = e ? e.p : '';
+      const hostOf = (u) => { try { return String(u).replace(/^https?:\/\//, '').split('/')[0].replace(/^www\./, ''); } catch (err) { return ''; } };
+      const hasAr = (t) => /[\u0600-\u06FF]/.test(String(t || ''));
+      const srcCell = !e ? '<small style="color:#7b8794">-</small>'
+        : (e.user ? '<small>' + T('سعر أدخلته أنت', 'entered by you') + '</small>'
+          : (function () {
+            const label = en ? (e.src && !hasAr(e.src) ? e.src : (hostOf(e.url) || T('تقدير من البرنامج', 'program estimate'))) : (e.src || e.url || '-');
+            return '<small style="color:#8fa0b4">' + (e.est ? T('تقديري: ', 'estimate: ') : '') + (e.url ? '<a href="' + e.url + '" target="_blank" rel="noopener" style="color:#9fc0e0">' + label + '</a>' : label) + '</small>';
+          })());
+      const dateCell = !e ? '<small style="color:#7b8794">-</small>' : (e.user ? '<small>-</small>' : '<small>' + (PRICES && PRICES.asof ? PRICES.asof : '-') + '</small>');
       h += '<tr><td>' + (en ? it.en : it.ar) + (it.assum ? ' <small class="boqas">(' + T('افتراض', 'assumed') + ')</small>' : '') + (it.note ? '<br><small>' + (en ? it.noteEn : it.note) + '</small>' : '') + '</td><td>' + UNIT[it.unit][en ? 'en' : 'ar'] + '</td>' + qtyCell(it, cand, en) +
         '<td><input class="boqp" data-id="' + it.id + '" type="number" min="0" step="any" style="width:70px" value="' + pv + '">' + (e && e.user ? ' <small class="boqas">*</small>' : '') + '</td>' +
-        '<td class="boqt' + it.id + '">' + (tot || '') + '</td></tr>' + traceRow(it, cand, en, e);
+        '<td class="boqt' + it.id + '">' + (tot || '') + '</td><td class="boqsrc">' + srcCell + '</td><td class="boqdt">' + dateCell + '</td></tr>' + traceRow(it, cand, en, e);
     });
-    h += '<tr class="bsec"><td>' + T('الإجمالي العام', 'Grand total') + '</td><td></td><td></td><td></td><td id="boqgrand">' + (grand ? r2(grand) : '') + '</td></tr>';
+    const asofRow = (PRICES && PRICES.asof) || '';
+    h += '<tr class="bsec"><td>' + T('الإجمالي العام', 'Grand total') + '</td><td></td><td></td><td></td><td id="boqgrand">' + (grand ? r2(grand) : '') + '</td><td></td><td><small>' + (asofRow ? T('أسعار بتاريخ ' + asofRow, 'prices as of ' + asofRow) : '') + '</small></td></tr>';
     h += '</table>';
     const asof = (PRICES && PRICES.asof) || '';
     h += '<small class="boqstamp">' + T('الأسعار استرشادية بتاريخ ' + asof + ' — عدّل أي سعر (* = سعر عدّلته). تُراجع الأسعار قبل التعاقد.', 'Guide prices as of ' + asof + ' - edit any price (* = your edit). Verify before contracting.') + '</small><br>';
@@ -2757,6 +2791,13 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
   const PROG = 'منطق تصميم داخلي في البرنامج، مش بند رسمي';
   const sa = (c) => SA_DOC + '، بند ' + c;
   const db = (c) => DB_DOC + '، بند ' + c;
+  const SA_DOC_EN = 'Residential Buildings Construction Requirements, Ministerial Decision 4500943139/1, 1446H/2024 edition, Ministry of Municipalities and Housing (in force, 23/11/2025)';
+  const DB_DOC_EN = 'Dubai Building Code, 2021 edition';
+  const HF_DOC_EN = 'Dubai Municipality, Home First initiative announcement, 17 March 2025';
+  const SBC_DOC_EN = 'SBC 201 and SBC 1101-1102 (not published for the public; they open after signing in)';
+  const PROG_EN = 'the program own design logic, not an official clause';
+  const saEn = (c) => SA_DOC_EN + ', clause ' + c;
+  const dbEn = (c) => DB_DOC_EN + ', clause ' + c;
 
   /* Saudi lightwell table, clause 5-1-6-1: [width one-side/non-opposite, width opposite/all sides, length] by floors served.
      Above 4 floors: +30 cm width and +60 cm length per extra floor, up to 14 floors. */
@@ -2786,45 +2827,59 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
       const byHeight = Math.max(1, Math.floor((hmax - pl) / sh + 1e-9));
       /* villa: two floors + an upper annex (3-1). apartment: the storey count follows the 23 m limit (3-2). */
       const floors = apt ? byHeight : Math.min(2, byHeight);
-      if (!(sw > 0)) refuse.push({ ar: 'عرض الشارع لازم يتكتب (م). الارتداد الأمامي بيتحسب منه: خُمس العرض وبحد أدنى 3 م.', src: sa('4-1-4 و4-2-4') });
-      return { locked: true, city: 'gulf', gulf: g, name: 'السعودية: ' + (apt ? 'عمارة سكنية' : 'فيلا سكنية'),
+      if (!(sw > 0)) refuse.push({ ar: 'عرض الشارع لازم يتكتب (م). الارتداد الأمامي بيتحسب منه: خُمس العرض وبحد أدنى 3 م.', src: sa('4-1-4 و4-2-4'),
+        en: 'The street width has to be entered (m). The front setback is computed from it: one fifth of the width, at least 3 m.', srcEn: saEn('4-1-4 and 4-2-4') });
+      return { locked: true, city: 'gulf', gulf: g, name: 'السعودية: ' + (apt ? 'عمارة سكنية' : 'فيلا سكنية'), nameEn: 'Saudi Arabia: ' + (apt ? 'apartment building' : 'villa'),
         cov: apt ? 0.65 : 0.75, covTxt: apt ? 'أرضي 65% وباقي الأدوار 75% وملحق علوي 70%' : 'أرضي 75% وأول 75% وملحق علوي 70%',
+        covTxtEn: apt ? 'ground 65%, other floors 75%, upper annex 70%' : 'ground 75%, first 75%, upper annex 70%',
         floors, setb: { front: r2(front), rear: r2(nb), side: r2(nb) }, code: apt ? 'عمارة سكنية حتى 23 م (بند 3-2)' : 'فيلا: دورين + ملحق علوي (بند 3-1)', hmax, sh, pl, refuse,
         covBasis: 'footprint', covTotal: null, covSrc: SA_DOC + '، بنود 4-1-1 إلى 4-2-3: النسبة لكل دور على حدة (مش إجمالي مسطحات).',
-        src: SA_DOC + '. الارتداد الأمامي ' + r2(front) + ' م والجانبي والخلفي ' + r2(nb) + ' م من عرض الشارع ' + sw + ' م (بنود 4-1-4 و4-1-5 و4-2-4). الحد الأقصى للارتفاع ' + hmax + ' م (بند ' + (apt ? '3-2' : '5-1-5-3') + '). منسوب الدور الأرضي 0.30–1.20 م (بند 5-1-5-2).' };
+        covSrcEn: SA_DOC_EN + ', clauses 4-1-1 to 4-2-3: the ratio is per floor, not total built area.',
+        src: SA_DOC + '. الارتداد الأمامي ' + r2(front) + ' م والجانبي والخلفي ' + r2(nb) + ' م من عرض الشارع ' + sw + ' م (بنود 4-1-4 و4-1-5 و4-2-4). الحد الأقصى للارتفاع ' + hmax + ' م (بند ' + (apt ? '3-2' : '5-1-5-3') + '). منسوب الدور الأرضي 0.30–1.20 م (بند 5-1-5-2).',
+        srcEn: SA_DOC_EN + '. Front setback ' + r2(front) + ' m, side and rear ' + r2(nb) + ' m from a street ' + sw + ' m wide (clauses 4-1-4, 4-1-5 and 4-2-4). Maximum height ' + hmax + ' m (clause ' + (apt ? '3-2' : '5-1-5-3') + '). Ground floor level 0.30-1.20 m (clause 5-1-5-2).' };
     }
     /* ---- dubai ---- */
     const d = g.dub || {};
-    if (g.mode === 'apt') refuse.push({ ar: 'كود دبي الجزء K بيتفرد بالفلل المنفصلة والتاون هاوس اللي مش أكتر من 3 أدوار (بند K.4). العمارات السكنية مش في الجزء K: بتحكمها الأجزاء A–J (مواقعها وفصل الحرائق في B.9.7.1، والوصول الشامل في C.10.3.1)، وهي مش مدخلة في البرنامج. جرّب «فيلا».', src: db('K.4 وB.9.7.1 وC.10.3.1') });
+    if (g.mode === 'apt') refuse.push({ ar: 'كود دبي الجزء K بيتفرد بالفلل المنفصلة والتاون هاوس اللي مش أكتر من 3 أدوار (بند K.4). العمارات السكنية مش في الجزء K: بتحكمها الأجزاء A–J (مواقعها وفصل الحرائق في B.9.7.1، والوصول الشامل في C.10.3.1)، وهي مش مدخلة في البرنامج. جرّب «فيلا».', src: db('K.4 وB.9.7.1 وC.10.3.1'),
+      en: 'Part K of the Dubai code covers detached villas and townhouses of no more than 3 floors (clause K.4). Apartment buildings are not in Part K: Parts A-J govern them (their siting and fire separation in B.9.7.1, and inclusive access in C.10.3.1), and they are not entered in the program. Try Villa.', srcEn: dbEn('K.4 and B.9.7.1 and C.10.3.1') });
     if (d.path === 'real') {
       const miss = [];
       if (!d.dcr) miss.push('رقم الـDCR'); if (!d.date) miss.push('تاريخ القاعدة'); if (sNum(d.front) == null || sNum(d.side) == null || sNum(d.rear) == null) miss.push('الارتدادات (أمامي وجانبي وخلفي)');
       if (!(d.cov > 0)) miss.push('نسبة البناء'); if (!(d.floors > 0)) miss.push('عدد الأدوار'); if (!(d.height > 0)) miss.push('الارتفاع الأقصى');
-      if (miss.length) refuse.push({ ar: 'قطعة حقيقية: ناقص ' + miss.join('، ') + '. الـDCR إلزامي بطبيعته لأنه بيشمل «كل قطعة أرض في مخطط التقسيم»، والارتدادات والارتفاع ونسب البناء بتتبعه وليه الأولوية على الكود. أرقام الكود البديلة (فيلا 3/3/3، تاون هاوس 3/0/3) بتتطبق بس لو الـDCR ساكت. من غير أرقام القطعة مفيش فحص.', src: db('K.2 وK.5.1 وK.5.2.2 وK.5.2.4') });
+      const missEn = []; if (!d.dcr) missEn.push('DCR number'); if (!d.date) missEn.push('rule date'); if (sNum(d.front) == null || sNum(d.side) == null || sNum(d.rear) == null) missEn.push('setbacks (front, side, rear)');
+      if (!(d.cov > 0)) missEn.push('coverage ratio'); if (!(d.floors > 0)) missEn.push('number of floors'); if (!(d.height > 0)) missEn.push('maximum height');
+      if (miss.length) refuse.push({ ar: 'قطعة حقيقية: ناقص ' + miss.join('، ') + '. الـDCR إلزامي بطبيعته لأنه بيشمل «كل قطعة أرض في مخطط التقسيم»، والارتدادات والارتفاع ونسب البناء بتتبعه وليه الأولوية على الكود. أرقام الكود البديلة (فيلا 3/3/3، تاون هاوس 3/0/3) بتتطبق بس لو الـDCR ساكت. من غير أرقام القطعة مفيش فحص.', src: db('K.2 وK.5.1 وK.5.2.2 وK.5.2.4'),
+        en: 'Real plot: missing ' + missEn.join(', ') + '. The DCR is required by nature because it covers every plot in the subdivision plan, and setbacks, height and coverage ratios follow it and take priority over the code. The fallback code numbers (villa 3/3/3, townhouse 3/0/3) apply only when the DCR is silent. Without the plot numbers there is no check.', srcEn: dbEn('K.2 and K.5.1 and K.5.2.2 and K.5.2.4') });
       const hcap = Math.min(d.height > 0 ? d.height : 16, 16);
       const fl = Math.min(d.floors > 0 ? d.floors : 99, Math.floor((hcap - pl) / sh + 1e-9));
       const tag = 'DCR رقم ' + (d.dcr || '؟') + ' بتاريخ ' + (d.date || '؟') + ' (أرقام أدخلتها أنت، البرنامج مش بيتحقق من صحتها)';
-      return { locked: true, city: 'gulf', gulf: g, name: 'دبي: قطعة حقيقية (' + (d.dcr || '؟') + ')', cov: (d.cov || 100) / 100, covTxt: (d.cov || '؟') + '% حسب الـDCR',
+      return { locked: true, city: 'gulf', gulf: g, name: 'دبي: قطعة حقيقية (' + (d.dcr || '؟') + ')', nameEn: 'Dubai: real plot (' + (d.dcr || '?') + ')', cov: (d.cov || 100) / 100, covTxt: (d.cov || '؟') + '% حسب الـDCR',
+        covTxtEn: (d.cov || '?') + '% per the DCR',
         covBasis: 'unknown', covTotal: null, covSrc: 'DCR رقم ' + (d.dcr || '؟') + ': الكود بيقول إن الارتدادات ونسب ومساحات البناء بتتبع الـDCR (' + db('K.5.1') + ')، والـDCR نفسه هو اللي بيحدد إن كانت النسبة بصمة دور ولا إجمالي مسطحات. الرقم اللي فوق مدخل منك زي ما هو.',
+        covSrcEn: 'DCR ' + (d.dcr || '?') + ': the code says setbacks, ratios and built areas follow the DCR (' + dbEn('K.5.1') + '), and the DCR itself decides whether the ratio is a floor footprint or total built area. The figure above is the one you entered.',
         floors: fl, setb: { front: d.front, rear: d.rear, side: d.side }, code: 'DCR', hmax: hcap, sh, pl, refuse,
-        src: tag + '. سقف الارتفاع 16 م من ' + db('K.5.2.2') + '. منسوب البوابة ≥ +300 مم (' + db('K.5.2.1') + '). تعديلات Home First (17 مارس 2025) تتطبق بس لو الـDCR الحالي بيقولها.' };
+        src: tag + '. سقف الارتفاع 16 م من ' + db('K.5.2.2') + '. منسوب البوابة ≥ +300 مم (' + db('K.5.2.1') + '). تعديلات Home First (17 مارس 2025) تتطبق بس لو الـDCR الحالي بيقولها.',
+        srcEn: 'DCR ' + (d.dcr || '?') + ' dated ' + (d.date || '?') + ' (numbers you entered; the program does not check them). The 16 m height cap comes from ' + dbEn('K.5.2.2') + '. Gate level at least +300 mm (' + dbEn('K.5.2.1') + '). The Home First amendments (17 March 2025) apply only if the current DCR says so.' };
     }
     const hcap = 16, fl = Math.floor((hcap - pl) / sh + 1e-9);
-    return { locked: true, city: 'gulf', gulf: g, name: 'دبي: قطعة نموذجية (مثال بدون ادعاء توافق)', cov: 1, covTxt: 'مش متحقق (الـDCR بيحدده لكل قطعة)',
+    return { locked: true, city: 'gulf', gulf: g, name: 'دبي: قطعة نموذجية (مثال بدون ادعاء توافق)', nameEn: 'Dubai: model plot (an example with no compliance claim)', cov: 1, covTxt: 'مش متحقق (الـDCR بيحدده لكل قطعة)', covTxtEn: 'not verified (the DCR sets it per plot)',
       covBasis: 'unknown', covTotal: null, covSrc: 'الكود نفسه مفيش فيه نسبة بناء (بند K.5.2.7)، والـDCR هو اللي بيحددها لكل قطعة.',
+      covSrcEn: 'The code itself sets no coverage ratio (clause K.5.2.7); the DCR sets it for each plot.',
       floors: fl, setb: { front: 3, rear: 3, side: 3 }, code: 'مثال', hmax: hcap, sh, pl, refuse, model: true,
-      src: 'قطعة نموذجية: أرقام مثال لعرض البرنامج بس. الارتدادات 3 م هي أرقام ' + db('K.5.2.4 وجدول K.1') + ' اللي بتتطبق لما الـDCR ساكت (تاون هاوس: طريق 3 / جار 0 / سكة 3). مفيش نسبة بناء في الكود (بند K.5.2.7). مفيش أي ادعاء توافق.' };
+      src: 'قطعة نموذجية: أرقام مثال لعرض البرنامج بس. الارتدادات 3 م هي أرقام ' + db('K.5.2.4 وجدول K.1') + ' اللي بتتطبق لما الـDCR ساكت (تاون هاوس: طريق 3 / جار 0 / سكة 3). مفيش نسبة بناء في الكود (بند K.5.2.7). مفيش أي ادعاء توافق.',
+      srcEn: 'Model plot: example numbers to show the program only. The 3 m setbacks are the ' + dbEn('K.5.2.4 and table K.1') + ' numbers that apply when the DCR is silent (townhouse: road 3 / neighbour 0 / track 3). The code sets no coverage ratio (clause K.5.2.7). No compliance claim.' };
   }
 
   /* ---- evaluate one candidate ---- */
   function evaluate(c, ctx) {
     const R = ctx.rules, g = ctx.g, rows = []; const T = V.ROOMS;
-    const add = (id, ar, w, st, f, note, src) => rows.push({ id, ar, w, f: st === 'unk' ? 1 : f, st, note, src });
+    const add = (id, ar, w, st, f, note, src, en, noteEn, srcEn) => rows.push({ id, ar, w, f: st === 'unk' ? 1 : f, st, note, src, en, noteEn, srcEn });
     const floors = c.floors || []; const nAll = floors.length;
     const res = floors.filter(f => !f.garage);
     const foot = c.W * c.H; const covF = foot / ctx.plotArea;
     const saudi = g.prof === 'saudi', apt = g.mode === 'apt';
     const fmt = (list) => list.slice(0, 5).join('، ') + (list.length > 5 ? ' ...' : '');
+    const fmtEn = (list) => list.slice(0, 5).join(', ') + (list.length > 5 ? ' ...' : '');
     const stairs = []; res.forEach(f => f.rooms.forEach(r => { if (r.type === 'stair') stairs.push(r); }));
     const stairW = stairs.length ? Math.min.apply(0, stairs.map(r => Math.min(r.w, r.h))) : null;
 
@@ -2834,90 +2889,140 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
       const ok = H <= R.hmax + 1e-6;
       add('g_h', 'الارتفاع الكلي (متر)', 10, ok ? 'pass' : 'fail', ok ? 1 : 0,
         'ارتفاع محسوب ' + r2(H) + ' م = ' + R.pl + ' (منسوب الدور الأرضي) + ' + nAll + ' × ' + R.sh + ' م. الحد ' + R.hmax + ' م. ارتفاع الدور ' + R.sh + ' م قيمة مثال أدخلتها أنت: مفيش بند في الكود بيحدد ارتفاع الدور الكامل، الكود بيحدد صافي الارتفاع الأدنى أو سقف كلي بس.',
-        saudi ? sa(apt ? '3-2: العمارة السكنية ارتفاعها الكلي ≤ 23 م أعلى سطح الأرض' : '5-1-5-3: الفيلا ≤ 14 م من منتصف الرصيف أمام المدخل لسطح الملحق العلوي') : (g.dub.path === 'real' ? 'DCR رقم ' + g.dub.dcr + ' بتاريخ ' + g.dub.date + ' + ' : '') + db('K.5.2.2: الفيلا والتاون هاوس ≤ 16 م من حافة الطريق عند المدخل الرئيسي'));
-    } else add('g_h', 'الارتفاع الكلي (متر)', 10, 'unk', 1, 'ارتفاع تقريبي ' + r2(H) + ' م. حد الارتفاع مش متحقق.', saudi ? sa('3-2') : db('K.5.2.2'));
+        saudi ? sa(apt ? '3-2: العمارة السكنية ارتفاعها الكلي ≤ 23 م أعلى سطح الأرض' : '5-1-5-3: الفيلا ≤ 14 م من منتصف الرصيف أمام المدخل لسطح الملحق العلوي') : (g.dub.path === 'real' ? 'DCR رقم ' + g.dub.dcr + ' بتاريخ ' + g.dub.date + ' + ' : '') + db('K.5.2.2: الفيلا والتاون هاوس ≤ 16 م من حافة الطريق عند المدخل الرئيسي'),
+        'Total height (m)',
+        'Computed height ' + r2(H) + ' m = ' + R.pl + ' (ground floor level) + ' + nAll + ' × ' + R.sh + ' m. The limit is ' + R.hmax + ' m. The storey height of ' + R.sh + ' m is an example value you entered: no clause in the code fixes a full storey height; the code sets a minimum clear height or an overall cap only.',
+        saudi ? saEn(apt ? '3-2: an apartment building has a total height of at most 23 m above ground level' : '5-1-5-3: a villa is at most 14 m from the middle of the pavement in front of the entrance to the roof of the upper annex') : (g.dub.path === 'real' ? 'DCR ' + g.dub.dcr + ' dated ' + g.dub.date + ' + ' : '') + dbEn('K.5.2.2: a villa and a townhouse are at most 16 m from the road edge at the main entrance'));
+    } else add('g_h', 'الارتفاع الكلي (متر)', 10, 'unk', 1, 'ارتفاع تقريبي ' + r2(H) + ' م. حد الارتفاع مش متحقق.', saudi ? sa('3-2') : db('K.5.2.2'),
+      'Total height (m)', 'Approximate height ' + r2(H) + ' m. The height limit is not verified.', saudi ? saEn('3-2') : dbEn('K.5.2.2'));
     /* ---- ground floor level ---- */
     {
       const lo = saudi ? 0.30 : 0.30, hi = saudi ? 1.20 : null;
       const ok = R.pl >= lo - 1e-9 && (hi == null || R.pl <= hi + 1e-9);
       add('g_pl', 'منسوب الدور الأرضي (متر)', 6, ok ? 'pass' : 'fail', ok ? 1 : 0,
         'منسوب محسوب ' + R.pl + ' م فوق منتصف الرصيف أمام المدخل. ' + (saudi ? 'الحد الرسمي 0.30–1.20 م.' : 'الحد الرسمي ≥ +300 مم فوق حافة الطريق (أو ميل 2–5% من الحافة لنقطة الدخول).'),
-        saudi ? sa('5-1-5-2') : db('K.5.2.1'));
+        saudi ? sa('5-1-5-2') : db('K.5.2.1'),
+        'Ground floor level (m)',
+        'Computed level ' + R.pl + ' m above the middle of the pavement in front of the entrance. ' + (saudi ? 'The official limit is 0.30-1.20 m.' : 'The official limit is at least +300 mm above the road edge (or a 2-5% slope from the edge to the entry point).'),
+        saudi ? saEn('5-1-5-2') : dbEn('K.5.2.1'));
     }
     /* ---- coverage per floor ---- */
     if (saudi) {
-      const lim = apt ? [0.65, 0.75] : [0.75, 0.75]; const parts = []; let bad = 0, n = 0;
-      res.forEach((f) => { if (!apt && f.index >= 2) return; const l = f.index === 0 ? lim[0] : lim[1]; n++; const ok = covF <= l + 1e-6; if (!ok) bad++; parts.push((f.index === 0 ? 'أرضي' : 'دور ' + f.index) + ' ' + pc(covF) + ' (حد ' + pc(l) + ')'); });
-      if (apt) { const gf = floors.find(f => f.garage); if (gf) { n++; const ok = covF <= lim[0] + 1e-6; if (!ok) bad++; parts.unshift('جراج/أرضي ' + pc(covF) + ' (حد ' + pc(lim[0]) + ')'); } }
+      const lim = apt ? [0.65, 0.75] : [0.75, 0.75]; const parts = [], partsEn = []; let bad = 0, n = 0;
+      res.forEach((f) => { if (!apt && f.index >= 2) return; const l = f.index === 0 ? lim[0] : lim[1]; n++; const ok = covF <= l + 1e-6; if (!ok) bad++; parts.push((f.index === 0 ? 'أرضي' : 'دور ' + f.index) + ' ' + pc(covF) + ' (حد ' + pc(l) + ')'); partsEn.push((f.index === 0 ? 'ground' : 'floor ' + f.index) + ' ' + pc(covF) + ' (limit ' + pc(l) + ')'); });
+      if (apt) { const gf = floors.find(f => f.garage); if (gf) { n++; const ok = covF <= lim[0] + 1e-6; if (!ok) bad++; parts.unshift('جراج/أرضي ' + pc(covF) + ' (حد ' + pc(lim[0]) + ')'); partsEn.unshift('garage / ground ' + pc(covF) + ' (limit ' + pc(lim[0]) + ')'); } }
       add('g_cov', 'نسبة البناء لكل دور (مش للقطعة كلها)', 12, bad ? 'fail' : 'pass', n ? 1 - bad / n : 1, parts.join(' | '),
-        apt ? sa('4-2-1: الدور الأرضي ≤ 65%، و4-2-2: الدور الأول والأدوار المتكررة ≤ 75%') : sa('4-1-1: الأرضي شامل الملاحق الأرضية ≤ 75%، و4-1-2: الدور الأول ≤ 75%'));
+        apt ? sa('4-2-1: الدور الأرضي ≤ 65%، و4-2-2: الدور الأول والأدوار المتكررة ≤ 75%') : sa('4-1-1: الأرضي شامل الملاحق الأرضية ≤ 75%، و4-1-2: الدور الأول ≤ 75%'),
+        'Coverage per floor (not for the whole plot)', partsEn.join(' | '),
+        apt ? saEn('4-2-1: ground floor at most 65%, and 4-2-2: first floor and repeated floors at most 75%') : saEn('4-1-1: ground floor including ground annexes at most 75%, and 4-1-2: first floor at most 75%'));
       if (g.annex) {
         const top = foot; const lim70 = 0.70 * top; const ok = g.annexA <= lim70 + 1e-6;
         add('g_annex', 'الملحق العلوي (دور مستقل بقواعده)', 8, ok ? 'pass' : 'fail', ok ? 1 : 0,
           'مساحة الملحق ' + g.annexA + ' م² (حد 70% من الدور اللي تحته شامل السلم والمصعد = ' + r2(lim70) + ' م²). مش متحسب ضمن عدد الأدوار، ومش مرسوم في المسقط فمفيش حساب لارتفاعه ولا لستره.',
-          sa(apt ? '4-2-3' : '4-1-3') + ' و5-1-14-2 و5-1-14-3');
+          sa(apt ? '4-2-3' : '4-1-3') + ' و5-1-14-2 و5-1-14-3',
+          'Upper annex (a floor with its own rules)',
+          'Annex area ' + g.annexA + ' m2 (the limit is 70% of the floor below including the stair and lift = ' + r2(lim70) + ' m2). It does not count in the number of floors, and it is not drawn on the plan, so its height and parapet are not computed.',
+          saEn(apt ? '4-2-3' : '4-1-3') + ' and 5-1-14-2 and 5-1-14-3');
       }
       add('g_set', 'الارتدادات', 6, 'pass', 1,
         'اتطبقت في الحساب: أمامي ' + R.setb.front + ' م، جانبي ' + R.setb.side + ' م، خلفي ' + R.setb.rear + ' م. الارتداد بيتقاس من حد الملكية لحد البناء بالدور الأرضي، والبرنامج بيقيس كده فعلاً.',
-        sa(apt ? '4-2-4 و4-11' : '4-1-4 و4-1-5 و4-11'));
-      add('g_setuse', 'استخدام أسطح الارتدادات', 0, 'pass', 1, 'مفيش أي عنصر مرسوم جوه الارتداد: لا تراس ولا بلكونة ولا وحدات تكييف ولا أطباق. البرنامج بيرسم المبنى جوه خط الارتداد وبس.', sa('4-12'));
+        sa(apt ? '4-2-4 و4-11' : '4-1-4 و4-1-5 و4-11'),
+        'Setbacks',
+        'Applied in the calculation: front ' + R.setb.front + ' m, side ' + R.setb.side + ' m, rear ' + R.setb.rear + ' m. A setback is measured from the property line to the ground floor building line, and the program measures it that way.',
+        saEn(apt ? '4-2-4 and 4-11' : '4-1-4 and 4-1-5 and 4-11'));
+      add('g_setuse', 'استخدام أسطح الارتدادات', 0, 'pass', 1, 'مفيش أي عنصر مرسوم جوه الارتداد: لا تراس ولا بلكونة ولا وحدات تكييف ولا أطباق. البرنامج بيرسم المبنى جوه خط الارتداد وبس.', sa('4-12'),
+        'Use of the setback areas', 'Nothing is drawn inside the setback: no terrace, no balcony, no air-conditioning units and no dishes. The program only draws the building inside the setback line.', saEn('4-12'));
       add('g_chamfer', 'شطفة الركن في القطع الركنية', 4, ctx.chamfer ? (ctx.chamfer.ok ? 'pass' : 'fail') : 'pass',
         ctx.chamfer ? (ctx.chamfer.ok ? 1 : 0) : 1,
         ctx.chamfer ? 'الشطفة ' + ctx.chamfer.a + '×' + ctx.chamfer.b + ' م (الحد الأدنى 1/5 عرض الشارع وألا تقل عن 3×3 م). مساحتها مش محسومة من مساحة الأرض في حساب نسبة البناء: البرنامج بيحسب على ' + r2(ctx.plotArea) + ' م².' : 'القطعة مش ركنية مشطوفة، فمفيش شطفة تتقاس.',
-        sa('5-1-16'));
+        sa('5-1-16'),
+        'Corner chamfer on corner plots',
+        ctx.chamfer ? 'The chamfer is ' + ctx.chamfer.a + '×' + ctx.chamfer.b + ' m (minimum one fifth of the street width and not less than 3×3 m). Its area is not deducted from the plot area in the coverage calculation: the program computes on ' + r2(ctx.plotArea) + ' m2.' : 'The plot is not a chamfered corner plot, so there is no chamfer to measure.',
+        saEn('5-1-16'));
     } else if (R.model) {
-      add('g_cov', 'نسبة البناء', 12, 'unk', 1, 'القطعة النموذجية مالهاش DCR: نسبة البناء مش متحقق (البصمة ' + pc(covF) + ' من القطعة). الكود نفسه مفيش فيه نسبة بناء، بيحدد طريقة الحساب بس.', db('K.5.2.7'));
-      add('g_set', 'الارتدادات', 6, 'unk', 1, 'مثال تجريبي 3 م من كل جهة = أرقام جدول K.1 اللي بتتطبق لما الـDCR ساكت. القطعة الحقيقية بتحددها الـDCR، وتعديلات Home First (17 مارس 2025: 1.5 م) ممكن تنطبق: مش متحقق.', db('K.5.2.4 وجدول K.1') + ' + ' + HF_DOC);
-      add('g_fl', 'عدد الأدوار حسب الـDCR', 4, 'unk', 1, 'مش متحقق: الـDCR بيحدده. الجزء K بيغطي لحد 3 أدوار (بند K.4).', db('K.4 وK.5.2.2'));
+      add('g_cov', 'نسبة البناء', 12, 'unk', 1, 'القطعة النموذجية مالهاش DCR: نسبة البناء مش متحقق (البصمة ' + pc(covF) + ' من القطعة). الكود نفسه مفيش فيه نسبة بناء، بيحدد طريقة الحساب بس.', db('K.5.2.7'),
+        'Coverage', 'The model plot has no DCR: coverage is not verified (the footprint is ' + pc(covF) + ' of the plot). The code itself sets no coverage ratio, only the method of calculation.', dbEn('K.5.2.7'));
+      add('g_set', 'الارتدادات', 6, 'unk', 1, 'مثال تجريبي 3 م من كل جهة = أرقام جدول K.1 اللي بتتطبق لما الـDCR ساكت. القطعة الحقيقية بتحددها الـDCR، وتعديلات Home First (17 مارس 2025: 1.5 م) ممكن تنطبق: مش متحقق.', db('K.5.2.4 وجدول K.1') + ' + ' + HF_DOC,
+        'Setbacks', 'A trial example of 3 m on every side = the table K.1 numbers that apply when the DCR is silent. A real plot has them set by its DCR, and the Home First amendments (17 March 2025: 1.5 m) may apply: not verified.', dbEn('K.5.2.4 and table K.1') + ' + ' + HF_DOC_EN);
+      add('g_fl', 'عدد الأدوار حسب الـDCR', 4, 'unk', 1, 'مش متحقق: الـDCR بيحدده. الجزء K بيغطي لحد 3 أدوار (بند K.4).', db('K.4 وK.5.2.2'),
+        'Number of floors per the DCR', 'Not verified: the DCR sets it. Part K covers up to 3 floors (clause K.4).', dbEn('K.4 and K.5.2.2'));
     } else {
-      const d = g.dub; const tag = 'DCR رقم ' + d.dcr + ' بتاريخ ' + d.date;
+      const d = g.dub; const tag = 'DCR رقم ' + d.dcr + ' بتاريخ ' + d.date; const tagEn = 'DCR ' + d.dcr + ' dated ' + d.date;
       const ok = covF <= d.cov / 100 + 1e-6;
-      add('g_cov', 'نسبة البناء', 12, ok ? 'pass' : 'fail', ok ? 1 : 0, 'البصمة ' + pc(covF) + '، الحد ' + d.cov + '%', tag + ' (مدخل منك) — ' + db('K.5.1') + ': الـDCR له الأولوية على الكود');
-      add('g_set', 'الارتدادات', 6, 'pass', 1, 'اتطبقت في الحساب: أمامي ' + d.front + ' م، جانبي ' + d.side + ' م، خلفي ' + d.rear + ' م', tag + ' (مدخل منك) — ' + db('K.5.2.4'));
-      const fok = nAll <= d.floors; add('g_fl', 'عدد الأدوار حسب الـDCR', 4, fok ? 'pass' : 'fail', fok ? 1 : 0, nAll + ' من ' + d.floors, tag + ' (مدخل منك) — ' + db('K.5.2.2'));
+      add('g_cov', 'نسبة البناء', 12, ok ? 'pass' : 'fail', ok ? 1 : 0, 'البصمة ' + pc(covF) + '، الحد ' + d.cov + '%', tag + ' (مدخل منك) — ' + db('K.5.1') + ': الـDCR له الأولوية على الكود',
+        'Coverage', 'Footprint ' + pc(covF) + ', limit ' + d.cov + '%', tagEn + ' (entered by you) - ' + dbEn('K.5.1') + ': the DCR takes priority over the code');
+      add('g_set', 'الارتدادات', 6, 'pass', 1, 'اتطبقت في الحساب: أمامي ' + d.front + ' م، جانبي ' + d.side + ' م، خلفي ' + d.rear + ' م', tag + ' (مدخل منك) — ' + db('K.5.2.4'),
+        'Setbacks', 'Applied in the calculation: front ' + d.front + ' m, side ' + d.side + ' m, rear ' + d.rear + ' m', tagEn + ' (entered by you) - ' + dbEn('K.5.2.4'));
+      const fok = nAll <= d.floors; add('g_fl', 'عدد الأدوار حسب الـDCR', 4, fok ? 'pass' : 'fail', fok ? 1 : 0, nAll + ' من ' + d.floors, tag + ' (مدخل منك) — ' + db('K.5.2.2'),
+        'Number of floors per the DCR', nAll + ' of ' + d.floors, tagEn + ' (entered by you) - ' + dbEn('K.5.2.2'));
     }
 
     /* ---- room minimums ---- */
-    const tbl = saudi ? SA_ROOMS : DB_ROOMS; const badA = [], badW = []; let nr = 0;
+    const tbl = saudi ? SA_ROOMS : DB_ROOMS; const badA = [], badW = [], badAE = [], badWE = []; let nr = 0;
     res.forEach(f => f.rooms.forEach(r => { if (r.spine || !tbl[r.type]) return; nr++; const [a, w] = tbl[r.type]; const area = r.w * r.h, mw = Math.min(r.w, r.h); const nm = T[r.type].ar + ' ' + r2(area) + ' م²';
-      if (area + 1e-6 < a) badA.push(nm + ' (حد ' + a + ')'); if (mw + 1e-6 < w) badW.push(T[r.type].ar + ' ' + r2(mw) + ' م (حد ' + w + ')'); }));
+      if (area + 1e-6 < a) { badA.push(nm + ' (حد ' + a + ')'); badAE.push(T[r.type].en + ' ' + r2(area) + ' m2 (limit ' + a + ')'); } if (mw + 1e-6 < w) { badW.push(T[r.type].ar + ' ' + r2(mw) + ' م (حد ' + w + ')'); badWE.push(T[r.type].en + ' ' + r2(mw) + ' m (limit ' + w + ')'); } }));
     const srcRoom = saudi ? sa('5-1-4-2') : db('K.5.3.1 وجدول K.2');
+    const srcRoomEn = saudi ? saEn('5-1-4-2') : dbEn('K.5.3.1 and table K.2');
     add('g_ra', 'الحد الأدنى للمساحات (' + (saudi ? 'السعودية' : 'دبي') + ')', 12, badA.length ? 'fail' : 'pass', nr ? 1 - badA.length / nr : 1,
-      badA.length ? fmt(badA) : (saudi ? 'غرفة النوم 6.5 م²، المجلس/الصالة 11.2، المطبخ 5، الحمام 2.8، دورة المياه 1.5' : 'غرفة النوم والمعيشة 10.5 م²، الخادمة 5.5، المطبخ المقفول 5.4'), srcRoom);
+      badA.length ? fmt(badA) : (saudi ? 'غرفة النوم 6.5 م²، المجلس/الصالة 11.2، المطبخ 5، الحمام 2.8، دورة المياه 1.5' : 'غرفة النوم والمعيشة 10.5 م²، الخادمة 5.5، المطبخ المقفول 5.4'), srcRoom,
+      'Minimum room areas (' + (saudi ? 'Saudi Arabia' : 'Dubai') + ')',
+      badA.length ? fmtEn(badAE) : (saudi ? 'Bedroom 6.5 m2, sitting room / living room 11.2, kitchen 5, bathroom 2.8, WC 1.5' : 'Bedroom and living room 10.5 m2, maid room 5.5, closed kitchen 5.4'), srcRoomEn);
     add('g_rw', 'الحد الأدنى للعرض (' + (saudi ? 'السعودية' : 'دبي') + ')', 8, badW.length ? 'fail' : 'pass', nr ? 1 - badW.length / nr : 1,
-      badW.length ? fmt(badW) : (saudi ? 'غرفة النوم 2.1 م، المجلس 2.8، المطبخ 1.8، الممر 0.90، مدخل الفيلا 0.80' : 'غرفة النوم والمعيشة 3.0 م، الخادمة 2.1، المطبخ 1.8، الممر 1.0'), srcRoom + (saudi ? ' و5-1-7-2' : ''));
-    if (!saudi) add('g_rb', 'مساحة الحمامات', 2, 'unk', 1, 'جدول K.2 بيحيل لمسافات التجهيزات في K.5.7: البرنامج مش بيحسبها. مش متحقق', db('K.5.7.2'));
+      badW.length ? fmt(badW) : (saudi ? 'غرفة النوم 2.1 م، المجلس 2.8، المطبخ 1.8، الممر 0.90، مدخل الفيلا 0.80' : 'غرفة النوم والمعيشة 3.0 م، الخادمة 2.1، المطبخ 1.8، الممر 1.0'), srcRoom + (saudi ? ' و5-1-7-2' : ''),
+      'Minimum room widths (' + (saudi ? 'Saudi Arabia' : 'Dubai') + ')',
+      badW.length ? fmtEn(badWE) : (saudi ? 'Bedroom 2.1 m, sitting room 2.8, kitchen 1.8, corridor 0.90, villa entrance 0.80' : 'Bedroom and living room 3.0 m, maid room 2.1, kitchen 1.8, corridor 1.0'), srcRoomEn + (saudi ? ' and 5-1-7-2' : ''));
+    if (!saudi) add('g_rb', 'مساحة الحمامات', 2, 'unk', 1, 'جدول K.2 بيحيل لمسافات التجهيزات في K.5.7: البرنامج مش بيحسبها. مش متحقق', db('K.5.7.2'),
+      'Bathroom areas', 'Table K.2 refers to the fixture clearances in K.5.7: the program does not compute them. Not verified', dbEn('K.5.7.2'));
 
     /* ---- windows ---- */
-    let need = 0, badWin = [];
+    let need = 0, badWin = [], badWinEn = [];
     const pct = saudi ? 0.08 : 0.10;
-    res.forEach(f => f.rooms.forEach(r => { const Tt = T[r.type]; if (!Tt || !Tt.win) return; if (!saudi && !(Tt.bed || Tt.kit || ['salon', 'living', 'lounge', 'dining', 'study'].includes(r.type))) return; need++; const got = f.windows.filter(w => w.room === r.id).reduce((s, w) => s + w.w * 1.3, 0); if (got + 1e-6 < r.w * r.h * pct) badWin.push(Tt.ar + ' ' + r2(got) + ' من ' + r2(r.w * r.h * pct) + ' م²'); }));
+    res.forEach(f => f.rooms.forEach(r => { const Tt = T[r.type]; if (!Tt || !Tt.win) return; if (!saudi && !(Tt.bed || Tt.kit || ['salon', 'living', 'lounge', 'dining', 'study'].includes(r.type))) return; need++; const got = f.windows.filter(w => w.room === r.id).reduce((s, w) => s + w.w * 1.3, 0); if (got + 1e-6 < r.w * r.h * pct) { badWin.push(Tt.ar + ' ' + r2(got) + ' من ' + r2(r.w * r.h * pct) + ' م²'); badWinEn.push(Tt.en + ' ' + r2(got) + ' of ' + r2(r.w * r.h * pct) + ' m2'); } }));
     add('g_win', 'مساحة الشبابيك ' + (saudi ? '8% من أرضية الغرفة' : '10% زجاج صافي (نوم ومعيشة ومطبخ)'), 10, badWin.length ? 'fail' : 'pass', need ? 1 - badWin.length / need : 1,
       (badWin.length ? fmt(badWin) + '. ' : '') + (saudi ? 'الجزء القابل للفتح 4% مش متحقق.' : 'الحساب بفتحة اسمية، والزجاج الصافي واستيفاء 150 لوكس مش متحقق.'),
-      saudi ? sa('5-1-15-2') : db('K.5.4.2.1'));
+      saudi ? sa('5-1-15-2') : db('K.5.4.2.1'),
+      'Window area ' + (saudi ? '8% of the room floor area' : '10% clear glazing (bedroom, living, kitchen)'),
+      (badWinEn.length ? fmtEn(badWinEn) + '. ' : '') + (saudi ? 'The 4% openable part is not verified.' : 'The calculation uses a nominal opening; clear glazing and the 150 lux level are not verified.'),
+      saudi ? saEn('5-1-15-2') : dbEn('K.5.4.2.1'));
     if (!saudi) {
-      const badD = []; let nd = 0;
+      const badD = [], badDEn = []; let nd = 0;
       res.forEach(f => f.rooms.forEach(r => { const Tt = T[r.type]; if (!Tt || !(Tt.bed || ['salon', 'living', 'lounge', 'dining', 'study'].includes(r.type))) return; const ws = f.windows.filter(w => w.room === r.id); if (!ws.length) return; nd++;
         const walls = {}; ws.forEach(w => { walls[w.orient] = 1; }); let worst = false;
         Object.keys(walls).forEach(o => { const wallW = o === 'h' ? r.w : r.h, depth = o === 'h' ? r.h : r.w; if (depth > 3 * wallW + 1e-6 && Object.keys(walls).length < 2) worst = true; });
-        if (worst) badD.push(Tt.ar + ' ' + r2(r.w) + '×' + r2(r.h)); }));
+        if (worst) { badD.push(Tt.ar + ' ' + r2(r.w) + '×' + r2(r.h)); badDEn.push(Tt.en + ' ' + r2(r.w) + '×' + r2(r.h)); } }));
       add('g_depth', 'عمق الغرفة لا يزيد عن 3 × عرض جدار الشباك', 4, badD.length ? 'fail' : 'pass', nd ? 1 - badD.length / nd : 1,
         badD.length ? fmt(badD) + ' (محتاجة شباك تاني على جهة تانية)' : 'كل الغرف جوّه الحد. صيغة البند «ينبغي» (should) مش «يجب»، والبديل المقبول: شباك إضافي على جهة تانية بإضاءة، أو نمذجة إضاءة تثبت 150 لوكس.',
-        db('K.5.4.2.2'));
-      add('g_bath', 'تهوية الحمامات', 0, 'unk', 1, 'الكود بيقول التهوية الطبيعية «ما ينفعش الاعتماد عليها»، ويلزم طرد موضعي للمطابخ والحمامات ودورات المياه (تصميمها بمهندس الميكانيكا): مش متحقق. مفيش شرط منور للحمام.', db('K.10.1.6 وK.10.1.7'));
-      add('g_landing', 'البسطات في السلم', 0, 'pass', 1, 'البسطات مش إلزامية في الفلل مهما كان ارتفاع الدور، ويُنصح بيها لو الدور أعلى من 4 م. البرنامج بيرسم بسطة على كل دور.', db('K.5.5.2.4'));
-      add('g_clear', 'الارتفاع الصافي للسقف', 0, 'unk', 1, 'الحد 2.70 م للمعيشة والنوم، و2.30 م لأي فراغ تاني، و2.30 م للسلم: البرنامج مش بيحسب بطنية الكمرات والسقف. مش متحقق', db('K.5.3.2 وجدول K.3'));
-      add('g_roof', 'إنشاءات السطح', 0, 'unk', 1, 'الحد 50% من مساحة السطح وبإزاحة 1.5 م عن الواجهة (السلم والمصعد مستثنيين من الإزاحة بس محسوبين في الـ50%): البرنامج مش بيرسم إنشاءات سطح. مش متحقق', db('K.5.2.8.3'));
-      add('g_base', 'القبو', 0, 'unk', 1, 'بطنية سقف القبو ≤ 1.5 م فوق منسوب البوابة، وممنوع يخرج عن حدود القطعة: البرنامج مش بيرسم قبو. مش متحقق', db('K.5.2.8.2'));
+        db('K.5.4.2.2'),
+        'Room depth does not exceed 3 × the window wall width',
+        badDEn.length ? fmtEn(badDEn) + ' (needs a second window on another side)' : 'Every room is within the limit. The clause says "should", not "shall", and the accepted alternative is an extra window on another side with daylight, or a daylight model showing 150 lux.',
+        dbEn('K.5.4.2.2'));
+      add('g_bath', 'تهوية الحمامات', 0, 'unk', 1, 'الكود بيقول التهوية الطبيعية «ما ينفعش الاعتماد عليها»، ويلزم طرد موضعي للمطابخ والحمامات ودورات المياه (تصميمها بمهندس الميكانيكا): مش متحقق. مفيش شرط منور للحمام.', db('K.10.1.6 وK.10.1.7'),
+        'Bathroom ventilation', 'The code says natural ventilation cannot be relied on, and local exhaust is required for kitchens, bathrooms and WCs (designed by the mechanical engineer): not verified. No lightwell is required for a bathroom.', dbEn('K.10.1.6 and K.10.1.7'));
+      add('g_landing', 'البسطات في السلم', 0, 'pass', 1, 'البسطات مش إلزامية في الفلل مهما كان ارتفاع الدور، ويُنصح بيها لو الدور أعلى من 4 م. البرنامج بيرسم بسطة على كل دور.', db('K.5.5.2.4'),
+        'Stair landings', 'Landings are not mandatory in villas whatever the storey height, and are recommended where a storey is above 4 m. The program draws one landing per floor.', dbEn('K.5.5.2.4'));
+      add('g_clear', 'الارتفاع الصافي للسقف', 0, 'unk', 1, 'الحد 2.70 م للمعيشة والنوم، و2.30 م لأي فراغ تاني، و2.30 م للسلم: البرنامج مش بيحسب بطنية الكمرات والسقف. مش متحقق', db('K.5.3.2 وجدول K.3'),
+        'Clear ceiling height', 'The limit is 2.70 m for living and bedrooms, 2.30 m for any other space and 2.30 m for the stair: the program does not compute beam and slab depths. Not verified', dbEn('K.5.3.2 and table K.3'));
+      add('g_roof', 'إنشاءات السطح', 0, 'unk', 1, 'الحد 50% من مساحة السطح وبإزاحة 1.5 م عن الواجهة (السلم والمصعد مستثنيين من الإزاحة بس محسوبين في الـ50%): البرنامج مش بيرسم إنشاءات سطح. مش متحقق', db('K.5.2.8.3'),
+        'Roof structures', 'Limited to 50% of the roof area and set back 1.5 m from the facade (stair and lift are exempt from the setback but count in the 50%): the program does not draw roof structures. Not verified', dbEn('K.5.2.8.3'));
+      add('g_base', 'القبو', 0, 'unk', 1, 'بطنية سقف القبو ≤ 1.5 م فوق منسوب البوابة، وممنوع يخرج عن حدود القطعة: البرنامج مش بيرسم قبو. مش متحقق', db('K.5.2.8.2'),
+        'Basement', 'The basement ceiling is at most 1.5 m above the gate level and it may not extend beyond the plot: the program does not draw a basement. Not verified', dbEn('K.5.2.8.2'));
       add('g_hf', 'تعديلات Home First (إن كانت الـDCR بتقولها)', 0, 'unk', 1,
         'الأرقام المعلنة: ارتداد الفلل 1.5 م، وارتداد إضافي 1.5 م لطابق السطح من كل الجهات، وإزالة الارتداد بين ملحق الخدمة والفيلا، وملاحق خدمة بارتفاع 8 م كطابقين، و100% من مساحة الدور التاني للفلل، وتاون هاوس متجاور بين أرضين. النطاق المعلن «أسر مواطنة». مفيش نسخة PDF للكود أحدث من 2021 منشورة، فتطبيقها مربوط بالـDCR.',
-        HF_DOC + '. النسخة المنشورة من الكود لسه 2021.');
+        HF_DOC + '. النسخة المنشورة من الكود لسه 2021.',
+        'Home First amendments (where the DCR says so)',
+        'The announced numbers: villa setback 1.5 m, an extra 1.5 m setback for the roof floor on all sides, removal of the setback between the service annex and the villa, service annexes 8 m high as two floors, 100% of the second-floor area for villas, and attached townhouses across two plots. The announced scope is "citizen families". No code PDF newer than 2021 is published, so applying them depends on the DCR.',
+        HF_DOC_EN + '. The published version of the code is still 2021.');
     } else {
-      add('g_bath', 'تهوية الحمامات', 0, 'pass', 1, 'مسموح بالتهوية الميكانيكية للحمامات ودورات المياه ومفيش شرط منور لها. نافذة الحمام لو موجودة ≥ 0.30 م² ونصفها يفتح.', sa('5-1-6-2 و5-1-15-3'));
-      add('g_parapet', 'سترة السطح', 0, 'unk', 1, 'الحد 1.70–2.00 م، وسترة ملحق السطح 0.40–0.80 م: السترة مش مرسومة في المسقط. مش متحقق', sa('5-1-5-5 و5-1-5-6'));
-      add('g_stairproj', 'بروز قلبة السلم', 0, 'unk', 1, 'مسموح داخل الارتداد ≤ 1.00 م بشرط صافي 2.10 م تحتها، وعرض الدرج البارز ≤ 2.8 م: البرنامج مش بيرسم بروز. مش متحقق', sa('5-1-11-4'));
-      add('g_setfloor', 'دور التسوية', 0, 'unk', 1, 'مسموح لمعالجة فرق مناسيب > 3 م بين شارعين، و≤ 70% من الدور الأرضي، والدور الأول منه لا يحتسب من المسطحات ولا الارتفاع: البرنامج مش بيرسم دور تسوية. مش متحقق', sa('5-1-9-1 و5-1-9-2'));
-      add('g_fence', 'الأسوار', 0, 'unk', 1, 'أقصى ارتفاع للسور 4.5 م (الجزء الملاصق للجار مع ارتفاع الدور الأرضي): السور مش مرسوم. مش متحقق', sa('4-13'));
+      add('g_bath', 'تهوية الحمامات', 0, 'pass', 1, 'مسموح بالتهوية الميكانيكية للحمامات ودورات المياه ومفيش شرط منور لها. نافذة الحمام لو موجودة ≥ 0.30 م² ونصفها يفتح.', sa('5-1-6-2 و5-1-15-3'),
+        'Bathroom ventilation', 'Mechanical ventilation is allowed for bathrooms and WCs and no lightwell is required. A bathroom window, where present, is at least 0.30 m2 and half of it opens.', saEn('5-1-6-2 and 5-1-15-3'));
+      add('g_parapet', 'سترة السطح', 0, 'unk', 1, 'الحد 1.70–2.00 م، وسترة ملحق السطح 0.40–0.80 م: السترة مش مرسومة في المسقط. مش متحقق', sa('5-1-5-5 و5-1-5-6'),
+        'Roof parapet', 'The limit is 1.70-2.00 m, and 0.40-0.80 m for a roof annex parapet: the parapet is not drawn on the plan. Not verified', saEn('5-1-5-5 and 5-1-5-6'));
+      add('g_stairproj', 'بروز قلبة السلم', 0, 'unk', 1, 'مسموح داخل الارتداد ≤ 1.00 م بشرط صافي 2.10 م تحتها، وعرض الدرج البارز ≤ 2.8 م: البرنامج مش بيرسم بروز. مش متحقق', sa('5-1-11-4'),
+        'Stair flight projection', 'Allowed inside the setback up to 1.00 m provided 2.10 m clear below it, with the projecting flight at most 2.8 m wide: the program does not draw projections. Not verified', saEn('5-1-11-4'));
+      add('g_setfloor', 'دور التسوية', 0, 'unk', 1, 'مسموح لمعالجة فرق مناسيب > 3 م بين شارعين، و≤ 70% من الدور الأرضي، والدور الأول منه لا يحتسب من المسطحات ولا الارتفاع: البرنامج مش بيرسم دور تسوية. مش متحقق', sa('5-1-9-1 و5-1-9-2'),
+        'Levelling floor', 'Allowed to deal with a level difference above 3 m between two streets, up to 70% of the ground floor, and its first floor counts towards neither built area nor height: the program does not draw a levelling floor. Not verified', saEn('5-1-9-1 and 5-1-9-2'));
+      add('g_fence', 'الأسوار', 0, 'unk', 1, 'أقصى ارتفاع للسور 4.5 م (الجزء الملاصق للجار مع ارتفاع الدور الأرضي): السور مش مرسوم. مش متحقق', sa('4-13'),
+        'Boundary fences', 'Maximum fence height 4.5 m (the part adjoining the neighbour together with the ground floor height): the fence is not drawn. Not verified', saEn('4-13'));
     }
 
     /* ---- stairs ---- */
@@ -2926,9 +3031,14 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
       const ok = stairW != null && stairW >= lim - 1e-6;
       add('g_stair', 'عرض السلم والبسطة', 6, ok ? 'pass' : 'fail', ok ? 1 : 0,
         (stairW != null ? 'العرض الصافي المرسوم ' + r2(stairW) + ' م' : 'مفيش سلم مرسوم') + '، والحد ' + lim + ' م' + (saudi ? '، والبسطة بعرض السلم أو أكبر.' : '، والبسطة بعرض السلم.'),
-        saudi ? sa('5-1-12-2: السلم الرئيسي والبسطة ≥ ' + (apt ? '1.20 م للعمارة' : '0.90 م للفيلا') + ' صافي') : db('K.5.5.2.2: عرض صافي ≥ 1000 مم'));
-      if (saudi) add('g_st', 'ارتفاع القائمة وعرض النائمة', 0, 'unk', 1, 'الأرقام محالة على SBC 201 (بند 1011.5.2) وSBC 1101-1102 (بند 3.11.7.1) ومش منشورة للعامة، والاشتراطات نفسها مش حاطة أرقام: مش متحقق. البرنامج بيرسم بنسبة 17/27 سم من اللائحة المصرية.', sa('5-1-12-3') + ' + ' + SBC_DOC);
-      else add('g_st', 'ارتفاع القائمة وعرض النائمة', 0, 'unk', 1, 'الحد: القائمة 100–180 مم، والنائمة ≥ 280 مم، وتفاوت ≤ 10 مم داخل القلبة. البرنامج بيرسم بنسبة 17/27 سم من اللائحة المصرية: مش متحقق', db('K.5.5.2.3'));
+        saudi ? sa('5-1-12-2: السلم الرئيسي والبسطة ≥ ' + (apt ? '1.20 م للعمارة' : '0.90 م للفيلا') + ' صافي') : db('K.5.5.2.2: عرض صافي ≥ 1000 مم'),
+        'Stair and landing width',
+        (stairW != null ? 'Clear drawn width ' + r2(stairW) + ' m' : 'No stair drawn') + ', the limit is ' + lim + ' m' + (saudi ? ', and the landing is at least the stair width.' : ', and the landing is at least the stair width.'),
+        saudi ? saEn('5-1-12-2: the main stair and landing are at least ' + (apt ? '1.20 m for an apartment building' : '0.90 m clear for a villa')) : dbEn('K.5.5.2.2: clear width at least 1000 mm'));
+      if (saudi) add('g_st', 'ارتفاع القائمة وعرض النائمة', 0, 'unk', 1, 'الأرقام محالة على SBC 201 (بند 1011.5.2) وSBC 1101-1102 (بند 3.11.7.1) ومش منشورة للعامة، والاشتراطات نفسها مش حاطة أرقام: مش متحقق. البرنامج بيرسم بنسبة 17/27 سم من اللائحة المصرية.', sa('5-1-12-3') + ' + ' + SBC_DOC,
+        'Riser height and tread width', 'The numbers are referred to SBC 201 (clause 1011.5.2) and SBC 1101-1102 (clause 3.11.7.1), which are not published for the public, and the requirements themselves set no numbers: not verified. The program draws at 17/27 cm from the Egyptian regulation.', saEn('5-1-12-3') + ' + ' + SBC_DOC_EN);
+      else add('g_st', 'ارتفاع القائمة وعرض النائمة', 0, 'unk', 1, 'الحد: القائمة 100–180 مم، والنائمة ≥ 280 مم، وتفاوت ≤ 10 مم داخل القلبة. البرنامج بيرسم بنسبة 17/27 سم من اللائحة المصرية: مش متحقق', db('K.5.5.2.3'),
+        'Riser height and tread width', 'The limits: riser 100-180 mm, tread at least 280 mm, and a variation of at most 10 mm within a flight. The program draws at 17/27 cm from the Egyptian regulation: not verified', dbEn('K.5.5.2.3'));
     }
 
     /* ---- lightwells (Saudi apartments) ---- */
@@ -2937,13 +3047,17 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
       const bad = sh2.filter(r => Math.min(r.w, r.h) + 1e-6 < need2.w || Math.max(r.w, r.h) + 1e-6 < need2.l);
       add('g_lw', 'المناور حسب عدد الأدوار واتجاه الفتح', 6, sh2.length ? (bad.length ? 'fail' : 'pass') : 'pass', sh2.length ? 1 - bad.length / sh2.length : 1,
         sh2.length ? 'منور بارتفاع ' + n + ' أدوار وبيفتح من جهة واحدة: الحد ' + need2.w + ' × ' + need2.l + ' م. ' + (bad.length ? bad.length + ' من ' + sh2.length + ' أصغر من الحد' : 'كل المناور ≥ الحد') : 'مفيش مناور في التصميم (المطبخ على واجهة)',
-        sa('5-1-6-1: 0.90×1.80 / 1.50×1.80 / 1.50×1.80 / 1.80×1.80 / 1.80×2.40 / 2.10×2.40 / 2.10×3.00 / 2.40×3.00 حسب عدد الأدوار واتجاه الفتح، وفوق 4 أدوار +30 سم عرض و+60 سم طول لكل دور لحد 14 دور. الفتح من جهتين متقابلتين عند ' + n + ' أدوار: العرض الأدنى ' + saLightwell(n, true).w + ' م'));
+        sa('5-1-6-1: 0.90×1.80 / 1.50×1.80 / 1.50×1.80 / 1.80×1.80 / 1.80×2.40 / 2.10×2.40 / 2.10×3.00 / 2.40×3.00 حسب عدد الأدوار واتجاه الفتح، وفوق 4 أدوار +30 سم عرض و+60 سم طول لكل دور لحد 14 دور. الفتح من جهتين متقابلتين عند ' + n + ' أدوار: العرض الأدنى ' + saLightwell(n, true).w + ' م'),
+        'Lightwells by number of floors and opening direction',
+        sh2.length ? 'A lightwell ' + n + ' floors high opening on one side: the limit is ' + need2.w + ' × ' + need2.l + ' m. ' + (bad.length ? bad.length + ' of ' + sh2.length + ' are smaller than the limit' : 'every lightwell meets the limit') : 'No lightwell in this design (the kitchen is on a facade)',
+        saEn('5-1-6-1: 0.90×1.80 / 1.50×1.80 / 1.50×1.80 / 1.80×1.80 / 1.80×2.40 / 2.10×2.40 / 2.10×3.00 / 2.40×3.00 by number of floors and opening direction, and above 4 floors +30 cm width and +60 cm length per extra floor up to 14 floors. Opening on two opposite sides at ' + n + ' floors: minimum width ' + saLightwell(n, true).w + ' m'));
     }
-    if (saudi) add('g_clear', 'الارتفاع الصافي للسقف', 0, 'unk', 1, 'الاشتراطات بتحيله لـSBC 201 وSBC 1101-1102 بدون رقم، وبند SBC 1101 رقم A3.2.2 (صافي ارتفاع الدور لفئة R-3) اتشال في تصويبات 1443/03/12هـ الموافق 18/10/2021: يعني الرقم مش موجود في الكود السكني أصلاً. مش متحقق', sa('5-1-5-1') + ' + ' + SBC_DOC + '، تصويبات 18/10/2021');
+    if (saudi) add('g_clear', 'الارتفاع الصافي للسقف', 0, 'unk', 1, 'الاشتراطات بتحيله لـSBC 201 وSBC 1101-1102 بدون رقم، وبند SBC 1101 رقم A3.2.2 (صافي ارتفاع الدور لفئة R-3) اتشال في تصويبات 1443/03/12هـ الموافق 18/10/2021: يعني الرقم مش موجود في الكود السكني أصلاً. مش متحقق', sa('5-1-5-1') + ' + ' + SBC_DOC + '، تصويبات 18/10/2021',
+      'Clear ceiling height', 'The requirements refer it to SBC 201 and SBC 1101-1102 without a number, and clause A3.2.2 of SBC 1101 (clear storey height for category R-3) was removed in the 1443/03/12H corrections of 18/10/2021: the number does not exist in the residential code at all. Not verified', saEn('5-1-5-1') + ' + ' + SBC_DOC_EN + ', corrections of 18/10/2021');
 
     /* ---- program-logic checks kept from the generator (not official rules) ---- */
     const keep = ['entry', 'reach', 'bedwin', 'wetdoor', 'stair', 'corr', 'kitdin', 'baths', 'prop', 'util'];
-    (c._orig || []).forEach(x => { if (keep.indexOf(x.id) < 0) return; rows.push({ id: x.id, ar: x.ar, w: x.w, f: x.f, st: x.f >= 0.999 ? 'pass' : 'fail', note: x.note, src: PROG }); });
+    (c._orig || []).forEach(x => { if (keep.indexOf(x.id) < 0) return; rows.push({ id: x.id, ar: x.ar, en: x.en, w: x.w, f: x.f, st: x.f >= 0.999 ? 'pass' : 'fail', note: x.note, noteEn: x.noteEn, src: PROG, srcEn: PROG_EN }); });
     let s = 0, tw = 0, hard = false;
     rows.forEach(x => { if (x.st === 'unk' || !x.w) return; s += x.w * x.f; tw += x.w; if (x.st === 'fail' && /^(g_h|g_cov|g_ra|g_rw|g_lw|g_annex|g_fl|g_stair|g_pl|reach|entry)$/.test(x.id)) hard = true; });
     let score = tw ? Math.round(100 * s / tw) : 0; if (hard) score = Math.min(score, 74);
@@ -2997,6 +3111,11 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     out.warnings.push('استرشادي: ' + (g.prof === 'saudi' ? 'قواعد السعودية من اشتراطات إنشاء المباني السكنية 1446هـ/2024م' : 'قواعد دبي من كود دبي 2021 الجزء K' + (R.model ? ' (قطعة نموذجية بدون ادعاء توافق)' : ' + الـDCR اللي أدخلته')) + '. كل بند ليه مصدره برقمه وتاريخه في «كل الفحوصات». أي بند مكتوب «مش متحقق» ما اتفحصش. مش شهادة اعتماد.');
     out.warnings.push('الأسعار والكميات (BOQ) في البرنامج بالجنيه المصري ومش مضبوطة على ' + (g.prof === 'saudi' ? 'السعودية' : 'دبي') + ': اعتبرها مقاس كميات بس.');
     if (g.prof === 'saudi' && g.mode === 'villa') out.warnings.push('الفيلا السعودية دورين + ملحق علوي (بند 3-1)، فزيادة الأدوار مقفولة: استخدم خانة الملحق العلوي.');
+    out.warningsEn = [
+      (g.prof === 'saudi' ? 'Indicative: the Saudi rules come from the Residential Buildings Construction Requirements 1446H/2024' : 'Indicative: the Dubai rules come from the Dubai Building Code 2021, Part K' + (R.model ? ' (a model plot with no compliance claim)' : ' plus the DCR you entered')) + '. Every check carries its source and date under All checks. Anything written as Not verified was not confirmed.',
+      'Prices and quantities (BOQ) in the program are in Egyptian pounds and are not adjusted for ' + (g.prof === 'saudi' ? 'Saudi Arabia' : 'Dubai') + ': treat them as a quantity takeoff only.',
+      'A Saudi villa is two floors plus an upper annex (clause 3-1), so extra floors are closed: use the upper annex field.'
+    ];
     return out;
   }
   function clear() { V._gulfCtx = null; V._gulf = null; }
@@ -3014,7 +3133,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
   V.gulf = { run, rules, evaluate, apply, clear, saLightwell, SA: SA_DOC, DB: DB_DOC, HF: HF_DOC };
   if (typeof module !== 'undefined' && module.exports) module.exports = V.gulf;
 })(typeof self !== 'undefined' ? self : this);
-</script><script>/* Vverse preliminary structural module (تصميم إنشائي مبدئي).
+</script><script>/* Vverse structural quantity estimate (تقدير كميات إنشائية).
    PRELIMINARY / INDICATIVE ONLY. Nothing here is a structural design, and nothing here was designed or checked by an engineer.
    Every number comes from common rule-of-thumb sizing plus geometry from the plan; steel is a ratio estimate, not bar scheduling.
    The loads, grades and allowable soil bearing are inputs. Their defaults are placeholders, not code values.
@@ -3025,8 +3144,8 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
   const r2 = n => Math.round(n * 100) / 100;
   const r3 = n => Math.round(n * 1000) / 1000;
 
-  const TITLE_AR = 'تصميم إنشائي مبدئي، يحتاج اعتماد مهندس إنشائي';
-  const TITLE_EN = 'Preliminary structural scheme, needs a structural engineer to approve';
+  const TITLE_AR = 'تقدير كميات إنشائية (مش تصميم إنشائي)، يحتاج اعتماد مهندس إنشائي';
+  const TITLE_EN = 'Structural quantity estimate (not a structural design), needs an engineer to approve';
 
   const DEFAULTS = {
     live: 2.0,        /* kN/m2, assumed residential live load - placeholder, not taken from a code text */
@@ -3042,7 +3161,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
   };
 
   const NOTES_AR = [
-    'ده تصميم إنشائي مبدئي واسترشادي، ومحتاج اعتماد مهندس إنشائي قبل أي تنفيذ أو تعاقد.',
+    'ده تقدير كميات إنشائية استرشادي، مش تصميم إنشائي، ومحتاج اعتماد مهندس إنشائي قبل أي تنفيذ أو تعاقد.',
     'الأحمال والمقاومة وضغط التربة مدخلات منك، والقيم الافتراضية موضوعة مؤقتًا ومش مأخوذة من نص كود.',
     'مفيش تحقق من نصوص الكود هنا: المقاسات بقواعد تقريبية شائعة (بحر/28 للبلاطة، بحر/12 للكمرة، إجهاد تقريبي للأعمدة).',
     'حديد التسليح نسبة تقديرية لكل متر مكعب، مش جدول أسياخ ولا تفاصيل تسليح.',
@@ -3050,7 +3169,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     'ضغط التربة لازم ييجي من تقرير تربة للموقع، والقيمة الافتراضية مجرد خانة مبدئية.'
   ];
   const NOTES_EN = [
-    'This is a preliminary, indicative scheme. A structural engineer must approve it before any execution or contract.',
+    'This is an indicative quantity estimate, not a structural design. A structural engineer must approve it before any execution or contract.',
     'Loads, material strengths and soil bearing are your inputs. The defaults are placeholders, not values taken from a code text.',
     'No code text was verified here: sizes follow common rules of thumb (span/28 slab, span/12 beam, a crude column stress ratio).',
     'Steel is a kg/m3 ratio estimate, not a bar schedule and not reinforcement detailing.',
@@ -3152,7 +3271,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     const push = s => L.push(s);
     push('# ' + (en ? d.titleEn : d.title));
     push('');
-    push(en ? '> Preliminary and indicative only. Not designed or checked by an engineer. Inputs and defaults need an engineer to confirm.' : '> تصميم إنشائي مبدئي واسترشادي فقط. ما اتصممش ولا اتراجع من مهندس. المدخلات والقيم الافتراضية محتاجة تأكيد مهندس.');
+    push(en ? '> A structural quantity estimate only: not a structural design, and not designed or checked by an engineer. Inputs and defaults need an engineer to confirm.' : '> تقدير كميات إنشائية واسترشادي بس: مش تصميم إنشائي، وما اتصممش ولا اتراجع من مهندس. المدخلات والقيم الافتراضية محتاجة تأكيد مهندس.');
     push('');
     push(en ? '## Inputs' : '## المدخلات');
     const i = d.inputs;
@@ -3185,6 +3304,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
   }
 
   const API = { design, report, DEFAULTS, TITLE_AR, TITLE_EN, NOTES_AR, NOTES_EN };
+  API.steelTonnes = (res, cand, o) => { const d = design(res, cand, o || {}); return d.ok ? d.qty.steelT : null; };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   root.VVSTRUCT = API;
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -3223,10 +3343,17 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     const r = inp.gulf ? V.gulf.run(inp, 'villa') : (V.gulf && V.gulf.clear(), V.project(inp)); setResult(r); say('GENERATE: ' + r.rules.name + ' plot ' + inp.plot.w + 'x' + inp.plot.d + ' -> ' + (r.refusals.length ? 'REFUSED' : r.candidates.length + ' candidates'));
   }
   function setCur(i) { if (!res || !res.candidates) return; cur = Math.max(0, Math.min(i || 0, res.candidates.length - 1)); renderSide(); draw(); }
+  function paintMsgs() {
+    const r = res; const msgs = $('msgs'); if (!msgs || !r) return;
+    const en = !!(window.VVI18N && VVI18N.lang === 'en'); msgs.innerHTML = '';
+    (r.refusals || []).forEach(x => msgs.innerHTML += '<div class="ref"><b>' + (en ? 'Refused:' : 'رفض:') + '</b> ' + (en ? (x.en || x.ar) : x.ar) + '<br><small>' + (en ? (x.srcEn || x.src) : x.src) + '</small></div>');
+    const wEn = en && r.warningsEn && r.warningsEn.length;
+    (wEn ? r.warningsEn : r.warnings).forEach(x => { if (String(x).indexOf('المساحة غير المستغلة من القطعة') === 0) return; msgs.innerHTML += '<div class="warn">' + x + '</div>'; });
+  }
+  window.addEventListener('vvlang', () => { try { paintMsgs(); } catch (e) { } });
   function setResult(r, opts) {
-    res = r; if (!(opts && opts.keepView)) cur = 0; if (cur >= (r.candidates || []).length) cur = 0; const msgs = $('msgs'); msgs.innerHTML = '';
-    r.refusals.forEach(x => msgs.innerHTML += '<div class="ref"><b>رفض:</b> ' + x.ar + '<br><small>' + x.src + '</small></div>');
-    r.warnings.forEach(x => { if (String(x).indexOf('المساحة غير المستغلة من القطعة') === 0) return; msgs.innerHTML += '<div class="warn">' + x + '</div>'; });
+    res = r; if (!(opts && opts.keepView)) cur = 0; if (cur >= (r.candidates || []).length) cur = 0;
+    paintMsgs();
     renderSide(); if (!(opts && opts.keepView)) extents(); draw();
   }
   function renderSide() {
@@ -3239,17 +3366,25 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     info();
   }
   function info() {
-    if (!res) return; const f = (res.candidates && res.candidates[cur] && res.candidates[cur].fit) || res.fit; let h = '<small>' + res.rules.name + '<br>' + res.rules.src + '</small>';
+    if (!res) return; const en = EN(); const R0 = res.rules || {};
+    const f = (res.candidates && res.candidates[cur] && res.candidates[cur].fit) || res.fit;
+    let h = '<small>' + (en ? (R0.nameEn || R0.name) : R0.name) + '<br>' + (en ? (R0.srcEn || R0.src) : R0.src) + '</small>';
     if (f && f.ok) { const R = res.rules || {}; const cc = (res.candidates && res.candidates[cur]) || null; const nF = cc && cc.floors ? cc.floors.length : (R.floors || 1);
       const totPct = f.plotArea ? Math.round(f.area * nF / f.plotArea * 100) : 0; const limTot = R.covTotal != null ? Math.round(R.covTotal * 100) + '%' : null;
-      h += '<table><tr><td>مساحة القطعة</td><td>' + f.plotArea + ' م²</td></tr><tr><td>المبنى (بصمة الدور)</td><td>' + f.w + '×' + f.h + ' = ' + f.area + ' م²</td></tr>'
-        + '<tr><td>نسبة البناء (بصمة الدور ÷ مساحة الأرض)</td><td>' + (f.coverage * 100).toFixed(0) + '% (المسموح ' + (R.covTxt || (R.cov != null ? Math.round(R.cov * 100) + '%' : '؟')) + ')</td></tr>'
-        + '<tr><td>إجمالي المسطحات ÷ مساحة الأرض (' + nF + ' دور)</td><td>' + totPct + '% (المسموح ' + (limTot || 'المصدر مش بيحدده') + ')</td></tr>'
-        + '<tr><td>مساحة غير مستغلة</td><td>' + f.unused + ' م²</td></tr></table>';
-      if (R.covSrc) h += '<small>أساس النسبة: ' + (R.covBasis === 'total' ? 'المصدر بيعرّفها إجمالي مسطحات ÷ مساحة الأرض' : R.covBasis === 'footprint' ? 'المصدر بيعرّفها بصمة الدور ÷ مساحة الأرض' : 'مش منشور في المصدر') + ' — ' + R.covSrc + '</small>'; }
+      const covFall = R.cov != null ? Math.round(R.cov * 100) + '%' : (en ? '-' : '؟');
+      const covTxt = en ? (R.covTxtEn || R.covTxt || covFall) : (R.covTxt || covFall); const U2 = en ? ' m2' : ' م²';
+      h += '<table>'
+        + '<tr><td>' + (en ? 'Plot area' : 'مساحة القطعة') + '</td><td>' + f.plotArea + U2 + '</td></tr>'
+        + '<tr><td>' + (en ? 'Building (floor footprint)' : 'المبنى (بصمة الدور)') + '</td><td>' + f.w + '×' + f.h + ' = ' + f.area + U2 + '</td></tr>'
+        + '<tr><td>' + (en ? 'Coverage (floor footprint / plot area)' : 'نسبة البناء (بصمة الدور ÷ مساحة الأرض)') + '</td><td>' + (f.coverage * 100).toFixed(0) + '% (' + (en ? 'allowed ' : 'المسموح ') + covTxt + ')</td></tr>'
+        + '<tr><td>' + (en ? 'Total built area / plot area (' + nF + ' floors)' : 'إجمالي المسطحات ÷ مساحة الأرض (' + nF + ' دور)') + '</td><td>' + totPct + '% (' + (en ? 'allowed ' : 'المسموح ') + (limTot || (en ? 'the source does not set one' : 'المصدر مش بيحدده')) + ')</td></tr>'
+        + '<tr><td>' + (en ? 'Unused plot area' : 'مساحة غير مستغلة') + '</td><td>' + f.unused + U2 + '</td></tr></table>';
+      if (R.covSrc) h += '<small>' + (en ? 'Basis of the ratio: ' : 'أساس النسبة: ') + (R.covBasis === 'total' ? (en ? 'the source defines it as total built area / plot area' : 'المصدر بيعرّفها إجمالي مسطحات ÷ مساحة الأرض') : R.covBasis === 'footprint' ? (en ? 'the source defines it as floor footprint / plot area' : 'المصدر بيعرّفها بصمة الدور ÷ مساحة الأرض') : (en ? 'not stated in the source' : 'مش منشور في المصدر')) + ' — ' + (en ? (R.covSrcEn || R.covSrc) : R.covSrc) + '</small>'; }
     const pk = (res.candidates && res.candidates[cur] && res.candidates[cur].parking && res.candidates[cur].parking.need) ? res.candidates[cur].parking : res.parking;
-    if (pk && pk.need) h += '<small>مواقف مطلوبة: ' + pk.need + ' (افتراض مكان لكل وحدة). ' + (pk.ok ? 'متوفرة: ' + (pk.inside != null ? pk.inside + ' داخل الجراج + ' + pk.yard + ' في الفناء' : pk.bays.length + ' في الفناء') : 'مش كفاية: متوفر ' + ((pk.inside || 0) + (pk.yard || 0)) + ' من ' + pk.need) + '</small>';
-    $('info').innerHTML = h; $('sub').textContent = res.candidates ? 'تصميم ' + (cur + 1) + ' من ' + res.candidates.length : '';
+    if (pk && pk.need) h += '<small>' + (en
+      ? 'Parking required: ' + pk.need + ' (one space per unit, an assumption). ' + (pk.ok ? 'Available: ' + (pk.inside != null ? pk.inside + ' inside the garage + ' + pk.yard + ' in the yard' : pk.bays.length + ' in the yard') : 'Not enough: ' + ((pk.inside || 0) + (pk.yard || 0)) + ' of ' + pk.need)
+      : 'مواقف مطلوبة: ' + pk.need + ' (افتراض مكان لكل وحدة). ' + (pk.ok ? 'متوفرة: ' + (pk.inside != null ? pk.inside + ' داخل الجراج + ' + pk.yard + ' في الفناء' : pk.bays.length + ' في الفناء') : 'مش كفاية: متوفر ' + ((pk.inside || 0) + (pk.yard || 0)) + ' من ' + pk.need)) + '</small>';
+    $('info').innerHTML = h; $('sub').textContent = res.candidates ? (en ? 'Design ' + (cur + 1) + ' of ' + res.candidates.length : 'تصميم ' + (cur + 1) + ' من ' + res.candidates.length) : '';
   }
   function prims() { if (!res) return []; if (res.refusals && res.refusals.length && !res.candidates) return [{ layer: 'A-PLOT', t: 'poly', pts: res.poly, closed: true }]; if (res.candidates) return V.modelPrims(res, res.candidates[cur]); return res.fit && res.fit.ok ? V.sitePrims(res, null) : [{ layer: 'A-PLOT', t: 'poly', pts: res.poly, closed: true }]; }
   function extents() { const p = prims(); if (!p.length) return; let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; const up = (x, y) => { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); };
@@ -3525,15 +3660,16 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     const md = VVSTRUCT.report(res, res.candidates[cur], stOpts());
     const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-    a.download = 'vverse-structural-preliminary-' + (+$('w').value || 0) + 'x' + (+$('d').value || 0) + '-design' + (cur + 1) + '.md';
+    a.download = 'vverse-structural-quantities-' + (+$('w').value || 0) + 'x' + (+$('d').value || 0) + '-design' + (cur + 1) + '.md';
     document.body.appendChild(a); a.click(); a.remove();
     say('Structural preliminary report: ' + a.download + ' (' + md.length + ' bytes, needs a structural engineer to approve)');
     return md;
   }
-  window.VVUI.renderStruct = renderStruct; window.VVUI.downloadStruct = downloadStruct;
+  window.VVUI.renderStruct = renderStruct; window.VVUI.downloadStruct = downloadStruct; window.VVUI.stOpts = stOpts;
   if ($('bst')) $('bst').onclick = renderStruct;
   if ($('bstmd')) $('bstmd').onclick = downloadStruct;
-  ['st_live', 'st_dead', 'st_fcu', 'st_fy', 'st_soil'].forEach(id => { const e = $(id); if (e) e.addEventListener('change', renderStruct); });
+  ['st_live', 'st_dead', 'st_fcu', 'st_fy', 'st_soil'].forEach(id => { const e = $(id); if (e) e.addEventListener('change', () => { renderStruct(); try { if (res && res.candidates) VVBOQ.render($('boq'), res, res.candidates[cur]); } catch (e2) { } }); });
+  window.addEventListener('vvlang', () => { try { renderStruct(); } catch (e) { } });
 
   /* ---- plain-language notes, one readiness number, calm badges under the plan (display only) ---- */
   const EN = () => !!(window.VVI18N && VVI18N.lang === 'en');
@@ -3555,16 +3691,19 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
   function renderChecks(k) {
     const en = EN(); const box = $('checks'); if (!box) return;
     box.setAttribute('dir', en ? 'ltr' : 'rtl');
-    box.innerHTML = k.checks.map(x => { const cl = x.f >= 0.999 ? 'ok' : x.f >= 0.6 ? 'mid' : 'no'; if (x.st) { const lab = x.st === 'unk' ? (en ? 'Not verified' : 'مش متحقق') : x.st === 'fail' ? (en ? 'Fails' : 'غير مستوفي') : (en ? 'Applied' : 'اتفحص'); const c2 = x.st === 'unk' ? 'unk' : (x.st === 'fail' ? 'no' : 'ok'); return '<div class="ck"><span>' + x.ar + (x.note ? '<br><small>' + x.note + '</small>' : '') + '<small class="src">' + (en ? 'Source: ' : 'المصدر: ') + x.src + '</small></span><span class="' + c2 + '">' + lab + '</span></div>'; }
-      return '<div class="ck"><span>' + x.ar + (x.note ? '<br><small>' + x.note + '</small>' : '') + '</span><span class="' + cl + '">' + Math.round(x.f * 100) + '%</span></div>'; }).join('');
+    box.innerHTML = k.checks.map(x => { const cl = x.f >= 0.999 ? 'ok' : x.f >= 0.6 ? 'mid' : 'no';
+      const ttl = en ? (x.en || x.ar) : x.ar, nte = en ? (x.noteEn || x.note) : x.note, srx = en ? (x.srcEn || x.src) : x.src;
+      if (x.st) { const lab = x.st === 'unk' ? (en ? 'Not verified' : 'مش متحقق') : x.st === 'fail' ? (en ? 'Fails' : 'غير مستوفي') : (en ? 'Applied' : 'اتفحص'); const c2 = x.st === 'unk' ? 'unk' : (x.st === 'fail' ? 'no' : 'ok'); return '<div class="ck"><span>' + ttl + (nte ? '<br><small>' + nte + '</small>' : '') + '<small class="src">' + (en ? 'Source: ' : 'المصدر: ') + srx + '</small></span><span class="' + c2 + '">' + lab + '</span></div>'; }
+      return '<div class="ck"><span>' + ttl + (nte ? '<br><small>' + nte + '</small>' : '') + '</span><span class="' + cl + '">' + Math.round(x.f * 100) + '%</span></div>'; }).join('');
     const nb = $('notes'); if (!nb) return; const nn = $('notesn');
     nb.setAttribute('dir', en ? 'ltr' : 'rtl');
     const bad = k.checks.filter(x => x.st ? x.st !== 'pass' : x.f < 0.999);
     if (nn) nn.textContent = bad.length ? '(' + bad.length + ')' : '';
     if (!bad.length) { nb.innerHTML = '<div id="notesempty">' + (en ? 'Every program check passed on this design.' : 'كل بنود البرنامج اتحققت في التصميم ده.') + '</div>'; return; }
     nb.innerHTML = bad.map(x => {
-      const p2 = NOTE_PLAIN[x.id] || [x.ar, x.ar]; const t = en ? p2[1] : p2[0];
-      return '<div class="nt"><span>' + t + (x.note ? '<small>' + x.note + '</small>' : '') + (x.src ? '<small>' + (en ? 'Source: ' : 'المصدر: ') + x.src + '</small>' : '') + '</span><b>' + (x.st === 'unk' ? (en ? 'Not verified' : 'مش متحقق') : Math.round(x.f * 100) + '%') + '</b></div>';
+      const p2 = NOTE_PLAIN[x.id] || [x.ar, x.en || x.ar]; const t = en ? p2[1] : p2[0];
+      const nte = en ? (x.noteEn || x.note) : x.note, srx = en ? (x.srcEn || x.src) : x.src;
+      return '<div class="nt"><span>' + t + (nte ? '<small>' + nte + '</small>' : '') + (srx ? '<small>' + (en ? 'Source: ' : 'المصدر: ') + srx + '</small>' : '') + '</span><b>' + (x.st === 'unk' ? (en ? 'Not verified' : 'مش متحقق') : Math.round(x.f * 100) + '%') + '</b></div>';
     }).join('');
   }
   function paintScore() {
@@ -3624,8 +3763,65 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
   if ($('bpdf2')) $('bpdf2').onclick = exportPDF;
   if ($('belev')) $('belev').onclick = exportELEV;
   if ($('bcli')) $('bcli').onclick = () => { const c = $('cli'); if (c) { c.scrollIntoView({ block: 'center' }); c.focus(); } };
+
+  /* ---- short terms and privacy sheet (one page, Arabic + English, no promises) ---- */
+  function termsOpen() {
+    const en = !!(window.VVI18N && VVI18N.lang === 'en');
+    let ov = document.getElementById('termsov');
+    if (!ov) {
+      ov = document.createElement('div'); ov.id = 'termsov'; ov.setAttribute('data-notr', '');
+      ov.style.cssText = 'position:fixed;inset:0;z-index:9800;background:rgba(6,10,16,.9);display:block;overflow:auto;padding:18px';
+      document.body.appendChild(ov);
+    }
+    const H = (t) => '<h3 style="color:#f2a052;font-size:15px;margin:14px 0 6px">' + t + '</h3>';
+    const P2 = (t) => '<p style="margin:0 0 8px">' + t + '</p>';
+    const ar = '<div dir="rtl" style="text-align:right">' +
+      '<h2 style="color:#ffd08a;font-size:17px;margin:0 0 4px">شروط الاستخدام والخصوصية</h2>' +
+      '<small style="color:#93a4b8">نسخة قصيرة لصفحة واحدة. مش عقد ومش استشارة قانونية.</small>' +
+      H('١. البرنامج مش مستند هندسي') +
+      P2('المخططات والمقاسات والمقايسات والكميات والمُدد هنا تقديرات استرشادية يولّدها البرنامج من الأرقام اللي بتدخلها. مش تصميم إنشائي ولا معماري معتمد، ومش بديل عن مهندس مرخّص ولا عن الجهة المختصة. الاعتماد والمسؤولية عن أي مستند بيقدم للترخيص أو للتنفيذ على المهندس أو المكتب اللي بيراجع ويبصم.') +
+      H('٢. لو رقم دخل عقد أو ترخيص') +
+      P2('اللي بيستخدم رقم من البرنامج في تعاقد أو في تقديم للترخيص مسؤول عن التحقق منه ومن مصدره وتاريخه، وعن مراجعته مع مهندس. البرنامج مش طرف في أي عقد، ومفيش فيه أي ضمان للدقة أو الملاءمة لغرض معيّن، وأي رقم ممكن يتغير لما تتغير مدخلات أو أسعار السوق.') +
+      H('٣. الأسعار والمُدد') +
+      P2('الأسعار استرشادية بتاريخ مكتوب جنب كل جدول (أسعار مصر 2026-12-03، وأسعار السعودية ودبي 2026-12-07)، وتتراجع قبل التعاقد. المُدد محسوبة من معدلات إنتاجية افتراضية مكتوبة على الشاشة، مش من برنامج زمني معتمد ولا من معدلات منشورة.') +
+      H('٤. اللي بيتخزن وفين') +
+      P2('ملف المخطط اللي بترفعه (PDF أو صورة) بيتقرأ في المتصفح على جهازك، وصورة الملف نفسه مش بتترفع للسيرفر. لو سجلت دخول وحفظت مشروع في «خططي»، بيانات المشروع (الاسم، مساحة الأرض، الأدوار، المساحات، التكلفة، وبيانات المخطط) بتتحفظ في قاعدة بيانات البرنامج على حسابك. لو مش مسجل دخول، الحفظ على المتصفح على جهازك بس. والبرنامج بيسجل حدث مجهول لكل توليد (مساحة الأرض وعدد الأدوار) من غير اسم أو إيميل أو رقم، لعدّ الاستخدام.') +
+      H('٥. مين يشوف') +
+      P2('كل حساب بيشوف خططه المحفوظة هو بس. قاعدة البيانات بيديرها صاحب البرنامج (ڤيرس) لأغراض التشغيل والدعم وحل المشاكل. البرنامج مش بيبيع بيانات ولا بيشاركها مع جهات تانية.') +
+      H('٦. الحذف') +
+      P2('تقدر تحذف أي خطة محفوظة من «خططي» بنفسك، والحذف نهائي. لو عايز تحذف حسابك أو أي بيانات تانية، راسل mohamedshirbeny@gmail.com وطلبك بيتنفذ على البيانات اللي عند صاحب البرنامج.') +
+      H('٧. الحقوق') +
+      P2('الكود والتصميم والمخرجات © ڤيرس / محمد الشرباصي. ممنوع الاستخدام التجاري أو النسخ أو إعادة التوزيع بدون إذن كتابي. البرنامج في مرحلة ديمو، ومفيش فيه التزام بتوفر الخدمة أو بتصحيح أي رقم.') +
+      '</div>';
+    const eng = '<div dir="ltr" style="text-align:left;margin-top:18px;border-top:1px solid #2b3a4d;padding-top:10px">' +
+      '<h2 style="color:#ffd08a;font-size:17px;margin:0 0 4px">Terms of use and privacy</h2>' +
+      '<small style="color:#93a4b8">A one-page short version. Not a contract and not legal advice.</small>' +
+      H('1. The program is not an engineering document') +
+      P2('Plans, dimensions, bills of quantities, quantities and durations here are indicative estimates the program generates from the numbers you enter. They are not a structural or architectural design, not an approved design, and not a substitute for a licensed engineer or the competent authority. Approval and responsibility for any document submitted for a permit or for construction rests with the engineer or office that reviews and signs it.') +
+      H('2. If a number goes into a contract or a permit') +
+      P2('Whoever uses a number from the program in a contract or in a permit submission is responsible for verifying it, its source and its date, and for having it reviewed by an engineer. The program is not a party to any contract, gives no warranty of accuracy or fitness for a particular purpose, and any number can change when inputs or market prices change.') +
+      H('3. Prices and durations') +
+      P2('Prices are indicative as of the date printed beside each table (Egypt prices 2026-12-03, Saudi and Dubai prices 2026-12-07) and must be verified before contracting. Durations are computed from the planning productivity rates written on screen, not from an approved programme or published rates.') +
+      H('4. What is stored and where') +
+      P2('A drawing you upload (PDF or image) is read in your browser on your device; the image file itself is not uploaded to the server. If you sign in and save a project in My Plans, the project data (name, plot area, floors, areas, cost and the plan data) is stored in the program database on your account. If you are not signed in, it is saved in your browser on your device only. The program also records one anonymous event per generation (plot area and number of floors) with no name, email or phone, to count usage.') +
+      H('5. Who can see it') +
+      P2('Each account sees only its own saved plans. The database is administered by the program owner (Vverse) for operation, support and troubleshooting. The program does not sell data or share it with other parties.') +
+      H('6. Deletion') +
+      P2('You can delete any saved plan from My Plans yourself, and deletion is permanent. To delete your account or any other data, email mohamedshirbeny@gmail.com and the request is carried out on the data held by the program owner.') +
+      H('7. Rights') +
+      P2('Code, design and outputs (c) Vverse / Mohamed Elsharabasy. Commercial use, copying or redistribution without written permission is not allowed. The program is a demo with no commitment to availability or to correcting any number.') +
+      '</div>';
+    ov.innerHTML = '<div style="max-width:820px;margin:0 auto;background:#0f1620;color:#e6edf5;border:1px solid #2b3a4d;border-radius:10px;padding:16px;font:13px/1.75 Tahoma,Arial">' +
+      '<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px"><b style="color:#e8801f">' + (en ? 'Terms and privacy' : 'شروط وخصوصية') + '</b><span style="flex:1"></span>' +
+      '<button id="termsclose" style="background:#2b323c;color:#dfe6ef;border:1px solid #48525f;border-radius:4px;padding:6px 12px">' + (en ? 'Close' : 'إغلاق') + '</button></div>' +
+      ar + eng + '</div>';
+    document.getElementById('termsclose').onclick = () => { ov.style.display = 'none'; };
+    ov.onclick = (e) => { if (e.target === ov) ov.style.display = 'none'; };
+  }
+  if ($('bterms')) $('bterms').onclick = (e) => { e.preventDefault(); termsOpen(); };
+
   ['bsave', 'bopen', 'bshare', 'bjson', 'bload', 'bpdf'].forEach(id => { const e = $(id); if (e) e.addEventListener('click', () => { const d = $('projbox'); if (d && d.tagName === 'DETAILS') d.open = true; }); });
-  window.addEventListener('vvlang', () => { try { if (res && res.candidates) { renderChecks(res.candidates[cur]); paintScore(); } } catch (e) { } });
+  window.addEventListener('vvlang', () => { try { if (res && res.candidates) { renderChecks(res.candidates[cur]); paintScore(); info(); } else if (res) { info(); } } catch (e) { } });
   say('Vverse CAD (local build). Type HELP for commands.'); renderLayers(); generate();
 })();
 </script><script>/* Vverse project save / open / share. (c) all rights reserved
@@ -6435,9 +6631,9 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
   const un = (u) => U[u] || u;
 
   const LEVELS = {
-    eco: { ar: 'اقتصادي', mul: 0.85 },
-    std: { ar: 'متوسط', mul: 1 },
-    lux: { ar: 'فاخر', mul: 1.45 },
+    eco: { ar: 'اقتصادي', en: 'Economy', mul: 0.85 },
+    std: { ar: 'متوسط', en: 'Standard', mul: 1 },
+    lux: { ar: 'فاخر', en: 'Luxury', mul: 1.45 },
   };
   const ST = [
     { v: 0, ar: 'لم يبدأ' },
@@ -6654,17 +6850,61 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
   }
 
   const STAGES = [
-    { id: 'shell', ar: '١. استلام على الطوب الأحمر والتأسيس' },
-    { id: 'plaster', ar: '٢. المحارة والبياض' },
-    { id: 'floor', ar: '٣. الأرضيات والسيراميك والعزل' },
-    { id: 'ceiling', ar: '٤. الأسقف الجبس' },
-    { id: 'paint', ar: '٥. الدهانات' },
-    { id: 'carp', ar: '٦. الأبواب والشبابيك والمطابخ والدواليب' },
-    { id: 'sanitary', ar: '٧. الأدوات الصحية والخلاطات' },
-    { id: 'elecfin', ar: '٨. تشطيب الكهرباء والإضاءة' },
-    { id: 'ac', ar: '٩. التكييف والستائر' },
-    { id: 'final', ar: '١٠. التشطيب النهائي والتسليم' },
+    { id: 'shell', ar: '١. استلام على الطوب الأحمر والتأسيس', en: '1. Handover on red brick and first fix' },
+    { id: 'plaster', ar: '٢. المحارة والبياض', en: '2. Plastering' },
+    { id: 'floor', ar: '٣. الأرضيات والسيراميك والعزل', en: '3. Flooring, tiles and waterproofing' },
+    { id: 'ceiling', ar: '٤. الأسقف الجبس', en: '4. Gypsum ceilings' },
+    { id: 'paint', ar: '٥. الدهانات', en: '5. Painting' },
+    { id: 'carp', ar: '٦. الأبواب والشبابيك والمطابخ والدواليب', en: '6. Doors, windows, kitchens and wardrobes' },
+    { id: 'sanitary', ar: '٧. الأدوات الصحية والخلاطات', en: '7. Sanitary ware and mixers' },
+    { id: 'elecfin', ar: '٨. تشطيب الكهرباء والإضاءة', en: '8. Electrical finish and lighting' },
+    { id: 'ac', ar: '٩. التكييف والستائر', en: '9. Air conditioning and curtains' },
+    { id: 'final', ar: '١٠. التشطيب النهائي والتسليم', en: '10. Final finish and handover' },
   ];
+
+  /* Productivity assumptions for a rough duration: units one crew finishes per working day.
+     Planning assumptions written here, NOT taken from any code, contract or published rate.
+     The crew count and a productivity factor are editable on screen. */
+  const RATE = {
+    inspect: 200, demolish: 20, roughElec: 15, roughPlumb: 3, roughAc: 8,
+    pint: 60, pext: 45, pintCeil: 60,
+    flr: 25, skirting: 60, waterp: 40,
+    gypsum: 30, ceilComm: 18,
+    paint: 70, paintCeil: 80,
+    doorInt: 5, doorEntry: 2, win: 12, kitchen: 6, wardrobe: 5, partition: 20, sign: 2,
+    bathset: 3, sink: 3, heater: 4,
+    elecFin: 20, light: 15, panel: 15,
+    ac: 4, acInstall: 3, curtain: 40,
+    clean: 120, handover: 1
+  };
+  const RATE_LABEL = {
+    inspect: ['فحص واستلام', 'inspection', 'م²'], demolish: ['تكسير وترميم', 'demolition', 'lump'],
+    roughElec: ['تأسيس كهرباء', 'electrical first fix', 'point'], roughPlumb: ['تأسيس سباكة', 'plumbing first fix', 'bath/kitchen'], roughAc: ['تأسيس تكييف', 'AC first fix', 'point'],
+    pint: ['محارة داخلية', 'internal plaster', 'm2'], pext: ['محارة خارجية', 'external plaster', 'm2'], pintCeil: ['محارة أسقف', 'ceiling plaster', 'm2'],
+    flr: ['أرضيات', 'flooring', 'm2'], skirting: ['وزرة', 'skirting', 'm'], waterp: ['عزل مائي', 'waterproofing', 'm2'],
+    gypsum: ['جبس بورد', 'gypsum board', 'm2'], ceilComm: ['أعمال أسقف تانية', 'other ceiling work', 'm2'],
+    paint: ['دهانات حوائط', 'wall paint', 'm2'], paintCeil: ['دهانات أسقف', 'ceiling paint', 'm2'],
+    doorInt: ['باب داخلي', 'internal door', 'pc'], doorEntry: ['باب مدخل', 'entry door', 'pc'], win: ['شباك', 'window', 'm2'],
+    kitchen: ['مطبخ', 'kitchen', 'm'], wardrobe: ['دولاب', 'wardrobe', 'm'], partition: ['قواطيع', 'partitions', 'm2'], sign: ['لافتات', 'signage', 'pc'],
+    bathset: ['طقم حمام', 'bathroom set', 'pc'], sink: ['حوض مطبخ', 'kitchen sink', 'pc'], heater: ['سخان', 'heater', 'pc'],
+    elecFin: ['تشطيب كهرباء', 'electrical finish', 'point'], light: ['إضاءة', 'lighting', 'pc'], panel: ['لوحة كهرباء', 'distribution board', 'pc'],
+    ac: ['تكييف', 'air conditioning', 'pc'], acInstall: ['تركيب تكييف', 'AC install', 'pc'], curtain: ['ستائر', 'curtains', 'm2'],
+    clean: ['تنظيف', 'cleaning', 'lump'], handover: ['تسليم', 'handover', 'lump']
+  };
+  let durCrews = 1, durFactor = 1;
+  function stageDurations(rows) {
+    const by = {};
+    rows.forEach(r => {
+      const rate = (RATE[r.k] || 20) * durFactor;
+      const d = (r.qty || 0) / Math.max(0.01, rate);
+      const s = by[r.stage] || (by[r.stage] = { crewDays: 0, items: 0 });
+      s.crewDays += d; s.items++;
+    });
+    return STAGES.map(st => {
+      const s = by[st.id] || { crewDays: 0, items: 0 };
+      return { id: st.id, ar: st.ar, en: st.en, items: s.items, crewDays: r2(s.crewDays), days: Math.max(1, Math.ceil(s.crewDays / Math.max(1, durCrews))) };
+    });
+  }
 
   function totals(rows) {
     const total = rows.reduce((s, r) => s + (r.total || 0), 0);
@@ -6683,6 +6923,31 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     { id: 'm5', ar: 'بعد التسليم والاستلام', pc: 10 },
   ];
 
+  function durBlock(rows, en) {
+    const ds = stageDurations(rows);
+    const total = ds.reduce((s, d) => s + d.days, 0);
+    const crewDays = r2(ds.reduce((s, d) => s + d.crewDays, 0));
+    let h = '<div class="fdur" style="margin-top:8px;background:#16202c;border:1px solid #2b3a4d;border-radius:8px;padding:8px">';
+    h += '<b style="color:#f2a052;font-size:14px">' + (en ? 'Estimated duration: ' + total + ' working days' : 'المدة التقديرية: ' + total + ' يوم عمل') + '</b>';
+    h += '<div style="font-size:11px;color:#93a4b8;margin:4px 0 6px">' + (en
+      ? 'Sum of the ten stages, run in order (not in parallel). Total crew-days ' + crewDays + '.'
+      : 'مجموع المراحل العشر بالترتيب (مش بالتوازي). إجمالي أيام الطواقم ' + crewDays + '.') + '</div>';
+    h += '<div style="font-size:11px;margin-bottom:6px"><label style="color:#b9c8d8">' + (en ? 'Crews per stage ' : 'عدد الطواقم في المرحلة ') +
+      '<input id="fdurcrews" type="number" min="1" max="20" step="1" value="' + durCrews + '" style="width:52px"></label> &nbsp; <label style="color:#b9c8d8">' + (en ? 'Productivity factor ' : 'معامل الإنتاجية ') +
+      '<input id="fdurfactor" type="number" min="0.4" max="3" step="0.1" value="' + durFactor + '" style="width:52px"></label></div>';
+    h += '<table style="font-size:11px"><tr><th>' + (en ? 'Stage' : 'المرحلة') + '</th><th>' + (en ? 'Items' : 'بنود') + '</th><th>' + (en ? 'Crew-days' : 'أيام طواقم') + '</th><th>' + (en ? 'Days' : 'أيام') + '</th></tr>';
+    ds.forEach(d => { h += '<tr><td>' + (en ? d.en : d.ar) + '</td><td>' + d.items + '</td><td>' + d.crewDays + '</td><td><b>' + d.days + '</b></td></tr>'; });
+    h += '<tr style="border-top:2px solid #48525f"><td><b>' + (en ? 'Total' : 'الإجمالي') + '</b></td><td></td><td>' + crewDays + '</td><td><b>' + total + '</b></td></tr></table>';
+    h += '<details style="margin-top:6px"><summary style="cursor:pointer;font-size:11px;color:#a7bcd8">' + (en ? 'The productivity rates behind this (units per crew-day)' : 'المعدلات اللي حسبت عليها (وحدة لكل طاقم في اليوم)') + '</summary>';
+    h += '<div style="font-size:10px;color:#93a4b8;line-height:1.6;margin-top:4px">' + (en
+      ? 'These are planning assumptions written into the program to give a rough duration. They are not from any code, contract, published productivity rate or the project schedule, and the program has not been timed against a real site. A contractor or project manager has to set the real rates.'
+      : 'دي افتراضات تخطيط مكتوبة في البرنامج عشان تطلع مدة تقريبية. مش من كود ولا عقد ولا معدل إنتاجية منشور ولا برنامج زمني، والبرنامج ما اتوقتش على موقع حقيقي. المقاول أو مدير المشروع هو اللي بيحدد المعدلات الحقيقية.') + '</div>';
+    h += '<table style="font-size:10px;margin-top:4px"><tr><th>' + (en ? 'Work' : 'البند') + '</th><th>' + (en ? 'Rate' : 'المعدل') + '</th></tr>';
+    Object.keys(RATE).forEach(k => { const L = RATE_LABEL[k]; if (!L) return; h += '<tr><td>' + (en ? L[1] : L[0]) + '</td><td>' + RATE[k] + ' ' + L[2] + (en ? '/crew-day' : '/طاقم يوم') + '</td></tr>'; });
+    h += '</table></details></div>';
+    return h;
+  }
+
   function render() {
     const box = $('fin');
     if (!box) return;
@@ -6690,15 +6955,19 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     if (!c) { box.innerHTML = '<div class="fnote">ولّد تصميم أولاً، وبعدها مديول التشطيبات يبني الجدول من كميات التصميم.</div>'; return; }
     const rows = build(c);
     const t = totals(rows);
-    const pf = profile(), cu = curOf(pf).s;
+    const pf = profile(), enF = !!(window.VVI18N && VVI18N.lang === 'en'), cu = enF ? curOf(pf).c : curOf(pf).s;
+    const lvl = LEVELS[S.level] || LEVELS.std;
     box.innerHTML =
       '<div class="fsum"><b>' + num(t.total) + ' ' + cu + '</b> ' +
-      (pf === 'egypt' ? 'استرشادي لـ ' + num(c.area) + ' م² (' + num(t.total / Math.max(1, c.area)) + ' ' + cu + '/م²)'
-        : 'للبنود اللي ليها سعر منشور (' + (rows.length - t.np) + ' من ' + rows.length + ' بند)') +
-      (t.np ? '<br><small>' + t.np + ' بند مفيش له سعر منشور، مش داخل في الرقم.</small>' : '') + '<br>' +
-      '<small>مستوى ' + (LEVELS[S.level] || LEVELS.std).ar + ' — ' + rows.length + ' بند في ' + STAGES.length + ' مراحل — إنجاز ' + Math.round(t.prog * 100) + '%</small></div>' +
-      '<button id="bfin" style="width:100%;margin-top:6px">افتح مديول التشطيبات</button>';
+      (pf === 'egypt' ? (enF ? 'indicative for ' + num(c.area) + ' m2 (' + num(t.total / Math.max(1, c.area)) + ' ' + cu + '/m2)' : 'استرشادي لـ ' + num(c.area) + ' م² (' + num(t.total / Math.max(1, c.area)) + ' ' + cu + '/م²)')
+        : (enF ? 'for the items that have a published price (' + (rows.length - t.np) + ' of ' + rows.length + ' items)' : 'للبنود اللي ليها سعر منشور (' + (rows.length - t.np) + ' من ' + rows.length + ' بند)')) +
+      (t.np ? '<br><small>' + (enF ? t.np + ' items have no published price and are not in this figure.' : t.np + ' بند مفيش له سعر منشور، مش داخل في الرقم.') + '</small>' : '') + '<br>' +
+      '<small>' + (enF ? lvl.en + ' level - ' + rows.length + ' items in ' + STAGES.length + ' stages - ' + Math.round(t.prog * 100) + '% done' : 'مستوى ' + lvl.ar + ' — ' + rows.length + ' بند في ' + STAGES.length + ' مراحل — إنجاز ' + Math.round(t.prog * 100) + '%') + '</small></div>' +
+      '<button id="bfin" style="width:100%;margin-top:6px">' + (enF ? 'Open the finishing module' : 'افتح مديول التشطيبات') + '</button>' + durBlock(rows, enF);
     const b = $('bfin'); if (b) b.onclick = open;
+    const cIn = $('fdurcrews'), fIn = $('fdurfactor');
+    if (cIn) cIn.oninput = () => { durCrews = Math.max(1, Math.min(20, +cIn.value || 1)); render(); };
+    if (fIn) fIn.oninput = () => { durFactor = Math.max(0.4, Math.min(3, +fIn.value || 1)); render(); };
   }
 
   function open() {
@@ -7697,7 +7966,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     }
 
     const sd = ST.design(res, cand, { soil: qNet });
-    if (!sd || !sd.ok) { out.refusals.push({ ar: 'التصميم الإنشائي المبدئي اترفض: ' + ((sd && sd.reason) || 'سبب غير معروف'), src: 'VVSTRUCT' }); return out; }
+    if (!sd || !sd.ok) { out.refusals.push({ ar: 'تقدير الكميات الإنشائية اترفض: ' + ((sd && sd.reason) || 'سبب غير معروف'), src: 'VVSTRUCT' }); return out; }
 
     const n = sd.column.count;
     const B = sd.footing.B, t = sd.footing.t;
@@ -7719,7 +7988,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
       ['ضغط التربة الفعلي', sd.footing.bearingActual + ' من ' + qNet + ' كيلو باسكال', 'لازم يفضل أقل من الصافي المسموح'],
       ['حفر', excavV + ' م³', 'حجم الحفر لكل القواعد مع مساحة شغل ' + WORK + ' م من كل جانب'],
       ['خرسانة عادية (نظافة)', blindV + ' م³', 'طبقة ' + BLIND + ' م تحت كل قاعدة'],
-      ['خرسانة القواعد', footV + ' م³', 'من التصميم الإنشائي المبدئي'],
+      ['خرسانة القواعد', footV + ' م³', 'من تقدير الكميات الإنشائية'],
       ['ردم', backV + ' م³', 'حجم الحفر ناقص الخرسانة'],
       ['إحلال', replV > 0 ? replV + ' م³' : 'مفيش', repl > 0 ? 'سمك إحلال ' + repl + ' م تحت القواعد (مدخل منك)' : 'مفيش سمك إحلال مدخل']
     ];
@@ -8928,9 +9197,22 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
 (function () {
   'use strict';
   const D = {
+'شروط الاستخدام والخصوصية':'Terms of use and privacy',
+'ارتفاع الدور م (قيمة مثال منك، مفيش بند بيحدده)':'Storey height m (an example value from you; no clause sets it)',
+'عرض الشارع م (الارتداد الأمامي بيتحسب منه)':'Street width m (the front setback is computed from it)',
+'السعودية: فيلا دورين + ملحق علوي (14 م) أو عمارة سكنية حتى 23 م. النسب: أرضي 75% (عمارة 65%) وفوق 75% وملحق 70%. عرض السلم 0.90 فيلا و1.20 عمارة. كل بند بمصدره تحت في «كل الفحوصات».':'Saudi Arabia: a villa of two floors plus an upper annex (14 m), or an apartment building up to 23 m. Ratios: ground 75% (apartment building 65%), upper floors 75%, upper annex 70%. Stair width 0.90 for a villa and 1.20 for an apartment building. Every check carries its source under All checks.',
+'قطعة نموذجية: أرقام مثال للتجربة. أي شرط مجهول بيتكتب «مش متحقق».':'Model plot: example numbers to try the program. Any condition that is unknown is written as Not verified.',
+'قواعد الخليج مأخوذة من المصادر المكتوبة في كل بند (اسم القاعدة وتاريخها). أي بند مش متحقق منه مكتوب «مش متحقق». الأبعاد لمحاور الحوائط. البرنامج مش بيقول «مطابق»: بيفحص ويشرح.':'Gulf rules come from the sources written in each check (the name of the rule and its date). Any check that is not verified is written as Not verified. Dimensions are to wall centrelines. The program never says compliant: it checks and explains.',
+'عرض الشارع م (لفحص الارتفاع: 1.5 × العرض)':'Street width m (used for the height check: 1.5 × the width)',
+'الأنظمة الهندسية (تقدير أولي)':'Engineering systems (first-level estimate)',
+'تحليل الأنظمة: مياه وخزانات، صحي وصرف، كهرباء، غاز، حريق ومخارج، أساسات وتربة، زلازل، تهوية وإضاءة طبيعية، جراج وأمطار':'Analyse the systems: water and tanks, sanitary and drainage, electrical, gas, fire and egress, foundations and soil, seismic, natural ventilation and daylight, garage and stormwater',
+'تقدير استرشادي: مقاسات بقواعد تقريبية شائعة، مش تحليل إنشائي، ومفيش نص كود اتأكد منه. الأحمال والمقاومة وضغط التربة مدخلات منك، والقيم الافتراضية موضوعة مؤقتًا. الرقم اللي تحت هو نفسه اللي في المقايسة.':'Indicative estimate: sizes follow common rules of thumb, this is not a structural analysis, and no code text was verified. Loads, strengths and soil bearing are your inputs; the defaults are placeholders. The number below is the same one in the BOQ.',
+'مثال 15':'e.g. 15','Fit / ملاءمة الشاشة':'Fit','موجب توسيع، سالب تصغير (م)':'positive grows the building, negative shrinks it (m)',
 'الدولة / البروفايل':'Country / profile','مصر (الافتراضي)':'Egypt (default)','السعودية':'Saudi Arabia','دبي':'Dubai','ارتفاع الدور م (مدخل منك)':'Storey height m (your input)','منسوب الدور الأرضي م':'Ground floor level m','عرض الشارع م (الارتداد الأمامي بيتحسب منه)':'Street width m (front setback is computed from it)','ملحق علوي (دور مستقل بقواعده)':'Upper annex (a floor with its own rules)','مساحة الملحق العلوي م²':'Upper annex area m²','مسار دبي':'Dubai path','قطعة حقيقية (برقم الـDCR)':'Real plot (with DCR number)','قطعة نموذجية (مثال بدون ادعاء توافق)':'Model plot (example, no compliance claim)','رقم الـDCR':'DCR number','تاريخ القاعدة':'Rule date','نسبة بناء %':'Coverage %','ارتفاع أقصى م':'Max height m','مش متحقق':'Not verified','كل الفحوصات':'All checks','اختار البلد: القواعد مقفولة ولكل بند مصدره':'Pick the country: rules are locked and every check has its source',
 'تحليل الموقع وقرار الاستخدام (استرشادي)':'Site analysis and use decision (indicative)',
-'تصميم إنشائي مبدئي، يحتاج اعتماد مهندس إنشائي':'Preliminary structural scheme, needs a structural engineer to approve',
+'تصميم إنشائي مبدئي، يحتاج اعتماد مهندس إنشائي':'Structural quantity estimate (not a structural design), needs an engineer to approve',
+'تقدير كميات إنشائية (مش تصميم إنشائي)، يحتاج اعتماد مهندس إنشائي':'Structural quantity estimate (not a structural design), needs an engineer to approve',
+'احسب تقدير الكميات الإنشائية':'Compute the structural quantity estimate','احسب التصميم الإنشائي المبدئي':'Compute the structural quantity estimate',
 'مبدئي واسترشادي: مقاسات بقواعد تقريبية شائعة، مش تحليل إنشائي، ومفيش نص كود اتأكد منه. الأحمال والمقاومة وضغط التربة مدخلات منك، والقيم الافتراضية موضوعة مؤقتًا.':'Preliminary and indicative: sizes follow common rules of thumb, this is not a structural analysis, and no code text was verified. Loads, strengths and soil bearing are your inputs; the defaults are placeholders.',
 'حمل حي kN/m²':'Live load kN/m²','حمل ميت إضافي kN/m²':'Extra dead load kN/m²','خرسانة fcu ميجا':'Concrete fcu MPa','حديد fy ميجا':'Steel fy MPa','ضغط التربة المسموح kPa (محتاج تقرير تربة)':'Allowable soil bearing kPa (needs a soil report)','احسب التصميم الإنشائي المبدئي':'Compute the preliminary structural scheme','تحميل ملف المراجعة للمهندس (Markdown)':'Download the engineer review file (Markdown)','تحليل الموقع: خدمات موجودة ونقص، سكان وكثافة، ترشيح استخدام، تكلفة وربح، بيع مقابل إيجار':'Site analysis: existing services and gaps, population and density, use recommendation, cost and profit, sale vs rent',
 'المشروع':'project','ومش':'and does not','وهوامش':'and margins','ومقاس الورق':'and paper size','مفيش':'no','حفظ بصيغة':'save as','حفظ':'Save','مدى حركة الحوائط':'Wall move range','قبل التطبيق':'before applying','أقصر':'shortest','أطول':'longest','مفيش حركة':'no movement','استخدم':'use','أعمدة':'columns','زي ما هي':'unchanged','دلوقتي':'now','دورة الترخيص':'Licensing workflow','ديمو':'demo','المشروع والحفظ':'Project and saving','اسم المشروع':'Project name','اسم المكتب':'Office name','اسم العميل':'Client name','الراسم':'Drawn by','مقاس اللوحة':'Sheet size','حفظ المشروع':'Save project',
