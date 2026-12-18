@@ -115,7 +115,12 @@ body[data-step="1"] #cv,body[data-step="1"] #right{display:none!important}
 body[data-step="2"] #left,body[data-step="2"] #right{display:none!important}
 body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
 #cv{order:1;flex:none;width:100%;height:auto;min-height:0}
-#cvwrap{height:52vh;min-height:280px}
+#modesel{flex-wrap:nowrap!important;gap:3px!important}#modesel .mbtn{flex:1 1 0;min-width:0;padding:6px 2px;font-size:11px;white-space:nowrap;background:#1b222b;color:#c9d4e2;border:1px solid #3a4553;border-radius:5px}
+#modesel .mbtn.on{background:#e8801f;color:#111;border-color:#e8801f;font-weight:700}
+#cvwrap{height:62vh;min-height:320px}
+#zoombar{position:absolute;left:8px;top:8px;display:flex;gap:6px;z-index:4}
+#zoombar button{width:38px;height:38px;font-size:18px;line-height:1;background:rgba(20,28,38,.86);color:#e6edf5;border:1px solid #35506b;border-radius:8px;padding:0}
+#zoombar button:active{background:#28405a}
 #left{order:2;width:100%;border-right-width:0;border-top-width:1px;overflow:visible}
 #right{order:3;width:100%;border-left-width:0;border-top-width:1px;overflow:visible}
 .panel{overflow:visible}
@@ -172,6 +177,8 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
 <div id="dmodel" style="display:none"><small>قطعة نموذجية: أرقام مثال للتجربة. أي شرط مجهول بيتكتب «مش متحقق».</small></div></div>
 <button class="pri big" id="gen" style="width:100%;margin-top:10px">اعمل المخطط</button>
 <div id="genhint"><small id="genhintt">هيطلعلك 8 تصميمات مرتبة بالدرجة. باقي الإعدادات في «خيارات متقدمة» تحت.</small></div>
+<div id="modesel" style="display:flex;gap:4px;margin:6px 0 2px">
+<button type="button" class="mbtn on" data-m="villa">سكني</button><button type="button" class="mbtn" data-m="apt">عمارة</button><button type="button" class="mbtn" data-m="shop">تجاري</button><button type="button" class="mbtn" data-m="office">مكتبي</button></div>
 <div id="msgs"></div>
 <details class="adv" id="adv"><summary>خيارات متقدمة</summary><div class="advbody">
 <h4>نوع المشروع</h4><select id="mode"><option value="villa">فيلا</option><option value="apt">عمارة سكنية (وحدات قابلة للتعديل)</option></select>
@@ -180,7 +187,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
 <div id="shapeex" style="display:none"><div class="row"><div><label>الركن</label><select id="corner"><option value="tr">أعلى يمين</option><option value="tl">أعلى شمال</option><option value="br">أسفل يمين</option><option value="bl">أسفل شمال</option></select></div><div><label>أ (أفقي) م</label><input id="ca" type="number" value="6" step="0.5"></div><div><label>ب (رأسي) م</label><input id="cb" type="number" value="8" step="0.5"></div></div></div>
 <div id="man" style="display:none"><h4>أرقام قطعتك</h4><small>الافتراضي من قرارا الجيزة 266 و267 لسنة 2026: نسبة إجمالي المسطحات 80% وارتداد أدنى 1.5 م وارتفاع 1.5 × عرض الشارع. كل رقم قابل للتعديل.</small><div class="row"><div><label>أمامي</label><input id="mf" type="number" value="1.5" step="0.5"></div><div><label>خلفي</label><input id="mr" type="number" value="1.5" step="0.5"></div><div><label>جانبي</label><input id="ms" type="number" value="1.5" step="0.5"></div></div><div class="row"><div><label>نسبة البناء % (إجمالي المسطحات)</label><input id="mc" type="number" value="80"></div><div><label>أدوار</label><input id="mn" type="number" value="3"></div></div></div>
 <div id="villaex"><div class="row"><div><label>عدد الأدوار</label><input id="fl" type="number" value="2" min="1" max="4"></div><div><label>غرف النوم (0 = تلقائي)</label><input id="beds" type="number" value="0" min="0" max="8"></div></div></div>
-<div id="aptex" style="display:none"><div class="row"><div><label>أدوار سكنية (فوق الجراج)</label><input id="aptfl" type="number" value="3" min="1" max="4"></div><div><label>وحدات في الدور (1-4)</label><input id="aptu" type="number" value="2" min="1" max="4"></div></div><div class="row"><div><label><input id="aptlift" type="checkbox" checked style="width:auto"> مصعد</label></div><div><label><input id="aptpool" type="checkbox" checked style="width:auto"> حمام سباحة مشترك</label></div></div><label>ترتيب الوحدات في الدور</label><select id="aptarr"><option value="auto">تلقائي (يعرض الاتنين)</option><option value="side">جنب بعض (كلهم على الشارع)</option><option value="fb">قدام وورا (لما العميل عايز عدد أكبر)</option></select>
+<div id="aptex" style="display:none"><div class="row"><div><label>أدوار سكنية (فوق الجراج)</label><input id="aptfl" type="number" value="3" min="1" max="4"></div><div><label>وحدات في الدور (1-4)</label><input id="aptu" type="number" value="2" min="1" max="4"></div></div><div class="row"><div><label>عدد غرف النوم في الوحدة</label><select id="aptbeds"><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option></select></div><div></div></div><div class="row"><div><label><input id="aptlift" type="checkbox" checked style="width:auto"> مصعد</label></div><div><label><input id="aptpool" type="checkbox" checked style="width:auto"> حمام سباحة مشترك</label></div></div><label>ترتيب الوحدات في الدور</label><select id="aptarr"><option value="auto">تلقائي (يعرض الاتنين)</option><option value="side">جنب بعض (كلهم على الشارع)</option><option value="fb">قدام وورا (لما العميل عايز عدد أكبر)</option></select>
 <small>الدور الأرضي = جراج (بايلوتس) + مدخل. القواعد مقفولة في البرنامج.</small></div>
 <label>مساحة البناء المطلوبة م² (0 = أقصى مسموح)</label><input id="tarea" type="number" value="0" min="0" step="5"><label>زيادة الأدوار العليا م² (بلكونات وبروزات ومناور) — افتراض المستخدم، مش قاعدة رسمية</label><input id="uextra" type="number" value="0" min="0" step="5">
 <small>تقدر تبني على جزء من الأرض: اكتب البصمة اللي عايزها والباقي يفضل جنينة/فناء. في المدن المقفولة الزيادة عن المسموح بتتقص بتحذير.</small>
@@ -199,12 +206,12 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
 <h4>الشمال</h4><small>الشمال لفوق في الرسم. الشارع (الواجهة) تحت.</small>
 <h4>ملاحظات</h4><small id="egnote">القواعد المقفولة مأخوذة من كراسة المرحلة 11 (يونيو 2026) وفيها صفوف محتاجة مراجعة. الأبعاد لمحاور الحوائط. الفحص آلي — مش شهادة ومش بديل عن مهندس مختص</small><small id="gnote" style="display:none">قواعد الخليج مأخوذة من المصادر المكتوبة في كل بند (اسم القاعدة وتاريخها). أي بند مش متحقق منه مكتوب «مش متحقق». الأبعاد لمحاور الحوائط. الفحص آلي — مش شهادة ومش بديل عن مهندس مختص</small>
 </div>
-<div id="cv"><div id="cvwrap"><svg id="svg"></svg><button id="bfit" type="button" title="Fit / ملاءمة الشاشة">⤢ Fit</button></div>
+<div id="cv"><div id="cvwrap"><svg id="svg"></svg><button id="bfit" type="button" title="Fit / ملاءمة الشاشة">⤢ Fit</button><div id="zoombar"><button id="zin" type="button" title="تكبير">＋</button><button id="zout" type="button" title="تصغير">－</button><button id="zfit" type="button" title="ملاءمة الدور">⤢</button></div></div>
 <div id="badges"><div id="ready"><b id="readyn">-</b><span>جاهزية</span><small id="readywhy">ده تقييم البرنامج للتصميم من 100، مش شهادة اعتماد.</small></div><button id="b3dopen" style="display:none">شوف البيت 3D</button><div id="unmetbadge"></div></div>
 </div>
 <div id="right" class="panel">
 <h4>التصميمات (مرتبة بالدرجة)</h4><div id="cands"></div>
-<h4>ملاحظات <span id="notesn"></span></h4><div id="notes"></div>
+<div id="noteswrap"><h4>ملاحظات <span id="notesn"></span></h4><div id="notes"></div></div>
 <details id="allchecks"><summary>كل الفحوصات</summary><div id="checks"></div></details>
 <div id="editbox" style="display:none"><h4>تعديل الغرف</h4><small>للفيلا والعمارات (في العمارة: غرف الوحدات في الأدوار السكنية بس، وكل تعديل بيأثر على وحدة واحدة). كل تعديل بيتفحص بنفس القواعد (مساحات، عرض، شبابيك، وصول) ولو كسر قاعدة بيترفض بالسبب والمصدر. المقايسة بتتحسب تاني من الخطة المعدّلة. إعادة التوليد بتمسح التعديلات.</small>
 <div class="row"><div><label>الدور</label><select id="efl"></select></div><div><label>الغرفة (أو اضغط عليها في الرسم)</label><select id="erm"></select></div></div>
@@ -284,6 +291,8 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
 
   /* Max length/width ratio per room type (tester Mohamed Yasser note 1, Dec 2026). Long thin rooms are rejected. Corridor/stair/balcony/shaft/lift are exempt. */
   const RATIO = { salon: 2, living: 2, dining: 2, lounge: 2, kitchen: 2.5, masterBed: 2, bed: 2, kidsBed: 2, study: 2.2, maid: 2.2, entryHall: 2.5, bath: 2, masterBath: 2, wc: 2, laundry: 2, storage: 2.5, garage: 3 };
+  /* a service room stays a share of the room it serves (a master bath under half its master bedroom) */
+  const HOSTLIM = { masterBath: 0.45, bath: 0.55, wc: 0.3, laundry: 0.4, storage: 0.5 };
   V.RATIO = RATIO;
 
   /* ---------- Locked rules (not editable on the page). NUCA Beit El-Watan phase 11 booklet, June 2026 (rows transcribed from booklet images: re-check before quoting) ---------- */
@@ -493,9 +502,9 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     const cwMin = Math.min.apply(0, cols.map(c => c.w));
     // side-by-side pairing (tester note 2: rooms must not all be full-column strips). Windowless service rooms share a row with a host room on the exterior side.
     if (cwMin >= 4.3) {
-      const FORB = ['entryHall', 'salon', 'living', 'dining']; // wet rooms must not open onto these
+      const FORB = ['entryHall', 'salon', 'living', 'dining', 'kitchen']; // wet rooms must not open onto these; a bathroom door onto a kitchen is a generation error
       const annexable = (tp) => !ROOMS[tp].win && !ROOMS[tp].bed && !['corridor', 'stair', 'shaft', 'lift', 'balcony', 'garage'].includes(tp);
-      const pref = { masterBath: ['masterBed', 'bed', 'kidsBed'], bath: ['bed', 'masterBed', 'kidsBed', 'kitchen', 'study', 'maid'], wc: ['kitchen', 'study', 'maid', 'bed'], laundry: ['kitchen', 'study', 'maid', 'bed'], storage: ['study', 'kitchen', 'bed', 'maid'] };
+      const pref = { masterBath: ['masterBed', 'bed', 'kidsBed'], bath: ['bed', 'masterBed', 'kidsBed', 'study', 'maid'], wc: ['study', 'maid', 'bed', 'lounge'], laundry: ['kitchen', 'study', 'maid', 'bed'], storage: ['study', 'kitchen', 'bed', 'maid'] };
       list.filter(r => annexable(r.tp) && !r.paired && !r.isHost).forEach(ba => {
         const hostOk = (x) => !x.paired && !x.isHost && !annexable(x.tp) && !(ROOMS[ba.tp].wet && FORB.includes(x.tp));
         const prefs = pref[ba.tp] || [];
@@ -514,7 +523,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     free.forEach((f, ci) => {
       let items = colItems[ci]; if (!items.length) return; const cw = f.col.w; const total = f.y1 - f.y0;
       const ratioOf = (tp) => RATIO[tp] || 3;
-      const minOf = (tp, w) => { const T = ROOMS[tp]; return Math.max(T.minA / w, T.minW, T.wet || tp === 'storage' ? 1.3 : Math.max(2.4, w / 2.6), w / ratioOf(tp)) + 0.05; };
+      const minOf = (tp, w) => { const T = ROOMS[tp]; return Math.max(T.minA / w, T.minW, T.wet || tp === 'storage' ? 1.3 : Math.max(2.4, w / 2.6), w / ratioOf(tp)) + 0.12; }; // 12 cm over the minimum: a room is never born exactly on the limit and then rejected by the clear-area check
       const maxOf = (tp, w) => Math.min(ratioOf(tp) * w, (MAXA[tp] || 1e9) / w); // depth cap: ratio limit and the reasonable-area cap
       const REM = ['storage', 'study', 'laundry', 'living', 'maid', 'lounge'];
       const build_ = () => {
@@ -522,6 +531,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
         items.forEach(i => {
           if (i.paired) { const ba = i.paired; let bw = r2(clamp(ba.a / 2.8, 1.7, 2.4));
             bw = Math.min(bw, r2(cw - Math.max(ROOMS[i.tp].minW, 2.3) - 0.05)); // the host keeps at least its minimum width
+            const hlim = HOSTLIM[ba.tp] || 0.6; bw = Math.min(bw, r2(hlim * cw / (1 + hlim))); // per-type share of the host: a master bath stays under half its master bedroom
             if (bw >= Math.max(ROOMS[ba.tp].minW, 1.5) - 1e-9) { out.push({ pair: [{ tp: i.tp, a: i.a - ba.a }, ba], tp: i.tp, a: i.a, bw, k: ROOMS[i.tp].rank }); return; }
             out.push({ tp: i.tp, a: i.a - ba.a, k: ROOMS[i.tp].rank }); out.push({ tp: ba.tp, a: ba.a, k: ROOMS[ba.tp].rank }); return; // pair does not fit this column: two plain rows
           }
@@ -541,6 +551,26 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
         if (!tp) break;
         usedFill.add(tp); items.push({ tp, a: ROOMS[tp].tA * (0.9 + R() * 0.2) });
         rows = build_(); rebalance();
+      }
+      /* a paired row puts the service room on the outside wall and leaves the host with no facade.
+         Keep a pair only on a row that touches the front or rear facade (the host keeps that window);
+         inside the plan, split the pair into two full-width rows so no room loses its window. */
+      const atFirst = f.y0 < 0.02, atLast = f.y1 > H - 0.02;
+      rows = rows.reduce((acc, r, idx) => {
+        if (!r.pair) { acc.push(r); return acc; }
+        const facade = (idx === 0 && atFirst) || (idx === rows.length - 1 && atLast);
+        if (facade) { acc.push(r); return acc; }
+        const h1 = r.pair[0], h2 = r.pair[1];
+        acc.push({ tp: h1.tp, a: Math.max(1, r.a - h2.a), k: ROOMS[h1.tp].rank, min: minOf(h1.tp, cw), max: maxOf(h1.tp, cw) });
+        acc.push({ tp: h2.tp, a: Math.max(1, h2.a), k: ROOMS[h2.tp].rank, min: minOf(h2.tp, cw), max: maxOf(h2.tp, cw) });
+        return acc;
+      }, []);
+      let sumMin = rows.reduce((s2, r) => s2 + (r.min || 0), 0);
+      while (sumMin > total && rows.length > 1) {
+        let bi = -1, ba = 1e9;
+        rows.forEach((r, i) => { if (['storage', 'laundry', 'wc', 'bath', 'masterBath'].includes(r.tp) && r.a < ba) { ba = r.a; bi = i; } });
+        if (bi < 0) break;
+        rows.splice(bi, 1); sumMin = rows.reduce((s2, r) => s2 + (r.min || 0), 0);
       }
       rows.forEach(r => { if (!r.pair) r.k = ROOMS[r.tp].rank; r.k += R() * cand.jit; });
       rows.sort((a, b) => a.k - b.k);
@@ -603,14 +633,33 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
       if (Math.abs(r.x + r.w - fl.W) < 0.02) segs.push({ orient: 'v', pos: fl.W, lo: r.y, hi: r.y + r.h });
       if (r.y < 0.02) segs.push({ orient: 'h', pos: 0, lo: r.x, hi: r.x + r.w });
       if (Math.abs(r.y + r.h - fl.H) < 0.02) segs.push({ orient: 'h', pos: fl.H, lo: r.x, hi: r.x + r.w });
-      if (!segs.length) return;
-      const area = r.w * r.h; const need = T.win ? Math.max(L.winMinArea, area * (T.kit ? L.winPctWet : L.winPct) * 1.15) : (T.wet ? 0.4 : 0);
+      if (!segs.length) { if (T.wet) r.noExt = true; return; }
+      const area = r.w * r.h; const need = T.win ? Math.max(L.winMinArea, area * (T.kit ? L.winPctWet : L.winPct) * 1.35) : (T.wet ? 0.4 : 0); /* gross-to-clear margin: walls take about 10% of the room */
       if (need <= 0) return; const H = 1.3, ww = T.win ? 1.4 : 0.6; let got = 0; r.noExt = false;
       segs.sort((a, b) => (b.hi - b.lo) - (a.hi - a.lo));
+      /* a window goes into the free wall between columns, never in front of one: cut the column footprints out of the
+         wall line first, then fill the gaps. A window standing on a column is not a window in the drawing review. */
+      const colsW = (typeof columnRects === 'function') ? columnRects(fl) : [];
+      const wallGaps = (s) => { const hz = s.orient === 'h', band = 0.3; let iv = [[s.lo, s.hi]];
+        colsW.filter(q => hz ? (q.y + q.h > s.pos - band && q.y < s.pos + band) : (q.x + q.w > s.pos - band && q.x < s.pos + band))
+          .map(q => hz ? [q.x, q.x + q.w] : [q.y, q.y + q.h])
+          .forEach(([a, b]) => { iv = iv.flatMap(([l, u]) => (b <= l + 1e-9 || a >= u - 1e-9) ? [[l, u]] : [[l, Math.min(a, u)], [Math.max(b, l), u]].filter(([p, q2]) => q2 - p > 0.05)); });
+        return iv.filter(([l, u]) => u - l >= 0.5).sort((x, y) => (y[1] - y[0]) - (x[1] - x[0])); };
       for (const s of segs) {
-        const len = s.hi - s.lo; const cnt = Math.max(1, Math.min(Math.floor((len - 0.4) / (ww + 0.6)) || 1, Math.ceil((need - got) / (ww * H))));
-        const wdt = T.win ? Math.min(ww, len - 0.5) : Math.min(ww, len - 0.3); if (wdt < 0.4) continue;
-        for (let k = 0; k < cnt && got < need; k++) { const c = s.lo + (k + 0.5) * len / cnt; fl.windows.push({ room: r.id, orient: s.orient, pos: s.pos, c, w: r2(wdt) }); got += wdt * H; }
+        for (const gap of wallGaps(s)) {
+          const lo = gap[0], hi = gap[1], len = hi - lo;
+          let cnt = Math.max(1, Math.ceil((need - got) / (ww * H)));
+          cnt = Math.min(cnt, Math.max(1, Math.floor((len - 0.1) / 1.0)));
+          let wdt = T.win ? Math.min(ww, len - 0.2) : Math.min(ww, len - 0.2);
+          if (wdt < 0.4) continue;
+          /* a big room needs more opening area: widen the windows along the wall, up to the free length */
+          if (cnt * wdt * H < need - got + 1e-6) wdt = Math.min(len - 0.2, Math.max(wdt, (need - got) / (cnt * H)));
+          const inset = 0.08; /* keep the opening off the column faces at both ends of the gap */
+          while (cnt > 1 && cnt * 0.9 + 2 * inset > len + 1e-9) cnt--;
+          wdt = Math.max(0.4, Math.min(wdt, (len - 2 * inset) / cnt));
+          for (let k = 0; k < cnt && got < need; k++) { const c = lo + inset + (k + 0.5) * (len - 2 * inset) / cnt; fl.windows.push({ room: r.id, orient: s.orient, pos: s.pos, c, w: r2(wdt) }); got += wdt * H; }
+          if (got >= need) break;
+        }
         if (got >= need) break;
       }
     });
@@ -630,15 +679,25 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     while (q.length) { const c = q.shift(); (adj[c] || []).forEach(n => { if (!seen.has(n)) { seen.add(n); q.push(n); } }); }
     const unreachable = rooms.filter(r => !seen.has(r.id)); res.reach = 1 - unreachable.length / rooms.length; if (unreachable.length) { notes.reach = unreachable.map(r => ROOMS[r.type].ar).join('، '); notesEn.reach = unreachable.map(r => ROOMS[r.type].en).join(', '); }
     res.entry = fl.index === 0 ? (fl.doors.some(d => d.kind === 'entry') ? 1 : 0) : 1;
-    let badA = 0, badW = 0, badAsp = 0; const nA = [], nW = [], nAE = [], nWE = [];
-    rooms.forEach(r => { const T = ROOMS[r.type]; const a = r.w * r.h, mw = Math.min(r.w, r.h); if (T.minA && a + 1e-6 < T.minA) { badA++; nA.push(T.ar); nAE.push(T.en); } if (T.minW && mw + 1e-6 < T.minW) { badW++; nW.push(T.ar); nWE.push(T.en); } const rmax = RATIO[r.type]; const asp = Math.max(r.w, r.h) / mw; if ((rmax && asp > rmax + 1e-6) || (!rmax && (T.hab || T.kit) && asp > 2.7)) badAsp++; });
-    res.minA = 1 - badA / rooms.length; res.minW = 1 - badW / rooms.length; res.prop = 1 - badAsp / rooms.length; if (nA.length) { notes.minA = nA.join('، '); notesEn.minA = nAE.join(', '); } if (nW.length) { notes.minW = nW.join('، '); notesEn.minW = nWE.join(', '); }
+    let badA = 0, badW = 0, badAsp = 0; const nA = [], nW = [], nAE = [], nWE = [], nP = [];
+    rooms.forEach(r => { const T = ROOMS[r.type]; const a = r.w * r.h, mw = Math.min(r.w, r.h); if (T.minA && a + 1e-6 < T.minA) { badA++; nA.push(T.ar); nAE.push(T.en); } if (T.minW && mw + 1e-6 < T.minW) { badW++; nW.push(T.ar); nWE.push(T.en); } const rmax = RATIO[r.type]; const asp = Math.max(r.w, r.h) / mw; if ((rmax && asp > rmax + 1e-6) || (!rmax && (T.hab || T.kit) && asp > 2.7)) { badAsp++; nP.push(T.ar + ' ' + r1(r.w) + '×' + r1(r.h)); } });
+    res.minA = 1 - badA / rooms.length; res.minW = 1 - badW / rooms.length; res.prop = 1 - badAsp / rooms.length; if (nP.length) { notes.prop = nP.slice(0, 3).join('، '); notesEn.prop = nP.slice(0, 3).join(', '); } if (nA.length) { notes.minA = nA.join('، '); notesEn.minA = nAE.join(', '); } if (nW.length) { notes.minW = nW.join('، '); notesEn.minW = nWE.join(', '); }
     // windows
     let need = 0, bad = 0, badBed = 0, nBed = 0;
-    rooms.forEach(r => { const T = ROOMS[r.type]; if (!T.win) return; need++; const got = fl.windows.filter(w => w.room === r.id).reduce((s, w) => s + w.w * 1.3, 0); const req = Math.max(L.winMinArea, r.w * r.h * (T.kit ? L.winPctWet : L.winPct)); if (got + 1e-6 < req) bad++; if (T.bed) { nBed++; if (!got) badBed++; } });
+    const innerWet = [];
+    rooms.forEach(r => { const T = ROOMS[r.type]; if (T.wet && r.noExt) innerWet.push(r); if (!T.win) return; need++; const got = fl.windows.filter(w => w.room === r.id).reduce((s, w) => s + w.w * 1.3, 0); const req = Math.max(L.winMinArea, r.w * r.h * (T.kit ? L.winPctWet : L.winPct)); if (got + 1e-6 < req) { if (!(T.wet && r.noExt)) bad++; } if (T.bed) { nBed++; if (!got) badBed++; } });
+    if (innerWet.length) { notes.wetvent = innerWet.map(r => ROOMS[r.type].ar).join('، ') + ' — حمام/حمامات داخلية ملهاش فتحة خارجية: محتاجة منور نظامي أو تهوية ميكانيكية'; notesEn.wetvent = innerWet.map(r => ROOMS[r.type].en).join(', ') + ' - internal wet rooms with no outside opening: they need a code light well or mechanical ventilation'; }
     res.win = need ? 1 - bad / need : 1; res.bedwin = nBed ? 1 - badBed / nBed : 1;
+    if (badBed) { const bwRooms = rooms.filter(r => ROOMS[r.type].bed && !fl.windows.some(w => w.room === r.id));
+      notes.bedwin = bwRooms.map(r => ROOMS[r.type].ar + ' (' + r1(r.w) + '×' + r1(r.h) + ' م)').join('، ') + ' — من غير شباك على حيطة خارجية';
+      notesEn.bedwin = bwRooms.map(r => ROOMS[r.type].en).join(', ') + ' - no window on an exterior wall'; }
     // wet rooms must not open onto hall/living/dining
-    let wetBad = 0, wetN = 0; rooms.forEach(r => { if (!ROOMS[r.type].wet) return; wetN++; const ds = fl.doors.filter(d => d.a === r.id || d.b === r.id); if (ds.some(d => { const o = d.a === r.id ? d.b : d.a; const orm = fl.rooms.find(x => x.id === o); return orm && ['entryHall', 'salon', 'living', 'dining'].includes(orm.type) && !(['wc'].includes(r.type) && false); })) wetBad++; }); res.wetdoor = wetN ? 1 - wetBad / wetN : 1;
+    let wetBad = 0, wetN = 0; const wetBadAr = [], wetBadEn = [];
+    rooms.forEach(r => { if (!['bath', 'masterBath', 'wc'].includes(r.type)) return; wetN++;
+      const hit = fl.doors.filter(d => d.a === r.id || d.b === r.id).map(d => fl.rooms.find(x => x.id === (d.a === r.id ? d.b : d.a))).find(o => o && (['entryHall', 'salon', 'living', 'dining'].includes(o.type) || (o.type === 'kitchen' && ['bath', 'masterBath', 'wc'].includes(r.type))));
+      if (hit) { wetBad++; wetBadAr.push(ROOMS[r.type].ar + ' بيفتح على ' + ROOMS[hit.type].ar); wetBadEn.push(ROOMS[r.type].en + ' opens onto ' + ROOMS[hit.type].en); } });
+    res.wetdoor = wetN ? 1 - wetBad / wetN : 1;
+    if (wetBadAr.length) { notes.wetdoor = wetBadAr.join('، ') + ' — لازم باب الحمام يفتح على الممر أو على غرفة نوم، مش على مطبخ أو ريسبشن'; notesEn.wetdoor = wetBadEn.join(', ') + ' - a bathroom door opens onto the corridor or a bedroom, never onto a kitchen or the reception'; }
     // stair
     const st = fl.rooms.find(r => r.id === fl.stairId);
     const reqW = V.stairWidth(fl.unitsPerFloor || 0); const sq = stairQuantities(); const perFlight = Math.ceil(sq.risers / 2);
@@ -653,13 +712,23 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     if (badSh.length) { notes.shaft = badSh.slice(0, 3).map(s => r2(s.w) + '×' + r2(s.h) + ' م (' + r2(s.w * s.h) + ' م²)').join('، ');
       notesEn.shaft = badSh.slice(0, 3).map(s => r2(s.w) + '×' + r2(s.h) + ' m (' + r2(s.w * s.h) + ' m2)').join(', '); }
     // corridor not a dead end: both ends ok if corridor has >=2 doors and connects stair
-    const cd = fl.doors.filter(d => d.b === corr.id || d.a === corr.id).length; res.corr = corr.id === '-' ? 1 : (cd >= 2 && Math.min(corr.w, corr.h) >= L.stairW + 0.1 ? 1 : 0.5);
+    if (fl.unitsPerFloor) {
+      const halls = fl.rooms.filter(r => r.unitHall || (r.type === 'corridor' && r.unit));
+      const okH = halls.filter(h => { const cd = fl.doors.filter(d => d.b === h.id || d.a === h.id).length; return cd >= 2 && Math.min(h.w, h.h) >= L.stairW + 0.1; });
+      res.corr = halls.length ? okH.length / halls.length : 1;
+      const circU = halls.reduce((s, h) => s + h.w * h.h, 0); const totU = fl.W * fl.H;
+      res.util = circU / totU <= 0.14 ? 1 : clamp(1 - (circU / totU - 0.14) * 5, 0, 1);
+    } else {
+      const cd = fl.doors.filter(d => d.b === corr.id || d.a === corr.id).length; res.corr = corr.id === '-' ? 1 : (cd >= 2 && Math.min(corr.w, corr.h) >= L.stairW + 0.1 ? 1 : 0.5);
+    }
     // kitchen next to dining or salon/living (ground)
     if (fl.index === 0) { const k = rooms.find(r => r.type === 'kitchen'); if (k) { const dn = rooms.find(r => r.type === 'dining'); res.kitdin = dn && shareEdge(k, dn) ? 1 : 0.4; if (res.kitdin < 1) { notes.kitdin = 'المطبخ مش لاصق في السفرة'; notesEn.kitdin = 'The kitchen is not next to the dining area'; } } }
     // baths
-    const beds = rooms.filter(r => ROOMS[r.type].bed).length; const baths = rooms.filter(r => r.type === 'bath' || r.type === 'masterBath').length; res.baths = beds ? Math.min(1, baths / Math.ceil(beds / 2)) : 1; if (fl.index === 0) res.baths = rooms.some(r => r.type === 'wc') ? 1 : 0;
+    const beds = rooms.filter(r => ROOMS[r.type].bed).length; const baths = rooms.filter(r => r.type === 'bath' || r.type === 'masterBath').length; res.baths = beds ? Math.min(1, baths / Math.ceil(beds / 2)) : 1; if (fl.index === 0) res.baths = rooms.some(r => r.type === 'wc') ? 1 : (beds ? res.baths : 1);
+    if (res.baths < 1 && beds) { notes.baths = baths + ' حمام لـ ' + beds + ' غرفة نوم؛ المعتاد حمام لكل غرفتين'; notesEn.baths = baths + ' bathrooms for ' + beds + ' bedrooms; the program expects one per two bedrooms'; }
     // utilisation: circulation + stair share
     const tot = fl.W * fl.H; const circ = corr.w * corr.h; res.util = circ / tot <= 0.14 ? 1 : clamp(1 - (circ / tot - 0.14) * 5, 0, 1);
+    if (res.util < 1) { notes.util = 'الممرات واخدة ' + Math.round(circ / tot * 100) + '% من مساحة الدور (الحد المريح 14%)'; notesEn.util = 'Circulation takes ' + Math.round(circ / tot * 100) + '% of the floor (comfortable limit 14%)'; }
     if(V.ACTIVE_EGYPT_DRAFT&&!V._gulf&&!fl.garage){
       const audited=egyptFloorReview(fl,buildingHeight);
       for(const key of ['minA','minW','win','bedwin','shaft','stair','reach']){
@@ -696,6 +765,8 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     const nFloors = floors.length; const agg = {}; const notes = {}; const notesEn = {}; floors.forEach(fl => { const c = checkFloor(fl,nFloors*V.LAW.floorH); fl.checks = c; for (const k in c.res) agg[k] = (agg[k] || 0) + c.res[k] / nFloors; for (const k in c.notes) notes[k] = (notes[k] ? notes[k] + ' | ' : '') + 'دور ' + (fl.index) + ': ' + c.notes[k]; for (const k in (c.notesEn || {})) notesEn[k] = (notesEn[k] ? notesEn[k] + ' | ' : '') + 'floor ' + (fl.index) + ': ' + c.notesEn[k]; });
     let s = 0, tw = 0; const list = CHECKS.map(([k, ar, w, en]) => { s += w * agg[k]; tw += w; return { id: k, ar, en: en || ar, w, f: agg[k], note: notes[k], noteEn: notesEn[k] }; });
     let score = Math.round(100 * s / tw); if (agg.minA < 1 || agg.minW < 1 || agg.reach < 1 || agg.entry < 1) score = Math.min(score, 74);
+    if (agg.bedwin < 0.999) score = Math.min(score, 59); // a room without light: the score has to drop, not just carry a warning
+    if (agg.wetdoor < 0.999) score = Math.min(score, 74);
     return { W, H, floors, cand, score, checks: list };
   }
   V.build = build; V.assemble = assemble;
@@ -718,6 +789,43 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
       }
       if (W != null && (r.x < -0.05 || r.y < -0.05 || r.x + r.w > W + 0.05 || r.y + r.h > H + 0.05)) add('غرفة خارج حدود المبنى: ' + nm);
     }));
+    /* proportion caps between related rooms: a kitchen is not bigger than the master bedroom, a master bath stays
+       under 60% of it, and the dining area does not overtake the reception */
+    (c.floors || []).forEach(fl => {
+      if (fl.unitsPerFloor) return;
+      const pick = (t) => (fl.rooms || []).find(r => r.type === t);
+      const master = pick('masterBed'), mb = pick('masterBath'), kit = pick('kitchen'), din = pick('dining');
+      const rec = pick('salon') || pick('living') || pick('lounge');
+      const A = (r) => r ? r.w * r.h : 0;
+      if (master && kit && A(kit) > 0.7 * A(master) + 1e-6) add('مطبخ أكبر من 70% من أوضة الماستر: مطبخ ' + r2(A(kit)) + ' م² والماستر ' + r2(A(master)) + ' م² (دور ' + fl.index + ')');
+      if (master && mb && A(mb) > 0.6 * A(master) + 1e-6) add('حمام الماستر أكبر من 60% من الأوضة: ' + r2(A(mb)) + ' م² مقابل ' + r2(A(master)) + ' م² (دور ' + fl.index + ')');
+      if (din && rec && A(din) > 1.2 * A(rec) + 1e-6) add('السفرة أكبر من 120% من الاستقبال: ' + r2(A(din)) + ' م² مقابل ' + r2(A(rec)) + ' م² (دور ' + fl.index + ')');
+      const gar = (fl.rooms || []).filter(r => r.type === 'garage' && !r.garageBay);
+      gar.forEach(g => { if (A(g) > 35) add('جراج أكبر من 35 م² كغرفة: ' + r2(A(g)) + ' م² — مسطح المواقف بيتقسم مواقف مش غرفة واحدة (دور ' + fl.index + ')'); });
+    });
+    /* hard design errors: a bedroom with no window, a bathroom door onto a kitchen, a service room out of proportion */
+    (c.floors || []).forEach(fl => {
+      const FW = fl.W, FH = fl.H;
+      if (!fl.unitsPerFloor) (fl.rooms || []).forEach(r => {   /* villa floors only: an apartment unit is carved around a core and is judged by its own checks */
+        if (!ROOMS[r.type] || !ROOMS[r.type].bed) return;
+        const ext = r.x < 0.02 || Math.abs(r.x + r.w - FW) < 0.02 || r.y < 0.02 || Math.abs(r.y + r.h - FH) < 0.02;
+        const win = (fl.windows || []).some(w => w.room === r.id);
+        if (!ext || !win) add('غرفة نوم من غير شباك على حيطة خارجية: ' + ROOMS[r.type].ar + ' (دور ' + fl.index + ')');
+      });
+      if (!fl.unitsPerFloor) (fl.rooms || []).forEach(r => {   /* villa floors: the apartment unit engine has its own layout and checks */
+        if (!['bath', 'masterBath', 'wc'].includes(r.type)) return;
+        (fl.doors || []).filter(d => d.a === r.id || d.b === r.id).forEach(d => {
+          const o = (fl.rooms || []).find(x => x.id === (d.a === r.id ? d.b : d.a));
+          if (o && o.type === 'kitchen') add('حمام بيفتح على المطبخ: ' + ROOMS[r.type].ar + ' (دور ' + fl.index + ')');
+          if (o && ['entryHall', 'salon', 'living', 'dining'].includes(o.type)) add('حمام بيفتح على ' + ROOMS[o.type].ar + ': ' + ROOMS[r.type].ar + ' (دور ' + fl.index + ')');
+        });
+      });
+      if (!fl.unitsPerFloor) (fl.rooms || []).forEach(r => {
+        if (!r.annexOf) return; const host = (fl.rooms || []).find(x => x.id === r.annexOf); if (!host) return;
+        const lim = { masterBath: 0.5, bath: 0.6, wc: 0.35, laundry: 0.45, storage: 0.55 }[r.type];
+        if (lim && r.w * r.h > lim * host.w * host.h + 1e-6) add('نسبة غير منطقية: ' + ROOMS[r.type].ar + ' أكبر من ' + Math.round(lim * 100) + '% من ' + ROOMS[host.type].ar + ' (دور ' + fl.index + ')');
+      });
+    });
     return bad;
   }
   V.geomCheck = geomCheck;
@@ -754,15 +862,15 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     if (inp.floors < 1) out.refusals.push({ ar: 'عدد الأدوار لازم يكون 1 على الأقل', src: '' });
     const tgt = inp.targetArea > 0 ? inp.targetArea : 0;
     const fit = fitBuilding(poly, rules, { minDim: 5, maxW: inp.maxW || 11.6, targetArea: tgt, noCovCap: !rules.locked && tgt > 0, prefH: 9 }); out.fit = fit;
-    if (!fit.ok) out.refusals.push({ ar: fit.reason, src: rules.src });
+    if (!fit.ok) out.refusals.push({ ar: 'الأرض ' + inp.plot.w + '×' + inp.plot.d + ' م مش فاضل منها مكان للمبنى بعد الارتدادات المطلوبة. الحل: كبّر القطعة، أو استخدم «مدينة أخرى» واكتب ارتدادات بيان صلاحية موقعك لو هي أقل.', src: rules.src });
     if (out.refusals.length) return out;
     const minD = tgt > 0 ? 5.5 : 9;
-    if (fit.h < minD || fit.w < 5) out.refusals.push({ ar: 'المبنى الممكن (' + fit.w + '×' + fit.h + ' م) صغير على فيلا بسلم', src: rules.src });
+    if (fit.h < minD || fit.w < 5) out.refusals.push({ ar: 'المساحة المسموحة بعد الارتدادات ' + fit.w + '×' + fit.h + ' م صغيرة على فيلا فيها سلم وغرف. الحل: قلّل «مساحة البناء المطلوبة»، أو شيلها خالص عشان البرنامج ياخد أكبر مساحة ممكنة، أو استخدم أرض أكبر.', src: rules.src });
     if (out.refusals.length) return out;
     const beds = inp.beds || clamp(Math.round(fit.area * inp.floors / 55), 2, 8);
     out.beds = beds; out.candidates = generate(fit.w, fit.h, inp.floors, beds, 8); out.rejected = out.candidates.rejected;
-    if (!out.candidates.length && out.rejected && out.rejected.n > 0) { out.candidates = null; out.refusals.push({ ar: 'كل التصميمات اترفضت قبل الترتيب بسبب أخطاء هندسية قاطعة: ' + out.rejected.reasons.join(' | ') + '. جرب تقلل عدد الغرف أو اكتب "مساحة البناء المطلوبة" أصغر (مثلا 300 م²).', src: '' }); return out; }
-    if (!out.candidates.length) { out.candidates = null; out.refusals.push({ ar: 'البصمة ' + fit.w + '×' + fit.h + ' م ضيقة على توزيع فيلا بسلم. جرب مساحة بناء أكبر أو قطعة أعرض.', src: '' }); return out; }
+    if (!out.candidates.length && out.rejected && out.rejected.n > 0) { out.candidates = null; out.refusals.push({ ar: 'الأرض ' + inp.plot.w + '×' + inp.plot.d + ' م مش بتطلع منها ولا تصميم سليم: ' + out.rejected.reasons.join(' | ') + '. الحل: قلّل عدد غرف النوم (جرّب ' + Math.max(2, (inp.beds || 3) - 1) + ')، أو قلّل الأدوار، أو كبّر القطعة — أي واحد فيهم بيوسّع المساحة المتاحة لكل غرفة.', src: '' }); return out; }
+    if (!out.candidates.length) { out.candidates = null; out.refusals.push({ ar: 'البصمة ' + fit.w + '×' + fit.h + ' م ضيقة على توزيع فيلا بسلم. الحل: زوّد مساحة البناء المطلوبة، أو كبّر القطعة، أو قلّل عدد غرف النوم.', src: '' }); return out; }
     if (out.rejected && out.rejected.n > 0) out.warnings.push('اتشال ' + out.rejected.n + ' تصميم قبل الترتيب بسبب أخطاء هندسية قاطعة: ' + out.rejected.reasons.join(' | '));
     if (fit.trimmed && !tgt) out.warnings.push('المبنى اتقلل عشان نسبة البناء ' + Math.round(rules.cov * 100) + '%');
     if (tgt > 0) {
@@ -795,6 +903,10 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
       let sc = tw ? Math.round(100 * s / tw) : 0;
       const hard = c.checks.some(x => x.st !== 'unk' && x.id && /^(minA|minW|reach|entry|eg_h)$/.test(x.id) && x.f < 0.999);
       if (hard) sc = Math.min(sc, 74);
+      const lightHard = c.checks.some(x => x.id === 'bedwin' && x.f < 0.999);
+      if (lightHard) sc = Math.min(sc, 59);
+      const wetHard = c.checks.some(x => x.id === 'wetdoor' && x.f < 0.999);
+      if (wetHard) sc = Math.min(sc, 74);
       c.score = sc;
     });
     if (out.candidates) out.candidates.sort((a, b) => b.score - a.score);
@@ -1037,6 +1149,10 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     const I=(o)=>o.c-o.w/2; const J=(o)=>o.c+o.w/2;
     const physical=V.physicalWindows(fl);
     const clear=o=>![...cols,...walls].some(q=>overlapRect(q,doorThroat(fl,o)));
+    /* a window only fails on an obstruction that actually eats into the opening: a column or wall touching the jamb
+       band is normal in a drawing, a column crossing the glass is not */
+    const clearWin=o=>{ const h=o.orient==='h'; const lo=h?o.c-o.w/2:o.c-o.w/2, hi=h?o.c+o.w/2:o.c+o.w/2; const band=doorThroat(fl,o);
+      return ![...cols,...walls].some(q=>{ if(!overlapRect(q,band)) return false; const ql=h?q.x:q.y, qh=ql+(h?q.w:q.h); return Math.min(hi,qh)-Math.max(lo,ql)>0.05; }); };
     for(const r of rooms){
       const net=netRoom(fl,r), m=LEGAL_ROOMS[r.type], a=net.w*net.h, ew=Math.min(net.w,net.h);
       if(m){ add('minA',r.id,r2(a),m[0],a>=m[0]-E,'144/2009 م.94');add('minW',r.id,r2(ew),m[1],ew>=m[1]-E,'144/2009 م.94'); }
@@ -1047,7 +1163,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
       const pct=hab?.08:.10;
       const windows=physical.filter(o=>o.room===r.id);
       const route=o=>{const horiz=o.orient==='h',bound=horiz?fl.H:fl.W;return Math.min(Math.abs(o.pos),Math.abs(o.pos-bound))<.02&&!!roomSpan(r,o);};
-      const known=windows.filter(o=>route(o)&&clear(o));
+      const known=windows.filter(o=>route(o)&&clearWin(o));
       const areas=known.map(o=>o.w*(o.h||1.3));
       const total=areas.reduce((n,x)=>n+x,0);
       const value=areas.length ? total>=a*pct-E && (areas.length===1||areas.every(v=>v>=min-E)) : false;
@@ -1363,6 +1479,13 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     out.push({ id: 'ceil', ar: 'ارتفاع السقف المدخل', w: 2, f: c.ceilH >= 2.7 ? 1 : 0, note: 'المدخل ' + r2(c.ceilH) + ' م. البرنامج مش بيتحقق من لائحة المدينة ولا من التكييف والدفاع المدني', src: 'قيمة يكتبها المستخدم' });
     out.push({ id: 'egress', ar: 'مخارج الطوارئ ومسافات الهروب', w: 4, f: 0, note: 'مش متحقق: البرنامج بيرسم مخرج واحد وبيحسب مسافة الهروب. عدد المخارج وعرضها وتوزيعها محتاج مهندس دفاع مدني', src: 'مش متحقق' });
     out.push({ id: 'mep', ar: 'التكييف والتهوية الميكانيكية', w: 3, f: 0, note: 'مش متحقق: مفيش حساب أحمال تبريد ولا تصريف ولا إنذار حريق', src: 'مش متحقق' });
+    /* preliminary: a structural grid, one code-width egress route to the street, and parking by activity area */
+    const bays = Math.max(1, Math.ceil(W / 6)); const colW = W / bays;
+    out.push({ id: 'grid', ar: 'شبكة الأعمدة (مبدئي)', w: 3, f: colW <= 6.5 ? 1 : 0, note: 'بحور تقريبية ' + r2(colW) + ' م × 5-6 م (25×60 سم). مبدئي — يحتاج مراجعة مهندس إنشائي', src: 'قاعدة البرنامج: بحر 5-6.5 م' });
+    const egrW = entry ? entry.w : 0;
+    out.push({ id: 'egressW', ar: 'عرض مسار الخروج للشارع', w: 4, f: egrW >= 1.0 ? 1 : 0, note: egrW ? 'عرض المخرج ' + r2(egrW) + ' م، والحد الكودي للمحل 100 سم' : 'مفيش مخرج على الشارع', src: 'كود الحريق المصري (عرض باب الخروج) — مبدئي، يحتاج مراجعة' });
+    const a = W * H; const needPk = Math.ceil(a / (lay.kind === 'shop' ? 50 : 60));
+    out.push({ id: 'park', ar: 'مواقف حسب مساحة النشاط (مبدئي)', w: 3, f: 0, note: 'مطلوب تقريبًا ' + needPk + ' موقف لـ ' + r2(a) + ' م² (موقف لكل 50 م² تجاري / 60 م² مكتبي). البرنامج مش بيرسم مواقف للمحل', src: 'قاعدة البرنامج — مبدئي، يحتاج مراجعة جهة الترخيص' });;
     const score = Math.round(100 * out.reduce((s, x) => s + x.w * x.f, 0) / out.reduce((s, x) => s + x.w, 0));
     return { list: out, score };
   }
@@ -1374,11 +1497,15 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     const shape=inp.plot?.type||'rect';
     const floorCount=Math.max(1,+(inp.floors||1));
     const why=[];
-    if(shape!=='rect')why.push({ar:'التخطيط التجاري الحالي للمستطيل فقط. هنعرض حدود الأرض الحقيقية بدون مبنى لأن توزيع المحل والمكتب على الركن المقطوع محتاج تصميم منفصل.',en:'Current commercial layout supports rectangular plots only. The actual plot outline is shown without a building. A custom layout is needed for the cut corner.',src:'حدود أداة التخطيط التجاري الحالية، ليست اشتراطًا قانونيًا.'});
-    if(floorCount>1)why.push({ar:'التخطيط التجاري الحالي لا يرسم أكثر من دور لأنه لا يحجز مساحة لسلم موصل بين الأدوار. اختار دور واحد أو راجع مهندس لإعادة توزيع المساحة.',en:'This commercial layout supports a single storey only: it does not reserve space for an inter-storey stair. Use one storey or have an engineer replan the space.',src:'حدود أداة التخطيط التجاري الحالية، ليست اشتراطًا قانونيًا.'});
-    if(why.length) return {poly:V.plotPoly(inp.plot),fit:null,rules:{name:'حدود التخطيط التجاري',nameEn:'Commercial layout limitation'},refusals:why,warnings:[],warningsEn:[],candidates:null,apartment:0,commercial:{kind,checks:[],score:null},parking:{bays:[],ok:false}};
-    const pw = +(inp.plot && inp.plot.w) || 12, pd = +(inp.plot && inp.plot.d) || 16;
+    const pw = +(inp.plot && inp.plot.w) || 12, pd = +(inp.plot && inp.plot.d) || 16; const pw0 = pw, pd0 = pd;
+    /* impossible and oversized commercial plots are refused with a way out, never drawn */
+    const plotA0 = pw0 * pd0;
+    if (pw < 4 || pd < 6 || plotA0 < 40) return { poly: V.plotPoly(inp.plot), fit: null, rules: { name: 'حدود النشاط التجاري', nameEn: 'Commercial limits' }, refusals: [{ ar: 'القطعة ' + pw + '×' + pd + ' م (' + r2(plotA0) + ' م²) أصغر من الحد الأدنى للنشاط التجاري: العرض 4 م والعمق 6 م والمساحة 40 م² على الأقل عشان يبقى فيه صالة عرض وممر وحمام ومخرج. كبّر القطعة أو استخدم نشاط تاني.', en: 'The plot is under the commercial minimum: 4 m wide, 6 m deep and 40 m2.' }], warnings: [], warningsEn: [], candidates: null, apartment: 0, commercial: { kind, checks: [], score: null }, parking: { bays: [], ok: false } };
+    if (plotA0 > 2000) return { poly: V.plotPoly(inp.plot), fit: null, rules: { name: 'حدود النشاط التجاري', nameEn: 'Commercial limits' }, refusals: [{ ar: 'القطعة ' + pw + '×' + pd + ' م (' + Math.round(plotA0) + ' م²) أكبر من حد النشاط الواحد (2,000 م²): المحل الواحد بالمساحة دي بيبقى صالة عرض واحدة ضخمة من غير تنظيم. الحل: قسّم الأرض لعدد وحدات — حوالي ' + Math.ceil(plotA0 / 500) + ' وحدة بمعدل 500 م² للوحدة — وكل وحدة تتولّد لوحدها.', en: 'The plot is over the single-activity limit (2,000 m2). Split it into about N units of 500 m2.' }], warnings: [], warningsEn: [], candidates: null, apartment: 0, commercial: { kind, checks: [], score: null }, parking: { bays: [], ok: false } };
     const W = r2(Math.max(4, pw - 2 * SB.side)), H = r2(Math.max(4, pd - SB.front - SB.rear));
+    if(floorCount>1)why.push({ar:'التجاري في النسخة دي دور واحد بس — ده قرار مقصود، لأن التخطيط الحالي مش بيحجز مساحة سلم بين الأدوار. متعدد الأدوار محتاج تصميم مختلف، مش مدعوم بعد.',en:'Commercial is single-storey in this version by decision: the layout does not reserve a stair between floors. Multi-storey commercial needs a different design and is not supported yet.',src:'حدود أداة التخطيط التجاري الحالية، ليست اشتراطًا قانونيًا.'});
+    if(shape!=='rect')why.push({ar:'التخطيط التجاري الحالي للمستطيل فقط. هنعرض حدود الأرض الحقيقية بدون مبنى لأن توزيع المحل والمكتب على الركن المقطوع محتاج تصميم منفصل.',en:'Current commercial layout supports rectangular plots only. The actual plot outline is shown without a building. A custom layout is needed for the cut corner.',src:'حدود أداة التخطيط التجاري الحالية، ليست اشتراطًا قانونيًا.'});
+    if(why.length) return {poly:V.plotPoly(inp.plot),fit:null,rules:{name:'حدود التخطيط التجاري',nameEn:'Commercial layout limitation'},refusals:why,warnings:[],warningsEn:[],candidates:null,apartment:0,commercial:{kind,checks:[],score:null},parking:{bays:[],ok:false}};
     const lay = layout(kind, W, H);
     const chk = checks(lay, W, H);
     const fl = { index: 0, W, H, rooms: lay.rooms, doors: lay.doors, windows: lay.windows, balconies: [], wallOpenings: [], stairId: null, doorsAuto: 1 };
@@ -1870,6 +1997,17 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
   const V = typeof require !== 'undefined' && typeof module !== 'undefined' ? require('./core.js') : root.VV;
   const PRICES = typeof require !== 'undefined' && typeof module !== 'undefined' ? require('./prices.js') : root.VVPRICES;
   const priceOf = it => (PRICES && PRICES.items && PRICES.items[it.pk]) || null;
+  /* the profile decides the currency: Egypt prices are in EGP, the Gulf profiles use the published
+     Gulf prices (VVFINPRICES) in SAR / AED. An item with no published Gulf price is not priced at all. */
+  const CUR = { egypt: { c: 'EGP', s: '\u062c.\u0645' }, saudi: { c: 'SAR', s: '\u0631.\u0633' }, dubai: { c: 'AED', s: '\u062f.\u0625' } };
+  const profile = () => { try { const e = document.getElementById('prof'); const v = e && e.value; return (v === 'saudi' || v === 'dubai') ? v : 'egypt'; } catch (e) { return 'egypt'; } };
+  const GKEY = { excav: 'excav', backfill: 'backfill', plainc: 'conc_plain', foundrc: 'conc_rc', tiebeam: 'conc_rc', col: 'conc_rc', slab: 'conc_rc', beam: 'conc_rc', rebar: 'rebar', mext: 'mason_ext', mint: 'mason_int', pint: 'plaster_int', pext: 'plaster_ext', flr: 'floor', pwall: 'paint', pceil: 'paint', door: 'door_int', win: 'window', st: 'stair', inswet: 'insul_wet', insroof: 'insul_roof', elec: 'elec_point', plumb: 'plumb_room', hvac: 'hvac_unit', fence: 'fence_m', gate: 'gate', hardscape: 'extworks' };
+  function gulfPrice(it, prof) {
+    const T = root.VVFINPRICES && root.VVFINPRICES[prof]; if (!T || !T.items) return null;
+    const key = GKEY[String(it.id).replace(/[0-9]+$/, '')]; if (!key) return null;
+    const d = T.items[key]; if (!d || d.n == null || !(d.n > 0)) return null;
+    return { p: d.n, src: (d.l || '') + (d.dt ? ' — ' + d.dt : '') + (d.c ? ' (' + d.c + ')' : ''), url: d.url || '', asof: T.asof, gulf: true, ps: d.p || '' };
+  }
 
   const SLAB_T = 0.15;      // assumption: solid slab 15 cm
   const WIN_H = 1.3;        // assumption: window height (matches takeoff)
@@ -2052,7 +2190,17 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     en: 'Not included (not derivable from a plan or out of estimating scope): sanitary sets and mixers, kitchen units, appliances, gypsum board and decor, timber formwork, lift, site utility connections, debris removal, VAT on some items. Earthworks, foundations, insulation, electrical, plumbing, HVAC and external-works quantities are all estimates (assumed) pending structural and working designs. Quantities are to wall centrelines (gross).'
   };
 
-  const effPrice = (it, prices) => { const up = prices && prices[it.id]; if (up > 0) return { p: up, user: true }; const d = priceOf(it); return d ? { p: d.p, user: false, src: d.s, url: d.u, est: !!d.est } : null; };
+  const effPrice = (it, prices) => { const up = prices && prices[it.id]; if (up > 0) return { p: up, user: true };
+    const prof = profile();
+    if (prof !== 'egypt') { const g = gulfPrice(it, prof); return g ? Object.assign({ user: false }, g) : null; }
+    const d = priceOf(it); return d ? { p: d.p, user: false, src: d.s, url: d.u, est: !!d.est } : null; };
+  function priceSummary(res, cand, prices) {
+    const b = compute(res, cand); const prof = profile(); let g = 0, n = 0;
+    b.items.forEach(it => { const e = effPrice(it, prices); if (e) { g += r2(e.p * it.qty); n++; } });
+    const T = root.VVFINPRICES && root.VVFINPRICES[prof];
+    return { value: r2(g), priced: n, total: b.items.length, partial: prof !== 'egypt', cur: CUR[prof] || CUR.egypt, asof: prof === 'egypt' ? ((PRICES && PRICES.asof) || '') : ((T && T.asof) || ''), prof: prof,
+      missing: b.items.filter(it => !effPrice(it, prices)).map(it => it.ar) };
+  }
 
   function toCSV(res, cand, prices) {
     const b = compute(res, cand); prices = prices || {};
@@ -2060,7 +2208,10 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     const asof = (PRICES && PRICES.asof) || '';
     const lines = [];
     lines.push([q('مقايسة كميات - Vverse CAD'), q('BOQ quantities - Vverse CAD'), '', '', '', '', '', '', ''].join(','));
-    lines.push([q('الأسعار استرشادية بتاريخ ' + asof + ' وتُراجع قبل التعاقد'), q('Guide prices as of ' + asof + ' - verify before contracting'), '', '', '', '', '', '', ''].join(','));
+    const psC = priceSummary(res, cand, prices);
+    lines.push([q('العملة: ' + psC.cur.c + ' (' + psC.cur.s + ')'), q('Currency: ' + psC.cur.c), '', '', '', '', '', '', ''].join(','));
+    lines.push([q('الأسعار استرشادية بتاريخ ' + psC.asof + ' وتُراجع قبل التعاقد'), q('Guide prices as of ' + psC.asof + ' - verify before contracting'), '', '', '', '', '', '', ''].join(','));
+    if (psC.partial) lines.push([q('إجمالي جزئي: ' + psC.priced + ' بند من ' + psC.total + ' له سعر منشور؛ الباقي مش داخل في الرقم'), q('Partial total: ' + psC.priced + ' of ' + psC.total + ' items have a published price'), '', '', '', '', '', '', ''].join(','));
     if (cand.edits && cand.edits.length) lines.push([q('التصميم معدّل يدوياً: ' + cand.edits.length + ' تعديل. الكميات من الخطة المعدّلة'), q('Plan edited by hand: ' + cand.edits.length + ' edits. Quantities are from the edited plan'), '', '', '', '', '', '', ''].join(','));
     lines.push([q('البند'), q('Item'), q('الوحدة'), q('الكمية'), q('سعر الوحدة'), q('الإجمالي'), q('سعر معدّل؟'), q('مصدر السعر'), q('تاريخ السعر'), q('ملاحظات')].join(','));
     let curSec = '';
@@ -2113,7 +2264,8 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     const b = compute(res, cand);
     const en = lang() === 'en';
     let h = '<div style="margin-bottom:4px"><button id="bboqcsv" style="font-size:11px">' + T('تصدير المقايسة CSV', 'Export BOQ CSV') + '</button> <small style="color:#8aa">' + T('الأسعار اختيارية: اكتب سعر الوحدة لأي بند', 'Prices optional: fill any unit price') + '</small></div>';
-    h += '<table class="boqt"><tr><th>' + T('البند', 'Item') + '</th><th>' + T('الوحدة', 'Unit') + '</th><th>' + T('الكمية', 'Qty') + '</th><th>' + T('سعر الوحدة', 'Unit price') + '</th><th>' + T('الإجمالي', 'Total') + '</th><th>' + T('مصدر السعر', 'Price source') + '</th><th>' + T('تاريخ السعر', 'Price date') + '</th></tr>';
+    const CUR0 = CUR[profile()] || CUR.egypt;
+    h += '<table class="boqt"><tr><th>' + T('البند', 'Item') + '</th><th>' + T('الوحدة', 'Unit') + '</th><th>' + T('الكمية', 'Qty') + '</th><th>' + T('سعر الوحدة (' + CUR0.s + ')', 'Unit price (' + CUR0.c + ')') + '</th><th>' + T('الإجمالي (' + CUR0.s + ')', 'Total (' + CUR0.c + ')') + '</th><th>' + T('مصدر السعر', 'Price source') + '</th><th>' + T('تاريخ السعر', 'Price date') + '</th></tr>';
     let curSec = ''; let grand = 0;
     b.items.forEach(it => {
       if (it.sec !== curSec) { curSec = it.sec; h += '<tr class="bsec"><td colspan="7">' + (en ? SEC[it.sec].en : SEC[it.sec].ar) + '</td></tr>'; }
@@ -2127,16 +2279,19 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
             const label = en ? (e.src && !hasAr(e.src) ? e.src : (hostOf(e.url) || T('تقدير من البرنامج', 'program estimate'))) : (e.src || e.url || '-');
             return '<small style="color:#8fa0b4">' + (e.est ? T('تقديري: ', 'estimate: ') : '') + (e.url ? '<a href="' + e.url + '" target="_blank" rel="noopener" style="color:#9fc0e0">' + label + '</a>' : label) + '</small>';
           })());
-      const dateCell = !e ? '<small style="color:#7b8794">-</small>' : (e.user ? '<small>-</small>' : '<small>' + (PRICES && PRICES.asof ? PRICES.asof : '-') + '</small>');
+      const dateCell = !e ? '<small style="color:#7b8794">' + T('مفيش سعر منشور', 'no published price') + '</small>' : (e.user ? '<small>-</small>' : '<small>' + (e.asof || (PRICES && PRICES.asof) || '-') + '</small>');
       h += '<tr><td>' + (en ? it.en : it.ar) + (it.assum ? ' <small class="boqas">(' + T('افتراض', 'assumed') + ')</small>' : '') + (it.note ? '<br><small>' + (en ? it.noteEn : it.note) + '</small>' : '') + '</td><td>' + UNIT[it.unit][en ? 'en' : 'ar'] + '</td>' + qtyCell(it, cand, en) +
         '<td><input class="boqp" data-id="' + it.id + '" type="number" min="0" step="any" style="width:70px" value="' + pv + '">' + (e && e.user ? ' <small class="boqas">*</small>' : '') + '</td>' +
         '<td class="boqt' + it.id + '">' + (tot || '') + '</td><td class="boqsrc">' + srcCell + '</td><td class="boqdt">' + dateCell + '</td></tr>' + traceRow(it, cand, en, e);
     });
-    const asofRow = (PRICES && PRICES.asof) || '';
-    h += '<tr class="bsec"><td>' + T('الإجمالي العام', 'Grand total') + '</td><td></td><td></td><td></td><td id="boqgrand">' + (grand ? r2(grand) : '') + '</td><td></td><td><small>' + (asofRow ? T('أسعار بتاريخ ' + asofRow, 'prices as of ' + asofRow) : '') + '</small></td></tr>';
+    const ps = priceSummary(res, cand, prices);
+    const curS = ps.cur.s, curC = ps.cur.c;
+    const grandTxt = ps.priced ? r2(grand) + ' ' + curS : T('مفيش سعر منشور', 'no published price');
+    h += '<tr class="bsec"><td>' + T('الإجمالي' + (ps.partial ? ' الجزئي' : ' العام'), 'Total' + (ps.partial ? ' (partial)' : '')) + (ps.partial ? ' <small>(' + ps.priced + ' ' + T('من', 'of') + ' ' + ps.total + ' ' + T('بند مسعّر', 'items priced') + ')</small>' : '') + '</td><td></td><td></td><td></td><td id="boqgrand">' + grandTxt + '</td><td></td><td><small>' + (ps.asof ? T('أسعار بتاريخ ' + ps.asof, 'prices as of ' + ps.asof) : '') + '</small></td></tr>';
     h += '</table>';
-    const asof = (PRICES && PRICES.asof) || '';
-    h += '<small class="boqstamp">' + T('الأسعار استرشادية بتاريخ ' + asof + ' — عدّل أي سعر (* = سعر عدّلته). تُراجع الأسعار قبل التعاقد.', 'Guide prices as of ' + asof + ' - edit any price (* = your edit). Verify before contracting.') + '</small><br>';
+    if (ps.partial) h += '<small class="boqstamp">' + T('الإجمالي جزئي: ' + ps.priced + ' بند من ' + ps.total + ' له سعر منشور في ' + curC + '، والباقي (' + (ps.total - ps.priced) + ') مش داخل في الرقم: ' + ps.missing.slice(0, 8).join('، ') + (ps.missing.length > 8 ? ' وكمان ' + (ps.missing.length - 8) : '') + '.', 'Partial total: ' + ps.priced + ' of ' + ps.total + ' items have a published price in ' + curC + '; the rest (' + (ps.total - ps.priced) + ') are not in the figure: ' + ps.missing.slice(0, 8).join(', ') + (ps.missing.length > 8 ? ' and ' + (ps.missing.length - 8) + ' more' : '') + '.') + '</small><br>';
+    const asof = ps.asof;
+    h += '<small class="boqstamp">' + T('كل الأسعار بالـ' + curS + ' (' + curC + ') استرشادية بتاريخ ' + asof + ' — عدّل أي سعر (* = سعر عدّلته). تُراجع الأسعار قبل التعاقد.', 'All prices are in ' + curC + ' (' + curS + '), guide prices as of ' + asof + ' - edit any price (* = your edit). Verify before contracting.') + '</small><br>';
     if (cand.edits && cand.edits.length) h += '<small class="boqedit">' + T('التصميم معدّل يدوياً (' + cand.edits.length + ' تعديل): الكميات محسوبة من الخطة المعدّلة.', 'Plan edited by hand (' + cand.edits.length + ' edits): quantities are computed from the edited plan.') + '</small>';
     h += '<small>' + T(EXCLUDED.ar, EXCLUDED.en) + '</small>';
     box.innerHTML = h;
@@ -2156,12 +2311,12 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
     a.download = 'vverse-boq-meqaysa.csv'; document.body.appendChild(a); a.click(); a.remove();
-    if (root.VVUI && VVUI.say) VVUI.say('BOQ CSV exported: ' + a.download + ' (' + csv.length + ' bytes, ' + compute(res, cand).items.length + ' items)');
+    if (root.VVUI && VVUI.say) VVUI.say((window.VVI18N && VVI18N.lang === 'en' ? 'BOQ CSV exported: ' : 'تصدير المقايسة CSV: ') + a.download + ' (' + csv.length + ' bytes, ' + compute(res, cand).items.length + ' items)');
     return csv;
   }
 
   function grand(res, cand) { const b = compute(res, cand); let g = 0; b.items.forEach(it => { const e = effPrice(it, prices); const tot = e ? r2(e.p * it.qty) : 0; if (tot) g += tot; }); return r2(g); }
-  const api = { grand, compute, toCSV, render, exportCSV, EXCLUDED, SEC, UNIT, SLAB_T, WIN_H, REBAR_KG_M3, _prices: prices };
+  const api = { grand, priceSummary, compute, toCSV, render, exportCSV, EXCLUDED, SEC, UNIT, SLAB_T, WIN_H, REBAR_KG_M3, _prices: prices, CUR, profile };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else {
     root.VVBOQ = api;
     window.addEventListener('vvlang', () => { if (lastCtx) render(lastCtx.box, lastCtx.res, lastCtx.cand); });
@@ -2593,6 +2748,9 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     return { next: nf };
   }
   function opType(fl, a) { // {id, type}
+    const before = (fl.rooms || []).find(r => r.id === a.id);
+    if (before && a.type && before.type === 'masterBed' && a.type !== 'masterBed' && !(fl.rooms || []).some(r => r !== before && r.type === 'masterBed'))
+      return fail('الدور مش هيفضل فيه أوضة نوم رئيسية (الماستر) لو غيّرت ' + (before.w * before.h).toFixed(1) + ' م² لمطبخ. سيب ماستر واحد على الأقل في الدور', 'قاعدة البرنامج: دور سكني لازم فيه ماستر');
     const r = byId(fl, a.id); if (!r) return fail('الغرفة مش موجودة');
     if (LOCKED.includes(r.type) || r.spine || r.type === 'entryHall') return fail('مش ممكن تغيّر نوع ' + ar(r.type), 'قاعدة البرنامج');
     if (!ADDABLE.includes(a.type)) return fail('نوع غير مسموح');
@@ -2699,7 +2857,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     const dropped = nOpen0 - nf.wallOpenings.length;
     if (unitId) rebuildAptOpenings(nf, unitId); else rebuildOpenings(nf);
     const v = validate(c, fi, nf);
-    if (v.reasons.length) return { ok: false, reason: v.reasons.map(x => x.ar).join(' | '), src: v.reasons.map(x => x.src).filter((x, i, a) => x && a.indexOf(x) === i).join(' | '), reasons: v.reasons };
+    if (v.reasons.length) return { ok: false, reason: v.reasons[0].ar + (v.reasons.length > 1 ? ' (وكمان ' + (v.reasons.length - 1) + ' سبب تاني)' : ''), src: v.reasons[0].src || '', reasons: v.reasons };
     // commit
     c._orig = c._orig || snap(c);
     c._hist = c._hist || []; c._hist.push(snap(c));
@@ -2841,14 +2999,15 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
   function defaultBeds(area) { return area < 75 ? 2 : area < 140 ? 3 : 4; }
 
   function layoutUnit(rect, params, id, addRoom) {
-    const R = rng(params.seed * 97 + 3); const hw = 1.2; const area = rect.w * rect.h; const beds = params.beds;
+    const R = rng(params.seed * 97 + 3); const hw = 1.35; const area = rect.w * rect.h; const beds = params.beds;
     const hallX = rect.side === 'L' ? rect.x + rect.w - hw : rect.x; const colX = rect.side === 'L' ? rect.x : rect.x + hw; const colW = rect.w - hw;
     const hall = addRoom('corridor', hallX, rect.y, hw, rect.h, { unit: id, unitHall: 1 });
     let prog = unitProgram(area, beds).concat(params.extras || []);
     const RR = V.RATIO || {}; const ratioOf = (tp) => RR[tp] || 3;
-    const minRowW = (r, w) => { const T = ROOMS[r.main]; if (r.part) { const wp = Math.max(ROOMS[r.part].minW, 1.7); const wm = w - wp; return Math.max(ROOMS[r.main].minA / wm, T.minW, ROOMS[r.part].minA / wp, wm / ratioOf(r.main), wp / ratioOf(r.part), 2.5) + 0.05; } return Math.max(T.minA / w, T.minW, T.wet ? 1.3 : 2.5, w / ratioOf(r.main)) + 0.05; };
+    const minRowW = (r, w) => { const T = ROOMS[r.main]; if (r.part) { const wp = Math.max(ROOMS[r.part].minW, 1.7); const wm = w - wp; return Math.max(ROOMS[r.main].minA / wm, T.minW, ROOMS[r.part].minA / wp, wm / ratioOf(r.main), wp / ratioOf(r.part), 2.5) + 0.12; } return Math.max(T.minA / w, T.minW, T.wet ? 1.3 : 2.5, w / ratioOf(r.main)) + 0.12; };
+    const oneBed = beds === 1;
     const mkRows = (pr, w, pairMode) => { pr = pr.slice(); const rows = []; const tk = (tp) => { const i = pr.indexOf(tp); if (i >= 0) { pr.splice(i, 1); return tp; } return null; };
-      if (pairMode) { const s1 = tk('salon'), d1 = tk('dining'); if (s1) rows.push({ main: s1, part: d1, kind: 'open' }); const m1 = tk('masterBed'); const mb = tk('masterBath') || null; if (m1) rows.push({ main: m1, part: mb, kind: 'door' }); }
+      if (pairMode) { const s1 = tk('salon'), d1 = tk('dining'); if (s1) rows.push({ main: s1, part: d1, kind: 'open' }); const m1 = tk('masterBed'); const mb = tk('masterBath') || null; if (m1) rows.push({ main: m1, part: mb, kind: 'door' }); } /* a wet room is only paired with a bedroom, never with the reception */
       pr.forEach(tp => rows.push({ main: tp }));
       rows.forEach(r => { r.a = ROOMS[r.main].tA + (r.part ? ROOMS[r.part].tA : 0); r.a *= 0.9 + R() * 0.2; r.k = ROOMS[r.main].rank + R() * 2.2; });
       return rows; };
@@ -2858,7 +3017,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     const sizeRows = (rows, depth, w) => { const tot = rows.reduce((s, r) => s + r.a, 0); let h = rows.map(r => r.a / tot * depth); const mins = rows.map(r => minRowW(r, w));
       const MXA = V.MAXA || {};
       const caps = rows.map(r => { let c = (ROOMS[r.main].wet && !r.part) ? Math.min(2.4, depth) : depth;
-        if (r.part) { const wp0 = clamp(w * ROOMS[r.part].tA / (ROOMS[r.main].tA + ROOMS[r.part].tA), Math.max(ROOMS[r.part].minW, 1.7), w * 0.5); c = Math.min(c, ratioOf(r.main) * (w - wp0), ratioOf(r.part) * wp0, (MXA[r.main] || 1e9) / (w - wp0), (MXA[r.part] || 1e9) / wp0); }
+        if (r.part) { const wp0 = clamp(w * ROOMS[r.part].tA / (ROOMS[r.main].tA + ROOMS[r.part].tA), Math.max(ROOMS[r.part].minW + 0.2, 1.7), w * 0.5); c = Math.min(c, ratioOf(r.main) * (w - wp0), ratioOf(r.part) * wp0, (MXA[r.main] || 1e9) / (w - wp0), (MXA[r.part] || 1e9) / wp0); /* the en-suite bath never stretches full depth: placeRows cuts it to a 2.4 m block and the rest of its strip becomes a store, so the row itself is not capped here */ }
         else c = Math.min(c, ratioOf(r.main) * w, (MXA[r.main] || 1e9) / w);
         return c; });
       for (let it = 0; it < 8; it++) { const lo = h.map((v, i) => v < mins[i] - 1e-9); const hi = h.map((v, i) => !lo[i] && v > caps[i] + 1e-9); const fixed = h.reduce((s, v, i) => s + (lo[i] || hi[i] ? (lo[i] ? mins[i] : caps[i]) : 0), 0); const fr = h.reduce((s, v, i) => s + (lo[i] || hi[i] ? 0 : v), 0);
@@ -2866,22 +3025,71 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
         if (fr <= 0 || Math.abs(depth - fixed - fr) < 1e-6) break; const k = (depth - fixed) / fr; let again = false; h = h.map((v, i) => { if (lo[i] || hi[i]) return v; const nv = v * k; if (nv < mins[i] - 1e-9 || nv > caps[i] + 1e-9) again = true; return nv; }); if (!again) break; }
       h = h.map((v, i) => Math.min(snap(v), Math.floor((caps[i] - 1e-6) * 20) / 20)); // never snap above a cap
       let rem = r2(depth - h.reduce((a, b) => a + b, 0));
-      for (let g = 0; g < 24 && rem > 1e-9; g++) { let bi = -1, bh = -1; h.forEach((v, i) => { const hr = caps[i] - v; if (hr > bh + 1e-9) { bh = hr; bi = i; } }); if (bi < 0 || bh <= 1e-9) break; const add = Math.min(rem, bh); h[bi] = r2(h[bi] + add); rem = r2(rem - add); }
-      if (Math.abs(rem) > 1e-9) h[h.length - 1] = r2(h[h.length - 1] + rem);
+      for (let g = 0; g < 24 && rem > 1e-9; g++) { let bi = -1, bh = -1; h.forEach((v, i) => { if (rows[i].part && ROOMS[rows[i].part].wet) return; const hr = caps[i] - v; if (hr > bh + 1e-9) { bh = hr; bi = i; } }); if (bi < 0 || bh <= 1e-9) break; const add = Math.min(rem, bh); h[bi] = r2(h[bi] + add); rem = r2(rem - add); }
+      if (Math.abs(rem) > 1e-9) { let li = -1; h.forEach((v, i) => { if (!(rows[i].part && ROOMS[rows[i].part].wet)) li = i; }); if (li >= 0) h[li] = r2(h[li] + rem); }
       return h; };
     const placeRows = (rows, hts, x0, w, y0, reverse) => { const out = []; const ord = rows.map((r, k) => k); if (reverse) ord.reverse();
       let y = y0; ord.forEach(k => { const row = rows[k], hh = hts[k];
-        if (row.part) { const wp = snap(clamp(w * ROOMS[row.part].tA / (ROOMS[row.main].tA + ROOMS[row.part].tA), Math.max(ROOMS[row.part].minW, 1.7), w * 0.5)); const wm = r2(w - wp);
+        if (row.part) { const wp = snap(clamp(w * ROOMS[row.part].tA / (ROOMS[row.main].tA + ROOMS[row.part].tA), Math.max(ROOMS[row.part].minW + 0.2, 1.7), w * 0.5)); const wm = r2(w - wp);
           const innerX = rect.side === 'L' ? x0 + w - wm : x0; const outerX = rect.side === 'L' ? x0 : x0 + wm;
-          const wetPart = false; // an en-suite bath goes on the hall side so the bedroom keeps the exterior wall; the bath then gets a lightwell
+          const wetPart = true; // the en-suite bath sits on the hall side so the bedroom keeps the exterior wall and its window; the bath is ventilated mechanically
           const mx = wetPart ? outerX - (rect.side === 'L' ? 0 : 0) : innerX; const qx = wetPart ? innerX : outerX;
           const mX = wetPart ? (rect.side === 'L' ? x0 : x0 + wp) : innerX; const qX = wetPart ? (rect.side === 'L' ? x0 + wm : x0) : outerX;
-          const m = addRoom(row.main, mX, y, wm, hh, { unit: id }); const q = addRoom(row.part, qX, y, wp, hh, { unit: id, partnerOf: m.id, partnerKind: row.kind }); out.push(m, q);
+          const m = addRoom(row.main, mX, y, wm, hh, { unit: id });
+          const wetPartQ = ['bath', 'masterBath', 'wc'].includes(row.part);
+          if (wetPartQ && hh > 2.75 && hh - 2.4 < 1.2) { const q = addRoom(row.part, qX, y, wp, hh, { unit: id, partnerOf: m.id, partnerKind: row.kind }); out.push(m, q); } else if (wetPartQ && hh > 2.75) {
+            /* the row is deeper than a bathroom needs: the bath takes a 2.4 m block on the short side and the rest of
+               its strip becomes a storage/dressing room, so the bath never becomes a 2.35 x 7 m strip */
+            const hb = 2.4; const q = addRoom(row.part, qX, y, wp, hb, { unit: id, partnerOf: m.id, partnerKind: row.kind });
+            const st = addRoom('storage', qX, r2(y + hb), wp, r2(hh - hb), { unit: id }); out.push(m, q, st);
+          } else {
+            const q = addRoom(row.part, qX, y, wp, hh, { unit: id, partnerOf: m.id, partnerKind: row.kind }); out.push(m, q);
+          }
+        } else if (['bath', 'masterBath', 'wc'].includes(row.main) && (w / Math.max(0.3, hh)) > 2.0) {
+          /* a wide shallow row: the bath takes a block of the width, the rest of the row becomes a store, so the
+             bathroom stays near square instead of running the full width */
+          const wb = r2(Math.min(clamp(hh * 1.55, 2.0, 3.2), Math.max(2.0, w - 1.5)));
+          const hallSide = rect.side === 'L'; /* the unit hall sits on the right when side==='L': the bath takes that end so its door opens on the hall */
+          const q = addRoom(row.main, hallSide ? r2(x0 + w - wb) : x0, y, wb, hh, { unit: id });
+          const st2 = addRoom('storage', hallSide ? x0 : r2(x0 + wb), y, r2(w - wb), hh, { unit: id });
+          out.push(q, st2);
+        } else if (['bath', 'masterBath', 'wc'].includes(row.main) && hh > 2.75) {
+          /* a wet room on its own row: a 2.4 m block beside a small store, and the rest of the row becomes a room,
+             so the bathroom never turns into a full-depth strip */
+          const hb = 2.4; const wb = r2(Math.min(Math.max(2.0, w * 0.5), 3.2));
+          const hs2 = rect.side === 'L';
+          const q = addRoom(row.main, hs2 ? r2(x0 + w - wb) : x0, y, wb, hb, { unit: id });
+          const st1 = addRoom('storage', hs2 ? x0 : r2(x0 + wb), y, r2(w - wb), hb, { unit: id });
+          const rest = addRoom('storage', x0, r2(y + hb), w, r2(hh - hb), { unit: id }); /* the leftover of a deep wet row is service space, never a windowless lounge */
+          out.push(q, st1, rest);
         } else out.push(addRoom(row.main, x0, y, w, hh, { unit: id }));
         y += hh; });
       return out; };
 
-    const wide = colW >= 1.05 * rect.h && rect.h < 12; // wide-shallow unit: single-span rooms would come out as strips
+    const wide = colW >= 1.05 * rect.h; // a unit wider than it is deep: single-span rooms would come out as strips, so split into a service column and a facade column
+    /* A small deep unit (a 3-unit floor gives about 65 m2 per unit): the single-loaded rows need more depth than the unit has.
+       L-shaped hall: the side hall plus a cross stub, so the far column of rooms has its own entrance, and every room sits on
+       a facade. Four rooms: kitchen and salon on the hall, bath and bedroom on the stub. */
+    const rowDepth = () => mkRows(prog, colW, colW >= 6.2).reduce((s0, r0) => s0 + minRowW(r0, colW), 0);
+    if (!wide && prog.length <= 4 && colW >= 4.6 && rect.h >= 6.5 && rowDepth() > rect.h + 1e-6) {
+      const stubD = 1.25, bandD = r2((rect.h - stubD) / 2);
+      const nearW = r2(colW / 2), farW = r2(colW - nearW);
+      const nearX = rect.side === 'L' ? r2(rect.x + farW) : colX;
+      const farX = rect.side === 'L' ? colX : r2(colX + nearW);
+      const take = (list) => { for (const t of list) { const i = prog.indexOf(t); if (i >= 0) { prog.splice(i, 1); return t; } } return null; };
+      const kT = take(['kitchen']), bT = take(['bath', 'masterBath']), sT = take(['salon', 'living', 'dining']), mT = take(['masterBed', 'bed']);
+      if (kT && bT && sT && mT) {
+        /* the reception band is the one on a building facade; the bath takes the interior band on the hall side and the
+           bedroom the interior band on the exterior side wall */
+        const frontBand = rect.y < 0.02 ? true : (Math.abs(rect.y + rect.h - (V._aptH || rect.y + rect.h)) < 0.02 ? false : true);
+        const yA = rect.y, yB = r2(rect.y + bandD + stubD);
+        const out = [hall, addRoom('corridor', colX, r2(rect.y + bandD), colW, stubD, { unit: id, stub: 1 })];
+        const put = (t, near, y, extra) => out.push(addRoom(t, near ? nearX : farX, y, near ? nearW : farW, bandD, Object.assign({ unit: id }, extra || {})));
+        if (frontBand) { put(sT, true, yA); put(kT, false, yA, { nearStub: 1 }); put(bT, true, yB); put(mT, false, yB, { nearStub: 1 }); }
+        else { put(sT, true, yB); put(kT, false, yB, { nearStub: 1 }); put(bT, true, yA); put(mT, false, yA, { nearStub: 1 }); }
+        return out;
+      }
+    }
     if (!wide) {
       const pairMode = colW >= 6.2;
       const rows = dropUntilFits(prog, colW, pairMode, rect.h);
@@ -2892,13 +3100,13 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     // wide-shallow unit (front/back band): hall-side service column (wet/storage, no window needed) + exterior habitable column
     const innerW = snap(clamp(colW * 0.32, 2.4, 3.4)); const outerW = r2(colW - innerW);
     const outerX = rect.side === 'L' ? colX : colX + innerW; const innerX = rect.side === 'L' ? colX + outerW : colX;
-    const SVC = ['bath', 'masterBath', 'wc', 'laundry', 'storage', 'maid'];
+    const SVC = ['bath', 'masterBath', 'wc', 'laundry', 'storage']; /* the inner column takes only rooms that need no window: bathrooms, store, laundry */
     let svc = prog.filter(tp => SVC.includes(tp)); let hab = prog.filter(tp => !SVC.includes(tp));
     if (svc.length < 1) svc.push('bath');
     const pairO = outerW >= 6.2;
     const minSum = (rows, w) => rows.reduce((s, r) => s + minRowW(r, w), 0);
     let rowsO = mkRows(hab, outerW, pairO);
-    if (minSum(rowsO, outerW) > rect.h && hab.includes('kitchen')) { hab.splice(hab.indexOf('kitchen'), 1); svc = svc.concat(['kitchen']); rowsO = mkRows(hab, outerW, pairO); }
+    if (minSum(rowsO, outerW) > rect.h) { const drop = ['maid', 'dining', 'study'].find(t => hab.includes(t)); if (drop) { hab.splice(hab.indexOf(drop), 1); rowsO = mkRows(hab, outerW, pairO); } } /* the kitchen and the maid stay on the facade; a lesser room is dropped instead */
     rowsO = dropUntilFits(hab, outerW, pairO, rect.h); const rowsI = dropUntilFits(svc, innerW, false, rect.h);
     rowsO.sort((a, b) => a.k - b.k); rowsI.sort((a, b) => a.k - b.k);
     const rev = rect.band === 'back'; // salon/exterior rooms toward the rear garden side for back flats
@@ -2912,13 +3120,13 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
   // Lightwell (منور): an internal kitchen gets a lightwell sized by the regulation (min side 2.5 m, area 7.5 m2, لائحة 144/2009 م.98).
   // Bathrooms and WCs can be ventilated mechanically (م.96 allows it for facilities, except unit kitchens), so they are not given a shaft.
   function carveShafts(fl, W, H, warn) {
-    const SHAFT = (V._gulf && V._gulf.shaftW) || 2.5; const noWet = true;
+    const SHAFT = (V._gulf && V._gulf.shaftW) || 2.5; const SHAFT_L = (V._gulf && V._gulf.shaftW) ? 2.5 : 3.0; const noWet = true; /* 2.5 x 3.0 = 7.5 m2, art. 98 */
     const MIN_A = (V._gulf && V._gulf.shaftW) ? 0 : 7.5;   // مصر: مساحة المنور الخدمي 7.5 م² (م.98)
     const T = V.ROOMS; const ext = (r) => r.x < 0.02 || Math.abs(r.x + r.w - W) < 0.02 || r.y < 0.02 || Math.abs(r.y + r.h - H) < 0.02;
     const targets = fl.rooms.filter(r => r.unit && !r.unitHall && (r.type === 'kitchen' || (T[r.type].wet && !noWet)) && !ext(r));
     targets.forEach(r => {
       const hall = fl.rooms.find(h => h.unit === r.unit && h.unitHall); const tb = T[r.type]; const opts = [];
-      [['L', SHAFT, r.h], ['R', SHAFT, r.h], ['T', r.w, SHAFT], ['B', r.w, SHAFT]].forEach(([s, sw, sh]) => {
+      [['L', SHAFT, Math.min(r.h, SHAFT_L)], ['R', SHAFT, Math.min(r.h, SHAFT_L)], ['T', Math.min(r.w, SHAFT_L), SHAFT], ['B', Math.min(r.w, SHAFT_L), SHAFT]].forEach(([s, sw, sh]) => {
         const nw = s === 'L' || s === 'R' ? r.w - SHAFT : r.w, nh = s === 'T' || s === 'B' ? r.h - SHAFT : r.h;
         const sw2 = s === 'L' || s === 'R' ? SHAFT : r.w, sh2 = s === 'T' || s === 'B' ? SHAFT : r.h;
         if (Math.min(sw2, sh2) < SHAFT - 1e-6 || sw2 * sh2 < MIN_A - 1e-6) return;
@@ -2953,7 +3161,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
       if (f === 0) {
         fl.garage = true; let n = 0; units.forEach((u, ui) => { const g = add('garage', u.x, u.y, u.w, u.h, { unit: 'G' + ui, garageBay: 1 }); });
       } else {
-        units.forEach((u, ui) => { const key = f + ',' + ui; const p = Object.assign({ beds: defaultBeds(u.w * u.h), seed: 1 + ui, extras: [] }, S.base[ui] || {}, S.over[key] || {}); const uid = 'F' + f + '-U' + (ui + 1); const mk = (tp, x, y, w, h, ex) => add(tp, x, y, w, h, ex); layoutUnit(u, p, uid, mk); meta.push({ id: uid, floor: f, idx: ui, rect: u, params: p }); });
+        units.forEach((u, ui) => { const key = f + ',' + ui; const wantB = Math.max(1, Math.min(3, S.bedsPerUnit || 1)); const autoB = wantB === 1 ? Math.min(3, Math.max(1, Math.floor((u.w * u.h) / 95))) : wantB; const p = Object.assign({ beds: Math.max(wantB, autoB), seed: 1 + ui + 5 * (S.seedVar || 0), extras: [] }, S.base[ui] || {}, S.over[key] || {}); const uid = 'F' + f + '-U' + (ui + 1); const mk = (tp, x, y, w, h, ex) => add(tp, x, y, w, h, ex); layoutUnit(u, p, uid, mk); compactWet(rooms); meta.push({ id: uid, floor: f, idx: ui, rect: u, params: p }); });
       }
       const swarn = []; if (f > 0) { carveShafts(fl, W, H, swarn); if (swarn.length) fl.shaftWarn = swarn; }
       // doors
@@ -2963,9 +3171,10 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
         units.forEach((u, ui) => { const uid = 'F' + f + '-U' + (ui + 1); const hall = rooms.find(r => r.unit === uid && r.unitHall); const cands = corrCore.map(c => ({ c, e: V.shareEdge(hall, c) })).filter(o => o.e && o.e.hi - o.e.lo >= 1.15).sort((a, b) => (b.e.hi - b.e.lo) - (a.e.hi - a.e.lo))[0];
           if (cands) { const e = cands.e; fl.doors.push({ id: 'd' + (n++), a: hall.id, b: cands.c.id, orient: e.orient, pos: e.pos, c: (e.lo + e.hi) / 2, w: 1.0, kind: 'unit' }); }
           const urooms = rooms.filter(r => r.unit === uid && !r.unitHall);
-          urooms.forEach(r => { if (r.partnerOf) { const m = rooms.find(x => x.id === r.partnerOf); const e2 = V.shareEdge(r, m); if (r.partnerKind === 'open') fl.opens.push({ a: r.id, b: m.id }); else if (e2 && e2.hi - e2.lo >= 1.1) fl.doors.push({ id: 'd' + (n++), a: r.id, b: m.id, orient: e2.orient, pos: e2.pos, c: (e2.lo + e2.hi) / 2, w: 0.7, kind: 'room' }); return; } const e = V.shareEdge(r, hall); if (e && e.hi - e.lo >= (ROOMS[r.type].wet ? 0.7 : 0.8) + 0.3) fl.doors.push({ id: 'd' + (n++), a: r.id, b: hall.id, orient: e.orient, pos: e.pos, c: (e.lo + e.hi) / 2, w: ROOMS[r.type].wet ? 0.7 : 0.8, kind: 'corr' }); });
+          urooms.forEach(r => { if (r.partnerOf) { const m = rooms.find(x => x.id === r.partnerOf); const e2 = V.shareEdge(r, m); if (r.partnerKind === 'open') fl.opens.push({ a: r.id, b: m.id }); else if (e2 && e2.hi - e2.lo >= 1.1) fl.doors.push({ id: 'd' + (n++), a: r.id, b: m.id, orient: e2.orient, pos: e2.pos, c: (e2.lo + e2.hi) / 2, w: 0.7, kind: 'room' }); const eh = V.shareEdge(r, hall); if (ROOMS[r.type].wet && eh && eh.hi - eh.lo >= 1.0) fl.doors.push({ id: 'd' + (n++), a: r.id, b: hall.id, orient: eh.orient, pos: eh.pos, c: (eh.lo + eh.hi) / 2, w: 0.7, kind: 'corr' }); return; } const e = V.shareEdge(r, hall); if (e && e.hi - e.lo >= (ROOMS[r.type].wet ? 0.7 : 0.8) + 0.3) fl.doors.push({ id: 'd' + (n++), a: r.id, b: hall.id, orient: e.orient, pos: e.pos, c: (e.lo + e.hi) / 2, w: ROOMS[r.type].wet ? 0.7 : 0.8, kind: 'corr' });
+            else if (r.nearStub) { const st = rooms.find(x => x.stub && x.unit === r.unit); const es = st && V.shareEdge(r, st); if (es && es.hi - es.lo >= 0.9) fl.doors.push({ id: 'd' + (n++), a: r.id, b: st.id, orient: es.orient, pos: es.pos, c: (es.lo + es.hi) / 2, w: ROOMS[r.type].wet ? 0.7 : 0.8, kind: 'corr' }); } });
           // two-column units: outer rooms door through an adjacent inner room
-          urooms.filter(r => !r.partnerOf && !fl.doors.some(d => d.a === r.id || d.b === r.id)).forEach(r => { const nbs = urooms.filter(o => o !== r && !o.partnerOf && fl.doors.some(d => d.a === o.id || d.b === o.id)).map(o => ({ o, e2: V.shareEdge(r, o) })).filter(x => x.e2 && x.e2.hi - x.e2.lo >= 1.1).sort((a, b) => (b.e2.hi - b.e2.lo) - (a.e2.hi - a.e2.lo)); if (nbs.length) { const e2 = nbs[0].e2; fl.doors.push({ id: 'd' + (n++), a: r.id, b: nbs[0].o.id, orient: e2.orient, pos: e2.pos, c: (e2.lo + e2.hi) / 2, w: 0.8, kind: 'corr' }); } }); });
+          urooms.filter(r => !r.partnerOf && !fl.doors.some(d => d.a === r.id || d.b === r.id)).forEach(r => { const FORB = ['salon', 'living', 'dining', 'entryHall', 'lounge', 'kitchen']; const nbs = urooms.filter(o => o !== r && !o.partnerOf && fl.doors.some(d => d.a === o.id || d.b === o.id) && !(ROOMS[r.type].wet && FORB.includes(o.type))).map(o => ({ o, e2: V.shareEdge(r, o) })).filter(x => x.e2 && x.e2.hi - x.e2.lo >= (ROOMS[r.type].wet ? 0.8 : 1.1)).sort((a, b) => (b.e2.hi - b.e2.lo) - (a.e2.hi - a.e2.lo)); if (nbs.length) { const e2 = nbs[0].e2; fl.doors.push({ id: 'd' + (n++), a: r.id, b: nbs[0].o.id, orient: e2.orient, pos: e2.pos, c: (e2.lo + e2.hi) / 2, w: 0.8, kind: 'corr' }); } }); });
       } else {
         rooms.filter(r => r.garageBay).forEach(g => { const c = corrCore.find(cr => V.shareEdge(g, cr)); if (c) fl.opens.push({ a: g.id, b: c.id }); });
         fl.doors.push({ id: 'dE', a: 'out', b: front.id, orient: 'h', pos: H, c: front.x + front.w / 2, w: 1.4, kind: 'entry' });
@@ -2983,6 +3192,18 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     const hit = (a, b) => !(a.x + a.w <= b.x || b.x + b.w <= a.x || a.y + a.h <= b.y || b.y + b.h <= a.y);
     for (let y = y1 - h; y >= y0; y -= 0.5) for (let x = x0; x + w <= x1; x += 0.5) { const c = { x: r2(x), y: r2(y), w, h }; if (![[x, y], [x + w, y], [x, y + h], [x + w, y + h]].every(q => V.pointInPoly(q[0], q[1], poly))) continue; if (avoid.some(a => hit(c, a))) continue; return c; } return null; }
 
+  /* a bathroom that came out as a long strip (deeper than 2.6 m) is compacted, and the strip it gives back
+     goes to the room directly beside it, so no bath is 2.3 x 7 m and no bedroom loses area */
+  function compactWet(rooms) {
+    rooms.filter(r => ['bath', 'masterBath', 'wc'].includes(r.type) && r.h > 2.7).forEach(r => {
+      const extra = r2(r.h - 2.6);
+      const ovl = (o) => Math.min(o.x + o.w, r.x + r.w) - Math.max(o.x, r.x);
+      const below = rooms.filter(o => o !== r && !o.partnerOf && Math.abs(o.y + o.h - r.y) < 0.06 && ovl(o) > 0.5).sort((a, b) => ovl(b) - ovl(a))[0];
+      const above = rooms.filter(o => o !== r && !o.partnerOf && Math.abs(o.y - (r.y + r.h)) < 0.06 && ovl(o) > 0.5).sort((a, b) => ovl(b) - ovl(a))[0];
+      if (below) { r.h = 2.6; below.h = r2(below.h + extra); }
+      else if (above) { r.h = 2.6; above.y = r2(above.y - extra); above.h = r2(above.h + extra); }
+    });
+  }
   function garageBays(f, units) { // bays inside the ground-floor unit rectangles: rows of 2.3 x 5, aisle between
     const bays = []; units.forEach(u => { const rows = u.h >= 15.5 ? 2 : 1; const per = Math.floor(u.w / 2.3); const nr = u.h >= 15.5 ? 2 : u.h >= 5.5 ? 1 : 0; for (let r = 0; r < nr; r++) for (let i = 0; i < per; i++) { const y = r === 0 ? u.y + 0.1 : u.y + u.h - 5.1; bays.push({ x: r2(u.x + 0.1 + i * 2.3), y: r2(y), w: 2.3, h: 5 }); } }); return bays; }
 
@@ -3008,7 +3229,8 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     const rules = V.rulesFor(inp.city, inp.manual, frontage); const out = { poly, rules, frontage: r2(frontage), refusals: [], warnings: [], apartment: true };
     const nFloors = inp.floors, nUnits = inp.units;
     if (nFloors + 1 > rules.floors) out.refusals.push({ ar: 'عمارة بـ ' + nFloors + ' أدوار سكنية فوق دور جراج = ' + (nFloors + 1) + ' أدوار، والمسموح ' + rules.floors, src: rules.src });
-    if (nFloors < 1 || nUnits < 1 || nUnits > 4) out.refusals.push({ ar: 'عدد الأدوار السكنية 1 على الأقل، والوحدات في الدور من 1 إلى 4', src: '' });
+    if (nFloors < 1 || nUnits < 1 || nUnits > 4) { const fA = (inp.plot.w * inp.plot.d) || 0; const perU = nUnits > 0 && fA ? Math.round(fA / nUnits) : 0;
+      out.refusals.push({ ar: 'الوحدات في الدور من 1 إلى 4 بس. ' + (nUnits > 4 ? 'طلبت ' + nUnits + ' وحدات على أرض ' + inp.plot.w + '×' + inp.plot.d + ' م ≈ ' + Math.round(fA) + ' م²: كل وحدة تبقى ' + perU + ' م²، والحد الأدنى للوحدة 60 م². قلّل الوحدات لـ' + Math.max(1, Math.floor(fA / 60)) + ' أو كبّر الأرض.' : 'عدد الأدوار السكنية لازم 1 على الأقل.'), src: '' }); }
     const tgt = inp.targetArea > 0 ? inp.targetArea : 0;
     const fit = V.fitBuilding(poly, rules, { minDim: 8, maxW: inp.maxW || 24, targetArea: tgt, noCovCap: !rules.locked && tgt > 0, prefH: 10 }); out.fit = fit;
     if (!fit.ok) out.refusals.push({ ar: fit.reason, src: rules.src });
@@ -3026,9 +3248,22 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     if (!feasible.length) { if (!out.refusals.length) out.refusals.push({ ar: 'المبنى الممكن ' + W + '×' + H + ' م صغير على ' + nUnits + ' وحدات في الدور. قلل الوحدات.', src: rules.src }); return out; }
     if (wantArr === 'auto' && feasible.length < arrs.length) { const missing = arrs.filter(a => !feasible.includes(a)).map(a => a === 'fb' ? 'قدام وورا' : 'جنب بعض').join(' و');
       out.warnings.push('ترتيب "' + missing + '" مش بينفع على بصمة ' + W + '×' + H + ' م مع ' + nUnits + ' وحدات: اتعرض "' + (feasible[0] === 'fb' ? 'قدام وورا' : 'جنب بعض') + '" بس.'); }
-    const S = { W, H, nFloors, nUnits, lift: inp.lift !== false, fit, poly, pool: inp.pool !== false, base: [], over: {} };
-    out.S = S; const built = feasible.map(a => build(S, a)); const rejR = []; out.candidates = built.filter(c => { const g = V.geomCheck(c, null, null); g.forEach(x => { if (!rejR.includes(x) && rejR.length < 4) rejR.push(x); }); return !g.length; });
-    if (!out.candidates.length) { out.candidates = null; out.refusals.push({ ar: 'كل التصميمات اترفضت قبل الترتيب بسبب أخطاء هندسية قاطعة: ' + rejR.join(' | ') + '. قلل الوحدات أو الأدوار أو كبّر البصمة.', src: '' }); return out; }
+    const wantBeds = Math.max(1, Math.min(3, +(inp.bedsPerUnit || 1)));
+    const unitArea = Math.round((W * H) / Math.max(1, nUnits));
+    const capBeds = Math.max(1, Math.floor(unitArea / 30));   /* a bedroom needs about 30 m² of unit: bedroom + bath + share of living/circulation */
+    if (wantBeds > capBeds) { out.refusals.push({ ar: 'الوحدة ' + unitArea + ' م² (الدور ' + W + '×' + H + ' م على ' + nUnits + ' وحدات) متستوعبش ' + wantBeds + ' غرف نوم: كل غرفة نوم محتاجة حوالي 30 م² من الوحدة مع الحمامات والمعيشة، فالحد هنا ' + capBeds + ' غرفة. اختار ' + capBeds + ' غرفة، أو قلّل الوحدات في الدور عشان الوحدة تكبر، أو كبّر البصمة.', src: '' });
+      return out; }
+    const S = { W, H, nFloors, nUnits, lift: inp.lift !== false, fit, poly, pool: inp.pool !== false, bedsPerUnit: wantBeds, base: [], over: {} };
+    out.S = S; const built = []; feasible.forEach(a => { for (let v = 0; v < 9; v++) built.push(build(Object.assign({}, S, { seedVar: v }), a)); }); const rejR = [];
+    const passed = built.filter(c => { const g = V.geomCheck(c, null, null); g.forEach(x => { if (!rejR.includes(x) && rejR.length < 4) rejR.push(x); }); return !g.length; });
+    /* several drawings to compare: one per distinct plan, best score first */
+    const sigOf = (c) => c.floors.map(fl => fl.rooms.filter(r => r.unit).map(r => r.type + r.x.toFixed(1) + ',' + r.y.toFixed(1) + ',' + r.w.toFixed(1) + 'x' + r.h.toFixed(1)).join('|')).join('#');
+    const uniq = new Map(); passed.forEach(c => { const k = sigOf(c); const p0 = uniq.get(k); if (!p0 || p0.score < c.score) uniq.set(k, c); });
+    out.candidates = [...uniq.values()].sort((a, b) => b.score - a.score).slice(0, 8);
+    if (!out.candidates.length) { out.candidates = null;
+      const ua = feasible.length ? unitRects(W, H, nUnits, feasible[0]).units.map(u => r2(u.w * u.h)) : [];
+      const uaTxt = ua.length ? ' مساحات الوحدات في الدور: ' + ua.join(' / ') + ' م².' : '';
+      out.refusals.push({ ar: 'كل التصميمات اترفضت قبل الترتيب بسبب أخطاء هندسية قاطعة: ' + rejR.join(' | ') + '.' + uaTxt + ' قلل الوحدات أو الغرف أو كبّر البصمة.', src: '' }); return out; }
     if (built.length > out.candidates.length) out.warnings.push('اتشال ' + (built.length - out.candidates.length) + ' تصميم قبل الترتيب بسبب أخطاء هندسية قاطعة: ' + rejR.join(' | ')); out.parking = { need: 0, bays: [], ok: true };
     if (tgt > 0) {
       if (fit.targetClamped) { const avA = r2(fit.available.w * fit.available.h);
@@ -3042,6 +3277,10 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     if (nUnits * nFloors > 6) out.warnings.push('أكثر من 6 وحدات: اللائحة بعد تعديل 109/2013 بتطلب غرفة حارس ≥6 م² بحمام، ولم تُرسم');
     if (!out.candidates[0].parking.ok) out.warnings.push('الجراج مش كفاية: ' + (out.candidates[0].parking.inside + out.candidates[0].parking.yard) + ' من ' + out.candidates[0].parking.need + ' مكان (افتراض مكان لكل وحدة، مش من اللائحة)');
     out.warnings.push('عدد الجراجات (مكان لكل وحدة) افتراض مني مش من الكراسة. المصعد والحمام والمساحات تقديرية.');
+    if (inp.lift === false) { const floorsN = nFloors + 1; const hgtN = 3 + nFloors * 2.7;
+      const lim = (V.ACTIVE_EGYPT_DRAFT && inp.sw > 0) ? V.heightLimit(inp.sw) : (inp.sw > 0 ? 1.5 * inp.sw : null);
+      const over = (lim != null && hgtN > lim) || floorsN > 4;
+      out.warnings.push('من غير مصعد: العمارة ' + floorsN + ' أدوار (جراج + ' + nFloors + ' سكني) وارتفاع تقريبي ' + hgtN.toFixed(1) + ' م' + (lim != null ? '، وحد الارتفاع 1.5 × عرض الشارع = ' + lim + ' م' : '') + '. ' + (over ? 'ده يعدّي حد المصعد/الارتفاع — لازم مصعد أو دور أقل، والبرنامج مش بيرسم بئر مصعد لو شلته.' : 'راجع اشتراط المصعد مع مهندس قبل التنفيذ.')); }
     if (fit.unused > 0) out.warnings.push('المساحة غير المستغلة من القطعة (جنينة/فناء): ' + fit.unused + ' م²');
     if (V.egyptRows) V.egyptRows(out, inp);
     return out;
@@ -3595,11 +3834,20 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
   const say = (m) => { log.push(m); const l = $('log'); l.innerHTML = log.slice(-30).map(x => '<div>' + x + '</div>').join(''); l.scrollTop = 1e9; };
   window.VVUI = { redraw: () => { try { draw(); } catch (e) { } }, say, getState: () => ({ res, cur }), setResult, draw, vis, extents };
   window.VVUI.setCur = setCur; window.VVUI.getCur = () => cur;
+  /* the project kind is a first-screen choice: residential villa, apartment block, shop or office */
+  function setKind(k) {
+    const m = k === 'apt' ? 'apt' : 'villa';
+    try { const o = JSON.parse(localStorage.getItem('vv_fin_v1') || '{}'); o.use = (k === 'shop' || k === 'office') ? k : 'res'; localStorage.setItem('vv_fin_v1', JSON.stringify(o)); } catch (e) { }
+    const md = $('mode'); if (md) { md.value = m; if (md.onchange) md.onchange(); }
+    document.querySelectorAll('#modesel .mbtn').forEach(b => b.classList.toggle('on', b.getAttribute('data-m') === k));
+    const h = $('genhintt'); if (h) h.textContent = (k === 'shop' || k === 'office') ? ('تخطيط ' + (k === 'shop' ? 'محل تجاري' : 'مكتب إداري') + ': دور واحد، صالة عرض/مساحة عمل وممر وحمام. الضوابط في «خيارات متقدمة».') : (k === 'apt' ? 'هيطلعلك تصميم العمارة بالوحدات. باقي الإعدادات في «خيارات متقدمة».' : 'هيطلعلك 8 تصميمات مرتبة بالدرجة. باقي الإعدادات في «خيارات متقدمة» تحت.');
+  }
+  window.VVUI_KIND = setKind;
   function input() {
     const city = $('city').value; const shape = $('shape').value; const plot = { type: shape, w: +$('w').value, d: +$('d').value };
     if (shape !== 'rect') { plot.corner = $('corner').value; plot.a = +$('ca').value; plot.b = +$('cb').value; }
     const base = { city: city === 'manual' ? null : city, manual: { front: +$('mf').value, rear: +$('mr').value, side: +$('ms').value, cov: +$('mc').value / 100, floors: +$('mn').value }, plot, sw: (+($('esw') && $('esw').value)) || 0 };
-    if (mode() === 'apt') return gulfIn(Object.assign(base, { floors: +$('aptfl').value, units: +$('aptu').value, lift: $('aptlift').checked, pool: $('aptpool').checked, targetArea: +$('tarea').value || 0, upperExtra: +$('uextra').value || 0, arrangement: $('aptarr').value }));
+    if (mode() === 'apt') return gulfIn(Object.assign(base, { floors: +$('aptfl').value, units: +$('aptu').value, bedsPerUnit: +($('aptbeds') ? $('aptbeds').value : 1) || 1, lift: $('aptlift').checked, pool: $('aptpool').checked, targetArea: +$('tarea').value || 0, upperExtra: +$('uextra').value || 0, arrangement: $('aptarr').value }));
     const vi = Object.assign(base, { floors: +$('fl').value, beds: +$('beds').value || 0, targetArea: +$('tarea').value || 0, upperExtra: +$('uextra').value || 0 });
     return gulfIn(vi);
   }
@@ -3614,13 +3862,13 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
   function generate() {
     const inp = input(); const msgs = $('msgs'); msgs.innerHTML = '';
     if (!(inp.plot.w > 0 && inp.plot.d > 0)) { msgs.innerHTML = '<div class="ref">أدخل عرض وعمق صحيحين.</div>'; return; }
-    if (window.VVCOMM && VVCOMM.active()) { const cr = VVCOMM.project(inp); setResult(cr); say('GENERATE COMMERCIAL (' + VVCOMM.kindOf() + '): plot ' + inp.plot.w + 'x' + inp.plot.d + (cr.candidates ? ' -> score ' + cr.commercial.score + '%' : ' -> NO DRAWING')); return; }
+    if (window.VVCOMM && VVCOMM.active()) { const cr = VVCOMM.project(inp); setResult(cr); say(LOG('توليد تجاري (' + VVCOMM.kindOf() + '): قطعة ' + inp.plot.w + 'x' + inp.plot.d + (cr.candidates ? ' → درجة ' + cr.commercial.score + '%' : ' → مفيش رسم'), 'GENERATE COMMERCIAL (' + VVCOMM.kindOf() + '): plot ' + inp.plot.w + 'x' + inp.plot.d + (cr.candidates ? ' -> score ' + cr.commercial.score + '%' : ' -> NO DRAWING'))); return; }
     if (mode() === 'apt') {
       if (!(inp.floors >= 1 && inp.units >= 1 && inp.units <= 4)) { msgs.innerHTML = '<div class="ref">الأدوار السكنية 1 على الأقل، والوحدات في الدور من 1 إلى 4.</div>'; return; }
-      const r = inp.gulf ? V.gulf.run(inp, 'apt') : (V.gulf && V.gulf.clear(), V.apt.project(inp)); setResult(r); say('GENERATE APT: ' + r.rules.name + ' plot ' + inp.plot.w + 'x' + inp.plot.d + ' ' + inp.floors + 'fl x ' + inp.units + 'u -> ' + (r.refusals.length ? 'REFUSED' : 'OK score ' + r.candidates[0].score + '%'));
+      const r = inp.gulf ? V.gulf.run(inp, 'apt') : (V.gulf && V.gulf.clear(), V.apt.project(inp)); setResult(r); say(LOG('توليد عمارة: ' + r.rules.name + ' قطعة ' + inp.plot.w + 'x' + inp.plot.d + ' ' + inp.floors + ' أدوار × ' + inp.units + ' وحدات → ' + (r.refusals.length ? 'مرفوض' : 'تمام، درجة ' + r.candidates[0].score + '%'), 'GENERATE APT: ' + r.rules.name + ' plot ' + inp.plot.w + 'x' + inp.plot.d + ' ' + inp.floors + 'fl x ' + inp.units + 'u -> ' + (r.refusals.length ? 'REFUSED' : 'OK score ' + r.candidates[0].score + '%')));
       return;
     }
-    const r = inp.gulf ? V.gulf.run(inp, 'villa') : (V.gulf && V.gulf.clear(), V.project(inp)); setResult(r); say('GENERATE: ' + r.rules.name + ' plot ' + inp.plot.w + 'x' + inp.plot.d + ' -> ' + (r.refusals.length ? 'REFUSED' : r.candidates.length + ' candidates'));
+    const r = inp.gulf ? V.gulf.run(inp, 'villa') : (V.gulf && V.gulf.clear(), V.project(inp)); setResult(r); say(LOG('توليد: ' + r.rules.name + ' قطعة ' + inp.plot.w + 'x' + inp.plot.d + ' → ' + (r.refusals.length ? 'مرفوض' : r.candidates.length + ' تصميم'), 'GENERATE: ' + r.rules.name + ' plot ' + inp.plot.w + 'x' + inp.plot.d + ' -> ' + (r.refusals.length ? 'REFUSED' : r.candidates.length + ' candidates')));
   }
   function setCur(i) { if (!res || !res.candidates) return; cur = Math.max(0, Math.min(i || 0, res.candidates.length - 1)); renderSide(); draw(); }
   function paintMsgs() {
@@ -3637,7 +3885,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     renderSide(); if (!(opts && opts.keepView)) extents(); draw();
   }
   function renderSide() {
-    const c = $('cands'); c.innerHTML = ''; if (!res || !res.candidates) { c.innerHTML = '<small>لا توجد تصميمات</small>'; $('checks').innerHTML = ''; const _nb = $('notes'); if (_nb) _nb.innerHTML = ''; $('boq').innerHTML = ''; $('unitbox').style.display = 'none'; if($('notesn'))$('notesn').textContent=''; if($('elev'))$('elev').replaceChildren(); if($('stres'))$('stres').replaceChildren(); renderEditBox(); paintScore(); info(); return; }
+    const c = $('cands'); c.innerHTML = ''; if (!res || !res.candidates) { c.innerHTML = '<small>لا توجد تصميمات</small>'; $('checks').innerHTML = ''; const _nb = $('notes'); if (_nb) _nb.innerHTML = ''; const _nw = $('noteswrap'); if (_nw) _nw.style.display = 'none'; $('boq').innerHTML = ''; $('unitbox').style.display = 'none'; if($('notesn'))$('notesn').textContent=''; if($('elev'))$('elev').replaceChildren(); if($('stres'))$('stres').replaceChildren(); renderEditBox(); paintScore(); info(); return; }
     res.candidates.forEach((k, i) => { const d = document.createElement('div'); d.className = 'cand' + (i === cur ? ' sel' : ''); d.innerHTML = '<span>تصميم ' + (i + 1) + (k.name ? ' <small>(' + k.name + ')</small>' : '') + (k.edits && k.edits.length ? ' ✎' : '') + '</span><b>' + k.score + '%</b>'; d.onclick = () => { cur = i; renderSide(); draw(); if (isMob()) { setStep(2); } else { const cvv = $('cv'); if (cvv && cvv.scrollIntoView) cvv.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }; c.appendChild(d); });
     renderUnitBox(); renderEditBox();
     const k = res.candidates[cur]; renderChecks(k); paintScore();
@@ -3691,6 +3939,24 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
       used.push(...original.map(x=>({...x,x:x.x+chosen[0],y:x.y+chosen[1]})));
     }
   }
+  /* smallest on-screen label height, so room names stay readable when the drawing is small (phones) */
+  function minTextH() { try { const w = svg.clientWidth || 600; return Math.max(0.05, (view.w / w) * 9); } catch (e) { return 0.05; } }
+  function fitFloor(fi) {
+    try {
+      if (!res || !res.candidates || res.apartment) { extents(); draw(); return; }
+      const c = res.candidates[cur]; const f = c.floors[Math.max(0, Math.min(fi || 0, c.floors.length - 1))]; if (!f) { extents(); draw(); return; }
+      const o = V.floorOrigin(res, c, f.index);
+      const P = V.floorPrims(f, o.ox, o.oy, { nFloors: c.floors.length });
+      let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+      const up = (x, y) => { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); };
+      P.forEach(e => { if (e.t === 'line' || e.t === 'dim') { up(e.x1, e.y1); up(e.x2, e.y2); } else if (e.t === 'rect') { up(e.x, e.y); up(e.x + e.w, e.y + e.h); } else if (e.t === 'poly') e.pts.forEach(q => up(q[0], q[1])); });
+      const cv = $('cv').getBoundingClientRect(); if (!(cv.width > 1 && cv.height > 1) || !isFinite(x0 + y0 + x1 + y1)) { extents(); draw(); return; }
+      const w = x1 - x0 + 3, h = y1 - y0 + 3; const s = Math.max(w / cv.width, h / cv.height);
+      view = { x: x0 - 1.5 - (cv.width * s - w) / 2, y: y0 - 1.5 - (cv.height * s - h) / 2, w: cv.width * s, h: cv.height * s };
+      draw();
+    } catch (e) { try { extents(); draw(); } catch (e2) { } }
+  }
+  try { window.VVUI && (window.VVUI.fitFloor = fitFloor); } catch (e) { }
   function draw() {
     if (!view || !isFinite(view.x + view.y + view.w + view.h)) return; const svg = $('svg'); svg.innerHTML = ''; svg.setAttribute('viewBox', [view.x, view.y, view.w, view.h].join(' ')); svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
     // grid
@@ -3704,7 +3970,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
       else if (p.t === 'rect') { const at = Object.assign({ x: p.x, y: p.y, width: p.w, height: p.h }, base); if (p.fill) { at.fill = c; at['fill-opacity'] = p.fill === true ? 0.6 : p.fill; } el('rect', at, svg); }
       else if (p.t === 'poly') el('polygon', Object.assign({ points: p.pts.map(q => q.join(',')).join(' ') }, base), svg);
       else if (p.t === 'arc') { const a0 = p.a0 * Math.PI / 180, a1 = p.a1 * Math.PI / 180; const d = 'M ' + (p.cx + p.r * Math.cos(a0)) + ' ' + (p.cy + p.r * Math.sin(a0)) + ' A ' + p.r + ' ' + p.r + ' 0 0 1 ' + (p.cx + p.r * Math.cos(a1)) + ' ' + (p.cy + p.r * Math.sin(a1)); el('path', Object.assign({ d }, base), svg); }
-      else if (p.t === 'text' && (p.sar || p.s)) { const t = el('text', { x: p.x, y: p.y, fill: c, 'font-size': p.h, 'text-anchor': 'middle', 'font-family': 'Tahoma,Arial' }, svg); if (p.dim) { t.textContent = p.sar; const t2 = el('text', { x: p.x, y: p.y + p.h * 1.15, fill: c, 'font-size': p.h * 0.8, 'text-anchor': 'middle', 'font-family': 'Consolas,monospace', opacity: 0.8 }, svg); t2.textContent = p.dim + '  ' + p.area; labelGroups.push({p,els:[t,t2]}); } else { t.textContent = p.sar || p.s; labelGroups.push({p,els:[t]}); } }
+      else if (p.t === 'text' && (p.sar || p.s)) { const t = el('text', { x: p.x, y: p.y, fill: c, 'font-size': Math.max(p.h, minTextH()), 'text-anchor': 'middle', 'font-family': 'Tahoma,Arial' }, svg); if (p.dim) { t.textContent = p.sar; const t2 = el('text', { x: p.x, y: p.y + p.h * 1.15, fill: c, 'font-size': p.h * 0.8, 'text-anchor': 'middle', 'font-family': 'Consolas,monospace', opacity: 0.8 }, svg); t2.textContent = p.dim + '  ' + p.area; labelGroups.push({p,els:[t,t2]}); } else { t.textContent = p.sar || p.s; labelGroups.push({p,els:[t]}); } }
       if (p.t === 'dim') { const t = el('text', { x: (p.x1 + p.x2) / 2, y: (p.y1 + p.y2) / 2 - 0.15, fill: c, 'font-size': 0.3, 'text-anchor': 'middle', 'font-family': 'Consolas,monospace' }, svg); t.textContent = p.s; if (p.x1 === p.x2) t.setAttribute('transform', 'rotate(-90 ' + p.x1 + ' ' + (p.y1 + p.y2) / 2 + ')'); labelGroups.push({p,els:[t]}); }
     });
     spreadDrawingLabels(labelGroups,canvasPrims.filter(p=>p.t==='rect'&&(p.layer==='A-WALL'||p.layer==='A-COLS')));
@@ -3755,6 +4021,11 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     }, { passive: false });
     svg.addEventListener('touchcancel', () => { g = null; });
     const fb = $('bfit'); if (fb) fb.onclick = () => { extents(); draw(); };
+    const zi = $('zin'), zo = $('zout'), zf = $('zfit');
+    const zoomMid = (k) => { const cv = svg.getBoundingClientRect(); const cx = cv.left + cv.width / 2, cy = cv.top + cv.height / 2; zoomAt(cx, cy, k); draw(); };
+    if (zi) zi.onclick = () => zoomMid(0.65);
+    if (zo) zo.onclick = () => zoomMid(1.55);
+    if (zf) zf.onclick = () => { if (isMob()) fitFloor(0); else { extents(); draw(); } };
   })();
   window.addEventListener('resize', () => { extents(); draw(); });
   $('tsnap').onclick = () => { snapOn = !snapOn; $('tsnap').classList.toggle('on', snapOn); };
@@ -3780,10 +4051,15 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     if (res.candidates.some(c => (c.edits || []).length) && !window.confirm('تغيير مواصفات الوحدة بيعيد توليد التصميم ويمسح تعديلات الغرف اللي عملتها. تكمل؟')) { say('EDIT UNIT cancelled: room edits kept'); return; }
     V.apt.editUnit(res, f, i, patch); setResult(res, { keepView: true });
     $('ufl').value = String(f); fillUnits(); $('uunit').value = String(i); fillParams();
-    say('EDIT UNIT F' + f + '-U' + (i + 1) + ': beds=' + patch.beds + ' seed=' + patch.seed + ' extras=' + (extras.join(',') || 'none') + ' (only this unit rebuilt)');
+    say(LOG('تعديل وحدة د' + f + '-و' + (i + 1) + ': غرف نوم=' + patch.beds + '، بذرة=' + patch.seed + '، إضافات=' + (extras.join('، ') || 'مفيش') + ' (الوحدة دي بس اللي اتبنت تاني)', 'EDIT UNIT F' + f + '-U' + (i + 1) + ': beds=' + patch.beds + ' seed=' + patch.seed + ' extras=' + (extras.join(',') || 'none') + ' (only this unit rebuilt)'));
   }
   $('uapply').onclick = applyUnit; window.VVUI.applyUnit = applyUnit;
   $('ufl').onchange = fillUnits; $('uunit').onchange = fillParams;
+  (function () {
+    const sel = document.querySelectorAll('#modesel .mbtn');
+    for (let i = 0; i < sel.length; i++) sel[i].onclick = () => setKind(sel[i].getAttribute('data-m'));
+    try { const u = JSON.parse(localStorage.getItem('vv_fin_v1') || '{}').use; setKind(u === 'shop' || u === 'office' ? u : (($('mode') || {}).value === 'apt' ? 'apt' : 'villa')); } catch (e) { }
+  })();
   $('mode').onchange = () => { const apt = mode() === 'apt'; $('aptex').style.display = apt ? 'block' : 'none'; $('villaex').style.display = apt ? 'none' : 'block'; $('gen').textContent = 'اعمل المخطط'; const _h = $('genhintt'); if (_h) _h.textContent = apt ? 'هيطلعلك تصميم العمارة بالوحدات. باقي الإعدادات في «خيارات متقدمة» تحت.' : 'هيطلعلك 8 تصميمات مرتبة بالدرجة. باقي الإعدادات في «خيارات متقدمة» تحت.'; if (!apt) $('unitbox').style.display = 'none'; };
   // room editor (villa floors): resize / add / delete / remove wall / change type. Rules are re-checked by VVEDIT; refusals change nothing.
   const fmt = (n) => Math.round(n).toLocaleString('en-US');
@@ -3827,7 +4103,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
   function doEdit(op, args) {
     if (!villaOK()) { say('تعديل الغرف للفيلا بس'); return null; }
     const c = res.candidates[cur]; const fi = +$('efl').value; const r = VVEDIT.apply(res, c, fi, op, args);
-    if (r.ok) { say('EDIT F' + fi + ': ' + op + ' cost ' + fmt(r.costBefore) + ' -> ' + fmt(r.costAfter)); if (r.newId) esel = { fi, id: r.newId }; setResult(res, { keepView: true }); }
+    if (r.ok) { say(LOG('تعديل دور ' + fi + ': ' + op + ' — التكلفة ' + fmt(r.costBefore) + ' → ' + fmt(r.costAfter), 'EDIT F' + fi + ': ' + op + ' cost ' + fmt(r.costBefore) + ' -> ' + fmt(r.costAfter))); if (r.newId) esel = { fi, id: r.newId }; setResult(res, { keepView: true }); }
     showEdit(r); return r;
   }
   $('efl').onchange = () => { esel = null; fillRooms(false); };
@@ -3887,7 +4163,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
   });
   window.VVUI.edit = doEdit; window.VVUI.selectRoom = (fi, id) => { $('efl').value = String(fi); esel = { fi, id }; fillRooms(true); };
   // DXF
-  function exportDXF() { if (!res || !res.candidates) { say('لا يوجد تصميم للتصدير'); return null; } const dxf = VVDXF.toDXF(res, res.candidates[cur]); const blob = new Blob([dxf], { type: 'application/dxf' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'vverse-' + (mode() === 'apt' ? 'apartments' : 'villa') + '-plot' + (+$('w').value || 0) + 'x' + (+$('d').value || 0) + '-design' + (cur + 1) + '.dxf'; document.body.appendChild(a); a.click(); a.remove(); say('DXF exported: ' + a.download + ' (' + dxf.length + ' bytes, meters, layers ' + Object.keys(V.LAYERS).join(', ') + ')'); return dxf; }
+  function exportDXF() { if (!res || !res.candidates) { say('لا يوجد تصميم للتصدير'); return null; } const dxf = VVDXF.toDXF(res, res.candidates[cur]); const blob = new Blob([dxf], { type: 'application/dxf' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'vverse-' + (mode() === 'apt' ? 'apartments' : 'villa') + '-plot' + (+$('w').value || 0) + 'x' + (+$('d').value || 0) + '-design' + (cur + 1) + '.dxf'; document.body.appendChild(a); a.click(); a.remove(); say(LOG('تصدير DXF: ' + a.download + ' (' + dxf.length + ' بايت، بالمتر، والطبقات ' + Object.keys(V.LAYERS).join(', ') + ')', 'DXF exported: ' + a.download + ' (' + dxf.length + ' bytes, meters, layers ' + Object.keys(V.LAYERS).join(', ') + ')')); return dxf; }
   window.VVUI.exportDXF = exportDXF;
   function exportPDF() { if (!res || !res.candidates) { say('لا يوجد تصميم للتصدير'); return null; } const meta = { project: ($('pname') || {}).value, office: ($('poffice') || {}).value, client: ($('pclient') || {}).value, by: ($('pby') || {}).value }; return VVSH.open(res, res.candidates[cur], meta, { size: (($('psheet') || {}).value) || 'A3' }); }
   window.VVUI.exportPDF = exportPDF; const _bp = $('bpdf'); if (_bp) _bp.onclick = exportPDF;
@@ -3895,7 +4171,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
   // engineering sheets -> PDF (print dialog)
   // IFC (Revit)
   function exportELEV() { if (!res || !res.candidates) { say('لا يوجد تصميم للتصدير'); return null; } const sk = VVELEV.getStyle(); const dxf = VVELEV.toDXF(res.candidates[cur], sk); const blob = new Blob([dxf], { type: 'application/dxf' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'vverse-elevations-' + sk + '-' + (+$('w').value || 0) + 'x' + (+$('d').value || 0) + '-design' + (cur + 1) + '.dxf'; document.body.appendChild(a); a.click(); a.remove(); say('Elevations DXF exported: ' + a.download + ' (4 faces, style ' + sk + ', meters, layers A-ELEV*)'); return dxf; }
-  function exportIFC() { if (!res || !res.candidates) { say('لا يوجد تصميم للتصدير'); return null; } const r = VVIFC.toIFC(res, res.candidates[cur]); const blob = new Blob([r.text], { type: 'application/x-step' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'vverse-' + (mode() === 'apt' ? 'apartments' : 'villa') + '-plot' + (+$('w').value || 0) + 'x' + (+$('d').value || 0) + '-design' + (cur + 1) + '.ifc'; document.body.appendChild(a); a.click(); a.remove(); say('IFC exported: ' + a.download + ' (' + r.text.length + ' bytes, IFC2X3, metres. ' + r.stats.storeys + ' storeys, ' + r.stats.walls + ' walls, ' + r.stats.columns + ' columns, ' + r.stats.doors + ' doors, ' + r.stats.windows + ' windows, ' + r.stats.spaces + ' spaces)'); return r; }
+  function exportIFC() { if (!res || !res.candidates) { say('لا يوجد تصميم للتصدير'); return null; } const r = VVIFC.toIFC(res, res.candidates[cur]); const blob = new Blob([r.text], { type: 'application/x-step' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'vverse-' + (mode() === 'apt' ? 'apartments' : 'villa') + '-plot' + (+$('w').value || 0) + 'x' + (+$('d').value || 0) + '-design' + (cur + 1) + '.ifc'; document.body.appendChild(a); a.click(); a.remove(); say(LOG('تصدير IFC: ' + a.download + ' (' + r.text.length + ' بايت، IFC2X3، بالمتر. ' + r.stats.storeys + ' أدوار، ' + r.stats.walls + ' حائط، ' + r.stats.columns + ' عمود، ' + r.stats.doors + ' باب، ' + r.stats.windows + ' شباك، ' + r.stats.spaces + ' فراغ)', 'IFC exported: ' + a.download + ' (' + r.text.length + ' bytes, IFC2X3, metres. ' + r.stats.storeys + ' storeys, ' + r.stats.walls + ' walls, ' + r.stats.columns + ' columns, ' + r.stats.doors + ' doors, ' + r.stats.windows + ' windows, ' + r.stats.spaces + ' spaces)')); return r; }
   window.VVUI.exportIFC = exportIFC;
   $('bifc').onclick = exportIFC;
   function cmd(t) {
@@ -3975,6 +4251,32 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
 
   /* ---- plain-language notes, one readiness number, calm badges under the plan (display only) ---- */
   const EN = () => !!(window.VVI18N && VVI18N.lang === 'en');
+  const LOG = (ar, en) => (EN() ? en : ar); /* the command log follows the interface language */
+  /* the official reference each country profile is judged against */
+  const OFFICIAL = {
+    egypt: { ar: 'الوقائع المصرية — نص القرار 144/2009، وكتيّبات هيئة المجتمعات العمرانية', en: 'Egyptian Official Gazette — decree 144/2009, and the NUCA offering booklets', url: 'https://lands.nuca.gov.eg/Files/Handbook.pdf' },
+    saudi: { ar: 'منصة بلدي — اشتراطات المباني السكنية، وزارة البلديات والإسكان (PDF رسمي)', en: 'Balady platform — Residential Buildings Construction Requirements, Ministry of Municipalities and Housing (official PDF)', url: "https://balady.gov.sa/sites/default/files/2024-12/ashtratat%20a'nsha%20almbany%20alsknyt%20almnshwrt%20%60ly%20mwq%60%20alwzart%20.pdf" },
+    dubai: { ar: 'بلدية دبي — كود دبي للبناء', en: 'Dubai Municipality — Dubai Building Code', url: 'https://www.dm.gov.ae/municipality-business/planning-and-construction/dubai-building-code-2/' }
+  };
+  const profOf = () => { const e = $('prof'); const v = e && e.value; return (v === 'saudi' || v === 'dubai') ? v : 'egypt'; };
+  /* a source that is only a private website is marked unofficial */
+  const srcTag = (txt) => { const t = String(txt || ''); if (!t) return ''; return /موقع|مدونة|blog|منتدى/.test(t) ? t + ' (مصدر غير رسمي)' : t; };
+  const NOTE_WHY = {
+    entry: ['مفيش باب مدخل على الشارع في الدور الأرضي.', 'No entry door on the street on the ground floor.'],
+    reach: ['فيه غرفة مش متوصل لها من المدخل أو من السلم.', 'A room cannot be reached from the entry or the stair.'],
+    minA: ['مساحة الغرفة أقل من الحد الأدنى في اللائحة.', 'The room is smaller than the regulation minimum.'],
+    minW: ['عرض الغرفة أقل من الحد الأدنى في اللائحة.', 'The room is narrower than the regulation minimum.'],
+    win: ['فتحة الإضاءة والتهوية أقل من 8% من مساحة الغرفة (10% للمطبخ والحمام).', 'The light and ventilation opening is under 8% of the room (10% for a kitchen or a bathroom).'],
+    bedwin: ['غرفة النوم لازم يكون لها شباك على حيطة خارجية.', 'Every bedroom needs a window on an exterior wall.'],
+    wetdoor: ['باب الحمام لازم يفتح على الممر أو غرفة نوم، مش على مطبخ أو ريسبشن أو مدخل.', 'A bathroom door opens onto the corridor or a bedroom, never onto a kitchen, the reception or the entry.'],
+    stair: ['عرض الصعود أو عدد الدرجات أو النائمة مش مطابق للائحة.', 'The stair width, riser count or tread does not match the regulation.'],
+    corr: ['الممر مقفول من طرف أو أضيق من 1.10 م.', 'The corridor is closed at one end or narrower than 1.10 m.'],
+    kitdin: ['المطبخ مش لاصق في السفرة.', 'The kitchen is not next to the dining area.'],
+    baths: ['عدد الحمامات أقل من حمام لكل غرفتين.', 'Fewer bathrooms than one per two bedrooms.'],
+    prop: ['نسبة طول الغرفة لعرضها أكبر من المسموح لنوعها.', 'A room is longer for its width than its type allows.'],
+    util: ['الممرات واخدة نسبة أكبر من المعتاد من مساحة الدور.', 'Circulation takes more of the floor than usual.'],
+    shaft: ['المنور أصغر من الحد النظامي (2.5 م و7.5 م²).', 'The light well is smaller than the code minimum (2.5 m and 7.5 m2).']
+  };
   const NOTE_PLAIN = {
     entry: ['مفيش باب مدخل على الشارع', 'No entry door on the street'],
     reach: ['فيه غرفة مش متوصل لها بباب أو فتحة', 'A room cannot be reached through a door or opening'],
@@ -3995,21 +4297,26 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     box.setAttribute('dir', en ? 'ltr' : 'rtl');
     const safe=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const lab=en?'Engineer review required':'يحتاج مراجعة مهندس';
-    const detail=(ttl,nt,sr,url)=>'<div class="ck"><span>'+safe(ttl)+(nt?'<br><small>'+safe(nt)+'</small>':'')+(sr?'<small class="src">'+safe(sr)+'</small>':'')+(url?'<small class="src">'+safe(url)+'</small>':'')+'</span><span class="unk">'+lab+'</span></div>';
+    const detail=(ttl,nt,sr,url)=>{ if(!ttl&&!sr&&!url) return ''; return '<div class="ck"><span>'+safe(ttl)+(nt?'<br><small>'+safe(nt)+'</small>':'')+(sr?'<small class="src">'+safe(srcTag(sr))+'</small>':'')+(url?'<small class="src">'+safe(url)+'</small>':'')+'</span><span class="unk">'+lab+'</span></div>'; };
+    const OFF = OFFICIAL[profOf()];
+    const offRow = OFF ? '<div class="ck"><span>' + (en ? 'Official reference: ' : 'المرجع الرسمي: ') + safe(en ? OFF.en : OFF.ar) + '<small class="src"><a href="' + OFF.url + '" target="_blank" rel="noopener" style="color:#9fc0e0">' + safe(OFF.url) + '</a></small></span><span class="unk">' + (en ? 'Source document' : 'مستند رسمي') + '</span></div>' : '';
     const local=(V.reviewRows?V.reviewRows(res,k):[]).map(x=>detail(en?x.en:x.ar,'',x.src,x.url)).join('');
     const hWarning=k.floors.find(f=>f.gulfHeightAudit)?.gulfHeightAudit;
     const mismatch=hWarning?detail(en?'Model floor height differs from input':'ارتفاع الدور المرسوم مختلف عن المدخل',hWarning.requested.toFixed(2)+' m / '+hWarning.drawn.toFixed(2)+' m') : '';
-    box.innerHTML=mismatch+local+k.checks.map(x=>detail(en?(x.en||x.ar):x.ar,en?(x.noteEn||x.note):x.note,en?(x.srcEn||x.src):x.src)).join('');
-    const nb = $('notes'); if (!nb) return; const nn = $('notesn');
+    box.innerHTML=offRow+mismatch+local+k.checks.map(x=>detail(en?(x.en||x.ar):x.ar,en?(x.noteEn||x.note):x.note,en?(x.srcEn||x.src):x.src)).join('');
+    const nb = $('notes'); if (!nb) return; const nn = $('notesn'); const nw = $('noteswrap');
     nb.setAttribute('dir', en ? 'ltr' : 'rtl');
-    const bad = k.checks.filter(x => x.st ? x.st !== 'pass' : x.f < 0.999);
+    const bad = k.checks.filter(x => (x.st ? x.st !== 'pass' : x.f < 0.999) && (NOTE_PLAIN[x.id] || x.ar));
     if (nn) nn.textContent = bad.length ? '(' + bad.length + ')' : '';
+    if (nw) nw.style.display = '';
     if (!bad.length) { nb.innerHTML = '<div id="notesempty">' + (en ? 'Engineer review required for all checks.' : 'كل بنود الفحص تحتاج مراجعة مهندس.') + '</div>'; return; }
     nb.innerHTML = bad.map(x => {
       const p2 = NOTE_PLAIN[x.id] || [x.ar, x.en || x.ar]; const t = en ? p2[1] : p2[0];
-      const nte = en ? (x.noteEn || x.note) : x.note, srx = en ? (x.srcEn || x.src) : x.src;
+      const why = NOTE_WHY[x.id] || ['', ''];
+      const nte = (en ? (x.noteEn || x.note) : x.note) || (en ? why[1] : why[0]);
+      const srx = srcTag(en ? (x.srcEn || x.src) : x.src);
       return '<div class="nt"><span>' + t + (nte ? '<small>' + nte + '</small>' : '') + (srx ? '<small>' + (en ? 'Source: ' : 'المصدر: ') + srx + '</small>' : '') + '</span><b>' + (en ? 'Engineer review required' : 'يحتاج مراجعة مهندس') + '</b></div>';
-    }).join('');
+    }).filter(Boolean).join('');
   }
   function paintScore() {
     const en = EN(); const rn = $('readyn'), rw = $('readywhy'), ub = $('unmetbadge');
@@ -4046,7 +4353,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     const bp = $('bprev'), bn = $('bnext');
     if (bp) bp.disabled = s === 1;
     if (bn) bn.textContent = s === 3 ? 'شوف البيت 3D' : 'التالي';
-    if (s === 2) { try { extents(); draw(); } catch (e) { } }
+    if (s === 2) { try { extents(); draw(); if (isMob()) setTimeout(() => { try { fitFloor(0); } catch (e) { } }, 90); } catch (e) { } }
     try { window.scrollTo(0, 0); } catch (e) { }
   }
   window.addEventListener('vv3dclose', () => { if (isMob()) setStep(3); });
@@ -4413,6 +4720,56 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
       '<text x="' + notesX + '" y="' + (H - FR - 18) + '" font-size="2.1" text-anchor="start" fill="#444">' + esc(info.note3 || '') + '</text>' +
       '</svg>';
   }
+
+  /* ---- site sheet: plot boundary, the building footprint in place, the setbacks with dimensions, the levels ---- */
+  function siteSheet(res, cand) {
+    const P = []; const poly = res.poly; const f = (cand && cand.fit) || res.fit || {};
+    if (!f || !f.ok) return V.sitePrims(res, cand);
+    const L = (V && V.LAW) || { floorH: 3 };
+    const xs = poly.map(p => p[0]), ys = poly.map(p => p[1]);
+    const X0 = Math.min.apply(0, xs), X1 = Math.max.apply(0, xs), Y0 = Math.min.apply(0, ys), Y1 = Math.max.apply(0, ys);
+    const T2 = (x, y, h, ar, en) => P.push({ layer: 'A-ANNO-TEXT', t: 'text', x: x, y: y, h: h, s: en || ar, sar: ar });
+    P.push({ layer: 'A-PLOT', t: 'poly', pts: poly, closed: true });
+    P.push({ layer: 'A-SETBK', t: 'rect', x: f.available.x, y: f.available.y, w: f.available.w, h: f.available.h });
+    const fl = cand && cand.floors && cand.floors[0];
+    if (fl) {
+      const keep = { 'A-WALL': 1, 'A-DOOR': 1, 'A-GLAZ': 1, 'A-STRS': 1 };
+      try { V.floorPrims(fl, f.x, f.y, { nFloors: (cand.floors || []).length }).forEach(q => { if (keep[q.layer] && q.t !== 'text') P.push(q); }); } catch (e) { }
+    }
+    ((cand && cand.parking && cand.parking.bays) || (res.parking && res.parking.bays) || []).forEach(b => P.push({ layer: 'A-SITE', t: 'rect', x: b.x, y: b.y, w: b.w, h: b.h }));
+    /* plot edge dimensions */
+    poly.forEach((a, i) => { const b = poly[(i + 1) % poly.length]; const len = Math.hypot(b[0] - a[0], b[1] - a[1]); if (len < 0.5) return;
+      P.push({ layer: 'A-ANNO-DIMS', t: 'dim', x1: a[0], y1: a[1], x2: b[0], y2: b[1], s: r2(len) + '' }); });
+    /* setbacks, written on the gap itself */
+    const gaps = [
+      { v: f.y - Y0, x1: f.x, y1: f.y, x2: f.x, y2: Y0, ar: 'ارتداد خلفي', en: 'Rear setback' },
+      { v: Y1 - (f.y + f.h), x1: f.x, y1: f.y + f.h, x2: f.x, y2: Y1, ar: 'ارتداد أمامي', en: 'Front setback' },
+      { v: f.x - X0, x1: f.x, y1: f.y + f.h / 2, x2: X0, y2: f.y + f.h / 2, ar: 'ارتداد جانبي', en: 'Side setback' },
+      { v: X1 - (f.x + f.w), x1: f.x + f.w, y1: f.y + f.h / 2, x2: X1, y2: f.y + f.h / 2, ar: 'ارتداد جانبي', en: 'Side setback' }
+    ];
+    gaps.forEach(g => { if (!(g.v > 0.05)) return;
+      P.push({ layer: 'A-ANNO-DIMS', t: 'dim', x1: g.x1, y1: g.y1, x2: g.x2, y2: g.y2, s: r2(g.v) + '' });
+      const vertical = Math.abs(g.x1 - g.x2) < 0.01;
+      T2((g.x1 + g.x2) / 2 + (vertical ? 0.55 : 0), (g.y1 + g.y2) / 2 + (vertical ? 0 : 0.45), 0.30, g.ar + ' ' + r2(g.v) + ' م', g.en + ' ' + r2(g.v) + ' m');
+    });
+    /* building dimensions */
+    P.push({ layer: 'A-ANNO-DIMS', t: 'dim', x1: f.x, y1: f.y - 0.75, x2: f.x + f.w, y2: f.y - 0.75, s: r2(f.w) + '' });
+    P.push({ layer: 'A-ANNO-DIMS', t: 'dim', x1: f.x + f.w + 0.75, y1: f.y, x2: f.x + f.w + 0.75, y2: f.y + f.h, s: r2(f.h) + '' });
+    /* labels */
+    T2(f.x + f.w / 2, f.y - 1.35, 0.36, 'المبنى ' + r2(f.area) + ' م² (' + r2(f.w) + '×' + r2(f.h) + ' م)', 'Building ' + r2(f.area) + ' m2 (' + r2(f.w) + 'x' + r2(f.h) + ' m)');
+    T2((X0 + X1) / 2, Y0 - 1.9, 0.38, 'حدود الأرض ' + r2(f.plotArea) + ' م²', 'Plot boundary ' + r2(f.plotArea) + ' m2');
+    T2((X0 + X1) / 2, Y1 + 1.1, 0.40, 'الشارع (الواجهة)', 'Street (front)');
+    if (f.unused > 0.5) T2(f.x + f.w / 2, f.y + f.h + Math.max(0.8, (Y1 - (f.y + f.h)) / 2), 0.34, 'مساحة غير مستغلة ' + r2(f.unused) + ' م² (نسبة البناء ' + Math.round(f.coverage * 100) + '%)', 'Unused area ' + r2(f.unused) + ' m2 (coverage ' + Math.round(f.coverage * 100) + '%)');
+    /* levels */
+    const plinth = (res && res.plinth != null) ? res.plinth : 0.45;
+    const nF = (cand && cand.floors ? cand.floors.length : 1);
+    let lv = 'منسوب الشارع ±0.00';
+    for (let i = 0; i < nF; i++) lv += '   |   ' + (i === 0 ? 'الدور الأرضي' : 'الدور ' + i) + ' +' + (plinth + i * L.floorH).toFixed(2);
+    T2((X0 + X1) / 2, Y1 + 2.0, 0.36, lv, lv);
+    T2((X0 + X1) / 2, Y1 + 2.8, 0.30, 'منسوب أرضية الدور الأرضي +' + plinth.toFixed(2) + ' م فوق الشارع (افتراضي — يُضبط من منسوب الموقع)', 'Ground floor level +' + plinth.toFixed(2) + ' m above the street (assumed)');
+    return P;
+  }
+  const api2 = { siteSheet: siteSheet };
   /* ---- one drawing sheet ---- */
   function drawSheet(size, meta, info, P) {
     const S = SZ[size] || SZ.A3, W = S.w, H = S.h, FR = 8;
@@ -4447,7 +4804,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     const body = rows.map(r => r.t === 'sec'
       ? '<tr class="sec"><td colspan="4">' + esc(r.ar) + '</td></tr>'
       : '<tr><td class="d">' + esc(r.ar) + '</td><td class="u">' + esc(r.unit) + '</td><td class="q">' + (r.qty != null ? r.qty : '') + '</td><td class="n">' + esc(r.note) + '</td></tr>').join('');
-    const grand = info.grand != null ? '<div class="bgrand">إجمالي تقديري (الأسعار اختيارية): ' + info.grand.toLocaleString('en-US') + ' ج</div>' : '';
+    const grand = info.grandTxt ? '<div class="bgrand">' + esc(info.grandTxt) + '</div>' : '';
     return '<div class="sheet" style="width:' + W + 'mm;height:' + H + 'mm">' + shell(size, meta, info, '', 0) +
       '<div class="bwrap"><table class="bt"><thead><tr><th class="d">البند</th><th class="u">الوحدة</th><th class="q">الكمية</th><th class="n">ملاحظة</th></tr></thead><tbody>' + body + '</tbody></table>' + grand + '</div></div>';
   }
@@ -4474,7 +4831,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     const stat = 'أدوار ' + nF + ' | تعديلات ' + edits;
     const sheets = []; let n = 0;
     const mk = (o) => Object.assign({ n: n, N: total, date: date, rev: 'R' + edits, stats: stat, scale: '', sub: '', note2: '', note3: '' }, o);
-    n++; sheets.push(drawSheet(size, meta, mk({ kind: 'موقع', title: 'لوحة الموقع والحدود', sub: 'القطعة والارتدادات والفناء' }), V.sitePrims(res, cand)));
+    n++; sheets.push(drawSheet(size, meta, mk({ kind: 'موقع', title: 'لوحة الموقع والحدود', sub: 'القطعة والمبنى والارتدادات والمناسيب' }), siteSheet(res, cand)));
     cand.floors.forEach((fl, i) => {
       n++;
       const P = V.floorPrims(fl, 0, 0, { nFloors: nF });
@@ -4482,10 +4839,13 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
       const title = res.apartment ? (i === 0 ? 'الدور الأرضي — جراج ومدخل' : 'الدور ' + i + ' — وحدات سكنية') : (i === 0 ? 'الدور الأرضي' : 'الدور ' + i);
       sheets.push(drawSheet(size, meta, mk({ kind: 'مساقط', title: title, sub: 'مسقط أفقي — ' + (res.rules ? res.rules.name : '') }), P));
     });
-    let grand = null; try { grand = BOQ.grand(res, cand); } catch (e) { grand = null; }
+    let ps = null; try { ps = BOQ.priceSummary ? BOQ.priceSummary(res, cand) : null; } catch (e) { ps = null; }
+    const grandTxt = ps && ps.priced ? (ps.partial
+      ? 'إجمالي جزئي: ' + ps.priced + ' بند من ' + ps.total + ' له سعر منشور — ' + ps.value.toLocaleString('en-US') + ' ' + ps.cur.s + ' (' + ps.cur.c + ') — أسعار منشورة بتاريخ ' + ps.asof + '. الباقي (' + (ps.total - ps.priced) + ' بند) مش داخل في الرقم.'
+      : 'إجمالي تقديري — ' + ps.value.toLocaleString('en-US') + ' ' + ps.cur.s + ' (' + ps.cur.c + ') — أسعار استرشادية بتاريخ ' + ps.asof + '.') : '';
     chunks.forEach((ch, k) => {
       n++;
-      sheets.push(boqSheet(size, meta, mk({ kind: 'كميات', title: 'المقايسة' + (chunks.length > 1 ? ' (' + (k + 1) + '/' + chunks.length + ')' : ''), grand: k === chunks.length - 1 ? grand : null }), ch));
+      sheets.push(boqSheet(size, meta, mk({ kind: 'كميات', title: 'المقايسة' + (chunks.length > 1 ? ' (' + (k + 1) + '/' + chunks.length + ')' : ''), grandTxt: k === chunks.length - 1 ? grandTxt : '', note2: ps ? ('العملة: ' + ps.cur.c + ' — ' + (ps.partial ? 'إجمالي جزئي (' + ps.priced + ' من ' + ps.total + ' بند مسعّر)' : 'كل البنود مسعّرة') + ' — تاريخ الأسعار ' + ps.asof) : '' }), ch));
     });
     const html = '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>' + esc(meta.project || 'Vverse') + ' — لوحات</title>' +
       '<style>' + CSS + '</style></head><body>' + sheets.join('') + '</body></html>';
@@ -4514,7 +4874,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     ov.style.display = 'block';
     document.getElementById('pclose').onclick = () => { ov.style.display = 'none'; ov.innerHTML = ''; };
     document.getElementById('pprint').onclick = () => printHTML(out.html);
-    if (VVUI && VVUI.say) VVUI.say('PDF: ' + out.count + ' sheets ' + size);
+    if (VVUI && VVUI.say) VVUI.say((window.VVI18N && VVI18N.lang === 'en' ? 'PDF: ' + out.count + ' sheets ' + size : 'PDF: ' + out.count + ' لوحة مقاس ' + size));
     return out;
   }
   const api = { build, open, printHTML, drawSheet, boqSheet, boqRows, chunkRows, pickScale, SZ, CSS };
@@ -7218,7 +7578,9 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     const run = rows.filter((r) => S.st[r.stage + ':' + r.k] === 1).reduce((s, r) => s + (r.total || 0), 0);
     const prog = total > 0 ? (done + run * 0.5) / total : 0;
     const np = rows.filter((r) => r.np).length;
-    return { total: r2(total), done: r2(done), run: r2(run), prog, np };
+    const npNames = rows.filter((r) => r.np).map((r) => r.ar);
+    const asofs = [...new Set(rows.filter((r) => r.asof).map((r) => r.asof))];
+    return { total: r2(total), done: r2(done), run: r2(run), prog, np, npNames, asof: asofs.join(' / '), n: rows.length };
   }
 
   const MILESTONES = [
@@ -7263,11 +7625,13 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     const t = totals(rows);
     const pf = profile(), enF = !!(window.VVI18N && VVI18N.lang === 'en'), cu = enF ? curOf(pf).c : curOf(pf).s;
     const lvl = LEVELS[S.level] || LEVELS.std;
+    const partialHead = t.np ? (enF ? 'Partial — ' + (t.n - t.np) + ' of ' + t.n + ' items priced: ' : 'جزئي — ' + (t.n - t.np) + ' من ' + t.n + ' بند مسعّر: ') : '';
     box.innerHTML =
-      '<div class="fsum"><b>' + num(t.total) + ' ' + cu + '</b> ' +
+      '<div class="fsum"><b>' + partialHead + num(t.total) + ' ' + cu + '</b> ' +
       (pf === 'egypt' ? (enF ? 'indicative for ' + num(c.area) + ' m2 (' + num(t.total / Math.max(1, c.area)) + ' ' + cu + '/m2)' : 'استرشادي لـ ' + num(c.area) + ' م² (' + num(t.total / Math.max(1, c.area)) + ' ' + cu + '/م²)')
-        : (enF ? 'for the items that have a published price (' + (rows.length - t.np) + ' of ' + rows.length + ' items)' : 'للبنود اللي ليها سعر منشور (' + (rows.length - t.np) + ' من ' + rows.length + ' بند)')) +
-      (t.np ? '<br><small>' + (enF ? t.np + ' items have no published price and are not in this figure.' : t.np + ' بند مفيش له سعر منشور، مش داخل في الرقم.') + '</small>' : '') + '<br>' +
+        : (enF ? 'for the items that have a published price' : 'للبنود اللي ليها سعر منشور')) +
+      '<br><small>' + (enF ? 'Prices dated ' + (t.asof || '-') + ', published rates with their own exceptions - not a quote. ' : 'الأسعار بتاريخ ' + (t.asof || '-') + '، أسعار منشورة وليها استثناءاتها — مش عرض سعر. ') +
+      (t.np ? (enF ? t.np + ' items have no published price and are not in this figure: ' + t.npNames.slice(0, 6).join(', ') + (t.npNames.length > 6 ? ' and more' : '') + '.' : t.np + ' بند مفيش له سعر منشور ومش داخل في الرقم: ' + t.npNames.slice(0, 6).join('، ') + (t.npNames.length > 6 ? ' وغيرها' : '') + '.') : '') + '</small><br>' +
       '<small>' + (enF ? lvl.en + ' level - ' + rows.length + ' items in ' + STAGES.length + ' stages - ' + Math.round(t.prog * 100) + '% done' : 'مستوى ' + lvl.ar + ' — ' + rows.length + ' بند في ' + STAGES.length + ' مراحل — إنجاز ' + Math.round(t.prog * 100) + '%') + '</small></div>' +
       '<button id="bfin" style="width:100%;margin-top:6px">' + (enF ? 'Open the finishing module' : 'افتح مديول التشطيبات') + '</button>' + durBlock(rows, enF);
     const b = $('bfin'); if (b) b.onclick = open;
@@ -7298,10 +7662,11 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
       matStrip() +
       (prof !== 'egypt' && TIERS[prof] ? '<div class="fnote" style="margin:2px 0 6px">مرجع المستوى ' + (LEVELS[S.level] || LEVELS.std).ar + ' في ' + (prof === 'saudi' ? 'السعودية' : 'دبي') + ': ' + TIERS[prof][S.level] + ' — ' + TIERS[prof].src + '. للمقارنة بالمتر المربع، مش تسعير بند بند.</div>' : '') +
       '<div class="fcards">' +
-      '<div class="fcard"><span>الإجمالي ' + (prof === 'egypt' ? 'الاسترشادي' : '(البنود اللي ليها سعر منشور)') + '</span><b>' + num(t.total) + ' ' + cu + '</b></div>' +
+      '<div class="fcard"><span>' + (t.np ? 'إجمالي جزئي — ' + (t.n - t.np) + ' من ' + t.n + ' بند مسعّر' : 'الإجمالي ' + (prof === 'egypt' ? 'الاسترشادي' : '')) + '<br><small style="font-size:10px;color:#93a4b8">أسعار بتاريخ ' + (t.asof || '-') + ' — مش عرض سعر</small></span><b>' + num(t.total) + ' ' + cu + '</b></div>' +
       (prof === 'egypt'
         ? '<div class="fcard"><span>للمتر المربع</span><b>' + num(t.total / Math.max(1, c.area)) + ' ' + cu + '/م²</b></div>'
         : '<div class="fcard"><span>بنود مسعّرة</span><b>' + (rows.length - t.np) + ' من ' + rows.length + '</b></div>') +
+      (t.np ? '<div class="fcard" style="flex-basis:100%"><span>بنود من غير سعر منشور (مش داخلة في الإجمالي)</span><small style="font-size:11px;color:#c9d2de">' + t.npNames.join('، ') + '</small></div>' : '') +
       '<div class="fcard"><span>نسبة الإنجاز (بالقيمة)</span><b>' + Math.round(t.prog * 100) + '%</b></div>' +
       '<div class="fcard"><span>' + (t.np ? 'بنود بدون سعر منشور' : 'تم / جاري') + '</span><b>' + (t.np ? t.np + ' بند' : num(t.done) + ' / ' + num(t.run) + ' ' + cu) + '</b></div>' +
       '</div>';
