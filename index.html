@@ -437,12 +437,16 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
       if (A > 140) out.push('laundry');
       if (floors === 1) { for (let i = 0; i < beds; i++) out.push(i === 0 ? 'masterBed' : 'bed'); const nb = Math.max(1, Math.ceil(beds / 2)); for (let i = 0; i < nb; i++) out.push(i === 0 ? 'masterBath' : 'bath'); }
       if (A > 190) out.push('study');
+      if (A > 250) out.push('living', 'bath');
+      if (A > 350) out.push('bed', 'bed');
+      if (A > 450) out.push('salon', 'bath', 'storage');
       return out;
     }
     const up = floors - 1; const per = Math.ceil(beds / up); const have = Math.min(per, beds - (fi - 1) * per); const n = Math.max(have, 1);
     for (let i = 0; i < n; i++) out.push(fi === 1 && i === 0 ? 'masterBed' : (i % 3 === 2 ? 'kidsBed' : 'bed'));
     const nb = Math.max(1, Math.ceil(n / 2)); for (let i = 0; i < nb; i++) out.push(fi === 1 && i === 0 ? 'masterBath' : 'bath');
     if (A > 100) out.push('lounge'); if (A > 150) out.push('study');
+    if (A > 250) out.push('bed', 'bath'); if (A > 380) out.push('bed', 'bath', 'storage');
     return out;
   }
   function splitDepths(items, total, minDepths, maxDepths) {
@@ -854,6 +858,8 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
 
   /* ---------- Whole project: plot + city rules -> refuse or candidates ---------- */
   function project(inp) {
+    const covIn = +(inp.manual && inp.manual.cov);
+    if (Number.isFinite(covIn) && (covIn < 0 || covIn > 1)) return { poly: plotPoly(inp.plot), fit: null, rules: { name: 'نسبة البناء', nameEn: 'Coverage ratio' }, refusals: [{ ar: 'نسبة البناء المدخلة ' + Math.round(covIn * 100) + '% غير مسموحة: لازم تكون بين 0% و100%. عدّلها في «خيارات متقدمة» أو اختار مدينة بقواعدها.', en: 'The coverage ratio ' + Math.round(covIn * 100) + '% is outside the allowed 0-100%.', src: '' }], warnings: [], candidates: null };
     const poly = plotPoly(inp.plot); const xs = poly.map(p => p[0]);
     const frontage = (() => { let m = 0; poly.forEach((p, i) => { const q = poly[(i + 1) % poly.length]; if (edgeKind(p, q, poly) === 'front') m += Math.hypot(q[0] - p[0], q[1] - p[1]); }); return m; })();
     const rules = rulesFor(inp.city, inp.manual, frontage);
@@ -862,14 +868,15 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     if (inp.floors < 1) out.refusals.push({ ar: 'عدد الأدوار لازم يكون 1 على الأقل', src: '' });
     const tgt = inp.targetArea > 0 ? inp.targetArea : 0;
     const plotSpan = Math.max.apply(0, poly.map(p => p[0])) - Math.min.apply(0, poly.map(p => p[0]));
-    const spanW = Math.min(22, Math.max(11.6, plotSpan * 0.55)); /* the block widens with the plot: a fixed 11.6 m span left a long thin building on wide land */
+    const availW = Math.max(9.6, plotSpan - 2 * rules.setb.side);
+    const spanW = Math.min(22, Math.max(11.6, availW)); /* the block may use the width left after the side setbacks, so the allowed coverage is actually reached */
     const plotA = polyArea(poly), capA = plotA * rules.cov;
-    if (!inp.maxW && capA > 480) { /* more built area per floor than one villa block can lay out */ /* one building cannot hold this: say how many plots it needs, with numbers */
+    if (!inp.maxW && capA > 900) { /* only a footprint beyond any single villa block is refused */ /* one building cannot hold this: say how many plots it needs, with numbers */
       const nSplit = Math.ceil(plotA / 600), floorsNeed = Math.max(2, Math.ceil(capA / 420));
-      out.refusals.push({ ar: 'الأرض ' + inp.plot.w + '×' + inp.plot.d + ' م = ' + Math.round(plotA) + ' م²، والتغطية المسموحة ' + Math.round(rules.cov * 100) + '% = ' + Math.round(capA) + ' م² للدور. المبنى الواحد مش بيستوعب المساحة دي: قسّمها لـ' + nSplit + ' قطع (~' + Math.round(plotA / nSplit) + ' م² للقطعة) وكل قطعة تتولّد لوحدها، أو زوّد الأدوار لـ' + floorsNeed + ' أدوار لو الأرض هتفضل قطعة واحدة. الحد الحالي للتوليد في نسخة واحدة 480 م² للدور.', en: 'Plot ' + Math.round(plotA) + ' m2, allowed coverage ' + Math.round(capA) + ' m2 per floor. One building cannot hold it: split into about ' + nSplit + ' plots of ' + Math.round(plotA / nSplit) + ' m2, or raise the floors to ' + floorsNeed + '.', src: rules.src, srcEn: rules.srcEn });
+      out.refusals.push({ ar: 'الأرض ' + inp.plot.w + '×' + inp.plot.d + ' م = ' + Math.round(plotA) + ' م²، والتغطية المسموحة ' + Math.round(rules.cov * 100) + '% = ' + Math.round(capA) + ' م² للدور. المبنى الواحد مش بيستوعب المساحة دي: قسّمها لـ' + nSplit + ' قطع (~' + Math.round(plotA / nSplit) + ' م² للقطعة) وكل قطعة تتولّد لوحدها، أو زوّد الأدوار لـ' + floorsNeed + ' أدوار لو الأرض هتفضل قطعة واحدة. الحد الحالي للتوليد في نسخة واحدة 900 م² للدور.', en: 'Plot ' + Math.round(plotA) + ' m2, allowed coverage ' + Math.round(capA) + ' m2 per floor. One building cannot hold it: split into about ' + nSplit + ' plots of ' + Math.round(plotA / nSplit) + ' m2, or raise the floors to ' + floorsNeed + '.', src: rules.src, srcEn: rules.srcEn });
       out.fit = null; out.candidates = null; return out; }
     const fit = fitBuilding(poly, rules, { minDim: 5, maxW: inp.maxW || spanW, targetArea: tgt, noCovCap: !rules.locked && tgt > 0, prefH: 9 }); out.fit = fit;
-    if (!fit.ok) out.refusals.push({ ar: 'الأرض ' + inp.plot.w + '×' + inp.plot.d + ' م مش فاضل منها مكان للمبنى بعد الارتدادات المطلوبة. الحل: كبّر القطعة، أو استخدم «مدينة أخرى» واكتب ارتدادات بيان صلاحية موقعك لو هي أقل.', src: rules.src });
+    if (!fit.ok) out.refusals.push({ ar: 'الأرض ' + inp.plot.w + '×' + inp.plot.d + ' م مش فاضل منها مكان للمبنى بعد الارتدادات المطلوبة. الحل: كبّر القطعة، أو استخدم «مدينة أخرى» واكتب ارتدادات بيان صلاحية موقعك لو هي أقل.', en: 'The plot ' + inp.plot.w + 'x' + inp.plot.d + ' m leaves no room for a building after the required setbacks. Make the plot larger, or choose «Other city» and enter the setbacks from your own site validity statement if they are smaller.', src: rules.src, srcEn: rules.srcEn });
     if (out.refusals.length) return out;
     const minD = tgt > 0 ? 5.5 : 9;
     if (fit.h < minD || fit.w < 5) out.refusals.push({ ar: 'المساحة المسموحة بعد الارتدادات ' + fit.w + '×' + fit.h + ' م صغيرة على فيلا فيها سلم وغرف. الحل: قلّل «مساحة البناء المطلوبة»، أو شيلها خالص عشان البرنامج ياخد أكبر مساحة ممكنة، أو استخدم أرض أكبر.', src: rules.src });
@@ -3284,6 +3291,9 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
   }
 
   function project(inp) {
+    /* a coverage ratio outside 0..100% is refused with the allowed range, never turned into a negative built area */
+    const covIn = +(inp.manual && inp.manual.cov);
+    if (Number.isFinite(covIn) && (covIn < 0 || covIn > 1)) return { poly: V.plotPoly(inp.plot), fit: null, rules: { name: 'نسبة البناء', nameEn: 'Coverage ratio' }, refusals: [{ ar: 'نسبة البناء المدخلة ' + Math.round(covIn * 100) + '% غير مسموحة: لازم تكون بين 0% و100%. عدّلها في «خيارات متقدمة» أو اختار مدينة بقواعدها.', en: 'The coverage ratio ' + Math.round(covIn * 100) + '% is outside the allowed 0-100%.', src: '' }], warnings: [], candidates: null };
     const poly = V.plotPoly(inp.plot); let frontage = 0; poly.forEach((p, i) => { const q = poly[(i + 1) % poly.length]; if (V.edgeKind(p, q, poly) === 'front') frontage += Math.hypot(q[0] - p[0], q[1] - p[1]); });
     const rules = V.rulesFor(inp.city, inp.manual, frontage); const out = { poly, rules, frontage: r2(frontage), refusals: [], warnings: [], apartment: true };
     const nFloors = inp.floors, nUnits = inp.units;
@@ -4513,8 +4523,19 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
   const APP = 'vverse-cad', VER = 1, LS = 'vv_projects_v1';
   const TXT = ['mode', 'city', 'shape', 'w', 'd', 'corner', 'ca', 'cb', 'mf', 'mr', 'ms', 'mc', 'mn', 'fl', 'beds', 'aptfl', 'aptu', 'aptarr', 'tarea', 'uextra', 'prof', 'esw', 'sw', 'gsh', 'gpl', 'gana', 'dpath', 'ddcr', 'ddate', 'dsf', 'dss', 'dsr', 'dcv', 'dfl', 'dht', 'psheet', 'pname', 'poffice', 'pclient', 'pby'];
   const CHK = ['aptlift', 'aptpool', 'gann'];
+  /* any input change clears what the previous inputs produced: an old drawing, an old refusal or an old finishing estimate must
+     never sit next to new numbers */
+  (function () {
+    const clearAll = () => { try { if (window.VVUI && VVUI.setResult) VVUI.setResult(null); } catch (e) { }
+      ['msgs', 'notes', 'noteswrap', 'finov', 'boq', 'revsum', 'revbody', 'stres', 'sitebox', 'log'].forEach(id => { const e = $(id); if (e) e.innerHTML = ''; });
+      try { if (window.VVUI && VVUI.redraw) VVUI.redraw(); } catch (e) { } };
+    TXT.concat(CHK).concat(['aptbeds']).forEach(id => { const e = $(id); if (!e) return; const ev = (e.tagName === 'SELECT' || e.type === 'checkbox') ? 'change' : 'input'; e.addEventListener(ev, clearAll); });
+  })();
 
   /* ---- state ---- */
+  const GENV = 'gen-2026-12-18a'; /* generator stamp: a saved plan records it, so a changed engine is reported, not silently redrawn */
+  const planHash = (c) => { if (!c || !c.floors) return ''; let h = 2166136261; const put = (t) => { for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } };
+    (c.floors || []).forEach(fl => (fl.rooms || []).forEach(r => put(r.type + '|' + r.x.toFixed(2) + ',' + r.y.toFixed(2) + ',' + r.w.toFixed(2) + ',' + r.h.toFixed(2) + ';'))); return ('0000000' + h.toString(16)).slice(-8); };
   function collect() {
     const st = VVUI.getState(); const res = st.res, cur = st.cur || 0;
     const form = {}; TXT.forEach(id => { const e = $(id); if (e) form[id] = e.value; }); CHK.forEach(id => { const e = $(id); if (e) form[id] = !!e.checked; });
@@ -4522,6 +4543,8 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     if (res && res.S && res.S.over) out.over = JSON.parse(JSON.stringify(res.S.over));
     const c = res && res.candidates && res.candidates[cur];
     if (c && c.edits) out.edits = c.edits.map(e => ({ op: e.op, floor: e.floor, args: e.args || {} }));
+    /* the whole drawing travels with the project: floors, rooms, doors, windows and openings, so opening it never regenerates */
+    if (c) { out.genv = GENV; out.hash = planHash(c); out.snap = JSON.parse(JSON.stringify({ W: c.W, H: c.H, score: c.score, checks: c.checks, floors: c.floors, units: c.units, parking: c.parking || res.parking || { bays: [], ok: true }, arrangement: c.arrangement, name: c.name, commercial: c.commercial, fit: res.fit || null, warnings: res.warnings || [], poly: res.poly || null, rules: res.rules || null })); }
     return out;
   }
   function setForm(form) {
@@ -4536,6 +4559,19 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     if (!state || state.app !== APP) throw new Error('الملف مش ملف مشروع Vverse');
     if (state.v !== VER) throw new Error('نسخة المشروع ' + state.v + ' مش مدعومة في النسخة الحالية (' + VER + ')');
     setForm(state.form);
+    /* a saved drawing is opened as it was: the snapshot is used, the generator is not called at all */
+    if (state.snap && state.snap.floors && state.snap.floors.length) {
+      const sn = state.snap;
+      const res = { candidates: [sn], fit: sn.fit, rules: sn.rules, warnings: sn.warnings || [], refusals: [], poly: sn.poly, apartment: sn.arrangement ? 1 : 0, parking: sn.parking || { bays: [], ok: true }, commercial: sn.commercial, fromSnapshot: 1,
+        extraPrims: () => [], sitePrims: () => [] };
+      const notes = [];
+      if (state.genv && state.genv !== GENV) notes.push('المولّد اتغير من ' + state.genv + ' لـ' + GENV + ' — الرسم المعروض هو المحفوظ زي ما هو، لكن لو أعدت التوليد هيطلع مختلف.');
+      const nowHash = planHash(sn);
+      if (state.hash && nowHash && state.hash !== nowHash) notes.push('بصمة الرسم المحفوظ (' + state.hash + ') مش مطابقة للملف — الملف ممكن يكون اتعدل يدوي.');
+      const skipped = (state.edits || []).length ? ['التعديلات المحفوظة (' + state.edits.length + ') مش هتتطبق تاني لأنها متضمنة في اللقطة'] : [];
+      VVUI.setResult(res, { keepView: true }); VVUI.setCur(state.cur || 0); try { VVUI.extents(); VVUI.draw(); } catch (e) { }
+      return { res: res, failed: notes.concat(skipped), snapshot: 1, hash: nowHash };
+    }
     VVUI.generate();
     const res = VVUI.getState().res;
     if (!res || !res.candidates || !res.candidates.length) throw new Error('المدخلات المحفوظة بترفض في النسخة الحالية، فمقدرتش أفتح المشروع');
