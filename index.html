@@ -832,16 +832,16 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
 
   function generate(W, H, nFloors, beds, wantedN) {
     wantedN = wantedN || 8; const seen = new Map(); const wide = W >= 9.6;
-    const tVals = wide ? [0.5, 0.46, 0.54, 0.43, 0.57] : [0]; const sides = wide ? ['L'] : ['L', 'R'];
+    const tVals = wide ? [0.5, 0.46, 0.54, 0.43, 0.57, 0.4, 0.6] : [0]; const sides = wide ? ['L'] : ['L', 'R'];
     let k = 0; const rejected = new Map(); let rejN = 0;
-    for (let seed = 1; seed <= 120; seed++) {
-      const cand = { seed, t: tVals[seed % tVals.length], side: sides[seed % sides.length], stairCol: seed % 2, stairEnd: (seed >> 1) % 2 ? 'front' : 'back', jit: 1.5 + (seed % 4) };
+    for (let seed = 1; seed <= 400; seed++) {
+      const cand = { seed, t: tVals[seed % tVals.length], side: sides[seed % sides.length], stairCol: seed % 2, stairEnd: (seed >> 1) % 2 ? 'front' : 'back', jit: 1.2 + (seed % 7) * 0.5 };
       if (H < 9) continue;
       const c = build(W, H, nFloors, beds, cand);
       const gf = geomCheck(c, W, H); if (gf.length) { gf.forEach(g => { rejected.set(g, (rejected.get(g) || 0) + 1); }); rejN++; continue; }
       const sig = c.floors[0].rooms.map(r => r.type + Math.round(r.x) + Math.round(r.y)).join('|');
       if (!seen.has(sig) || seen.get(sig).score < c.score) seen.set(sig, c);
-      k++;
+      k++; if (seen.size >= 12 && seed >= 40) break; /* enough distinct plans to choose eight from */
     }
     const arr = Array.from(seen.values()).sort((a, b) => b.score - a.score || a.cand.seed - b.cand.seed);
     // ensure variety by (t, stair end) when picking top N
@@ -3839,8 +3839,10 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     const m = k === 'apt' ? 'apt' : 'villa';
     try { const o = JSON.parse(localStorage.getItem('vv_fin_v1') || '{}'); o.use = (k === 'shop' || k === 'office') ? k : 'res'; localStorage.setItem('vv_fin_v1', JSON.stringify(o)); } catch (e) { }
     const md = $('mode'); if (md) { md.value = m; if (md.onchange) md.onchange(); }
+    /* commercial is single-storey: choosing it sets the floors to one so the first click never lands on a refusal */
+    if (k === 'shop' || k === 'office') { const f = $('fl'); if (f && +f.value !== 1) { f.value = 1; if (f.onchange) f.onchange(); } }
     document.querySelectorAll('#modesel .mbtn').forEach(b => b.classList.toggle('on', b.getAttribute('data-m') === k));
-    const h = $('genhintt'); if (h) h.textContent = (k === 'shop' || k === 'office') ? ('تخطيط ' + (k === 'shop' ? 'محل تجاري' : 'مكتب إداري') + ': دور واحد، صالة عرض/مساحة عمل وممر وحمام. الضوابط في «خيارات متقدمة».') : (k === 'apt' ? 'هيطلعلك تصميم العمارة بالوحدات. باقي الإعدادات في «خيارات متقدمة».' : 'هيطلعلك 8 تصميمات مرتبة بالدرجة. باقي الإعدادات في «خيارات متقدمة» تحت.');
+    const h = $('genhintt'); if (h) h.textContent = (k === 'shop' || k === 'office') ? ('تخطيط ' + (k === 'shop' ? 'محل تجاري' : 'مكتب إداري') + ': دور واحد، صالة عرض/مساحة عمل وممر وحمام. الأدوار اتظبطت على ١ تلقائياً — لو رجّعتها لأكتر من دور هيظهر رفض. الضوابط في «خيارات متقدمة».') : (k === 'apt' ? 'هيطلعلك تصميم العمارة بالوحدات. باقي الإعدادات في «خيارات متقدمة».' : 'هيطلعلك 8 تصميمات مرتبة بالدرجة. باقي الإعدادات في «خيارات متقدمة» تحت.');
   }
   window.VVUI_KIND = setKind;
   function input() {
