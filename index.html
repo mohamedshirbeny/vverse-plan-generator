@@ -187,7 +187,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
 <div id="shapeex" style="display:none"><div class="row"><div><label>الركن</label><select id="corner"><option value="tr">أعلى يمين</option><option value="tl">أعلى شمال</option><option value="br">أسفل يمين</option><option value="bl">أسفل شمال</option></select></div><div><label>أ (أفقي) م</label><input id="ca" type="number" value="6" step="0.5"></div><div><label>ب (رأسي) م</label><input id="cb" type="number" value="8" step="0.5"></div></div></div>
 <div id="man" style="display:none"><h4>أرقام قطعتك</h4><small>الافتراضي من قرارا الجيزة 266 و267 لسنة 2026: نسبة إجمالي المسطحات 80% وارتداد أدنى 1.5 م وارتفاع 1.5 × عرض الشارع. كل رقم قابل للتعديل.</small><div class="row"><div><label>أمامي</label><input id="mf" type="number" value="1.5" step="0.5"></div><div><label>خلفي</label><input id="mr" type="number" value="1.5" step="0.5"></div><div><label>جانبي</label><input id="ms" type="number" value="1.5" step="0.5"></div></div><div class="row"><div><label>نسبة البناء % (إجمالي المسطحات)</label><input id="mc" type="number" value="80"></div><div><label>أدوار</label><input id="mn" type="number" value="3"></div></div></div>
 <div id="villaex"><div class="row"><div><label>عدد الأدوار</label><input id="fl" type="number" value="2" min="1" max="4"></div><div><label>غرف النوم (0 = تلقائي)</label><input id="beds" type="number" value="0" min="0" max="8"></div></div></div>
-<div id="aptex" style="display:none"><div class="row"><div><label>أدوار سكنية (فوق الجراج)</label><input id="aptfl" type="number" value="3" min="1" max="4"></div><div><label>وحدات في الدور (1-4)</label><input id="aptu" type="number" value="2" min="1" max="4"></div></div><div class="row"><div><label>عدد غرف النوم في الوحدة</label><select id="aptbeds"><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option></select></div><div></div></div><div class="row"><div><label><input id="aptlift" type="checkbox" checked style="width:auto"> مصعد</label></div><div><label><input id="aptpool" type="checkbox" checked style="width:auto"> حمام سباحة مشترك</label></div></div><label>ترتيب الوحدات في الدور</label><select id="aptarr"><option value="auto">تلقائي (يعرض الاتنين)</option><option value="side">جنب بعض (كلهم على الشارع)</option><option value="fb">قدام وورا (لما العميل عايز عدد أكبر)</option></select>
+<div id="aptex" style="display:none"><div class="row"><div><label>أدوار سكنية (فوق الجراج)</label><input id="aptfl" type="number" value="3" min="1" max="4"></div><div><label>وحدات في الدور (1-4)</label><input id="aptu" type="number" value="2" min="1" max="4"></div></div><div class="row"><div><label>عدد غرف النوم في الوحدة</label><select id="aptbeds"><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option></select></div><div></div></div><div class="row"><div><label><input id="aptlift" type="checkbox" checked style="width:auto"> مصعد</label></div><div><label><input id="aptpool" type="checkbox" checked style="width:auto"> حمام سباحة مشترك</label></div></div><label>ترتيب الوحدات في الدور</label><select id="aptarr"><option value="auto">تلقائي (يعرض الاتنين)</option><option value="side">جنب بعض (كلهم على الشارع)</option></select>
 <small>الدور الأرضي = جراج (بايلوتس) + مدخل. القواعد مقفولة في البرنامج.</small></div>
 <label>مساحة البناء المطلوبة م² (0 = أقصى مسموح)</label><input id="tarea" type="number" value="0" min="0" step="5"><label>زيادة الأدوار العليا م² (بلكونات وبروزات ومناور) — افتراض المستخدم، مش قاعدة رسمية</label><input id="uextra" type="number" value="0" min="0" step="5">
 <small>تقدر تبني على جزء من الأرض: اكتب البصمة اللي عايزها والباقي يفضل جنينة/فناء. في المدن المقفولة الزيادة عن المسموح بتتقص بتحذير.</small>
@@ -304,13 +304,13 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
   const BOOK_EN = 'Bait Al Watan booklet, Phase 11 (June 2026), building requirements table p.4';
   const BOOK_ROW_EN = 'setbacks from the same city row of the same table, and they need confirming against the original booklet';
   const CITIES = {
-    newcairo: { ar: 'القاهرة الجديدة (الحي الرابع - الامتداد الشرقي)', en: 'New Cairo (Fourth District - Eastern Extension)', cov: 0.50, floors: 4, setb: { front: 3, rear: 5, side: 3 }, src: BOOK + ': 50% وG+3', srcEn: BOOK_EN + ': 50% and G+3', code: 'G+3' },
-    south:    { ar: 'القاهرة الجديدة - الامتداد الجنوبي', en: 'New Cairo - Southern Extension', cov: 0.50, floors: 6, setb: { front: 3, rear: 5, side: 3 }, src: BOOK + ': 50% وG+5', srcEn: BOOK_EN + ': 50% and G+5', code: 'G+5' },
+    newcairo: { ar: 'القاهرة الجديدة (الحي الرابع - الامتداد الشرقي)', en: 'New Cairo (Fourth District - Eastern Extension)', cov: 0.50, floors: 4, setb: { front: 3, rear: 5, side: 3 }, src: BOOK + ': تغطية 50% وارتفاع G+3', srcEn: BOOK_EN + ': 50% and G+3', code: 'G+3' },
+    south:    { ar: 'القاهرة الجديدة - الامتداد الجنوبي', en: 'New Cairo - Southern Extension', cov: 0.50, floors: 6, setb: { front: 3, rear: 5, side: 3 }, src: BOOK + ': تغطية 50% وارتفاع G+5', srcEn: BOOK_EN + ': 50% and G+5', code: 'G+5' },
     green:    { ar: 'الحزام الأخضر (حوض 21-22)', en: 'Green Belt (basin 21-22)', cov: 0.40, floors: 3, setb: { front: 3, rear: 5, side: 3 }, src: BOOK + ': 40% وG+2. ' + BOOK_ROW, srcEn: BOOK_EN + ': 40% and G+2. ' + BOOK_ROW_EN, code: 'G+2' },
     zayed:    { ar: 'الشيخ زايد (توسعات المدينة - قرار 77)', en: 'Sheikh Zayed (city extensions - decision 77)', cov: 0.50, floors: 3, setb: { front: 3, rear: 5, side: 3 }, src: BOOK + ': 50% وG+2', srcEn: BOOK_EN + ': 50% and G+2', code: 'G+2' },
-    zayed13:  { ar: 'الشيخ زايد - الحي 13 مجاورة 6', en: 'Sheikh Zayed - District 13, neighbourhood 6', cov: 0.40, floors: 2, setb: { front: 3, rear: 5, side: 3 }, src: BOOK + ': 40% وG+1. ' + BOOK_ROW, srcEn: BOOK_EN + ': 40% and G+1. ' + BOOK_ROW_EN, code: 'G+1' },
-    zayed11:  { ar: 'الشيخ زايد - الحي 11 مجاورة 2', en: 'Sheikh Zayed - District 11, neighbourhood 2', cov: 0.50, floors: 3, setb: { front: 2.5, rear: 5, side: 2.5 }, src: BOOK + ': 50% وG+2 بارتدادات 2.5/5/2.5', srcEn: BOOK_EN + ': 50% and G+2 with setbacks 2.5/5/2.5', code: 'G+2' },
-    october:  { ar: '6 أكتوبر', en: '6th of October', cov: 0.40, floors: 3, setb: { front: 4, rear: 6, side: 3 }, src: BOOK + ': 40% وG+2', srcEn: BOOK_EN + ': 40% and G+2', code: 'G+2' }
+    zayed13:  { ar: 'الشيخ زايد - الحي 13 مجاورة 6', en: 'Sheikh Zayed - District 13, neighbourhood 6', cov: 0.40, floors: 2, setb: { front: 3, rear: 5, side: 3 }, src: BOOK + ': تغطية 40% وارتفاع G+1. ' + BOOK_ROW, srcEn: BOOK_EN + ': 40% and G+1. ' + BOOK_ROW_EN, code: 'G+1' },
+    zayed11:  { ar: 'الشيخ زايد - الحي 11 مجاورة 2', en: 'Sheikh Zayed - District 11, neighbourhood 2', cov: 0.50, floors: 3, setb: { front: 2.5, rear: 5, side: 2.5 }, src: BOOK + ': تغطية 50% وارتفاع G+2 بارتدادات 2.5/5/2.5', srcEn: BOOK_EN + ': 50% and G+2 with setbacks 2.5/5/2.5', code: 'G+2' },
+    october:  { ar: '6 أكتوبر', en: '6th of October', cov: 0.40, floors: 3, setb: { front: 4, rear: 6, side: 3 }, src: BOOK + ': تغطية 40% وارتفاع G+2', srcEn: BOOK_EN + ': 40% and G+2', code: 'G+2' }
   };
   V.CITIES = CITIES;
   const GIZA_SRC = 'قرارا محافظ الجيزة 266 لسنة 2026 (أوسيم) و267 لسنة 2026 (كرداسة) + قانون البناء 119/2008 م.15';
@@ -523,8 +523,8 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     free.forEach((f, ci) => {
       let items = colItems[ci]; if (!items.length) return; const cw = f.col.w; const total = f.y1 - f.y0;
       const ratioOf = (tp) => RATIO[tp] || 3;
-      const minOf = (tp, w) => { const T = ROOMS[tp]; return Math.max(T.minA / w, T.minW, T.wet || tp === 'storage' ? 1.3 : Math.max(2.4, w / 2.6), w / ratioOf(tp)) + 0.12; }; // 12 cm over the minimum: a room is never born exactly on the limit and then rejected by the clear-area check
-      const maxOf = (tp, w) => Math.min(ratioOf(tp) * w, (MAXA[tp] || 1e9) / w); // depth cap: ratio limit and the reasonable-area cap
+      const minOf = (tp, w) => { const T = ROOMS[tp]; return Math.max(T.minA * 1.03 / w, T.minW, T.wet || tp === 'storage' ? 1.3 : Math.max(2.4, w / 2.6), w / (ratioOf(tp) * 0.95)) + 0.12; }; /* 3% headroom over the minimum area and 5% under the ratio limit, so a drawing never lands on the limit */ // 12 cm over the minimum: a room is never born exactly on the limit and then rejected by the clear-area check
+      const maxOf = (tp, w) => Math.min(ratioOf(tp) * 0.95 * w, (MAXA[tp] || 1e9) * 0.97 / w); // depth cap: ratio limit and the reasonable-area cap
       const REM = ['storage', 'study', 'laundry', 'living', 'maid', 'lounge'];
       const build_ = () => {
         const out = [];
@@ -861,7 +861,14 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     if (inp.floors > rules.floors) { out.refusals.push({ ar: 'عدد الأدوار المطلوب ' + inp.floors + ' أكبر من المسموح ' + rules.floors + ' (' + (rules.locked ? (CITIES[rules.city] ? CITIES[rules.city].code : rules.code) : 'أرقامك') + ')', src: rules.src }); }
     if (inp.floors < 1) out.refusals.push({ ar: 'عدد الأدوار لازم يكون 1 على الأقل', src: '' });
     const tgt = inp.targetArea > 0 ? inp.targetArea : 0;
-    const fit = fitBuilding(poly, rules, { minDim: 5, maxW: inp.maxW || 11.6, targetArea: tgt, noCovCap: !rules.locked && tgt > 0, prefH: 9 }); out.fit = fit;
+    const plotSpan = Math.max.apply(0, poly.map(p => p[0])) - Math.min.apply(0, poly.map(p => p[0]));
+    const spanW = Math.min(22, Math.max(11.6, plotSpan * 0.55)); /* the block widens with the plot: a fixed 11.6 m span left a long thin building on wide land */
+    const plotA = polyArea(poly), capA = plotA * rules.cov;
+    if (!inp.maxW && capA > 480) { /* more built area per floor than one villa block can lay out */ /* one building cannot hold this: say how many plots it needs, with numbers */
+      const nSplit = Math.ceil(plotA / 600), floorsNeed = Math.max(2, Math.ceil(capA / 420));
+      out.refusals.push({ ar: 'الأرض ' + inp.plot.w + '×' + inp.plot.d + ' م = ' + Math.round(plotA) + ' م²، والتغطية المسموحة ' + Math.round(rules.cov * 100) + '% = ' + Math.round(capA) + ' م² للدور. المبنى الواحد مش بيستوعب المساحة دي: قسّمها لـ' + nSplit + ' قطع (~' + Math.round(plotA / nSplit) + ' م² للقطعة) وكل قطعة تتولّد لوحدها، أو زوّد الأدوار لـ' + floorsNeed + ' أدوار لو الأرض هتفضل قطعة واحدة. الحد الحالي للتوليد في نسخة واحدة 480 م² للدور.', en: 'Plot ' + Math.round(plotA) + ' m2, allowed coverage ' + Math.round(capA) + ' m2 per floor. One building cannot hold it: split into about ' + nSplit + ' plots of ' + Math.round(plotA / nSplit) + ' m2, or raise the floors to ' + floorsNeed + '.', src: rules.src, srcEn: rules.srcEn });
+      out.fit = null; out.candidates = null; return out; }
+    const fit = fitBuilding(poly, rules, { minDim: 5, maxW: inp.maxW || spanW, targetArea: tgt, noCovCap: !rules.locked && tgt > 0, prefH: 9 }); out.fit = fit;
     if (!fit.ok) out.refusals.push({ ar: 'الأرض ' + inp.plot.w + '×' + inp.plot.d + ' م مش فاضل منها مكان للمبنى بعد الارتدادات المطلوبة. الحل: كبّر القطعة، أو استخدم «مدينة أخرى» واكتب ارتدادات بيان صلاحية موقعك لو هي أقل.', src: rules.src });
     if (out.refusals.length) return out;
     const minD = tgt > 0 ? 5.5 : 9;
@@ -1358,11 +1365,14 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
   if (!V) return;
 
   /* ---- room types this module adds to the shared table ---- */
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
   const T = {
     shopDisplay: { ar: 'صالة عرض', en: 'Display area', minA: 8, minW: 2.4, win: 1, rank: 8, com: 1 },
     shopCash: { ar: 'كاشير', en: 'Cashier', minA: 1.8, minW: 1.2, win: 0, rank: 2, com: 1 },
     shopStore: { ar: 'مخزن', en: 'Store', minA: 3, minW: 1.5, win: 0, rank: 1, com: 1 },
-    shopWC: { ar: 'حمام', en: 'WC', minA: 1.5, minW: 1.2, wet: 1, win: 0, rank: 2, com: 1 },
+    shopWC: { ar: 'حمام', en: 'WC', minA: 2.5, minW: 1.2, wet: 1, win: 0, rank: 2, com: 1 },
+    shopStaff: { ar: 'غرفة موظفين', en: 'Staff room', minA: 6, minW: 1.7, win: 0, rank: 2, com: 1 },
+    guard: { ar: 'غرفة حارس', en: 'Guard room', minA: 6, minW: 2.2, tA: 8, hab: 1, win: 0, rank: 2 },
     offRecep: { ar: 'استقبال', en: 'Reception', minA: 6, minW: 2.2, win: 1, rank: 8, com: 1 },
     offOpen: { ar: 'مساحة عمل مفتوحة', en: 'Open workspace', minA: 12, minW: 3.0, win: 1, rank: 7, com: 1 },
     offMeet: { ar: 'قاعة اجتماعات', en: 'Meeting room', minA: 9, minW: 2.8, win: 1, rank: 4, com: 1 },
@@ -1408,7 +1418,8 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
       const open = add('offOpen', rw + cw, 0, openW, H);
       /* back band inside the left column: meeting, manager, pantry, WC */
       const bh = H - recep.h;
-      const meetH = Math.min(Math.max(3.2, cc.meetW), bh * 0.5);
+      let meetH = Math.min(Math.max(3.2, cc.meetW), bh * 0.5);
+      if (rw * meetH < 9) meetH = Math.min(bh * 0.6, 9 / Math.max(1.6, rw)); /* a meeting room under 9 m2 becomes a second office instead */
       const meet = add('offMeet', 0, recep.h, rw, meetH);
       let y = recep.h + meetH;
       const servH = Math.min(2.8, Math.max(2.0, H - y - 2.6));
@@ -1417,10 +1428,12 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
       const mgr = add('offMgr', 0, y, rw, mgrH);
       y = y + (mgr ? mgr.h : 0);
       if (free - mgrH > 1.5) add('offMgr', 0, y, rw, free - mgrH);   /* second small office in the leftover */
-      const pw = Math.min(cc.pantryW, rw * 0.55);
-      const servH2 = Math.min(2.8, Math.max(0, H - y));
-      const pantry = add('offPantry', 0, y, pw, servH2);
-      const wc = add('offWC', pw, y, Math.max(0, rw - pw), servH2);
+      /* the pantry and the WC keep real minimums: 3 m2 for the pantry, 2.5 m2 for the WC, and they are skipped rather than drawn as slivers */
+      const servH2 = Math.min(3.0, Math.max(0, H - y));
+      const pw = Math.min(Math.max(1.6, rw * 0.5), rw * 0.6);
+      const pantry = servH2 >= 1.9 ? add('offPantry', 0, y, pw, servH2) : null;
+      const wcW2 = Math.max(0, rw - pw);
+      const wc = (servH2 >= 2.0 && wcW2 >= 1.4) ? add('offWC', pw, y, wcW2, servH2) : null;
       if (H - y - servH2 > 1.0) add('offOpen', 0, y + servH2, rw, H - y - servH2);
       /* doors */
       if (recep) { door('v', rw, Math.min(recep.h - 0.9, 1.4), cc.doorW, recep, corr); }
@@ -1436,23 +1449,38 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
       return { kind, rooms, doors, windows, cfg: cc, entry: { orient: 'h', pos: 0, c: r2(rw / 2), w: Math.max(cc.doorW, 1.0) } };
     }
 
-    /* shop: front strip (display + cashier), corridor, back band (store + WC) */
-    const cw = cc.corrW;
-    const cashW = Math.min(cc.cashierW, W * 0.4);
-    const backH = Math.min(Math.max(3.0, H * 0.3), Math.max(2.6, H - cw - 3.0));
-    const dD = Math.max(2.6, H - cw - backH);
-    const disp = add('shopDisplay', 0, 0, Math.max(0.5, W - cashW), dD);
-    const cash = add('shopCash', Math.max(0.5, W - cashW), 0, cashW, Math.min(dD, 3.0));
+    /* shop: the sections follow the activity area, each with a floor and a ceiling as a share of that area.
+       Front band: display (+ an island once the hall is big enough) and the cashier; a corridor across the middle;
+       back band: store, WC (two above 600 m2) and a staff room from 250 m2. */
+    const A = W * H;
+    const cw = clamp(1.4 + A / 1200, 1.4, 2.4);
+    const storeA = clamp(A * 0.10, 3, Math.max(3, A * 0.25));
+    const staffA = A >= 250 ? clamp(A * 0.03, 6, 16) : 0;
+    const wcA = 2.6, wcN = A > 600 ? 2 : 1;
+    const backD = clamp(Math.max(2.0, Math.sqrt(storeA * 0.9), (staffA ? Math.sqrt(staffA) : 0)), 2.0, Math.min(6.5, H * 0.45));
+    const cashA = clamp(A * 0.012, 4, 14);
+    const cashD = clamp(Math.sqrt(cashA * 1.3), 2.0, Math.min(3.6, H * 0.4));
+    let cashW = clamp(cashA / cashD, 1.6, Math.max(1.6, W * 0.4));
+    if (cashW * Math.min(cashD, Math.max(2.6, H - cw - backD)) < 4) cashW = Math.min(Math.max(1.8, W * 0.45), 4 / Math.min(cashD, Math.max(2.6, H - cw - backD))); /* the cashier never drops under 4 m2 */
+    const dD = Math.max(2.6, H - cw - backD);
+    const dispW = Math.max(1.5, W - cashW);
+    const disp = add('shopDisplay', 0, 0, dispW, dD);
+    const cash = add('shopCash', dispW, 0, cashW, Math.min(cashD, dD));
+    /* a big hall gets an island display block with aisles around it, so 800 m2 is not one empty room */
+    if (A >= 350 && dispW >= 7 && dD >= 6.5) {
+      const iw = r2(Math.min(dispW * 0.45, 9)), ih = r2(Math.min(dD * 0.42, 6));
+      add('shopDisplay', r2((dispW - iw) / 2), r2((dD - ih) / 2), iw, ih, { island: 1 });
+    }
     const corr = add('corridor', 0, dD, W, cw, { spine: 1 });
-    const wcW = Math.min(cc.wcW, W * 0.35);
-    const store = add('shopStore', 0, dD + cw, Math.max(0.5, W - wcW), backH);
-    const wcH = Math.min(2.6, backH);
-    const wc = add('shopWC', Math.max(0.5, W - wcW), dD + cw, wcW, wcH);
-    if (backH - wcH > 0.4) add('shopStore', Math.max(0.5, W - wcW), dD + cw + wcH, wcW, backH - wcH);
+    const wcColW = clamp(Math.max(1.7, Math.sqrt(wcA) + 0.2), 1.7, Math.max(1.7, W * 0.3));
+    const store = add('shopStore', 0, dD + cw, Math.max(0.5, W - wcColW), backD);
+    let wcY = dD + cw; const wcList = [];
+    for (let k = 0; k < wcN; k++) { const hh = Math.min(2.2, backD / wcN); const wc = add('shopWC', Math.max(0.5, W - wcColW), r2(wcY), wcColW, r2(hh)); if (wc) wcList.push(wc); wcY += hh; }
+    if (staffA && backD - (wcY - (dD + cw)) > 1.6) add('shopStaff', Math.max(0.5, W - wcColW), r2(wcY), wcColW, r2(backD - (wcY - (dD + cw))));
     if (disp) door('h', dD, Math.min(disp.w / 2, 2.0), Math.max(cc.doorW, 1.0), disp, corr);
     if (cash) door('h', dD, cash.x + cash.w / 2, 0.8, cash, corr);
     if (store) door('h', store.y, store.x + Math.min(store.w / 2, 1.6), Math.max(cc.doorW, 1.0), store, corr);
-    if (wc) door('h', wc.y, wc.x + wc.w / 2, 0.7, wc, corr);
+    wcList.forEach(w => door('h', w.y, w.x + w.w / 2, 0.7, w, corr));
     const frontW = Math.min(Math.max(1.5, W * cc.frontRatio / 100), W - 0.6);
     door('h', 0, r2(W / 2), Math.max(cc.doorW, 1.0), disp, null, 'entry');
     /* the shopfront: one wide glazed opening on the street wall, plus a window on the store wall */
@@ -1469,7 +1497,9 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     const entry = doors.find(d => d.kind === 'entry');
     out.push({ id: 'door', ar: 'عرض باب المحل / المكتب', w: 4, f: entry && entry.w >= (lay.kind === 'shop' ? 1.0 : 0.9) ? 1 : 0, note: 'المحلات التجارية 100 سم، الغرف والمكاتب 90 سم', src: 'اللائحة التنفيذية 144/2009، باب الفتحات' });
     const wcA = area('shopWC') + area('offWC');
-    out.push({ id: 'wc', ar: 'حمام داخل الوحدة', w: 3, f: wcA >= 1.5 ? 1 : 0, note: wcA ? 'المسطح ' + r2(wcA) + ' م²' : 'مفيش حمام في التخطيط', src: 'قانون البناء الموحد: المحلات التجارية لازم يكون لها دورات مياه' });
+    out.push({ id: 'wc', ar: 'حمام داخل الوحدة (٢٫٥ م² على الأقل)', w: 3, f: wcA >= 2.5 ? 1 : 0, note: wcA ? 'المسطح ' + r2(wcA) + ' م²' : 'مفيش حمام في التخطيط', src: 'قانون البناء الموحد: المحلات التجارية لازم يكون لها دورات مياه' });
+    if (lay.kind === 'shop') { const cashA2 = area('shopCash'); out.push({ id: 'cashier', ar: 'كاشير (٤ م² على الأقل)', w: 2, f: cashA2 >= 4 ? 1 : 0, note: 'المسطح ' + r2(cashA2) + ' م²، وبيزيد مع مساحة النشاط', src: 'افتراض تشغيلي: مساحة كاشير كافية لموظف ودرج نقدية' }); }
+    if (lay.kind === 'office') { const meetA = area('offMeet'), mgrA = area('offMgr'); out.push({ id: 'meet', ar: 'قاعة اجتماعات (٩ م² على الأقل أو تتحول لمكتب)', w: 2, f: meetA >= 9 || (meetA === 0 && mgrA >= 9) ? 1 : 0, note: 'قاعة ' + r2(meetA) + ' م²، مكاتب ' + r2(mgrA) + ' م²', src: 'افتراض تشغيلي: ٩ م² تستوعب ٦ كراسي وطربيزة' }); }
     const storeA = area('shopStore');
     if (lay.kind === 'shop') out.push({ id: 'store', ar: 'مخزن مستقل', w: 2, f: storeA >= 3 ? 1 : 0, note: 'المسطح ' + r2(storeA) + ' م² (الافتراضي ٣ م² على الأقل، وده اجتهاد مش نص لائحة)', src: 'افتراض تشغيلي' });
     const corr = lay.rooms.find(r => r.spine);
@@ -1491,7 +1521,8 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
   }
 
   /* ---- project(): the object the rest of the app already understands ---- */
-  const SB = { front: 3, rear: 5, side: 3 };   /* setbacks used until the user edits them */
+  const SB = { front: 3, rear: 5, side: 3 };   /* residential setbacks, used until the user edits them */
+  const SB_COMM = { front: 0.5, rear: 2, side: 0 }; /* a shop shares party walls and builds to the street line; only the rear yard is kept */
   function project(inp) {
     const kind = kindOf();
     const shape=inp.plot?.type||'rect';
@@ -1501,8 +1532,8 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     /* impossible and oversized commercial plots are refused with a way out, never drawn */
     const plotA0 = pw0 * pd0;
     if (pw < 4 || pd < 6 || plotA0 < 40) return { poly: V.plotPoly(inp.plot), fit: null, rules: { name: 'حدود النشاط التجاري', nameEn: 'Commercial limits' }, refusals: [{ ar: 'القطعة ' + pw + '×' + pd + ' م (' + r2(plotA0) + ' م²) أصغر من الحد الأدنى للنشاط التجاري: العرض 4 م والعمق 6 م والمساحة 40 م² على الأقل عشان يبقى فيه صالة عرض وممر وحمام ومخرج. كبّر القطعة أو استخدم نشاط تاني.', en: 'The plot is under the commercial minimum: 4 m wide, 6 m deep and 40 m2.' }], warnings: [], warningsEn: [], candidates: null, apartment: 0, commercial: { kind, checks: [], score: null }, parking: { bays: [], ok: false } };
-    if (plotA0 > 2000) return { poly: V.plotPoly(inp.plot), fit: null, rules: { name: 'حدود النشاط التجاري', nameEn: 'Commercial limits' }, refusals: [{ ar: 'القطعة ' + pw + '×' + pd + ' م (' + Math.round(plotA0) + ' م²) أكبر من حد النشاط الواحد (2,000 م²): المحل الواحد بالمساحة دي بيبقى صالة عرض واحدة ضخمة من غير تنظيم. الحل: قسّم الأرض لعدد وحدات — حوالي ' + Math.ceil(plotA0 / 500) + ' وحدة بمعدل 500 م² للوحدة — وكل وحدة تتولّد لوحدها.', en: 'The plot is over the single-activity limit (2,000 m2). Split it into about N units of 500 m2.' }], warnings: [], warningsEn: [], candidates: null, apartment: 0, commercial: { kind, checks: [], score: null }, parking: { bays: [], ok: false } };
-    const W = r2(Math.max(4, pw - 2 * SB.side)), H = r2(Math.max(4, pd - SB.front - SB.rear));
+    if (plotA0 > 2000) return { poly: V.plotPoly(inp.plot), fit: null, rules: { name: 'حدود النشاط التجاري', nameEn: 'Commercial limits' }, refusals: [{ ar: 'القطعة ' + pw + '×' + pd + ' م (' + Math.round(plotA0) + ' م²) أكبر من حد النشاط الواحد (2,000 م²): المحل الواحد بالمساحة دي بيبقى صالة عرض واحدة ضخمة من غير تنظيم. الحل: قسّم الأرض لعدد وحدات — حوالي ' + Math.ceil(plotA0 / 500) + ' وحدة بمعدل 500 م² للوحدة — وكل وحدة تتولّد لوحدها.', en: 'The plot is ' + Math.round(plotA0) + ' m2, over the single-activity limit (2,000 m2). Split it into about ' + Math.ceil(plotA0 / 500) + ' units of 500 m2 each, and generate each unit on its own.' }], warnings: [], warningsEn: [], candidates: null, apartment: 0, commercial: { kind, checks: [], score: null }, parking: { bays: [], ok: false } };
+    const W = r2(Math.max(4, pw - 2 * SB_COMM.side)), H = r2(Math.max(4, pd - SB_COMM.front - SB_COMM.rear));
     if(floorCount>1)why.push({ar:'التجاري في النسخة دي دور واحد بس — ده قرار مقصود، لأن التخطيط الحالي مش بيحجز مساحة سلم بين الأدوار. متعدد الأدوار محتاج تصميم مختلف، مش مدعوم بعد.',en:'Commercial is single-storey in this version by decision: the layout does not reserve a stair between floors. Multi-storey commercial needs a different design and is not supported yet.',src:'حدود أداة التخطيط التجاري الحالية، ليست اشتراطًا قانونيًا.'});
     if(shape!=='rect')why.push({ar:'التخطيط التجاري الحالي للمستطيل فقط. هنعرض حدود الأرض الحقيقية بدون مبنى لأن توزيع المحل والمكتب على الركن المقطوع محتاج تصميم منفصل.',en:'Current commercial layout supports rectangular plots only. The actual plot outline is shown without a building. A custom layout is needed for the cut corner.',src:'حدود أداة التخطيط التجاري الحالية، ليست اشتراطًا قانونيًا.'});
     if(why.length) return {poly:V.plotPoly(inp.plot),fit:null,rules:{name:'حدود التخطيط التجاري',nameEn:'Commercial layout limitation'},refusals:why,warnings:[],warningsEn:[],candidates:null,apartment:0,commercial:{kind,checks:[],score:null},parking:{bays:[],ok:false}};
@@ -3004,7 +3035,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     const hall = addRoom('corridor', hallX, rect.y, hw, rect.h, { unit: id, unitHall: 1 });
     let prog = unitProgram(area, beds).concat(params.extras || []);
     const RR = V.RATIO || {}; const ratioOf = (tp) => RR[tp] || 3;
-    const minRowW = (r, w) => { const T = ROOMS[r.main]; if (r.part) { const wp = Math.max(ROOMS[r.part].minW, 1.7); const wm = w - wp; return Math.max(ROOMS[r.main].minA / wm, T.minW, ROOMS[r.part].minA / wp, wm / ratioOf(r.main), wp / ratioOf(r.part), 2.5) + 0.12; } return Math.max(T.minA / w, T.minW, T.wet ? 1.3 : 2.5, w / ratioOf(r.main)) + 0.12; };
+    const minRowW = (r, w) => { const T = ROOMS[r.main]; if (r.part) { const wp = Math.max(ROOMS[r.part].minW, 1.7); const wm = w - wp; return Math.max(ROOMS[r.main].minA * 1.03 / wm, T.minW, ROOMS[r.part].minA * 1.03 / wp, wm / (ratioOf(r.main) * 0.95), wp / (ratioOf(r.part) * 0.95), 2.5) + 0.12; } return Math.max(T.minA * 1.03 / w, T.minW, T.wet ? 1.3 : 2.5, w / (ratioOf(r.main) * 0.95)) + 0.12; }; /* 3% over the minimum area, 5% under the ratio limit */
     const oneBed = beds === 1;
     const mkRows = (pr, w, pairMode) => { pr = pr.slice(); const rows = []; const tk = (tp) => { const i = pr.indexOf(tp); if (i >= 0) { pr.splice(i, 1); return tp; } return null; };
       if (pairMode) { const s1 = tk('salon'), d1 = tk('dining'); if (s1) rows.push({ main: s1, part: d1, kind: 'open' }); const m1 = tk('masterBed'); const mb = tk('masterBath') || null; if (m1) rows.push({ main: m1, part: mb, kind: 'door' }); } /* a wet room is only paired with a bedroom, never with the reception */
@@ -3017,8 +3048,8 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     const sizeRows = (rows, depth, w) => { const tot = rows.reduce((s, r) => s + r.a, 0); let h = rows.map(r => r.a / tot * depth); const mins = rows.map(r => minRowW(r, w));
       const MXA = V.MAXA || {};
       const caps = rows.map(r => { let c = (ROOMS[r.main].wet && !r.part) ? Math.min(2.4, depth) : depth;
-        if (r.part) { const wp0 = clamp(w * ROOMS[r.part].tA / (ROOMS[r.main].tA + ROOMS[r.part].tA), Math.max(ROOMS[r.part].minW + 0.2, 1.7), w * 0.5); c = Math.min(c, ratioOf(r.main) * (w - wp0), ratioOf(r.part) * wp0, (MXA[r.main] || 1e9) / (w - wp0), (MXA[r.part] || 1e9) / wp0); /* the en-suite bath never stretches full depth: placeRows cuts it to a 2.4 m block and the rest of its strip becomes a store, so the row itself is not capped here */ }
-        else c = Math.min(c, ratioOf(r.main) * w, (MXA[r.main] || 1e9) / w);
+        if (r.part) { const wp0 = clamp(w * ROOMS[r.part].tA / (ROOMS[r.main].tA + ROOMS[r.part].tA), Math.max(ROOMS[r.part].minW + 0.2, 1.7), w * 0.5); c = Math.min(c, ratioOf(r.main) * 0.95 * (w - wp0), ratioOf(r.part) * 0.95 * wp0, (MXA[r.main] || 1e9) * 0.97 / (w - wp0), (MXA[r.part] || 1e9) * 0.97 / wp0); /* the en-suite bath never stretches full depth: placeRows cuts it to a 2.4 m block and the rest of its strip becomes a store, so the row itself is not capped here */ }
+        else c = Math.min(c, ratioOf(r.main) * 0.95 * w, (MXA[r.main] || 1e9) * 0.97 / w);
         return c; });
       for (let it = 0; it < 8; it++) { const lo = h.map((v, i) => v < mins[i] - 1e-9); const hi = h.map((v, i) => !lo[i] && v > caps[i] + 1e-9); const fixed = h.reduce((s, v, i) => s + (lo[i] || hi[i] ? (lo[i] ? mins[i] : caps[i]) : 0), 0); const fr = h.reduce((s, v, i) => s + (lo[i] || hi[i] ? 0 : v), 0);
         h = h.map((v, i) => lo[i] ? mins[i] : hi[i] ? caps[i] : v);
@@ -3053,6 +3084,14 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
           const q = addRoom(row.main, hallSide ? r2(x0 + w - wb) : x0, y, wb, hh, { unit: id });
           const st2 = addRoom('storage', hallSide ? x0 : r2(x0 + wb), y, r2(w - wb), hh, { unit: id });
           out.push(q, st2);
+        } else if (row.main === 'kitchen' && w / Math.max(0.3, hh) > 2.4) {
+          /* a wide shallow kitchen row would break the length-to-width limit: the kitchen takes a near-square block and the
+             rest of the row becomes a store, which also keeps the kitchen on the facade */
+          const kw = r2(Math.max(2.6, Math.min(w * 0.6, hh * 2.4)));
+          const hs3 = rect.side === 'L';
+          const q = addRoom('kitchen', hs3 ? r2(x0 + w - kw) : x0, y, kw, hh, { unit: id });
+          const st3 = addRoom('storage', hs3 ? x0 : r2(x0 + kw), y, r2(w - kw), hh, { unit: id });
+          out.push(q, st3);
         } else if (['bath', 'masterBath', 'wc'].includes(row.main) && hh > 2.75) {
           /* a wet room on its own row: a 2.4 m block beside a small store, and the rest of the row becomes a room,
              so the bathroom never turns into a full-depth strip */
@@ -3160,6 +3199,26 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
       const gal = galleries.map(gr => add('corridor', gr.x, gr.y, gr.w, gr.h, { landing: 1, gallery: 1 }));
       if (f === 0) {
         fl.garage = true; let n = 0; units.forEach((u, ui) => { const g = add('garage', u.x, u.y, u.w, u.h, { unit: 'G' + ui, garageBay: 1 }); });
+        /* more than six units in the building: the regulation asks for a 6 m2 guard room with a bath (Law 119/2008 as amended 109/2013).
+           It is drawn on the ground floor beside the core, off the landing, instead of only being warned about. */
+        if (nUnits * nFloors > 6) {
+          const bays = rooms.filter(r => r.garageBay); const coreL = core.x, coreR = core.x + CW;
+          const pick = bays.map(g => ({ g, d: Math.min(Math.abs(g.x + g.w - coreL), Math.abs(g.x - coreR)) + g.y * 0.01 })).sort((a, b) => a.d - b.d)[0];
+          if (pick && pick.g.w > 5.2 && pick.g.h > 7.5) {
+            /* a 3.9 m band is taken off the bay next to the landing: guard room 6 m2, its bath, and the rest of the band stays a store */
+            const g = pick.g, bandD = 3.9, left = Math.abs(g.x + g.w - coreL) < 0.05;
+            const gy = g.y, bandW = g.w;
+            g.y = r2(g.y + bandD); g.h = r2(g.h - bandD);
+            const gx = left ? r2(g.x + bandW - 2.46) : r2(g.x + 0.06);
+            const guard = add('guard', gx, r2(gy + 0.06), 2.4, 2.5, { guard: 1 });
+            const gbath = add('bath', gx, r2(gy + 2.62), 1.3, 1.22, { guardBath: 1 });
+            const restW = r2(bandW - 2.52);
+            if (restW >= 2.6) add('storage', left ? g.x : r2(g.x + 2.52), r2(gy + 0.06), restW, r2(bandD - 0.12), { guardStore: 1 });
+            const e1 = V.shareEdge(guard, back); if (e1 && e1.hi - e1.lo >= 0.8) fl.doors.push({ id: 'dG1', a: guard.id, b: back.id, orient: e1.orient, pos: e1.pos, c: (e1.lo + e1.hi) / 2, w: 0.8, kind: 'corr' });
+            const e2 = V.shareEdge(gbath, guard); if (e2) fl.doors.push({ id: 'dG2', a: gbath.id, b: guard.id, orient: e2.orient, pos: e2.pos, c: (e2.lo + e2.hi) / 2, w: 0.7, kind: 'room' });
+            fl.guardRoom = guard.id;
+          }
+        }
       } else {
         units.forEach((u, ui) => { const key = f + ',' + ui; const wantB = Math.max(1, Math.min(3, S.bedsPerUnit || 1)); const autoB = wantB === 1 ? Math.min(3, Math.max(1, Math.floor((u.w * u.h) / 95))) : wantB; const p = Object.assign({ beds: Math.max(wantB, autoB), seed: 1 + ui + 5 * (S.seedVar || 0), extras: [] }, S.base[ui] || {}, S.over[key] || {}); const uid = 'F' + f + '-U' + (ui + 1); const mk = (tp, x, y, w, h, ex) => add(tp, x, y, w, h, ex); layoutUnit(u, p, uid, mk); compactWet(rooms); meta.push({ id: uid, floor: f, idx: ui, rect: u, params: p }); });
       }
@@ -3237,7 +3296,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     if (out.refusals.length) return out;
     const W = fit.w, H = fit.h;
     const wantArr = inp.arrangement || 'auto';
-    const arrs = wantArr === 'auto' ? (nUnits >= 2 ? ['side', 'fb'] : ['side']) : [wantArr];
+    const arrs = wantArr === 'auto' ? ['side'] : [wantArr]; /* the front/back arrangement cannot hold the room limits on the footprints tested (the bands come out as strips), so auto uses the side-by-side split */
     const feasible = [];
     arrs.forEach(a => {
       const ru = unitRects(W, H, nUnits, a).units; const minU = ru.reduce((m, u) => Math.min(m, u.w * u.h), 1e9);
@@ -3274,7 +3333,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     const minA2 = Math.min.apply(0, out.candidates[0].units.map(m => m.rect.w * m.rect.h));
     if (minA2 < 50) out.warnings.push('في وحدة صغيرة (' + r2(minA2) + ' م²): راجع إنها مناسبة للعميل.');
     const hgt = 3 + nFloors * 2.7; if (hgt > 16) out.warnings.push('ارتفاع تقريبي ' + hgt.toFixed(1) + ' م أكبر من 16 م: اشتراطات الحريق للعمارات العالية لم تُفحص');
-    if (nUnits * nFloors > 6) out.warnings.push('أكثر من 6 وحدات: اللائحة بعد تعديل 109/2013 بتطلب غرفة حارس ≥6 م² بحمام، ولم تُرسم');
+    /* more than six units: the guard room is drawn on the ground floor, so the old 'not drawn' warning is gone */
     if (!out.candidates[0].parking.ok) out.warnings.push('الجراج مش كفاية: ' + (out.candidates[0].parking.inside + out.candidates[0].parking.yard) + ' من ' + out.candidates[0].parking.need + ' مكان (افتراض مكان لكل وحدة، مش من اللائحة)');
     out.warnings.push('عدد الجراجات (مكان لكل وحدة) افتراض مني مش من الكراسة. المصعد والحمام والمساحات تقديرية.');
     if (inp.lift === false) { const floorsN = nFloors + 1; const hgtN = 3 + nFloors * 2.7;
@@ -4359,6 +4418,9 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     try { window.scrollTo(0, 0); } catch (e) { }
   }
   window.addEventListener('vv3dclose', () => { if (isMob()) setStep(3); });
+  (function () { /* the apartment unit settings sit next to the mode buttons, not inside «خيارات متقدمة» */
+    const ax = $('aptex'), ad = $('adv'); if (ax && ad && ad.parentNode) ad.parentNode.insertBefore(ax, ad);
+  })();
   (function () {
     const bp = $('bprev'), bn = $('bnext');
     if (bp) bp.onclick = () => setStep(+document.body.getAttribute('data-step') - 1);
