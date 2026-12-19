@@ -595,7 +595,10 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
           }
           out.push(i);
         });
-        out.forEach(o => { if (o.pair) { o.min = Math.max(minOf(o.pair[0].tp, cw - o.bw), minOf(o.pair[1].tp, o.bw), (o.pair[0].a + o.pair[1].a) * 0 + 3.0); o.max = Math.min(maxOf(o.pair[0].tp, cw - o.bw), maxOf(o.pair[1].tp, o.bw)); } else { o.min = minOf(o.tp, cw); o.max = maxOf(o.tp, cw); } });
+        out.forEach(o => { if (o.pair) { o.min = Math.max(minOf(o.pair[0].tp, cw - o.bw), minOf(o.pair[1].tp, o.bw), (o.pair[0].a + o.pair[1].a) * 0 + 3.0); o.max = Math.min(maxOf(o.pair[0].tp, cw - o.bw), maxOf(o.pair[1].tp, o.bw)); } else { o.min = minOf(o.tp, cw); o.max = maxOf(o.tp, cw); }
+          /* a wide column can make the ratio floor deeper than the area cap: the area cap wins, because the ratio still
+             holds at that depth (the floor carries a 5% margin) */
+          if (o.min > o.max) o.min = o.max; });
         return out;
       };
       let rows = build_();
@@ -646,7 +649,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
       /* a bedroom is capped by area: the extra depth goes to the living space. If the living space cannot absorb it
          the solved depths are kept as they are, so a cap never breaks the tiling of a column. */
       (function capBed() {
-        const CAP = { masterBed: 40, bed: 40, kidsBed: 40 }, KEEP = ['living', 'salon', 'lounge', 'dining', 'kitchen', 'entryHall', 'study'];
+        const CAP = BEDCAP, KEEP = ['living', 'salon', 'lounge', 'dining', 'kitchen', 'entryHall', 'study', 'maid', 'laundry', 'storage', 'office', 'bath', 'masterBath', 'wc'];
         const d2 = dep.slice(); let freed = 0;
         rows.forEach((it, k) => {
           if (it.pair) {   /* a master bedroom paired with its bath: the host keeps the cap, the annex keeps its width */
@@ -660,8 +663,11 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
           if (d2[k] > lim + 1e-9) { freed += d2[k] - lim; d2[k] = lim; }
         });
         if (freed <= 0.01) return;
-        const keep = rows.map((it, k) => k).filter(k => !rows[k].pair && KEEP.includes(rows[k].tp) && d2[k] < rows[k].max - 1e-9);
+        let keep = rows.map((it, k) => k).filter(k => !rows[k].pair && (KEEP.includes(rows[k].tp) || !!BEDCAP[rows[k].tp] || rows[k].tp === 'stair' || !MAXA[rows[k].tp]) && d2[k] < rows[k].max - 1e-9);
         if (!keep.length) return;
+        /* which neighbour absorbs the surplus is a design choice, not a constant: rotate the list per build so the
+           capped plans stay different from each other instead of collapsing into one drawing */
+        if (keep.length > 1 && typeof R === 'function') { const off = Math.floor(R() * keep.length) % keep.length; keep = keep.slice(off).concat(keep.slice(0, off)); }
         for (let it2 = 0; it2 < 40 && freed > 1e-6; it2++) {
           let room = 0; keep.forEach(k => room += rows[k].max - d2[k]);
           if (room <= 1e-9) return;
@@ -672,12 +678,26 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
         if (Math.abs(total - d2.reduce((a, b) => a + b, 0)) > 1e-6) return;
         for (let k = 0; k < d2.length; k++) dep[k] = d2[k];
       })();
+      /* last resort: a bedroom that still exceeds its cap has its row split — the bedroom keeps the cap and the
+         leftover depth becomes a service room in the same column, so no design is delivered with an oversized bedroom */
+      const rowsF = [], depF = [];
       rows.forEach((it, k) => {
+        const cap = it.pair ? BEDCAP[it.pair[0].tp] : BEDCAP[it.tp];
+        const wHost = it.pair ? Math.max(1.6, cw - it.bw) : cw;
+        const dB = cap ? (cap * 0.98) / wHost : 0;
+        if (cap && dep[k] > dB + 1.6) {
+          rowsF.push(it); depF.push(dB);
+          const rest = dep[k] - dB;
+          rowsF.push({ tp: 'storage', a: rest * cw, k: ROOMS.storage.rank, min: 1.5, max: rest + 1 });
+          depF.push(rest);
+        } else { rowsF.push(it); depF.push(dep[k]); }
+      });
+      rowsF.forEach((it, k) => {
         if (it.pair) { const [b, ba] = it.pair; const bwid = it.bw; const spineLeft = f.col.side === 'R'; // spine is on the left of right col
           const bx = spineLeft ? f.col.x : f.col.x + bwid; const bax = spineLeft ? f.col.x + cw - bwid : f.col.x;
-          const rb = add(b.tp, bx, y, cw - bwid, dep[k], { col: f.col.side }); add(ba.tp, bax, y, bwid, dep[k], { col: f.col.side, annexOf: rb.id });
-        } else add(it.tp, f.col.x, y, cw, dep[k], { col: f.col.side });
-        y += dep[k]; });
+          const rb = add(b.tp, bx, y, cw - bwid, depF[k], { col: f.col.side }); add(ba.tp, bax, y, bwid, depF[k], { col: f.col.side, annexOf: rb.id });
+        } else add(it.tp, f.col.x, y, cw, depF[k], { col: f.col.side });
+        y += depF[k]; });
     });
     const fl = { index: fi, W, H, rooms, sx, sw, stairId: stair.id, doors: [], windows: [], opens: [] };
     placeOpenings(fl);
@@ -878,7 +898,8 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
   V.build = build; V.assemble = assemble;
 
   /* ---------- Hard geometry gate: runs before ranking. Returns a list of reasons (empty = ok). ---------- */
-  const MAXA = { salon: 80, living: 80, dining: 60, lounge: 80, kitchen: 45, masterBed: 60, bed: 45, kidsBed: 40, study: 40, maid: 30, bath: 30, masterBath: 35, wc: 15, laundry: 30, storage: 30, entryHall: 50 };
+  const BEDCAP = { masterBed: 40, bed: 40, kidsBed: 40 };
+  const MAXA = { salon: 80, living: 80, dining: 60, lounge: 80, kitchen: 45, masterBed: 40, bed: 40, kidsBed: 40, study: 40, maid: 30, bath: 30, masterBath: 35, wc: 15, laundry: 30, storage: 30, entryHall: 50 };
   V.MAXA = MAXA;
   function geomCheck(c, W, H) {
     const bad = []; const add = (m) => { if (!bad.includes(m) && bad.length < 6) bad.push(m); };
@@ -939,7 +960,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
 
   function generate(W, H, nFloors, beds, wantedN) {
     wantedN = wantedN || 8; const seen = new Map(); const wide = W >= 9.6;
-    const tVals = wide ? [0.5, 0.46, 0.54, 0.43, 0.57, 0.4, 0.6] : [0]; const sides = wide ? ['L'] : ['L', 'R'];
+    const tVals = wide ? [0.5, 0.46, 0.54, 0.48, 0.52, 0.44, 0.56] : [0]; const sides = wide ? ['L'] : ['L', 'R'];
     let k = 0; const rejected = new Map(); let rejN = 0;
     for (let seed = 1; seed <= 400; seed++) {
       const cand = { seed, t: tVals[seed % tVals.length], side: sides[seed % sides.length], stairCol: seed % 2, stairEnd: (seed >> 1) % 2 ? 'front' : 'back', jit: 1.2 + (seed % 7) * 0.5 };
@@ -4879,11 +4900,15 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
   }
 
   /* ---- local storage list ---- */
+  /* projects saved before this version carry no generator stamp: they rebuild from the inputs, so their drawing can
+     differ from what the user saw. Say it, do not open them silently. */
+  const SAVE_VER = 2;
+  const isLegacy = (x) => (x && x.ver ? x.ver : 1) < SAVE_VER;
   function list() { try { const a = JSON.parse(localStorage.getItem(LS) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
   function save() {
     const st = collect(); const name = (($('pname') && $('pname').value) || '').trim() || 'مشروع بدون اسم';
     const l = list(); const id = 'p' + Date.now().toString(36);
-    l.unshift({ id: id, name: name, at: st.at, state: st });
+    l.unshift({ id: id, name: name, at: st.at, ver: SAVE_VER, state: st });
     try { localStorage.setItem(LS, JSON.stringify(l.slice(0, 30))); } catch (e) { msg('مقدرتش أحفظ في المتصفح (مساحة التخزين مليانة أو ممنوعة). نزّل ملف المشروع بدلاً من كده.', true); return null; }
     render(); msg('اتحفظ: ', false, name + ' (' + l.length + ' مشروع محفوظ)');
     return id;
@@ -4892,14 +4917,21 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
   function render() {
     const box = $('plist'); if (!box) return; const l = list();
     box.innerHTML = l.length ? '<small>المشاريع المحفوظة (' + l.length + '):</small>' + l.map(x =>
-      '<div class="prow"><span class="pname" data-notr data-id="' + x.id + '">' + esc(x.name) + '<br><small>' + new Date(x.at).toLocaleString('en-GB', { hour12: false }) + '</small></span>' +
+      '<div class="prow"><span class="pname" data-notr data-id="' + x.id + '">' + esc(x.name) + (isLegacy(x) ? ' <b style="color:#ffb84d">(قديم)</b>' : '') + '<br><small>' + new Date(x.at).toLocaleString('en-GB', { hour12: false }) + '</small></span>' +
       '<button class="popen" data-id="' + x.id + '">فتح</button><button class="pdel red" data-id="' + x.id + '">حذف</button></div>').join('') : '<small>مفيش مشاريع محفوظة على الجهاز ده</small>';
     box.querySelectorAll('.popen').forEach(b => b.onclick = () => open(b.getAttribute('data-id')));
     box.querySelectorAll('.pdel').forEach(b => b.onclick = () => { if (confirm('تحذف المشروع المحفوظ ده؟')) remove(b.getAttribute('data-id')); });
   }
   function open(id) {
     const x = list().find(y => y.id === id); if (!x) return;
-    try { const r = apply(x.state); msg('اتفتح: ', r.failed.length > 0, x.name + (r.failed.length ? ' — ' + r.failed.length + ' تعديل مش اتطبق' : '')); }
+    try {
+      const r = apply(x.state); const n = (r && r.failed) ? r.failed.length : 0;
+      if (isLegacy(x)) {
+        msg('المشروع ده محفوظ قبل تحديث الحفظ — الرسم هيتولّد من جديد وممكن يختلف عن اللي شفته. التعديلات ' + (n ? '(' + n + ') ' : '') + 'هتتطبق على الرسم الجديد: ', true, x.name);
+      } else {
+        msg('اتفتح: ', n > 0, x.name + (n ? ' — ' + n + ' تعديل مش اتطبق' : ''));
+      }
+    }
     catch (e) { msg(e.message, true); }
   }
   const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -8251,7 +8283,8 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
   const LIM = { landM2: 5000 * FED, floors: 40, blockFloors: 40, plotRatio: 100, unitApt: 1000, villaPlot: 5000, blockFoot: 20000 };
   const sanitizeS = (msg) => { let hit = [];
     Object.keys(S).forEach(k => { if (typeof S[k] === 'number' && !isFinite(S[k])) { S[k] = DEF[k]; hit.push(k); } });
-    if (!(S.landM2 > 0) || S.landM2 > LIM.landM2) { S.landM2 = Math.min(Math.max(DEF.landM2, 1), LIM.landM2); hit.push('landM2'); }
+    if (!(S.landM2 > 0)) { S.landM2 = DEF.landM2; hit.push('landM2'); }
+    else if (S.landM2 > LIM.landM2) { S.landM2 = LIM.landM2; hit.push('landM2'); }
     if (!(S.floors >= 1) || S.floors > LIM.floors) { S.floors = Math.min(Math.max(1, S.floors || 1), LIM.floors); hit.push('floors'); }
     if (!(S.plotRatio >= 10) || S.plotRatio > LIM.plotRatio) { S.plotRatio = Math.min(Math.max(10, S.plotRatio || 45), LIM.plotRatio); hit.push('plotRatio'); }
     if (!(S.blockFloors >= 1) || S.blockFloors > LIM.blockFloors) { S.blockFloors = Math.min(Math.max(1, S.blockFloors || 5), LIM.blockFloors); hit.push('blockFloors'); }
@@ -8435,6 +8468,16 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
 
   function plan(cfg) {
     const c = Object.assign({}, S, cfg || {});
+    /* the guard lives here, not in the input box: plan() is also called directly with a config object, and a value
+       like 1e12 m2 used to freeze the tab or come back as NaN */
+    const clamped = [];
+    const lim = (k, lo, hi) => { const v = +c[k]; if (!isFinite(v)) { c[k] = DEF[k]; clamped.push(k); return; } if (v < lo) { c[k] = lo; clamped.push(k); } else if (v > hi) { c[k] = hi; clamped.push(k); } };
+    lim('landM2', 1, LIM.landM2); lim('floors', 1, LIM.floors); lim('plotRatio', 10, LIM.plotRatio);
+    lim('blockFloors', 1, LIM.blockFloors); lim('unitApt', 20, LIM.unitApt); lim('villaPlot', 120, LIM.villaPlot);
+    lim('blockFoot', 100, LIM.blockFoot); lim('sbF', 0, 50); lim('sbS', 0, 50); lim('sbB', 0, 50);
+    lim('roadMain', 6, 80); lim('roadLocal', 3, 40); lim('landscapePct', 0, 90); lim('villaShare', 0, 95);
+    lim('parkPerVilla', 0, 10); lim('parkPerApt', 0, 10); lim('bayGross', 12, 60); lim('bayW', 2, 4); lim('bayD', 4, 8);
+    lim('trapPct', 0, 60); lim('lCutPct', 0, 60);
     /* two passes: the parking demand follows the unit count, the layout follows the parking area */
     const p1 = layout(c, 0);
     let need = Math.ceil(p1.stats.unitsVilla * c.parkPerVilla + p1.stats.unitsApt * c.parkPerApt);
@@ -8454,6 +8497,9 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     P.stats.parkShort = Math.max(0, need - P.stats.bays);
     P.stats.parkOk = P.stats.bays >= need;
     P.cfg = c;
+    P.clamped = clamped.slice();
+    if (clamped.length) P.note = (P.note ? P.note + ' ' : '') + 'قيم خارج الحدود اتظبطت على الحد الأقصى قبل الحساب: ' + clamped.join('، ') +
+      ' (أقصى مساحة ' + (LIM.landM2 / FED).toLocaleString('en-US') + ' فدان، أقصى أدوار ' + LIM.floors + '، نسبة البناء ١٠–١٠٠٪).';
     return P;
   }
 
