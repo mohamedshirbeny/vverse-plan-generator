@@ -130,8 +130,22 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
 #ready small{max-width:none}
 #b3dopen{width:100%;padding:12px;font-size:15px}
 #legal{font-size:11px!important}}
+/* mobile: every wide table scrolls inside its own box, nothing pushes the page sideways, and the controls stay thumb-sized */
+@media (max-width:760px){
+  html,body{max-width:100%;overflow-x:hidden}
+  .boqt,.ftable,.ftable table,#finov table,#stres table,#mputil table,#plist,.fsgrid,#cands{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+  .boqt{white-space:nowrap}
+  #finov,#stres,#mputil,#sitewrap,#projbox{max-width:100%;overflow-x:auto}
+  button,select,input[type=number],input[type=text]{min-height:38px;font-size:14px}
+  .menu button,.tbr button{padding:8px 10px}
+  #badges{gap:6px;flex-wrap:wrap}
+}
+
+/* F-15 / #8: every button keeps a real touch target, on the phone and on a 1280 screen */
+button{min-height:32px}
+#boqcsv{padding:5px 8px}
 </style></head><body data-step="1">
-<div id="top"><b>VVERSE CAD</b><span class="tag">نسخة تجريبية</span><span class="tag" id="engver" title="رقم إصدار المحرك">ENG 37</span><small id="sub"></small>
+<div id="top"><b>VVERSE CAD</b><span class="tag">نسخة تجريبية</span><span class="tag" id="engver" title="رقم إصدار المحرك">ENG 52</span><small id="sub"></small>
 <div class="tbr">
 <div class="menu"><button class="pri big" id="bdln">نزّل المخطط <span style="font-size:11px">▾</span></button>
 <div class="mlist" id="dlList"><div class="mh">صيغ التنزيل</div>
@@ -163,12 +177,13 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
 <button type="button" data-p="saudi">السعودية<br><small>اشتراطات إنشاء المباني السكنية 1446هـ</small></button>
 <button type="button" data-p="dubai">دبي<br><small>كود دبي 2021 الجزء K + الـDCR</small></button></div></div>
 <input type="hidden" id="prof" value="egypt">
-<div id="egbox"><label>المدينة (قواعد مقفولة)</label><select id="city"><option value="newcairo">القاهرة الجديدة (الحي الرابع - الامتداد الشرقي) 50% G+3</option><option value="south">القاهرة الجديدة - الامتداد الجنوبي 50% G+5</option><option value="green">الحزام الأخضر (حوض 21-22) 40% G+2</option><option value="zayed">الشيخ زايد (توسعات المدينة) 50% G+2</option><option value="zayed13">الشيخ زايد - الحي 13 مجاورة 6: 40% G+1</option><option value="zayed11">الشيخ زايد - الحي 11 مجاورة 2: 50% G+2 بارتدادات 2.5/5/2.5</option><option value="october">6 أكتوبر 40% G+2</option><option value="manual">مدينة أخرى (أرقامي)</option></select><div><label>عرض الشارع م (لفحص الارتفاع: 1.5 × العرض)</label><input id="esw" type="number" value="" step="0.5" min="0" placeholder="مثال 15"></div>
+<div id="egbox"><label>المدينة (قواعد مقفولة)</label><select id="city"><option value="newcairo" data-ar="القاهرة الجديدة (الحي الرابع - الامتداد الشرقي) 50% G+3">القاهرة الجديدة (الحي الرابع - الامتداد الشرقي) 50% G+3</option><option value="south" data-ar="القاهرة الجديدة - الامتداد الجنوبي 50% G+5">القاهرة الجديدة - الامتداد الجنوبي 50% G+5</option><option value="green" data-ar="الحزام الأخضر (حوض 21-22) 40% G+2">الحزام الأخضر (حوض 21-22) 40% G+2</option><option value="zayed" data-ar="الشيخ زايد (توسعات المدينة) 50% G+2">الشيخ زايد (توسعات المدينة) 50% G+2</option><option value="zayed13" data-ar="الشيخ زايد - الحي 13 مجاورة 6: 40% G+1">الشيخ زايد - الحي 13 مجاورة 6: 40% G+1</option><option value="zayed11" data-ar="الشيخ زايد - الحي 11 مجاورة 2: 50% G+2 بارتدادات 2.5/5/2.5">الشيخ زايد - الحي 11 مجاورة 2: 50% G+2 بارتدادات 2.5/5/2.5</option><option value="october" data-ar="6 أكتوبر 40% G+2">6 أكتوبر 40% G+2</option><option value="manual" data-ar="مدينة أخرى (أرقامي)">مدينة أخرى (أرقامي)</option></select><div><label>عرض الشارع م (لفحص الارتفاع: 1.5 × العرض)</label><input id="esw" type="number" value="" step="0.5" min="0" placeholder="مثال 15"></div>
 </div>
 <div id="gcom" style="display:none"><div class="row"><div><label>ارتفاع الدور م (قيمة مثال منك، مفيش بند بيحدده)</label><input id="gsh" type="number" value="3.2" step="0.1" min="2.5"></div><div><label>منسوب الدور الأرضي م</label><input id="gpl" type="number" value="0.3" step="0.1" min="0"></div></div></div>
 <div id="sabox" style="display:none"><label>عرض الشارع م (الارتداد الأمامي بيتحسب منه)</label><input id="sw" type="number" value="15" step="1" min="1">
 <label><input id="gann" type="checkbox" style="width:auto"> ملحق علوي (دور مستقل بقواعده)</label><div id="annexbox" style="display:none"><label>مساحة الملحق العلوي م²</label><input id="gana" type="number" value="0" min="0" step="5"></div>
 <small>السعودية: فيلا دورين + ملحق علوي (14 م) أو عمارة سكنية حتى 23 م. النسب: أرضي 75% (عمارة 65%) وفوق 75% وملحق 70%. عرض السلم 0.90 فيلا و1.20 عمارة. كل بند بمصدره تحت في «كل الفحوصات».</small></div>
+<button type="button" id="dubaiwiz" style="width:100%;margin:6px 0;background:#1c4166;color:#fff;border:1px solid #e8801f;border-radius:6px;padding:8px;font-weight:700">معالج دبي — خطوة بخطوة (DCR، ارتدادات، تغطية، ارتفاع)</button>
 <div id="dbbox" style="display:none"><label>مسار دبي</label><select id="dpath"><option value="real">قطعة حقيقية (برقم الـDCR)</option><option value="model">قطعة نموذجية (مثال بدون ادعاء توافق)</option></select>
 <div id="dreal"><div class="row"><div><label>رقم الـDCR</label><input id="ddcr" type="text" value=""></div><div><label>تاريخ القاعدة</label><input id="ddate" type="text" value="" placeholder="2025-03-17"></div></div>
 <div class="row"><div><label>أمامي م</label><input id="dsf" type="number" step="0.1" value=""></div><div><label>جانبي م</label><input id="dss" type="number" step="0.1" value=""></div><div><label>خلفي م</label><input id="dsr" type="number" step="0.1" value=""></div></div>
@@ -196,9 +211,10 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
 <label>اسم المشروع</label><input id="pname" value="مشروع جديد">
 <div class="row"><div><label>اسم المكتب</label><input id="poffice" value=""></div><div><label>اسم العميل</label><input id="pclient" value=""></div></div>
 <div class="row"><div><label>الراسم</label><input id="pby" value=""></div><div><label>مقاس اللوحة</label><select id="psheet"><option value="A3">A3 أفقي</option><option value="A4">A4 أفقي</option></select></div></div>
-<div class="row" style="margin-top:6px"><div><button class="pri" id="bsave" style="width:100%">حفظ المشروع</button></div><div><button id="bopen" style="width:100%">المشاريع المحفوظة</button></div></div>
+<div class="row" style="margin-top:6px"><div><button class="pri" id="bsave" style="width:100%">حفظ المشروع</button></div><div><button id="bopen" style="width:100%">المشاريع المحفوظة</button></div></div><div class="row"><div><button id="bwipe" style="width:100%;background:#5a2530;color:#ffd9d9;border:1px solid #8a3a46">امسح بيانات المتصفح (المشاريع المحفوظة والإعدادات)</button></div></div>
 <div class="row"><div><button id="bshare" style="width:100%">لينك المشاركة</button></div><div><button id="bjson" style="width:100%">تنزيل ملف المشروع</button></div></div>
 <div class="row"><div><button id="bload" style="width:100%">استيراد ملف مشروع</button></div><div><button class="pri" id="bpdf" style="width:100%">تصدير PDF (لوحات)</button></div></div>
+<div class="row"><div><button id="bprint" style="width:100%">اطبع اللوحات (A3/A4)</button></div></div>
 <input type="file" id="pfile" accept=".json,application/json" style="display:none">
 <div id="plist"></div><div id="pmsg"></div>
 <small>الحفظ على الجهاز ده بس (مفيش سيرفر). لينك المشاركة فيه المشروع نفسه ومش بيتحدث لوحده.</small>
@@ -207,7 +223,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
 <h4>ملاحظات</h4><small id="egnote">القواعد المقفولة مأخوذة من كراسة المرحلة 11 (يونيو 2026) وفيها صفوف محتاجة مراجعة. الأبعاد لمحاور الحوائط. الفحص آلي — مش شهادة ومش بديل عن مهندس مختص</small><small id="gnote" style="display:none">قواعد الخليج مأخوذة من المصادر المكتوبة في كل بند (اسم القاعدة وتاريخها). أي بند مش متحقق منه مكتوب «مش متحقق». الأبعاد لمحاور الحوائط. الفحص آلي — مش شهادة ومش بديل عن مهندس مختص</small>
 </div>
 <div id="cv"><div id="cvwrap"><svg id="svg"></svg><button id="bfit" type="button" title="Fit / ملاءمة الشاشة">⤢ Fit</button><div id="zoombar"><button id="zin" type="button" title="تكبير">＋</button><button id="zout" type="button" title="تصغير">－</button><button id="zfit" type="button" title="ملاءمة الدور">⤢</button></div></div>
-<div id="badges"><div id="ready"><b id="readyn">-</b><span>جاهزية</span><small id="readywhy">ده تقييم البرنامج للتصميم من 100، مش شهادة اعتماد.</small></div><button id="b3dopen" style="display:none">شوف البيت 3D</button><div id="unmetbadge"></div></div>
+<div id="badges"><div id="ready"><b id="readyn">-</b><span>جاهزية</span><small id="readywhy">ده تقييم البرنامج للتصميم من 100، مش شهادة اعتماد.</small></div><div id="covline" style="margin-top:4px"></div><button id="b3dopen" style="display:none">شوف البيت 3D</button><div id="unmetbadge"></div></div>
 </div>
 <div id="right" class="panel">
 <h4>التصميمات (مرتبة بالدرجة)</h4><div id="cands"></div>
@@ -1623,6 +1639,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
   const T = {
     shopDisplay: { ar: 'صالة عرض', en: 'Display area', minA: 8, minW: 2.4, win: 1, rank: 8, com: 1 },
+    shopIsland: { ar: 'جزيرة عرض (أثاث)', en: 'Display island (furniture)', minA: 0, minW: 0, win: 0, rank: 0, com: 1, fix: 1 },
     shopCash: { ar: 'كاشير', en: 'Cashier', minA: 1.8, minW: 1.2, win: 0, rank: 2, com: 1 },
     shopStore: { ar: 'مخزن', en: 'Store', minA: 3, minW: 1.5, win: 0, rank: 1, com: 1 },
     shopWC: { ar: 'حمام', en: 'WC', minA: 2.5, minW: 1.2, wet: 1, win: 0, rank: 2, com: 1 },
@@ -1724,7 +1741,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     /* a big hall gets an island display block with aisles around it, so 800 m2 is not one empty room */
     if (A >= 350 && dispW >= 7 && dD >= 6.5) {
       const iw = r2(Math.min(dispW * 0.45, 9)), ih = r2(Math.min(dD * 0.42, 6));
-      add('shopDisplay', r2((dispW - iw) / 2), r2((dD - ih) / 2), iw, ih, { island: 1, fixture: 1 });
+      add('shopIsland', r2((dispW - iw) / 2), r2((dD - ih) / 2), iw, ih, { island: 1, fixture: 1 });
     }
     const corr = add('corridor', 0, dD, W, cw, { spine: 1 });
     const wcColW = clamp(Math.max(1.7, Math.sqrt(wcA) + 0.2), 1.7, Math.max(1.7, W * 0.3));
@@ -2576,6 +2593,14 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     const grandTxt = ps.priced ? r2(grand) + ' ' + curS : T('مفيش سعر منشور', 'no published price');
     h += '<tr class="bsec"><td>' + T('الإجمالي' + (ps.partial ? ' الجزئي' : ' العام'), 'Total' + (ps.partial ? ' (partial)' : '')) + (ps.partial ? ' <small>(' + ps.priced + ' ' + T('من', 'of') + ' ' + ps.total + ' ' + T('بند مسعّر', 'items priced') + ')</small>' : '') + '</td><td></td><td></td><td></td><td id="boqgrand">' + grandTxt + '</td><td></td><td><small>' + (ps.asof ? T('أسعار بتاريخ ' + ps.asof, 'prices as of ' + ps.asof) : '') + '</small></td></tr>';
     h += '</table>';
+    /* the exclusions are part of the total, not fine print: nothing here is a final cost */
+    const EXCL = en
+      ? ['Lifts and their installation', 'Utility connections and fees (power, water, sewer, gas)', 'Site waste removal and haulage', 'Kitchens, wardrobes and appliances', 'Taxes, permits and professional fees', 'External works: boundary walls, landscaping, parking, paving']
+      : ['المصعد وتركيبه', 'التوصيلات والرسوم (كهرباء، مياه، صرف، غاز)', 'نقل المخلفات والردم', 'المطابخ والدواليب والأجهزة', 'الضرائب والتراخيص وأتعاب المكاتب', 'الأعمال الخارجية: الأسوار، اللاندسكيب، المواقف، الرصف'];
+    h += '<div class="boqexcl" style="border:1px solid #7a4a2a;background:#2a1f18;border-radius:6px;padding:8px 10px;margin:8px 0">'
+      + '<b style="color:#ffb84d">' + T('إجمالي تقديري — غير شامل:', 'Estimate — excludes:') + '</b>'
+      + '<ul style="margin:4px 0 0;padding-inline-start:18px;font-size:12px;color:#e2cbb8">' + EXCL.map(x => '<li>' + x + '</li>').join('') + '</ul>'
+      + '<small style="color:#c9a98f">' + T('الرقم اللي فوق تقديري للمقارنة، مش عرض سعر ولا تكلفة نهائية. أي بند ناقص سعره مش داخل في الإجمالي.', 'The figure above is a budgetary estimate, not a quotation or a final cost. Any item without a price is not in the total.') + '</small></div>';
     if (ps.partial) h += '<small class="boqstamp">' + T('الإجمالي جزئي: ' + ps.priced + ' بند من ' + ps.total + ' له سعر منشور في ' + curC + '، والباقي (' + (ps.total - ps.priced) + ') مش داخل في الرقم: ' + ps.missing.slice(0, 8).join('، ') + (ps.missing.length > 8 ? ' وكمان ' + (ps.missing.length - 8) : '') + '.', 'Partial total: ' + ps.priced + ' of ' + ps.total + ' items have a published price in ' + curC + '; the rest (' + (ps.total - ps.priced) + ') are not in the figure: ' + ps.missing.slice(0, 8).join(', ') + (ps.missing.length > 8 ? ' and ' + (ps.missing.length - 8) + ' more' : '') + '.') + '</small><br>';
     const asof = ps.asof;
     h += '<small class="boqstamp">' + T('كل الأسعار بالـ' + curS + ' (' + curC + ') استرشادية بتاريخ ' + asof + ' — عدّل أي سعر (* = سعر عدّلته). تُراجع الأسعار قبل التعاقد.', 'All prices are in ' + curC + ' (' + curS + '), guide prices as of ' + asof + ' - edit any price (* = your edit). Verify before contracting.') + '</small><br>';
@@ -3946,7 +3971,9 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     /* drop Egypt-only wording */
     out.warnings = (out.warnings || []).filter(w => !/109\/2013|اللائحة|كراسة|أرقامك|16 م: اشتراطات|مدينة أخرى/.test(String(w)));
     out.warnings.push('استرشادي: ' + (g.prof === 'saudi' ? 'قواعد السعودية من اشتراطات إنشاء المباني السكنية 1446هـ/2024م' : 'قواعد دبي من كود دبي 2021 الجزء K' + (R.model ? ' (قطعة نموذجية بدون ادعاء توافق)' : ' + الـDCR اللي أدخلته')) + '. كل بند ليه مصدره برقمه وتاريخه في «كل الفحوصات». أي بند مكتوب «مش متحقق» ما اتفحصش. مش شهادة اعتماد.');
-    out.warnings.push('الأسعار والكميات (BOQ) في البرنامج بالجنيه المصري ومش مضبوطة على ' + (g.prof === 'saudi' ? 'السعودية' : 'دبي') + ': اعتبرها مقاس كميات بس.');
+    /* the warning has to match the currency the table actually uses: the BOQ is priced per country now */
+    const curName = g.prof === 'saudi' ? 'الريال السعودي (ر.س)' : (g.prof === 'dubai' ? 'الدرهم (د.إ)' : 'الجنيه المصري (ج.م)');
+    out.warnings.push('الأسعار والكميات (BOQ) معروضة بـ' + curName + ' ومصادرها منشورة لكل بلد. راجع كل سطر ومصدره — الرقم تقديري للمقارنة، مش عرض سعر.');
     if (g.prof === 'saudi' && g.mode === 'villa') out.warnings.push('الفيلا السعودية دورين + ملحق علوي (بند 3-1)، فزيادة الأدوار مقفولة: استخدم خانة الملحق العلوي.');
     out.warningsEn = [
       (g.prof === 'saudi' ? 'Indicative: the Saudi rules come from the Residential Buildings Construction Requirements 1446H/2024' : 'Indicative: the Dubai rules come from the Dubai Building Code 2021, Part K' + (R.model ? ' (a model plot with no compliance claim)' : ' plus the DCR you entered')) + '. Every check carries its source and date under All checks. Anything written as Not verified was not confirmed.',
@@ -4249,17 +4276,29 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     return bad;
   }
   function generate() {
+    /* the floor height the user typed is the floor height the drawing, the stair and the export use */
+    if (window.VV && VV.LAW) {
+      const g = $('gcom'); const fh = +($('gsh') || {}).value;
+      const gulf = g && g.style.display !== 'none';
+      VV.LAW.floorH = (gulf && isFinite(fh) && fh >= 2.5 && fh <= 6) ? fh : 3.0;
+    }
     const inp = input(); const msgs = $('msgs'); msgs.innerHTML = '';
-    if (!(inp.plot.w > 0 && inp.plot.d > 0)) { msgs.innerHTML = '<div class="ref">أدخل عرض وعمق صحيحين.</div>'; return; }
+    /* a refusal must clear the previous designs, never leave them on screen next to the error */
+    const dropOut = () => { try { $('cands').innerHTML = '<div class="ref" style="margin:4px 0">' + ((document.documentElement.lang || '').toLowerCase().indexOf('en') === 0 ? 'No designs — fix the inputs first.' : 'مفيش تصميمات — صحّح المدخلات الأول.') + '</div>'; } catch (e) {}
+      try { if ($('readyn')) $('readyn').textContent = '—'; if ($('readywhy')) $('readywhy').textContent = ''; if ($('covline')) $('covline').innerHTML = ''; } catch (e) {}
+      try { if ($('planwrap')) $('planwrap').innerHTML = ''; } catch (e) {}
+      try { if (window.VVUI && VVUI.clearPlan) VVUI.clearPlan(); } catch (e) {} };
+    if (!(inp.plot.w > 0 && inp.plot.d > 0)) { dropOut(); msgs.innerHTML = '<div class="ref">أدخل عرض وعمق صحيحين.</div>'; return; }
     const oor = outOfRange(inp);
     if (oor.length) {
+      dropOut();
       msgs.innerHTML = '<div class="ref"><b>رفض: قيم خارج الحدود</b><br>' + oor.join('<br>') + '</div>';
       say(LOG('رفض: قيم خارج الحدود — ' + oor.join(' / '), 'REFUSED: out-of-range inputs - ' + oor.join(' / ')));
       return;
     }
     if (window.VVCOMM && VVCOMM.active()) { const cr = VVCOMM.project(inp); setResult(cr); say(LOG('توليد تجاري (' + VVCOMM.kindOf() + '): قطعة ' + inp.plot.w + 'x' + inp.plot.d + (cr.candidates ? ' → درجة ' + cr.commercial.score + '%' : ' → مفيش رسم'), 'GENERATE COMMERCIAL (' + VVCOMM.kindOf() + '): plot ' + inp.plot.w + 'x' + inp.plot.d + (cr.candidates ? ' -> score ' + cr.commercial.score + '%' : ' -> NO DRAWING'))); return; }
     if (mode() === 'apt') {
-      if (!(inp.floors >= 1 && inp.units >= 1 && inp.units <= 4)) { msgs.innerHTML = '<div class="ref">الأدوار السكنية 1 على الأقل، والوحدات في الدور من 1 إلى 4.</div>'; return; }
+      if (!(inp.floors >= 1 && inp.units >= 1 && inp.units <= 4)) { dropOut(); msgs.innerHTML = '<div class="ref">الأدوار السكنية 1 على الأقل، والوحدات في الدور من 1 إلى 4.</div>'; return; }
       const r = inp.gulf ? V.gulf.run(inp, 'apt') : (V.gulf && V.gulf.clear(), V.apt.project(inp)); setResult(r); say(LOG('توليد عمارة: ' + r.rules.name + ' قطعة ' + inp.plot.w + 'x' + inp.plot.d + ' ' + inp.floors + ' أدوار × ' + inp.units + ' وحدات → ' + (r.refusals.length ? 'مرفوض' : 'تمام، درجة ' + r.candidates[0].score + '%'), 'GENERATE APT: ' + r.rules.name + ' plot ' + inp.plot.w + 'x' + inp.plot.d + ' ' + inp.floors + 'fl x ' + inp.units + 'u -> ' + (r.refusals.length ? 'REFUSED' : 'OK score ' + r.candidates[0].score + '%')));
       return;
     }
@@ -4285,9 +4324,59 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
   }
   window.addEventListener('vvlang', () => { try { paintMsgs(); } catch (e) { } });
   function setResult(r, opts) {
-    res = r; if (!(opts && opts.keepView)) cur = 0; if (cur >= (r.candidates || []).length) cur = 0;
+    res = r; try { window.__last = r; } catch (e) {} if (!(opts && opts.keepView)) cur = 0; if (cur >= (r.candidates || []).length) cur = 0;
     paintMsgs();
-    renderSide(); if (!(opts && opts.keepView)) extents(); draw();
+    renderSide(); try { paintCov(r); } catch (e) {} if (!(opts && opts.keepView)) extents(); draw();
+  }
+  /* Land coverage, stated as a number: built area / land area. The limit is only named when it comes from a
+     documented rule set; with the user's own numbers the line says the limit is not verified. */
+  const isENui = () => (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
+  const L2 = (ar, en) => isENui() ? en : ar;
+  function paintCov(r) {
+    const el = $('covline'); if (!el) return;
+    if (!r || !r.fit || !r.fit.area) { el.innerHTML = ''; return; }
+    let plotA = r.fit.plotA || null;
+    if (!plotA && r.fit.cov > 0 && r.fit.area > 0) plotA = r.fit.area / r.fit.cov;   /* the fit carries its own coverage */
+    try { if (!plotA && r.plot && r.plot.w > 0 && r.plot.d > 0) plotA = V.polyArea(V.plotPoly(r.plot)); } catch (e) { plotA = null; }
+    if (!plotA && r.plot && r.plot.w > 0 && r.plot.d > 0) plotA = r.plot.w * r.plot.d;
+    if (!plotA) { const iw = +($('w') || {}).value, id = +($('d') || {}).value; if (iw > 0 && id > 0) plotA = iw * id; }
+    if (!plotA) { el.innerHTML = '<small style="color:#9aa">' + L2('تغطية الأرض: غير متاح — مساحة الأرض مش داخلة في النتيجة', 'Land coverage: not available - the land area is not part of the result') + '</small>'; return; }
+    const built = r.fit.area, cov = built / plotA;
+    const lim = (r.rules && r.rules.cov > 0) ? r.rules.cov : null;
+    const documented = !!(r.rules && r.rules.locked);
+    const pct = (Math.round(cov * 1000) / 10).toString();
+    let tail;
+    if (lim == null) tail = L2('الحد غير متحقق', 'the limit is not verified');
+    else if (documented) tail = L2('الحد المسموح ', 'allowed limit ') + Math.round(lim * 100) + '% (' + ((r.rules && r.rules.code) || L2('الاشتراطات', 'the controls')) + ')';
+    else tail = L2('الحد اللي كتبته ', 'your own limit ') + Math.round(lim * 100) + '% ' + L2('(مش من مصدر موثق)', '(not from a documented source)');
+    const over = lim != null && cov > lim + 0.0005;
+    let second = '';
+    try {
+      const cand = (r.candidates || [])[cur || 0];
+      const fl = cand && cand.floors && cand.floors[0];
+      if (fl && fl.W > 0 && fl.H > 0) {
+        const fa = fl.W * fl.H, sum = (fl.rooms || []).filter(x => !x.fixture).reduce((s, x) => s + x.w * x.h, 0), gap = fa - sum;
+        const r1 = Math.round(fa * 100) / 100, r2s = Math.round(sum * 100) / 100;
+        second = '<br><small style="color:#9fb0c4">' + L2('مساحة الدور ', 'Floor area ') + r1 + L2(' م² = ', ' m² = ') + (gap > 0.05
+          ? L2('أوض ', 'rooms ') + r2s + L2(' م² + غير موزّع ', ' m² + unassigned ') + (Math.round(gap * 100) / 100) + ' m² (' + (Math.round(gap / fa * 1000) / 10) + '%)' + L2(' — ممرات وأطراف مش مسجّلة كأوضة', ' - corridors and edges not recorded as rooms')
+          : L2('أوض ', 'rooms ') + r2s + L2(' م² (كل مساحة الدور موزّعة على أوض)', ' m² (the whole floor is distributed over rooms)')) + '</small>';
+      }
+    } catch (e) {}
+    /* F-14: the plot as a polygon — its area, the buildable area after the setbacks, and what the shape costs */
+    let geo = '';
+    try {
+      const sb = (r.rules && r.rules.setb) || null;
+      const lost = plotA - built;
+      geo = '<br><small style="color:#9fb0c4">' + L2('الأرض (مضلع): ', 'Land (polygon): ') + Math.round(plotA) + ' m²' +
+        (sb ? L2(' · الارتدادات: أمامي ', ' · setbacks: front ') + sb.front + L2(' / جانبي ', ' / side ') + sb.side + L2(' / خلفي ', ' / rear ') + sb.rear + ' m'
+            : L2(' · الارتدادات غير محددة', ' · setbacks not set')) +
+        L2(' · قابل للبناء بعد الارتدادات: ', ' · buildable after setbacks: ') + '<b style="color:#cfe">' + Math.round(built) + ' m²</b>' +
+        L2(' · المفقود ', ' · lost ') + Math.round(lost) + ' m² (' + (Math.round(lost / plotA * 1000) / 10) + '%)' +
+        ((r.plot && r.plot.type && r.plot.type !== 'rect') ? L2(' — شكل الأرض مش مستطيل، والمساحة دي بتضيع في الحواف', ' - the plot is not a rectangle, and this area goes to the edges')
+          : L2(' — ارتدادات + فراغ حول المبنى', ' - setbacks plus the space around the building')) + '</small>';
+    } catch (e) { geo = ''; }
+    el.innerHTML = '<small style="color:#cfe">' + L2('تغطية الأرض: ', 'Land coverage: ') + '<b>' + pct + '%</b> = ' + Math.round(built) + L2(' م² بناء ÷ ', ' m² built ÷ ') + Math.round(plotA) + L2(' م² أرض · ', ' m² land · ') + tail +
+      (over ? L2(' · <b style="color:#ff8a6b">تجاوز الحد</b>', ' · <b style="color:#ff8a6b">over the limit</b>') : '') + '</small>' + geo + second;
   }
   function renderSide() {
     const c = $('cands'); c.innerHTML = ''; if (!res || !res.candidates) { c.innerHTML = '<small>لا توجد تصميمات</small>'; $('checks').innerHTML = ''; const _nb = $('notes'); if (_nb) _nb.innerHTML = ''; const _nw = $('noteswrap'); if (_nw) _nw.style.display = 'none'; $('boq').innerHTML = ''; $('unitbox').style.display = 'none'; if($('notesn'))$('notesn').textContent=''; try { if (window.VVFIN && VVFIN.render) VVFIN.render(); } catch (e) { } if($('elev'))$('elev').replaceChildren(); if($('stres'))$('stres').replaceChildren(); renderEditBox(); paintScore(); info(); return; }
@@ -4558,7 +4647,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
   $('ewallbtn').onclick = () => { const r = curRoom(); if (!r || !$('ewall').value) return; if ($('ewmode').value === 'merge') doEdit('merge', { keep: r.id, drop: $('ewall').value }); else doEdit('opening', { a: r.id, b: $('ewall').value }); };
   $('xbtn').onclick = () => doEdit('extend', { side: $('xside').value, d: +$('xd').value });
   $('etypebtn').onclick = () => { const r = curRoom(); if (!r) return; doEdit('type', { id: r.id, type: $('etype2').value }); };
-  $('eundo').onclick = () => { if (!villaOK()) return; const r = VVEDIT.undo(res, res.candidates[cur]); if (r.ok) { setResult(res, { keepView: true }); $('emsg').innerHTML = '<div class="warn">تم التراجع عن آخر تعديل</div>'; } else $('emsg').innerHTML = '<div class="ref">' + r.reason + '</div>'; };
+  $('eundo').onclick = () => { if (!villaOK()) return; const r = VVEDIT.undo(res, res.candidates[cur]); if (r.ok) { setResult(res, { keepView: true }); try { renderElog(); } catch (e) {} $('emsg').innerHTML = '<div class="warn" style="background:#1b3a2a;border-color:#3a8;color:#c8f5dc"><b>تم التراجع عن آخر تعديل.</b> الرسم رجع زي ما كان، والتعديل اتشال من اللوج.' + (r.desc ? '<br><small>' + r.desc + '</small>' : '') + '</div>'; if ($('emsg').scrollIntoView) $('emsg').scrollIntoView({ block: 'nearest' }); } else $('emsg').innerHTML = '<div class="ref">' + r.reason + '</div>'; };
   $('ereset').onclick = () => { if (!villaOK()) return; const r = VVEDIT.reset(res, res.candidates[cur]); if (r.ok) { setResult(res, { keepView: true }); $('emsg').innerHTML = '<div class="warn">رجع التصميم زي ما اتولّد</div>'; } else $('emsg').innerHTML = '<div class="ref">' + r.reason + '</div>'; };
   let clickStart = null; svg.addEventListener('mousedown', (e) => { clickStart = { x: e.clientX, y: e.clientY }; });
   svg.addEventListener('mouseup', (e) => {
@@ -4590,9 +4679,31 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
   }
   function exportDXF() { if (!res || !res.candidates) { say('لا يوجد تصميم للتصدير'); return null; } if (!noOverlap('DXF')) return null; const dxf = VVDXF.toDXF(res, res.candidates[cur]); const blob = new Blob([dxf], { type: 'application/dxf' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'vverse-' + (mode() === 'apt' ? 'apartments' : 'villa') + '-plot' + (+$('w').value || 0) + 'x' + (+$('d').value || 0) + '-design' + (cur + 1) + '.dxf'; document.body.appendChild(a); a.click(); a.remove(); say(LOG('تصدير DXF: ' + a.download + ' (' + dxf.length + ' بايت، بالمتر، والطبقات ' + Object.keys(V.LAYERS).join(', ') + ')', 'DXF exported: ' + a.download + ' (' + dxf.length + ' bytes, meters, layers ' + Object.keys(V.LAYERS).join(', ') + ')')); return dxf; }
   window.VVUI.auditNow = auditNow;
+  window.addEventListener('vvlang', () => { try { if (res) { paintCov(res); } } catch (e) {} });
   window.VVUI.exportDXF = exportDXF;
-  function exportPDF() { if (!res || !res.candidates) { say('لا يوجد تصميم للتصدير'); return null; } if (!noOverlap('PDF')) return null; const meta = { project: ($('pname') || {}).value, office: ($('poffice') || {}).value, client: ($('pclient') || {}).value, by: ($('pby') || {}).value }; return VVSH.open(res, res.candidates[cur], meta, { size: (($('psheet') || {}).value) || 'A3' }); }
+  function exportPDF() { if (!res || !res.candidates) { say('لا يوجد تصميم للتصدير'); return null; } if (!noOverlap('PDF')) return null; const meta = { project: ($('pname') || {}).value, office: ($('poffice') || {}).value, client: ($('pclient') || {}).value, by: ($('pby') || {}).value }; try {
+    const r = VVSH.open(res, res.candidates[cur], meta, { size: (($('psheet') || {}).value) || 'A3' });
+    const nm = ((($('pname') || {}).value || 'vverse').trim()) + '-' + (($('psheet') || {}).value || 'A3') + '.pdf';
+    say('PDF: فتح معاينة الطباعة — اختار «حفظ كـPDF» وسمّي الملف ' + nm + ' (لو المعاينة مفتحتش، المتصفح مانع النوافذ: اسمح بها أو استخدم Ctrl+P).');
+    return r;
+  } catch (e) { say('PDF فشل: ' + (e && e.message ? e.message : 'خطأ غير معروف') + ' — جرّب Ctrl+P من المتصفح.'); return null; }
+}
   window.VVUI.exportPDF = exportPDF; const _bp = $('bpdf'); if (_bp) _bp.onclick = exportPDF;
+  /* print the same sheets through the browser dialog, with a fallback when the popup is blocked */
+  function printSheets() {
+    if (!res || !res.candidates) { say('لا يوجد تصميم للتصدير'); return null; }
+    if (!noOverlap('الطباعة')) return null;
+    const meta = { project: ($('pname') || {}).value, office: ($('poffice') || {}).value, client: ($('pclient') || {}).value, by: ($('pby') || {}).value };
+    const size = (($('psheet') || {}).value) || 'A3';
+    try {
+      const out = VVSH.build(res, res.candidates[cur], meta, { size: size });
+      const w = VVSH.printHTML(out.html);
+      if (!w) say('الطباعة: المتصفح منع فتح نافذة الطباعة — اسمح بالنوافذ المنبثقة أو اضغط Ctrl+P. اللوحات ' + out.count + ' ورقة ' + size + '.');
+      else say('الطباعة: اتفتحت نافذة الطباعة — ' + out.count + ' لوحة ' + size + '.');
+      return out;
+    } catch (e) { say('الطباعة فشلت: ' + (e && e.message ? e.message : 'خطأ غير معروف') + ' — جرّب Ctrl+P.'); return null; }
+  }
+  window.VVUI.printSheets = printSheets; const _bpr = $('bprint'); if (_bpr) _bpr.onclick = printSheets;
   $('bdxf').onclick = exportDXF;
   // engineering sheets -> PDF (print dialog)
   // IFC (Revit)
@@ -4638,11 +4749,26 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
   /* a full refusal walks several generations synchronously; show that the program is working before it blocks the tab */
   if ($('gen')) $('gen').addEventListener('mousedown', () => { const m = $('msgs'); if (m) m.innerHTML = '<div class="warn">بحسب… التوليد ممكن ياخد لحظة.</div>'; });
   /* ---- preliminary structural panel (rule-of-thumb; needs a structural engineer) ---- */
-  function stOpts() { return { live: +$('st_live').value, deadExtra: +$('st_dead').value, fcu: +$('st_fcu').value, fy: +$('st_fy').value, soil: +$('st_soil').value, en: !!(window.VVI18N && VVI18N.lang === 'en') }; }
+  /* every field has a range a real building stays inside: a 1e9 live load or a negative fcu is not a number to
+     calculate with, it is a typo. The calculation stops and says which field is wrong. */
+  const ST_LIM = { live: [1, 25, 'الحمل الحي', 'live load', 'kN/m²'], deadExtra: [0, 15, 'الحمل الميت الإضافي', 'superimposed dead load', 'kN/m²'], fcu: [20, 80, 'خرسانة fcu', 'concrete fcu', 'MPa'], fy: [240, 600, 'حديد fy', 'steel fy', 'MPa'], soil: [50, 1000, 'ضغط التربة المسموح', 'allowable soil pressure', 'kPa'] };
+  function stOpts() {
+    const en = !!(window.VVI18N && VVI18N.lang === 'en');
+    const v = { live: +$('st_live').value, deadExtra: +$('st_dead').value, fcu: +$('st_fcu').value, fy: +$('st_fy').value, soil: +$('st_soil').value, en: en };
+    const bad = [];
+    Object.keys(ST_LIM).forEach(k => {
+      const L = ST_LIM[k], x = v[k];
+      if (!isFinite(x) || x < L[0] || x > L[1]) bad.push({ k: k, ar: L[2] + ' = ' + (isFinite(x) ? x : 'مش رقم') + ' خارج المدى المسموح (' + L[0] + '–' + L[1] + ' ' + L[4] + ')', en: L[3] + ' = ' + (isFinite(x) ? x : 'not a number') + ' is outside the allowed range (' + L[0] + '–' + L[1] + ' ' + L[4] + ')' });
+    });
+    v.bad = bad;
+    return v;
+  }
   function renderStruct() {
     const box = $('stres'); if (!box) return; const en = !!(window.VVI18N && VVI18N.lang === 'en');
     if (!res || !res.candidates) { box.innerHTML = '<small>' + (en ? 'No design yet.' : 'مفيش تصميم لسه.') + '</small>'; return; }
-    const o = stOpts(); const d = VVSTRUCT.design(res, res.candidates[cur], o);
+    const o = stOpts();
+    if (o.bad && o.bad.length) { box.innerHTML = o.bad.map(b => '<div class="ck no"><span>' + (en ? b.en : b.ar) + '</span></div>').join('') + '<small>' + (en ? 'The calculation did not run: fix the fields above.' : 'الحساب ما اشتغلش: صلّح الخانات اللي فوق.') + '</small>'; return; }
+    const d = VVSTRUCT.design(res, res.candidates[cur], o);
     if (!d.ok) { box.innerHTML = '<div class="ck no"><span>' + (en ? d.reasonEn : d.reason) + '</span></div>'; return; }
     const L = en
       ? { slab: 'Slab h', loads: 'Service / ultimate load', col: 'Columns', beam: 'Beams', foot: 'Footings', qty: 'Quantities', conc: 'Concrete total', steel: 'Steel (ratio estimate)', warn: 'Warnings', notes: 'What this is and is not' }
@@ -4725,6 +4851,32 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     prop: ['نسب بعض الغرف مش مريحة (طويلة وضيقة)', 'Some rooms are long and narrow'],
     util: ['الممرات واخدة مساحة أكبر من المعتاد', 'Corridors take more space than usual']
   };
+  /* every rule shown carries who issued it, the year and whether it is a published article or a program estimate */
+  const RULEMETA = {
+    minA: { who: 'وزارة الإسكان والمرافق — لائحة 144/2009', year: 2009, kind: 'rule' },
+    minW: { who: 'وزارة الإسكان والمرافق — لائحة 144/2009', year: 2009, kind: 'rule' },
+    win: { who: 'وزارة الإسكان والمرافق — لائحة 144/2009', year: 2009, kind: 'rule' },
+    bedwin: { who: 'وزارة الإسكان والمرافق — لائحة 144/2009', year: 2009, kind: 'rule' },
+    stair: { who: 'وزارة الإسكان والمرافق — لائحة 144/2009', year: 2009, kind: 'rule' },
+    shaft: { who: 'وزارة الإسكان والمرافق — لائحة 144/2009', year: 2009, kind: 'rule' },
+    entry: { who: 'قاعدة برنامج', year: 2026, kind: 'estimate' },
+    reach: { who: 'قاعدة برنامج', year: 2026, kind: 'estimate' },
+    wetdoor: { who: 'قاعدة برنامج', year: 2026, kind: 'estimate' },
+    corr: { who: 'قاعدة برنامج', year: 2026, kind: 'estimate' },
+    kitdin: { who: 'قاعدة برنامج', year: 2026, kind: 'estimate' },
+    baths: { who: 'قاعدة برنامج', year: 2026, kind: 'estimate' },
+    prop: { who: 'قاعدة برنامج', year: 2026, kind: 'estimate' },
+    util: { who: 'قاعدة برنامج', year: 2026, kind: 'estimate' },
+    eg_h: { who: 'وزارة الإسكان والمرافق — لائحة 144/2009', year: 2009, kind: 'rule' }
+  };
+  function ruleTag(id, en, srcTxt) {
+    let m = RULEMETA[id];
+    if (!m) m = /144\/2009|لائحة|قانون البناء|اللائحة التنفيذية/.test(String(srcTxt || ''))
+      ? { who: 'وزارة الإسكان والمرافق — لائحة 144/2009', year: 2009, kind: 'rule' }
+      : { who: 'قاعدة برنامج', year: 2026, kind: 'estimate' };
+    const k = m.kind === 'rule' ? (en ? 'published rule' : 'بند منشور') : (en ? 'program estimate — no official source' : 'تقدير برنامج — مفيش مصدر رسمي');
+    return ' · ' + m.who + ' · ' + m.year + ' · ' + k;
+  }
   function renderChecks(k) {
     const en = EN(); const box = $('checks'); if (!box) return;
     box.setAttribute('dir', en ? 'ltr' : 'rtl');
@@ -4733,10 +4885,10 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     const detail=(ttl,nt,sr,url)=>{ if(!ttl&&!sr&&!url) return ''; return '<div class="ck"><span>'+safe(ttl)+(nt?'<br><small>'+safe(nt)+'</small>':'')+(sr?'<small class="src">'+safe(srcTag(sr))+'</small>':'')+(url?'<small class="src">'+safe(url)+'</small>':'')+'</span><span class="unk">'+lab+'</span></div>'; };
     const OFF = OFFICIAL[profOf()];
     const offRow = OFF ? '<div class="ck"><span>' + (en ? 'Official reference: ' : 'المرجع الرسمي: ') + safe(en ? OFF.en : OFF.ar) + '<small class="src"><a href="' + OFF.url + '" target="_blank" rel="noopener" style="color:#9fc0e0">' + safe(OFF.url) + '</a></small></span><span class="unk">' + (en ? 'Source document' : 'مستند رسمي') + '</span></div>' : '';
-    const local=(V.reviewRows?V.reviewRows(res,k):[]).map(x=>detail(en?x.en:x.ar,'',x.src,x.url)).join('');
+    const local=(V.reviewRows?V.reviewRows(res,k):[]).map(x=>detail(en?x.en:x.ar,'',(x.src||'')+ruleTag(x.id,en,x.src),x.url)).join('');
     const hWarning=k.floors.find(f=>f.gulfHeightAudit)?.gulfHeightAudit;
     const mismatch=hWarning?detail(en?'Model floor height differs from input':'ارتفاع الدور المرسوم مختلف عن المدخل',hWarning.requested.toFixed(2)+' m / '+hWarning.drawn.toFixed(2)+' m') : '';
-    box.innerHTML=offRow+mismatch+local+k.checks.map(x=>detail(en?(x.en||x.ar):x.ar,en?(x.noteEn||x.note):x.note,en?(x.srcEn||x.src):x.src)).join('');
+    box.innerHTML=offRow+mismatch+local+k.checks.map(x=>detail(en?(x.en||x.ar):x.ar,en?(x.noteEn||x.note):x.note,(en?(x.srcEn||x.src):x.src)+ruleTag(x.id,en,x.src))).join('');
     const nb = $('notes'); if (!nb) return; const nn = $('notesn'); const nw = $('noteswrap');
     nb.setAttribute('dir', en ? 'ltr' : 'rtl');
     const bad = k.checks.filter(x => (x.st ? x.st !== 'pass' : x.f < 0.999) && (NOTE_PLAIN[x.id] || x.ar));
@@ -4747,7 +4899,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
       const p2 = NOTE_PLAIN[x.id] || [x.ar, x.en || x.ar]; const t = en ? p2[1] : p2[0];
       const why = NOTE_WHY[x.id] || ['', ''];
       const nte = (en ? (x.noteEn || x.note) : x.note) || (en ? why[1] : why[0]);
-      const srx = srcTag(en ? (x.srcEn || x.src) : x.src);
+      const srx = srcTag((en ? (x.srcEn || x.src) : x.src) || '') + ruleTag(x.id, en);
       return '<div class="nt"><span>' + t + (nte ? '<small>' + nte + '</small>' : '') + (srx ? '<small>' + (en ? 'Source: ' : 'المصدر: ') + srx + '</small>' : '') + '</span><b>' + (en ? 'Engineer review required' : 'يحتاج مراجعة مهندس') + '</b></div>';
     }).filter(Boolean).join('');
   }
@@ -4756,8 +4908,23 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     const k = (res && res.candidates && res.candidates[cur]) || null;
     const rb = rn && rn.parentNode; if (rb && rb.setAttribute) rb.setAttribute('dir', en ? 'ltr' : 'rtl');
     if (ub && ub.setAttribute) ub.setAttribute('dir', en ? 'ltr' : 'rtl');
+    /* one number only: the score. Under it a single line — red when an access/egress check failed,
+       grey otherwise. Two near-equal numbers read as noise, not as information. */
+    const cks = (k && k.checks) ? k.checks : [];
+    const ACCESS = ['entry', 'reach', 'corr', 'stair', 'wetdoor'];
+    const accessFails = cks.filter(c => ACCESS.indexOf(c.id) >= 0 && +c.f < 0.5);
+    const openNotes = cks.filter(c => +c.f >= 0.5 && +c.f < 0.999).length;
     if (rn) { rn.textContent = k ? k.score + '%' : '-'; rn.style.color = !k ? '#c2cbd8' : (k.score >= 90 ? '#8fe0a8' : k.score >= 75 ? '#e0c78f' : '#dfb0a9'); }
-    if (rw) rw.textContent = en ? 'Internal score out of 100, not a certification. Automated review only. Not a certificate or a substitute for a qualified engineer.' : 'تقييم داخلي للتصميم من 100. الفحص آلي — مش شهادة ومش بديل عن مهندس مختص.';
+    if (rw && k) {
+      if (accessFails.length) {
+        const nm = accessFails.map(c => (en ? (c.en || c.id) : (c.ar || c.id))).join('، ');
+        rw.innerHTML = '<b style="color:#ff7b6b">' + (en ? 'Access/egress check failed — the design is not ready to build' : 'فحص وصول/مخرج فاشل — التصميم مش جاهز للتنفيذ') + '</b><br><span style="color:#e0a79f">' + nm + '</span>';
+        rw.style.color = '#ff9d90';
+      } else {
+        rw.textContent = (en ? 'No failed access check' : 'مفيش فحص وصول فاشل') + (openNotes ? (en ? ' · ' + openNotes + ' open notes' : ' · ' + openNotes + ' ملاحظة مفتوحة') : '') + (en ? '. Internal score, not a certification.' : '. تقييم داخلي، مش شهادة اعتماد.');
+        rw.style.color = '#93a2b5';
+      }
+    }
     const b3 = $('b3dopen'); if (b3) b3.style.display = k ? '' : 'none';
     if (!ub) return; let h = '';
     const f = k && (k.fit || res.fit);
@@ -4992,8 +5159,18 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     const st = collect(); const name = (($('pname') && $('pname').value) || '').trim() || 'مشروع بدون اسم';
     const l = list(); const id = 'p' + Date.now().toString(36);
     l.unshift({ id: id, name: name, at: st.at, ver: SAVE_VER, state: st });
-    try { localStorage.setItem(LS, JSON.stringify(l.slice(0, 30))); } catch (e) { msg('مقدرتش أحفظ في المتصفح (مساحة التخزين مليانة أو ممنوعة). نزّل ملف المشروع بدلاً من كده.', true); return null; }
-    render(); msg('اتحفظ: ', false, name + ' (' + l.length + ' مشروع محفوظ)');
+    const LIMIT = 30;
+    let dropped = null;
+    if (l.length > LIMIT) {
+      const oldest = l[l.length - 1];
+      const ok = window.confirm('هتشيل أقدم مشروع محفوظ («' + (oldest && oldest.name ? oldest.name : 'بدون اسم') + '») عشان تحفظ الجديد. عايز تكمل؟ ' + '\n' + 'لو مش عايز، الغي وصدّر المشروع كملف بدل ما تحفظه هنا.');
+      if (!ok) { msg('مفيش حفظ: الحد ' + LIMIT + ' مشروع، ومسحتش حاجة. نزّل ملف المشروع لو عايز تسيبه.', true); return null; }
+      dropped = oldest;
+      l.length = LIMIT;
+    }
+    try { localStorage.setItem(LS, JSON.stringify(l.slice(0, LIMIT))); } catch (e) { msg('مقدرتش أحفظ في المتصفح (مساحة التخزين مليانة أو ممنوعة). نزّل ملف المشروع بدلاً من كده.', true); return null; }
+    render();
+    msg('اتحفظ: ', false, name + ' (' + l.length + ' مشروع محفوظ' + (dropped ? ' — اتشال «' + (dropped.name || 'بدون اسم') + '»' : '') + ')');
     return id;
   }
   function remove(id) { const l = list().filter(x => x.id !== id); try { localStorage.setItem(LS, JSON.stringify(l)); } catch (e) { } render(); }
@@ -5005,6 +5182,15 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     box.querySelectorAll('.popen').forEach(b => b.onclick = () => open(b.getAttribute('data-id')));
     box.querySelectorAll('.pdel').forEach(b => b.onclick = () => { if (confirm('تحذف المشروع المحفوظ ده؟')) remove(b.getAttribute('data-id')); });
   }
+  const wipe = () => {
+    if (!window.confirm('هتمسح كل المشاريع المحفوظة على المتصفح ده وكل الإعدادات (مش هينمسح أي ملف نزّلته). عايز تكمل؟')) return;
+    try {
+      Object.keys(localStorage).filter(k => /^vv_|vverse/i.test(k)).forEach(k => localStorage.removeItem(k));
+      msg('اتمسحت بيانات المتصفح: المشاريع المحفوظة والإعدادات. الصفحة هتتحدث.');
+      setTimeout(() => location.reload(), 900);
+    } catch (e) { msg('مقدرتش أمسح: ' + (e && e.message ? e.message : ''), true); }
+  };
+  if ($('bwipe')) $('bwipe').onclick = wipe;
   function open(id) {
     const x = list().find(y => y.id === id); if (!x) return;
     try {
@@ -7605,6 +7791,16 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     return true;
   }
   function open() {
+    /* a 3D view that fails must say so on the page, never open a blank window and leave the user guessing */
+    try { openRaw(); }
+    catch (e) {
+      const m = $('msgs');
+      if (m) m.innerHTML = '<div class="warn">' + T('مقدرتش أفتح المشهد 3D: ', 'Could not open the 3D view: ') + (e && e.message ? e.message : '') + T(' — جرّب تحديث الصفحة أو متصفح تاني.', ' — try reloading or another browser.') + '</div>';
+      try { say('3D failed: ' + (e && e.message || '')); } catch (e2) { }
+    }
+  }
+  function openRaw() {
+    if (typeof THREE === 'undefined') throw new Error(T('محرك الرسم 3D مش محمّل', 'the 3D library is not loaded'));
     if (!rebuild(false)) {
       const m = $('msgs');
       if (m) m.innerHTML = '<div class="warn">' + T('مفيش تصميم معمول، اعمل المخطط الأول وبعدها الـ3D هيظهر.', 'There is no design yet: make the plan first, then the 3D view will open.') + '</div>';
@@ -8330,7 +8526,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     w.document.write('<!doctype html><html dir="rtl"><head><meta charset="utf-8"><title>Vverse - جدول التشطيبات</title>' +
       '<style>body{font-family:Arial,sans-serif;padding:18px;color:#111}table{width:100%;border-collapse:collapse;font-size:11px}td,th{border:1px solid #bbb;padding:4px}th{background:#eee}.fstage td{background:#f6f6f6;font-weight:700}.fcards,.fbar,.fhead button{display:none}h3{margin:0 0 8px}</style></head><body>' +
       '<h3>جدول التشطيبات: من الطوب الأحمر للمفتاح (استرشادي)</h3>' + ov.querySelector('.fcards').outerHTML + ov.querySelector('.fms').outerHTML + ov.querySelector('.ftable').innerHTML +
-      '<p style="font-size:10px;color:#555">أسعار استرشادية بالجنيه المصري، مش عرض سعر. راجعها قبل التعاقد.</p></body></html>');
+      '<p style="font-size:10px;color:#555">أسعار استرشادية بعملة البلد المختار، مش عرض سعر. راجعها قبل التعاقد.</p></body></html>');
     w.document.close(); w.focus(); w.print();
   }
 
@@ -8372,7 +8568,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     if (!(S.plotRatio >= 10) || S.plotRatio > LIM.plotRatio) { S.plotRatio = Math.min(Math.max(10, S.plotRatio || 45), LIM.plotRatio); hit.push('plotRatio'); }
     if (!(S.blockFloors >= 1) || S.blockFloors > LIM.blockFloors) { S.blockFloors = Math.min(Math.max(1, S.blockFloors || 5), LIM.blockFloors); hit.push('blockFloors'); }
     if (S.unitApt > LIM.unitApt) { S.unitApt = LIM.unitApt; hit.push('unitApt'); }
-    if (msg && hit.length) { const m = el('mpmsg'); if (m) m.innerHTML = '<div style="color:#ffb84d">قيم خارج الحدود اتظبطت: ' + hit.join('، ') + ' (أقصى مساحة ' + (LIM.landM2 / FED).toLocaleString('en-US') + ' فدان، أقصى أدوار ' + LIM.floors + '، نسبة البناء ١٠–١٠٠٪).</div>'; }
+    if (msg && hit.length) { const NAMES = { landM2: 'المساحة', floors: 'الأدوار', plotRatio: 'نسبة البناء', blockFloors: 'أدوار البلوك', unitApt: 'مساحة الشقة', villaPlot: 'قطعة الفيلا', blockFoot: 'مسطح البلوك', villaShare: 'نسبة الفيلات', roadMain: 'الطريق الرئيسي', roadLocal: 'الطريق الداخلي', sbF: 'ارتداد أمامي', sbB: 'ارتداد خلفي', sbS: 'ارتداد جانبي' }; const m = el('mpmsg'); if (m) m.innerHTML = '<div style="color:#ffb84d">قيم خارج الحدود اتظبطت: ' + hit.map(k => NAMES[k] || k).join('، ') + ' (أقصى مساحة ' + (LIM.landM2 / FED).toLocaleString('en-US') + ' فدان، أقصى أدوار ' + LIM.floors + '، نسبة البناء ١٠–١٠٠٪).</div>'; }
     return hit; };
   sanitizeS(false);
   const save = () => { try { localStorage.setItem('vv_master', JSON.stringify(S)); } catch (e) { } };
@@ -8737,16 +8933,23 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     const m2 = el('mpm2'); if (m2) m2.textContent = num(S.landM2);
   }
   function readInputs() {
+    const bad = [];
     el('mpin').querySelectorAll('input,select').forEach(inp => {
       const k = inp.getAttribute('data-k');
       if (inp.type === 'checkbox') { S[k] = inp.checked ? 1 : 0; return; }
       if (inp.tagName === 'SELECT') { S[k] = inp.value; return; }
-      const v = parseFloat(inp.value); if (!isFinite(v)) return;
+      const v = parseFloat(inp.value);
+      /* a value that is not a number is refused out loud, never swallowed: the field goes back to the value the plan uses */
+      if (!isFinite(v)) { if (k === 'feddan') bad.push('المساحة'); else bad.push(k); return; }
       /* leave the clamp to sanitizeS so an out-of-range area reports itself instead of silently shrinking */
       if (k === 'feddan') S.landM2 = Math.max(0, v) * FED; else S[k] = v;
     });
     const vt = el('mpverts'); if (vt) S.verts = vt.value;
     const hit = sanitizeS(true); save();
+    if (bad.length) { const m = el('mpmsg'); if (m) m.innerHTML = '<div style="color:#ff8a6b"><b>مرفوض:</b> ' + bad.join('، ') + ' مش رقم صحيح. البرنامج رجّع القيمة المستخدمة فعلاً: ' + (Math.round(S.landM2 / FED * 10) / 10) + ' فدان = ' + num(S.landM2) + ' م².</div>';
+      /* the field shows the value the plan actually uses, never an empty box */
+      const fF = el('mpin') ? el('mpin').querySelector('[data-k="feddan"]') : null;
+      if (fF && bad.indexOf('المساحة') >= 0) fF.value = String(Math.round(S.landM2 / FED * 10) / 10); }
     /* a clamped field must show the value the plan actually uses, not what was typed */
     if (hit && hit.length) el('mpin').querySelectorAll('input,select').forEach(inp => {
       const k = inp.getAttribute('data-k'); if (!k) return;
@@ -10669,6 +10872,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
 
 
 
+<script type="application/json" id="docenmap">{"تسليم للمكتب — مستند استرشادي": "Handover to the office - guidance document", "تسليم مشروع للمكتب": "Project handover to the office", "كل الأرقام في المستند تقديرية.": "Every number in this document is an estimate.", "البيان": "Item", "القيمة": "Value", "اسم المشروع": "Project name", "مساحة الأرض": "Land area", "أبعاد الأرض": "Land dimensions", "عدد الأدوار": "Number of floors", "المدينة / النظام": "City / rule set", "تاريخ التسليم": "Handover date", "المصدر: البرنامج نفسه، من بيانات الأرض والاشتراطات المدخلة والتصميم المختار. أي خانة مكتوب فيها «غير متاح» معناها إن البرنامج مش عنده الرقم ده، ومحاولناش نقدّره.": "Source: the program itself, from the land data, the controls you entered and the design you picked. Any field that says \"not available\" means the program does not hold that number, and it was not guessed.", "٢ — التصميم المختار": "2 - The selected design", "طالع": "Up", "بسطة": "landing", "غسيل": "Laundry", "مطبخ": "Kitchen", "سفرة": "Dining", "ريسبشن عائلي": "Family lounge", "مكتب": "Study", "معيشة": "Living", "غرفة خادمة": "Maid room", "حمام": "Bathroom", "صالون / ريسبشن": "Reception", "مدخل": "Entry hall", "الدور الأرضي": "Ground floor", "الفحص آلي — مش شهادة ومش بديل عن مهندس مختص": "The check is automated - not a certificate and not a replacement for a qualified engineer", "نازل": "Down", "مخزن": "Storage", "غرفة نوم": "Bedroom", "غرفة ماستر": "Master bedroom", "حمام ماستر": "Master bath", "غرفة أطفال": "Kids room", "الرسم من مخرجات البرنامج لنفس التصميم المختار. الأبعاد لمحاور الحوائط، والمساحات إجمالية مش صافي، والأعمدة شبكة تقديرية مش تصميم إنشائي.": "The drawing comes from the program for the same selected design. Dimensions are to wall centre lines, areas are gross not net, and the columns are an estimated grid, not a structural design.", "الدرجة الآلية للتصميم": "Automatic design score", "البصمة المستخدمة": "Footprint used", "مساحة البصمة": "Footprint area", "نسبة البناء المحققة": "Achieved building ratio", "مساحة غير مستغلة": "Unused area", "مساحة غرف الدور الأرضي": "Ground floor rooms area", "٣ — جدول الكميات": "3 - Bill of quantities", "البند": "Item", "الوحدة": "Unit", "الكمية": "Quantity", "(افتراض)": "(assumption)", "أعمال الحفر والردم": "Excavation and backfill", "افتراض: حفرة 2×2×1 م لكل قاعدة": "Assumption: a 2x2x1 m pit per footing", "افتراض: 30% من كمية الحفر": "Assumption: 30% of the excavation", "أعمال الأساسات": "Foundations", "افتراض: قاعدة 2×2 م سمك 25 سم": "Assumption: 2x2 m footing, 25 cm thick", "افتراض: قاعدة 2×2 م سمك 50 سم — بدون تصميم إنشائي": "Assumption: 2x2 m footing, 50 cm thick - no structural design", "افتراض: قطاع 25×50 سم على محيط المبنى": "Assumption: 25x50 cm section on the building perimeter", "أعمال الخرسانة المسلحة": "Reinforced concrete", "الأعمدة على شبكة محسوبة، مش تصميم إنشائي": "Columns on a calculated grid, not a structural design", "سمك السقف 15 سم افتراض؛ مسطح السقف": "Slab thickness 15 cm assumed; slab area", "تقدير 0.1 م³ كمرات لكل م² سقف — بدون تصميم إنشائي": "Estimate 0.1 m3 of beams per m2 of slab - no structural design", "حديد التسليح (تقديري)": "Reinforcement steel (estimate)", "الرقم من تقدير الكميات الإنشائية: 140 كجم/م³ أعمدة، 120 كمرات، 90 بلاطات، 70 قواعد — تقدير نسبة، مش جدول أسياخ": "The number comes from the structural quantity estimate: 140 kg/m3 columns, 120 beams, 90 slabs, 70 footings - a ratio estimate, not a bar schedule", "طن": "ton", "أعمال المباني": "Masonry", "صافي بعد خصم الفتحات": "net after openings", "صافي بعد خصم فتحات الأبواب": "net after door openings", "أعمال المحارة (البياض)": "Plaster", "وجهان للحوائط الداخلية + الوجه الداخلي للخارجية": "Two faces of the internal walls plus the inner face of the external walls", "تقريبي: مساوٍ لصافي مساحة الحوائط الخارجية": "Approximate: equal to the net external wall area", "أعمال الأرضيات": "Floor finishes", "الخامة افتراض؛ الكمية من مساحات الغرف": "The material is an assumption; the quantity comes from the room areas", "أعمال الدهانات (النقاشة)": "Painting", "نفس مسطح المحارة الداخلية": "The same as the internal plaster area", "مسطح السقف": "Ceiling area", "الأبواب (النجارة)": "Doors (joinery)", "الضلفة والحلق والإكسسوار حسب المواصفة": "Leaf, frame and ironmongery per specification", "عدد": "count", "الشبابيك (الألوميتال)": "Windows (aluminium)", "القطاع والزجاج حسب المواصفة": "Section and glass per specification", "أعمال السلم": "Stair works", "عدد القلبات؛ خرسانة السلم ضمن بند الأسقف افتراضاً": "Number of flights; stair concrete is assumed inside the slabs item", "أعمال العزل": "Waterproofing", "أرضيات + 50% للحوائط افتراضاً": "Floors plus 50% for walls, assumed", "مسطح السطح الأخير": "Roof area", "الأعمال الكهربائية": "Electrical works", "افتراض: 8 نقاط لكل غرفة شاملة اللوحات": "Assumption: 8 points per room including boards", "مع القواطع — تقدير أولي للأنظمة، السعر لسه مش في قائمة الأسعار": "With breakers - a preliminary systems estimate, the price is not in the price list yet", "من العداد للوحة — تقدير أولي للأنظمة، السعر لسه مش في قائمة الأسعار": "From the meter to the board - a preliminary systems estimate, the price is not in the price list yet", "قضيب أرضي وربط — تقدير أولي للأنظمة، السعر لسه مش في قائمة الأسعار": "Earth rod and bonding - a preliminary systems estimate, the price is not in the price list yet", "الأعمال الصحية (سباكة وصرف)": "Plumbing and drainage", "لكل حمام/مطبخ؛ الأطقم الصحية غير مشمولة": "Per bathroom/kitchen; sanitary fixtures are not included", "خامات + تركيب — تقدير أولي للأنظمة، السعر لسه مش في قائمة الأسعار": "Materials and installation - a preliminary systems estimate, the price is not in the price list yet", "تقديري — تقدير أولي للأنظمة، السعر لسه مش في قائمة الأسعار": "Estimate - a preliminary systems estimate, the price is not in the price list yet", "أعمال التكييف": "Air conditioning", "افتراض: وحدة 1.5 حصان لكل غرفة معيشة/نوم؛ بدون تركيب": "Assumption: a 1.5 hp unit per living/bed room; no installation", "الأعمال الخارجية": "External works", "افتراض: سور مباني ارتفاع 2 م + محارة ودهان الوجهين": "Assumption: a 2 m masonry wall plus plaster and paint on both faces", "مقطوعية تقديرية": "Estimated lump sum", "مياه الشرب والخزانات": "Potable water and tanks", "سعة محسوبة ليوم استهلاك — تقدير أولي للأنظمة، السعر لسه مش في قائمة الأسعار": "Capacity for one day of use - a preliminary systems estimate, the price is not in the price list yet", "40% من التخزين — تقدير أولي للأنظمة، السعر لسه مش في قائمة الأسعار": "40% of the storage - a preliminary systems estimate, the price is not in the price list yet", "تشغيل + احتياطي — تقدير أولي للأنظمة، السعر لسه مش في قائمة الأسعار": "Duty plus standby - a preliminary systems estimate, the price is not in the price list yet", "عداد رئيسي — تقدير أولي للأنظمة، السعر لسه مش في قائمة الأسعار": "Main meter - a preliminary systems estimate, the price is not in the price list yet", "أعمال الغاز": "Gas works", "عند دخول المبنى — تقدير أولي للأنظمة، السعر لسه مش في قائمة الأسعار": "At the building entry - a preliminary systems estimate, the price is not in the price list yet", "الحريق والإنذار": "Fire and alarm", "موزعة على الأدوار — تقدير أولي للأنظمة، السعر لسه مش في قائمة الأسعار": "Distributed over the floors - a preliminary systems estimate, the price is not in the price list yet", "صرف الأمطار والجراج": "Storm and garage drainage", "من السطح لمنسوب الأرض — تقدير أولي للأنظمة، السعر لسه مش في قائمة الأسعار": "From the roof to ground level - a preliminary systems estimate, the price is not in the price list yet", "الكميات محسوبة من التصميم المعروض. الأسعار استرشادية وتُراجع قبل التعاقد؛ لو مفيش سعر للبند يبقى الإجمالي «غير متاح». الكميات لا تشمل أعمالاً خارج نطاق البرنامج.": "Quantities are calculated from the design shown. Prices are indicative and must be reviewed before contracting; if an item has no price the total is \"not available\". Quantities do not cover work outside the program's scope.", "Vverse CAD — تسليم للمكتب — جدول الكميات (تكملة)": "Vverse CAD - handover to the office - bill of quantities (continued)", "٤ — الاشتراطات المستخدمة": "4 - The controls used", "القيم اللي التصميم اتبنى عليها": "The values the design was built on", "المدينة والنظام المطبّق": "City and rule set applied", "نسبة البناء المسموحة": "Allowed building ratio", "أقصى عدد أدوار في النظام": "Maximum floors in the rule set", "الارتداد الأمامي": "Front setback", "الارتداد الخلفي": "Rear setback", "الارتداد الجانبي": "Side setback", "البصمة الناتجة بعد الارتدادات": "Footprint after the setbacks", "مساحة البناء المسموحة (حد أعلى)": "Allowed built area (upper bound)", "مواقف السيارات": "Car parking", "القواعد مقفولة في البرنامج": "Rules locked in the program", "نعم": "Yes", "القيم دي هي اللي البرنامج طبّقها فعلاً على الأرض والتصميم المعروض. المصدر مكتوب لكل بند؛ لو المصدر «غير متاح» يبقى القيمة قاعدة برنامج مش من نص لائحة.": "These are the values the program actually applied to the land and the design shown. The source is written for every item; where the source says \"not available\" the value is a program rule, not regulation text.", "٥ — مراجعة الأرقام": "5 - Review of the numbers", "اللي اتحقق واللي لم يتحقق": "What is verified and what is not", "القاعدة": "Rule", "مش محسوب في البرنامج خالص.": "Not calculated in the program at all.", "حريق ومسالك هروب": "Fire and escape routes", "مش محسوب.": "Not calculated.", "مش محسوب. البرنامج عنده بند تكلفة لكاشف وطفاية في المقايضة، وده سعر مش تصميم.": "Not calculated. The program has a cost line for a detector and an extinguisher in the BOQ, and that is a price, not a design.", "مش محسوب. البرنامج عنده بند تكلفة لكاشف وطفاية في المقايسة، وده سعر مش تصميم.": "Not calculated. The program has a cost line for a detector and an extinguisher in the BOQ, and that is a price, not a design.", "مش محسوب: محتاج حدود الكود للمسافات والارتفاعات.": "Not calculated: it needs the code limits for distances and heights.", "كود ومباني": "Code and buildings", "عرض الشارع مش مدخل، فحد الارتفاع مش متحقق. اكتب عرض الشارع في الخانة.": "The street width is not entered, so the height limit is not verified. Type the street width in the field.", "البرنامج بيرسم أبواب بعرض 80 سم للغرف و70 سم للحمامات في التصميم، لكن مفيش بند فحص مستقل للعرض في القائمة دي.": "The program draws doors 80 cm wide for rooms and 70 cm for bathrooms, but this list has no separate width check item.", "البرنامج بيرسم بئر مصعد لو اخترته، لكن الحد الإجباري مش متحقق من نص الكود.": "The program draws a lift shaft if you pick it, but the mandatory limit is not verified against the code text.", "البرنامج مش بيحسب حمل إشغال (شخص/م²) ولا بيطلع عدد المخارج المطلوب. محتاج الكود وحساب الإشغال.": "The program does not calculate occupancy load (person/m2) and does not give the required number of exits. It needs the code and an occupancy calculation.", "البرنامج بيستخدم قواعد تقريبية (بحر/28 للبلاطة، بحر/12 للكمرة، نسبة إجهاد للأعمدة) وحديد بنسبة كجم/م³. مفيش تحليل ولا توزيع عزوم.": "The program uses approximate rules (span/28 for the slab, span/12 for the beam, a stress ratio for columns) and steel by kg/m3. There is no analysis and no moment distribution.", "البرنامج بياخد قدرة التحمل منك في موديول «التربة والأساسات». من غير تقرير، المقاس مبدئي ومش صالح للتنفيذ.": "The program takes the bearing capacity from you in the Soil & foundations module. Without a report the size is preliminary and not fit for construction.", "البرنامج بيرسم السلم على قاعدة ارتفاع قلبة 17 سم ودرجة 27 سم، لكن مش بيطلع عرض القلبة الصافي ولا عدد الدرجات لكل دور في الفحص.": "The program draws the stair on a 17 cm riser and 27 cm tread rule, but the check does not report the clear flight width or the steps per floor.", "عرض أبواب الغرف بيتفحص في بنود تانية، لكن باب الخروج نفسه وعرض مسار الهروب مش محسوبين.": "Room door widths are checked in other items, but the exit door itself and the escape route width are not calculated.", "عرض بئر السلم في التصميم": "Stair well in the design", "عرض بئر السلم في التصميم 2.60 م (قاعدة البرنامج 1.10 م). عرض القلبة الصافي مش محسوب: راجعه على رسم السلم.": "The stair well in the design is 2.60 m (program rule 1.10 m). The clear flight width is not calculated: check it on the stair drawing.", "المصدر:": "Source:", "قاعدة البرنامج": "Program rule", "قاعدة البرنامج (قيمة شغل، مش من نص كود)": "Program rule (a working value, not code text)", "محتاج مراجعة مهندس": "Needs an engineer review", "يحتاج مراجعة مهندس": "Needs an engineer review", "إنشائي": "Structural", "محتاج تحليل إنشائي وتفاصيل تسليح": "Needs structural analysis and reinforcement details", "قدرة تحمل من تقرير جسات الموقع": "Bearing capacity from the site soil report", "محتاج تحليل ومتطلبات كود الزلازل": "Needs analysis and the seismic code requirements", "عرض سلالم الهروب كافٍ حسب حمل الإشغال ولا يقل عن 110 سم": "Escape stair width sufficient for the occupancy load and not less than 110 cm", "عرض القلبة الصافي وحساب الدرجات على ارتفاع الدور": "Clear flight width and the steps for the floor height", "عدد السلالم والمخارج يُحسب من حمل الإشغال الكلي": "The number of stairs and exits is derived from the total occupancy load", "عروض الأبواب والممرات على مسار الهروب تُحسب على حمل الإشغال": "Door and corridor widths on the escape route are derived from the occupancy load", "مخرجان متباعدان لما المسافة أو الارتفاع يعدّي الحد": "Two separated exits when the distance or height passes the limit", "مقاومة الحريق المطلوبة حسب نوع الإشغال والارتفاع": "Fire resistance required by occupancy type and height", "نظام إنذار حسب نوع الإشغال والمساحة": "An alarm system by occupancy type and area", "متطلبات المكافحة حسب نوع الإشغال": "Fighting requirements by occupancy type", "إضاءة مسالك الهروب ولافتات مخارج": "Escape route lighting and exit signs", "تهوية السلم ومخارج الدخان": "Stair ventilation and smoke outlets", "تصنيف مواد التشطيب على مسارات الهروب": "Finish class on the escape routes", "ارتدادات ومسطح بناء داخل حدود اللائحة": "Setbacks and built area inside the regulation limits", "الارتفاع ≤ 1.5 × عرض الشارع بحد أقصى 36 م": "Height ≤ 1.5 x street width, capped at 36 m", "نسبة فتحات الإضاءة والتهوية لكل غرفة": "Window area ratio for every room", "حمامات لا تفتح على أماكن المعيشة": "Bathrooms do not open onto living areas", "الممر متصل وبعرض كافٍ": "The corridor is connected and wide enough", "ارتفاع القلبة 17 سم والدرجة 27 سم كقاعدة برنامج": "17 cm riser and 27 cm tread as a program rule", "عرض باب الغرفة والحمام حسب اللائحة": "Room and bathroom door width per the regulation", "عدد المواقف المطلوب حسب عدد الوحدات": "Parking required by the number of units", "مصعد إجباري فوق حد أدوار/ارتفاع معين": "A lift is mandatory above a set floor/height limit", "منحدرات وأبعاد أبواب وحمامات متاحة": "Ramps, and accessible door and bathroom dimensions", "المصدر: قاعدة البرنامج (قيمة شغل، مش من نص كود)": "Source: program rule (a working value, not code text)", "المصدر: محتاج مراجعة مهندس / جهة الترخيص": "Source: needs an engineer / licensing authority review", "المصدر: قانون البناء 119/2008، م.135 (مسالك الهروب) — من نسخة منشورة، لم تُقابل بالأصل": "Source: Building Law 119/2008, art.135 (escape routes) - from a published copy, not checked against the original", "المصدر: الكود المصري لحماية المنشآت من أخطار الحريق — النص الكامل لم يُفحص هنا": "Source: Egyptian code for protecting buildings from fire risk - the full text is not checked here", "المصدر: اللائحة التنفيذية 144/2009، باب الفتحات (عرض باب المحل 100 سم، الغرف والمكاتب 90 سم)": "Source: Executive Regulation 144/2009, openings chapter (shop door 100 cm, rooms and offices 90 cm)", "المصدر: كراسة بيت الوطن المرحلة 11 (يونيو 2026)، جدول الاشتراطات البنائية ص.4: تغطية 50% وارتفاع G+3": "Source: Beit El-Watan booklet phase 11 (June 2026), building controls table p.4: 50% coverage, G+3 height", "المصدر: قوائم مراجعة الاشتراطات الفنية للحماية المدنية، الهيئة العامة للتنمية الصناعية، بند 1.3: عرض سلالم الهروب لا يقل عن 110 سم (منشور رسمي، اطُّلع عليه 7 ديسمبر 2026)": "Source: Civil Defence technical requirements checklist, Industrial Development Authority, item 1.3: escape stair width not less than 110 cm (official publication, viewed 7 December 2026)", "المصدر: قانون البناء 119 لسنة 2008 م.15: الارتفاع الكلي ≤ 1.5 × عرض الشارع بحد أقصى 36 م + قرارا محافظ الجيزة 266 لسنة 2026 (أوسيم) و267 لسنة 2026 (كرداسة) + قانون البناء 119/2008 م.15. ده حد أقصى للمناطق اللي ملهاش اشتراطات، مش قاعدة تصميم.": "Source: Building Law 119 of 2008 art.15: total height ≤ 1.5 x street width, capped at 36 m, plus Giza governor decisions 266/2026 (Awsim) and 267/2026 (Kerdasa) and Law 119/2008 art.15. This is a ceiling for areas with no controls of their own, not a design rule.", "الفحص آلي — مش شهادة ومش بديل عن مهندس مختص.": "The check is automated - not a certificate and not a replacement for a qualified engineer.", "Vverse CAD — تسليم للمكتب — مراجعة الأرقام (تكملة)": "Vverse CAD - handover to the office - review of the numbers (continued)", "مساحة غرف الدور": "Floor rooms area", "القاعدة:": "Rule:", "حد التغطية وحالته": "Coverage limit and its status", "— من الاشتراطات": "- from the controls", "مشروع سكني —": "Residential project -", "القاهرة الجديدة (الحي الرابع - الامتداد الشرقي)": "New Cairo (Fourth District - Eastern Extension)", "القاهرة الجديدة - الامتداد الجنوبي": "New Cairo - Southern Extension", "الحزام الأخضر (حوض 21-22)": "Green Belt (basin 21-22)", "الشيخ زايد - الحي 13 مجاورة 6": "Sheikh Zayed - District 13, block 6", "الشيخ زايد - الحي 11 مجاورة 2": "Sheikh Zayed - District 11, block 2", "الشيخ زايد - توسعات City": "Sheikh Zayed - City Extensions", "6 أكتوبر": "6th of October", "مدينة أخرى (أرقامي)": "Other city (my numbers)", "بند": "items", "غير متاح": "not available", "المستند ده مش بديل عن مهندس مرخّص ولا عن جهة الترخيص، ومش شهادة اعتماد. القواعد المطبّقة مكتوبة في": "This document is not a substitute for a licensed engineer or the licensing authority, and it is not a certificate of approval. The rules applied are written in", "حفر للأساسات": "Excavation for the footings", "ردم بعد الأساسات": "Backfill after the footings", "خرسانة عادية تحت القواعد": "Plain concrete under the footings", "خرسانة مسلحة للقواعد": "Reinforced concrete for the footings", "ميدة (رباطات أساسات) محيط المبنى": "Tie beams around the building", "خرسانة مسلحة للأعمدة،": "Reinforced concrete for the columns,", "خرسانة مسلحة لسقف": "Reinforced concrete for the slab", "كمرات ساقطة/مخفية،": "Dropped/hidden beams,", "حديد تسليح تقديري (من تقدير الكميات)": "Estimated reinforcement steel (from the quantity estimate)", "مباني خارجية سمك 25 سم،": "External masonry 25 cm thick,", "مباني داخلية سمك 12 سم،": "Internal masonry 12 cm thick,", "محارة داخلية،": "Internal plaster,", "محارة خارجية (واجهات)،": "External plaster (facades),", "أرضيات (سيراميك/بلاط)،": "Floor finishes (ceramic/tiles),", "دهانات حوائط،": "Wall paint,", "دهانات أسقف،": "Ceiling paint,", "باب مدخل رئيسي (عرض": "Main entrance door (width", "باب داخلي عرض": "Internal door, width", "شباك ألوميتال عرض": "Aluminium window, width", "(ارتفاع": "(height", "سلم": "Stair", "(18 قلبة، نص سلامة يمين)": "(18 flights, right half-landing)", "قلبة، نص سلامة يمين)": "flights, right half-landing)", "عزل مائي للأماكن المبلطة": "Waterproofing for wet areas", "عزل السطح": "Roof waterproofing", "نقاط كهرباء (تأسيس + تشطيب)": "Electrical points (first fix + finish)", "تأسيس سباكة وصرف": "Plumbing and drainage first fix", "تكييف سبليت (12 وحدة للغرف الرئيسية)": "Split air conditioning (12 units for the main rooms)", "سور حديقة (بدون الواجهة)": "Garden wall (excluding the facade)", "بوابة خارجية": "External gate", "تنسيق حدائق وبردورات (60% من المساحة غير المبنية)": "Landscaping and kerbs (60% of the unbuilt area)", "حمام/مطبخ": "bathroom/kitchen", "حفرة قاعدة": "footing pit", "عمود": "column", "وحدة للغرف الرئيسية": "units for the main rooms", "البحر الأكبر بين الأعمدة": "Longest span between columns", "قطاع الأعمدة والكمرات والبلاطات": "Column, beam and slab sections", "التربة والأساسات": "Soil and foundations", "الهبوط والزلازل والفواصل": "Settlement, seismic and joints", "عرض بئر السلم لا يقل عن 110 سم": "Stair well width not less than 110 cm", "عرض القلبة الصافي وعدد الدرجات": "Clear flight width and number of steps", "عدد سلالم الهروب حسب حمل الإشغال": "Number of escape stairs for the occupancy load", "عرض باب الخروج والممر على مسار الهروب": "Exit door and corridor width on the escape route", "مسلك هروب بديل / مخرج تانٍ": "Alternative escape route / second exit", "مقاومة الحريق للهيكل والفواصل": "Fire resistance of the structure and the walls", "إنذار الحريق والكواشف": "Fire alarm and detectors", "مكافحة الحريق (طفايات/راشر/صنابير)": "Fire fighting (extinguishers / sprinklers / hydrants)", "إضاءة الطوارئ ولافتات الخروج": "Emergency lighting and exit signs", "مخارج الدخان وتهوية السلم": "Smoke outlets and stair ventilation", "مواد التشطيب ومقاومة انتشار اللهب": "Finishes and flame spread resistance", "الارتدادات ونسبة البناء": "Setbacks and building ratio", "الارتفاع الكلي مقابل 1.5 × عرض الشارع": "Total height against 1.5 x street width", "الإضاءة والتهوية الطبيعية": "Daylight and natural ventilation", "الحمام لا يفتح على الريسبشن أو المدخل": "A bathroom does not open onto the reception or the entry", "الممرات": "Corridors", "مقاس السلم (قلبة ودرجات)": "Stair dimensions (riser and tread)", "أبعاد الأبواب": "Door dimensions", "المصعد": "The lift", "إتاحة ذوي الاحتياجات": "Accessibility"}</script>
 <script>
 /* ================= VVDELIVER: «تسليم للمكتب» — one printable A4 RTL handover document ============
    Built only from numbers the page already computes. Anything the page does not have is printed
@@ -10773,6 +10977,11 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     rows.push(['البصمة المستخدمة', (isNum(fit.w) && isNum(fit.h)) ? fmt(fit.w) + ' × ' + fmt(fit.h) + ' م' : NA]);
     rows.push(['مساحة البصمة', isNum(fit.area) ? fmt(fit.area) + ' م²' : NA]);
     rows.push(['نسبة البناء المحققة', isNum(fit.coverage) ? Math.round(fit.coverage * 100) + '%' : NA]);
+    rows.push(['حد التغطية وحالته', (function () {
+      const R2 = (res && res.rules) || {};
+      if (!isNum(R2.cov)) return 'غير متحقق';
+      return R2.locked ? (Math.round(R2.cov * 100) + '% — من ' + (R2.code || 'الاشتراطات')) : (Math.round(R2.cov * 100) + '% — رقم المستخدم، مش من مصدر موثق');
+    })()]);
     rows.push(['مساحة غير مستغلة', isNum(fit.unused) ? fmt(fit.unused) + ' م²' : NA]);
     if (cand && cand.floors) {
       cand.floors.forEach((fl, i) => {
@@ -10979,17 +11188,48 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     ov.id = 'delov';
     ov.setAttribute('data-notr', '');
     ov.style.cssText = 'position:fixed;inset:0;z-index:9700;background:rgba(8,10,14,.94);display:none;overflow:auto;direction:rtl';
+    const barEN = uiEN();
     ov.innerHTML = '<div id="delbar" style="position:sticky;top:0;z-index:2;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 12px;background:#141a21;border-bottom:1px solid #2c333d;color:#e8edf4;font:13px Tahoma,Arial">' +
-      '<b style="color:#ffb84d">تسليم للمكتب</b><span style="color:#8fa0b4;font-size:12px">مستند A4 جاهز للطباعة أو الحفظ PDF</span>' +
-      '<button id="delprint" style="background:#e8801f;color:#12161b;border:0;border-radius:4px;padding:6px 12px;font-weight:700">طباعة / حفظ PDF</button>' +
-      '<button id="delclose" style="background:#2b323c;color:#dfe6ef;border:1px solid #48525f;border-radius:4px;padding:6px 12px">إغلاق ✕</button>' +
-      '<div style="flex:1"></div><small style="color:#8fa0b4">في نافذة الطباعة اختار A4 وهوامش None و«حفظ بصيغة PDF»</small></div>' +
+      '<b style="color:#ffb84d">' + (barEN ? 'Hand over to the office' : 'تسليم للمكتب') + '</b>' +
+      '<span style="color:#8fa0b4;font-size:12px">' + (barEN ? 'An A4 sheet ready to print or save as PDF' : 'مستند A4 جاهز للطباعة أو الحفظ PDF') + '</span>' +
+      '<button id="delprint" style="background:#e8801f;color:#12161b;border:0;border-radius:4px;padding:6px 12px;font-weight:700">' + (barEN ? 'Print / save PDF' : 'طباعة / حفظ PDF') + '</button>' +
+      '<button id="delclose" style="background:#2b323c;color:#dfe6ef;border:1px solid #48525f;border-radius:4px;padding:6px 12px">' + (barEN ? 'Close \u2715' : 'إغلاق \u2715') + '</button>' +
+      '<div style="flex:1"></div><small style="color:#8fa0b4">' + (barEN ? 'In the print dialog choose A4, no margins, and Save as PDF' : 'في نافذة الطباعة اختار A4 وهوامش None و«حفظ بصيغة PDF»') + '</small></div>' +
       '<div id="delbody" style="padding:10px 0"></div>';
     document.body.appendChild(ov);
     document.getElementById('delclose').onclick = () => { ov.style.display = 'none'; ov.innerHTML = ''; ov = null; };
-    document.getElementById('delprint').onclick = () => { const b = build(); if (b.ok) printHTML(docHTML(b.html)); };
+    document.getElementById('delprint').onclick = () => { const b = build(); if (b.ok) printHTML(trDoc(docHTML(b.html))); };
   }
 
+  /* the printed document follows the interface language: one dictionary, applied to the built HTML */
+  const DOCEN = (function () { try { return JSON.parse(document.getElementById('docenmap').textContent); } catch (e) { return {}; } })();
+  const DOCKEYS = Object.keys(DOCEN).sort((a, b) => b.length - a.length);
+  const uiEN = () => (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
+  function trDoc(html) {
+    if (!uiEN() || !html) return html;
+    try {
+      const t = document.createElement('template');
+      t.innerHTML = String(html);
+      const it = document.createNodeIterator(t.content, NodeFilter.SHOW_TEXT, null);
+      let n;
+      while ((n = it.nextNode())) {
+        const p = n.parentNode;
+        if (!p || /^(SCRIPT|STYLE)$/.test(p.tagName)) continue;
+        const v = n.nodeValue;
+        if (!v || !/[\u0600-\u06FF]/.test(v)) continue;
+        const core = v.trim();
+        if (!core) continue;
+        const tail = (core.match(/\s*[—–-]\s*$/) || [''])[0];
+        const bare = tail ? core.slice(0, core.length - tail.length) : core;
+        let out = DOCEN[core] || DOCEN[bare] || null;
+        if (!out) { out = bare; for (let i = 0; i < DOCKEYS.length; i++) { const k = DOCKEYS[i]; if (k.length >= 6 && out.indexOf(k) >= 0) out = out.split(k).join(DOCEN[k]); } if (tail) out = out + ' -'; }
+        if (window.__enFix) out = window.__enFix(out);
+        if (out !== core) n.nodeValue = v.split(core).join(out);
+      }
+      return t.innerHTML;
+    } catch (e) { return html; }
+  }
+  window.__trDoc = trDoc;
   function open() {
     const out = build();
     if (!ov) build_ov();
@@ -11002,7 +11242,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     f.setAttribute('data-notr', '');
     f.style.cssText = 'width:210mm;height:297mm;border:0;display:block;margin:0 auto;background:#fff';
     f.onload = () => { try { const h = f.contentWindow.document.body.scrollHeight; f.style.height = (h + 24) + 'px'; } catch (e) { } };
-    f.srcdoc = docHTML(out.html);
+    f.srcdoc = trDoc(docHTML(out.html));
     body.appendChild(f);
     return out;
   }
@@ -11125,4 +11365,241 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
 })();
 </script>
 
+<script>/* VVDUBAI: a short guided path for the Dubai profile. The generator refuses a real Dubai plot without DCR data;
+   this walks the user through the four things it needs and says where each one comes from. */
+(function(){
+  var root=document.body; var ov=null, step=1;
+  var STEPS=[
+    {t:'من فين تجيب بيانات الـDCR', b:'الـDCR (Development Control Regulations) بيطلع مع «بيان صلاحية الموقع» من بلدية دبي / دبي بيلدر، أو من المكتب الاستشاري اللي بيقدّم رخصة البناء. البرنامج مش بيدّعي إنه بيجيبها من السيرفر: أنت بتدخل أرقام القطعة من الورقة الرسمية.'},
+    {t:'رقم الـDCR وتاريخه', b:'اكتب رقم الـDCR وتاريخ إصداره زي ما هما مكتوبين في الورقة. الرقم والتاريخ بيظهروا مع كل نتيجة ومصدرها.'},
+    {t:'الارتدادات (م)', b:'أمامي / جانبي / خلفي — من جدول الارتدادات في الـDCR. لو الورقة بتقول «حسب ارتفاع المبنى» خُد قيمة الدور الأرضي واحسب عليها.'},
+    {t:'التغطية والأدوار والارتفاع', b:'نسبة البناء % والأدوار والارتفاع الأقصى من نفس الورقة. أي رقم مش موجود سيب الخانة فاضية — البرنامج هيكتب «مش متحقق» بدل ما يخترع رقم.'}
+  ];
+  function el(id){return document.getElementById(id);}
+  function build(){
+    ov=document.createElement('div');
+    ov.id='dwiz';
+    ov.style.cssText='position:fixed;inset:0;background:rgba(6,8,12,.82);z-index:9999;display:flex;align-items:center;justify-content:center;padding:14px';
+    ov.innerHTML='<div style="background:#171c22;border:1px solid #39424e;border-radius:10px;max-width:520px;width:100%;padding:16px;color:#e8edf4;font-family:inherit;max-height:90vh;overflow:auto">'
+      +'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="color:#ffb84d" id="dwtitle"></b><button type="button" id="dwclose" style="background:#2b323c;color:#c8d3e2;border:1px solid #48525f;border-radius:4px;padding:4px 10px">إغلاق</button></div>'
+      +'<div id="dwbody" style="font-size:13px;line-height:1.7"></div>'
+      +'<div style="display:flex;gap:8px;margin-top:14px"><button type="button" id="dwprev" style="flex:1;background:#2b323c;color:#c8d3e2;border:1px solid #48525f;border-radius:6px;padding:10px;font-weight:700">السابق</button><button type="button" id="dwnext" style="flex:2;background:#e8801f;color:#12161b;border:0;border-radius:6px;padding:10px;font-weight:700">التالي</button></div>'
+      +'<div id="dwnote" style="font-size:11px;color:#93a2b5;margin-top:8px"></div></div>';
+    document.body.appendChild(ov);
+    el('dwclose').onclick=function(){ov.remove();ov=null;};
+    el('dwprev').onclick=function(){ if(step>1){step--;paint();} };
+    el('dwnext').onclick=function(){ next(); };
+  }
+  function paint(){
+    if(!ov) return;
+    var s=STEPS[step-1];
+    el('dwtitle').textContent='خطوة '+step+' من '+STEPS.length+' — '+s.t;
+    var h='<div style="margin-bottom:10px">'+s.b+'</div>';
+    if(step===2){ h+='<label>رقم الـDCR</label><input id="dw_dcr" type="text" style="width:100%;margin:4px 0 8px;background:#0f1419;color:#e8edf4;border:1px solid #4b5563;border-radius:4px;padding:8px"><label>تاريخ القاعدة</label><input id="dw_date" type="text" placeholder="2025-03-17" style="width:100%;margin:4px 0;background:#0f1419;color:#e8edf4;border:1px solid #4b5563;border-radius:4px;padding:8px">'; }
+    if(step===3){ h+='<div style="display:flex;gap:6px"><div style="flex:1"><label>أمامي</label><input id="dw_sf" type="number" step="0.1" style="width:100%;background:#0f1419;color:#e8edf4;border:1px solid #4b5563;border-radius:4px;padding:8px"></div><div style="flex:1"><label>جانبي</label><input id="dw_ss" type="number" step="0.1" style="width:100%;background:#0f1419;color:#e8edf4;border:1px solid #4b5563;border-radius:4px;padding:8px"></div><div style="flex:1"><label>خلفي</label><input id="dw_sr" type="number" step="0.1" style="width:100%;background:#0f1419;color:#e8edf4;border:1px solid #4b5563;border-radius:4px;padding:8px"></div></div>'; }
+    if(step===4){ h+='<div style="display:flex;gap:6px"><div style="flex:1"><label>تغطية %</label><input id="dw_cv" type="number" style="width:100%;background:#0f1419;color:#e8edf4;border:1px solid #4b5563;border-radius:4px;padding:8px"></div><div style="flex:1"><label>أدوار</label><input id="dw_fl" type="number" style="width:100%;background:#0f1419;color:#e8edf4;border:1px solid #4b5563;border-radius:4px;padding:8px"></div><div style="flex:1"><label>ارتفاع م</label><input id="dw_ht" type="number" step="0.5" style="width:100%;background:#0f1419;color:#e8edf4;border:1px solid #4b5563;border-radius:4px;padding:8px"></div></div>'; }
+    el('dwbody').innerHTML=h;
+    el('dwnext').textContent = step===STEPS.length ? 'املأ البيانات واعمل المخطط' : 'التالي';
+    el('dwprev').disabled = step===1;
+  }
+  function next(){
+    var note=el('dwnote');
+    if(step===2){
+      var d=el('dw_dcr'), dt=el('dw_date');
+      if(d && d.value.trim()) el('ddcr').value=d.value.trim();
+      if(dt && dt.value.trim()) el('ddate').value=dt.value.trim();
+      if(el('ddcr') && !el('ddcr').value.trim()){ note.textContent='رقم الـDCR مطلوب للقطعة الحقيقية.'; return; }
+    }
+    if(step===3){
+      ['sf','ss','sr'].forEach(function(k){ var s=el('dw_'+k); if(s && s.value!=='') el('d'+k).value=s.value; });
+    }
+    if(step===4){
+      ['cv','fl','ht'].forEach(function(k){ var s=el('dw_'+k); if(s && s.value!=='') el('d'+k).value=s.value; });
+    }
+    if(step<STEPS.length){ step++; paint(); note.textContent=''; return; }
+    ov.remove(); ov=null;
+    var p=el('dpath'); if(p){ p.value='real'; p.dispatchEvent(new Event('change',{bubbles:true})); }
+    var g=el('gen'); if(g) g.click();
+  }
+  function open(){ step=1; if(!ov) build(); paint(); }
+  var b=el('dubaiwiz'); if(b) b.onclick=open;
+})();
+</script><script>
+/* VVerse print button: make sure the sheet-print handler is actually attached, whatever order the blocks ran in. */
+(function () {
+  'use strict';
+  function bind() {
+    var b = document.getElementById('bprint');
+    if (!b) return;
+    if (!b.onclick && window.VVUI && typeof window.VVUI.printSheets === 'function') b.onclick = window.VVUI.printSheets;
+    var p = document.getElementById('bpdf2');
+    if (p && !p.onclick && window.VVUI && typeof window.VVUI.exportPDF === 'function') p.onclick = window.VVUI.exportPDF;
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(bind, 40); });
+  else setTimeout(bind, 40);
+  window.addEventListener('load', function () { setTimeout(bind, 60); });
+})();
+/* VVerse city labels: the select shows one clean label per language, taken from CITIES, never a word-by-word rewrite. */
+(function () {
+  'use strict';
+  function relabel() {
+    var sel = document.getElementById('city'); if (!sel) return;
+    var en = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
+    var C = (window.VV && window.VV.CITIES) || null;
+    for (var i = 0; i < sel.options.length; i++) {
+      var o = sel.options[i];
+      if (!o.dataset) continue;
+      if (o.dataset.ar == null) o.dataset.ar = o.textContent;
+      var ar = o.dataset.ar, c = C && C[o.value];
+      if (!en) { if (o.textContent !== ar) o.textContent = ar; continue; }
+      if (!c || !c.en) continue;
+      var tail = (ar.match(/\s+\d+%\s+G\+\d+\s*$/) || [''])[0];
+      var want = c.en + tail;
+      if (o.textContent !== want) o.textContent = want;
+    }
+  }
+  window.__cityRelabel = relabel;
+  window.addEventListener('vvlang', function () { setTimeout(relabel, 0); });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(relabel, 60); });
+  else setTimeout(relabel, 60);
+})();
+</script>
+<script>
+/* VVerse EN sweep: in English mode no Arabic text may stay on screen. */
+(function(){
+'use strict';
+var ARD='٠١٢٣٤٥٦٧٨٩';
+var DYN=[[new RegExp("\u0645\u062d\u062c\u0648\u0632\\ ([\\d.,]+)\\ \u0645\u0648\u0642\u0641\\ \u0641\u064a\\ ([\\d.,]+)\\ \u0645\u00b2\u060c\\ \u0648\u0627\u0644\u0645\u0637\u0644\u0648\u0628\\ ([\\d.,]+)\\.\\ \u0627\u0644\u0645\u0633\u0627\u062d\u0629\\ \u0645\u062e\u0635\u0648\u0645\u0629\\ \u0645\u0646\\ \u0627\u0644\u0623\u0631\u0636\\ \u0627\u0644\u0642\u0627\u0628\u0644\u0629\\ \u0644\u0644\u062a\u0642\u0633\u064a\u0645\\.",'g'),"Reserved $1 spaces in $2 m\u00b2, and $3 are required. The area is taken out of the divisible land."],
+[new RegExp("\u0639\u0631\u0636\\ \u0628\u0626\u0631\\ \u0627\u0644\u0633\u0644\u0645\\ \u0641\u064a\\ \u0627\u0644\u062a\u0635\u0645\u064a\u0645\\ ([\\d.,]+)\\ \u0645\\ \\(\u0642\u0627\u0639\u062f\u0629\\ \u0627\u0644\u0628\u0631\u0646\u0627\u0645\u062c\\ ([\\d.,]+)\\ \u0645\\)\\.\\ \u0639\u0631\u0636\\ \u0627\u0644\u0642\u0644\u0628\u0629\\ \u0627\u0644\u0635\u0627\u0641\u064a\\ \u0645\u0634\\ \u0645\u062d\u0633\u0648\u0628:\\ \u0631\u0627\u062c\u0639\u0647\\ \u0639\u0644\u0649\\ \u0631\u0633\u0645\\ \u0627\u0644\u0633\u0644\u0645\\.",'g'),"The stair well in the design is $1 m (program rule $2 m). The clear flight width is not calculated: check it on the stair drawing."],
+[new RegExp("\u0627\u0644\u0628\u0635\u0645\u0629\\ ([\\d.,]+)\\ \u00d7\\ ([\\d.,]+)\\ \u0645\u060c\\ \u0645\u0633\u0627\u062d\u0629\\ ([\\d.,]+)\\ \u0645\u00b2",'g'),"Footprint $1 x $2 m, area $3 m\u00b2"],
+[new RegExp("\u062f\u0648\u0631\\ ([\\d.,]+):\\ \u0627\u062e\u062a\u0628\u0627\u0631\\ \u0631\u0642\u0645\u064a\\ \u0623\u0648\u0644\u064a\\ \u0639\u0644\u0649\\ \u0639\u0646\u0627\u0635\u0631\\ \u0627\u0644\u0631\u0633\u0645\u060c\\ \u064a\u062d\u062a\u0627\u062c\\ \u0645\u0631\u0627\u062c\u0639\u0629\\ \u0645\u0647\u0646\u062f\u0633\\.",'g'),"Floor $1: a preliminary numeric test on the drawing elements, needs an engineer review."],
+[new RegExp("\u0645\u0637\u0644\u0648\u0628\\ ([\\d.,]+)\\ \u0648\u0645\u062a\u0648\u0641\u0631\\ \\-",'g'),"$1 required and none provided"],
+[new RegExp("\u064a\u062d\u062a\u0627\u062c\\ \u0645\u0631\u0627\u062c\u0639\u0629\\ \u0645\u0647\u0646\u062f\u0633:\\ ([\\d.,]+)",'g'),"Needs an engineer review: $1"],
+[new RegExp("\u0625\u062c\u0645\u0627\u0644\u064a\\ \u0627\u0644\u0628\u0646\u0648\u062f:\\ ([\\d.,]+)",'g'),"Total items: $1"],
+[new RegExp("\u0627\u0644\u0637\u0628\u0627\u0639\u0629:\\ \u0627\u062a\u0641\u062a\u062d\u062a\\ \u0646\u0627\u0641\u0630\u0629\\ \u0627\u0644\u0637\u0628\u0627\u0639\u0629\\ \u2014\\ ([\\d.,]+)\\ sheet\\ A3\\.",'g'),"Print: the print dialog opened - $1 A3 sheets."],
+[new RegExp("\u0639\u062f\u062f\\ \u063a\u0631\u0641\\ \u0627\u0644\u0646\u0648\u0645\\ \u0627\u062a\u0638\u0628\u0637\\ \u062a\u0644\u0642\u0627\u0626\u064a\u0627\u064b\\ \u0639\u0644\u0649\\ ([\\d.,]+)\\ \u0645\u0646\\ \u0623\u0648\u0644\\ \u0645\u062d\u0627\u0648\u0644\u0629",'g'),"Bedrooms set automatically to $1 on the first attempt"],
+[new RegExp("\u0628\u0633\u0637\u0629\\ ([\\d.,]+)\\ m",'g'),"landing $1 m"],
+[new RegExp("\u0623\u0643\u0628\u0631\\ \u0628\u062d\u0631\\ ([\\d.,]+)\\ \u0645",'g'),"Longest span $1 m"],
+[new RegExp("\u062f\u0648\u0631\\ ([\\d.,]+):\\ \u0627\u062e\u062a\u0628\u0627\u0631\\ \u0631\u0642\u0645\u064a\\ \u0623\u0648\u0644\u064a\\ \u0639\u0644\u0649\\ \u0639\u0646\u0627\u0635\u0631\\ \u0627\u0644\u0631\u0633\u0645\u060c\\ \u064a\u062d\u062a\u0627\u062c\\ \u0645\u0631\u0627\u062c\u0639\u0629\\ \u0645\u0647\u0646\u062f\u0633\\.",'g'),"Floor $1: a preliminary numeric test on the drawing elements, needs an engineer review."],
+[new RegExp("Generate:\\ New\\ Cairo\\ \\(\u0627\u0644\u062d\u064a\\ \u0627\u0644\u0631\u0627\u0628\u0639\\ \\-\\ \u0627\u0644\u0627\u0645\u062a\u062f\u0627\u062f\\ \u0627\u0644\u0634\u0631\u0642\u064a\\)\\ \u0642\u0637\u0639\u0629\\ ([\\d.,]+)x([\\d.,]+)\\ \u2192\\ ([\\d.,]+)\\ Design",'g'),"Generate: New Cairo (Fourth District - Eastern Extension) plot $1x$2 -> $3 designs"],
+[new RegExp("GENERATE:\\ New\\ Cairo\\ \\(\u0627\u0644\u062d\u064a\\ \u0627\u0644\u0631\u0627\u0628\u0639\\ \\-\\ \u0627\u0644\u0627\u0645\u062a\u062f\u0627\u062f\\ \u0627\u0644\u0634\u0631\u0642\u064a\\)\\ plot\\ ([\\d.,]+)x([\\d.,]+)\\ \\->\\ ([\\d.,]+)\\ candidates",'g'),"GENERATE: New Cairo (Fourth District - Eastern Extension) plot $1x$2 -> $3 candidates"]];
+var EXACT={"تسليم للمكتب":"Hand off to the office","مستند A4 جاهز للطباعة أو الحفظ PDF":"An A4 sheet ready to print or save as PDF","الحفظ":"Save","مستند":"Document","تغطية":"Coverage","أوض":"rooms","مساحة":"Area","أرض":"Land","بناء":"built","الاشتراطات":"the controls","مضلع":"polygon","ارتدادات":"setbacks","المفقود":"lost","قابل للبناء بعد":"buildable after","فراغ حول":"space around","موزّعة على أوض":"distributed over rooms","غير موزّع":"unassigned","امشي جوه": "Walk inside", "كل الأدوار": "All floors", "ملاءمة": "Fit", "اسحب = لف ودوران · عجلة الماوس = تقريب · اضغط على أوضة تشوف مساحتها": "Drag = orbit · wheel = zoom · click a room to see its area", "خامات التشطيب": "Finishes", "الأوضة المختارة": "Selected room", "تعديل": "Edit", "رسم يدوي (بدون اكتشاف)": "Draw by hand (no detection)", "+ عمود": "+ Column", "مسح الأعمدة": "Clear columns", "الماستر بلان": "Master plan", "تقسيم الأرض إلى مناطق وطرق وقطع ومواقف، مع مقارنة عائد": "Split the land into zones, roads, plots and parking, with a yield comparison", "الطبوغرافيا والمناسيب": "Topography and levels", "إغلاق ✕": "Close ✕", "مساحة الأرض": "Land area", "قطع الفيلات": "Villa plots", "البلوكات": "Blocks", "وحدات الفيلات": "Villa units", "وحدات الشقق": "Apartment units", "إجمالي الوحدات": "Total units", "إجمالي البناء": "Total built area", "نسبة البناء المحققة": "Achieved building ratio", "مساحة الطرق والممرات": "Roads and lanes area", "مساحة خضراء": "Green area", "مواقف مطلوبة": "Parking required", "مواقف محجوزة فعلاً": "Parking actually reserved", "مسارات المرافق (أطوال)": "Utility routes (lengths)", "المسار": "Route", "الطول (م.ط)": "Length (m)", "فين": "Where", "مياه": "Water", "داخل حرم الطريق الرئيسي": "Inside the main road reserve", "صرف": "Sewer", "غاز": "Gas", "كهرباء": "Power", "اتصالات": "Telecom", "ممرات محلية": "Local lanes", "خطوط بين الصفوف": "Lines between rows", "الأرض": "Land", "مستطيل": "Rectangle", "شبه منحرف (بيضيق من ورا)": "Trapezoid (narrows at the back)", "شكل L (قطعة ناقصة)": "L shape (notched corner)", "نقط أنت بتكتبها": "Points you type", "الاشتراطات": "Controls", "المزيج": "Mix", "المواقف": "Parking", "احسب الماستر بلان": "Calculate master plan", "إعادة ضبط المدخلات (تمسح القيم المحفوظة)": "Reset inputs (clears saved values)", "مقارنة العائد": "Yield comparison", "السيناريو": "Scenario", "فيلات": "Villas", "بلوكات": "Blocks", "وحدات": "Units", "إجمالي بناء م²": "Total built m²", "أرض مبنية %": "Built land %", "أخضر %": "Green %", "مواقف محجوزة": "Parking reserved", "فيلات أكتر": "More villas", "الحالي": "Current", "بلوكات أكتر": "More blocks", "أقصى عائد": "Maximum yield", "إيه اللي محسوب وإيه اللي مش متحقق": "What is calculated and what is not verified", "البند": "Item", "الحالة": "Status", "التفصيل": "Detail", "مش متحقق": "Not verified", "محسوب": "Calculated", "محسوب كمساحة": "Calculated as area", "افتراض": "Assumption", "الأخضر المطلوب مش داخل بالكامل (11.7% من 18%): البرنامج بيحطه شريط في منطقة الفيلات. لو عايزه بالكامل قلل نسبة الفيلات أو مساحة القطعة.": "The required green does not fit in full (11.7% of 18%): the program places it as a strip inside the villa zone. To fit all of it, lower the villa share or the plot area.", "اضغط على أي قطعة في الرسم تنزّل للمبنى نفسه في المولّد. المواقف المحجوزة مساحة مخصومة من الأرض القابلة للتقسيم، ومحسوبة بأحواض ومرور، مش تفصيل رصف.": "Click any plot in the drawing to drop into that building in the generator. Reserved parking is an area taken out of the divisible land, counted as bays plus aisles, not a paving detail.", "دي مسارات تخطيطية: بتقول فين يعدي الخط، مش بتحدد قطر ولا ميل ولا محطة رفع ولا تصرف. تصميم الشبكة مش متحقق.": "These are schematic routes: they show where the line runs, not the diameter, slope, lift station or discharge. The network design is not verified.", "العائد هنا عدد وحدات ومسطحات، مش إيراد. الأسعار والتمويل مش جزء من الحساب، والمواقف داخلة في الأرض المحسوبة.": "Yield here is a count of units and floor areas, not revenue. Prices and finance are not part of the calculation, and parking is inside the land that is counted.", "مفيش بيانات مناسيب. خانة المناسيب اختيارية وفاضية، والبرنامج مش بيحسب ميل ولا صرف ولا حفر وردم.": "No level data. The levels field is optional and empty, and the program calculates no slope, no drainage and no cut and fill.", "تصميم شبكة المياه والصرف": "Water and sewer network design", "الأطوال محسوبة، لكن الأقطار والميول ومحطات الرفع والتصرفات محتاجة مهندس بنية تحتية.": "Lengths are calculated, but diameters, slopes, lift stations and discharges need an infrastructure engineer.", "تصريف الأمطار": "Storm drainage", "مفيش حساب مناسيب ولا مصارف.": "No level calculation and no drains.", "مخارج الطوارئ ومسافات الهروب": "Emergency exits and travel distances", "البرنامج بيرسم مداخل بس، ومش بيتحقق من مسافات الهروب ولا عدد المخارج.": "The program draws entrances only, and checks neither travel distances nor the number of exits.", "مواقف ذوي الاحتياجات الخاصة": "Accessible parking", "النسبة والمواضع مش محسوبة.": "The ratio and the positions are not calculated.", "عدد المواقف لكل وحدة": "Parking spaces per unit", "تسوية الأرض وتكلفة الحفر": "Land grading and excavation cost", "محتاجة مناسيب وتقرير تربة.": "Needs levels and a soil report.", "حدود القطع والارتدادات": "Plot boundaries and setbacks", "كل قطعة مضلع مقصوص من شكل الأرض، والمساحة الداخلية بعد الارتدادات هي أساس البناء.": "Every plot is a polygon cut from the land shape, and the inner area after setbacks is what the building is based on.", "أطوال مسارات المرافق": "Utility route lengths", "ضوابط المحل": "Shop controls", "طبّق واعمل التخطيط": "Apply and plan", "إغلاق": "Close", "المقاسات بالواجهة (y=0) والعمق للخلف. تغيير الضوابط بيعيد توزيع الأوض ويحتفظ بالقطعة.": "Dimensions are taken from the front (y=0) and run back in depth. Changing the controls re-lays the rooms and keeps the plot.", "قدرة تحمل من تقرير جسات ← مقاس أساس مبدئي وحفر وردم وتكلفة": "Bearing capacity from a soil report: preliminary footing size, cut and fill, and cost", "مدخلات التربة": "Soil inputs", "قدرة التحمل المسموحة (كيلو باسكال)": "Allowable bearing capacity (kPa)", "من تقرير الجسات. مفيش قيمة افتراضية في البرنامج.": "From the soil report. There is no default value in the program.", "عمق التأسيس (متر)": "Foundation depth (m)", "من منسوب الأرض الطبيعية.": "From natural ground level.", "منسوب المياه الجوفية (متر تحت الأرض)": "Groundwater level (m below ground)", "اكتب 0 لو مش عارف. لو أعلى من التأسيس البرنامج بيقول إن نزح المياه مطلوب.": "Type 0 if you do not know. If it is above the foundation the program says dewatering is needed.", "وزن وحدة حجم التربة (كيلو نيوتن/م³)": "Soil unit weight (kN/m³)", "قيمة شغل مبدئية 18. غيّرها لو التقرير قال غير كده.": "Preliminary working value 18. Change it if the report says otherwise.", "سمك الإحلال تحت القواعد (متر، اختياري)": "Replacement thickness under the footings (m, optional)", "لو التقرير طلب إحلال. 0 = مفيش.": "If the report asks for replacement. 0 = none.", "الأرقام دي من تقرير جسات": "These numbers come from a soil report", "الخانة دي إقرار منك إن الأرقام من التقرير. البرنامج مش بيتحقق من الإقرار.": "This tick is your declaration that the numbers come from the report. The program does not verify the declaration.", "ارفق التقرير لو موجود. بيتسجل الاسم بس، والملف بيتقرأ على جهازك ومش بيترفع، والبرنامج مش بيقرا محتواه.": "Attach the report if you have it. Only the name is recorded, the file is read on your device and is not uploaded, and the program does not read its contents.", "احسب الأساسات": "Calculate foundations", "البرنامج مش بيحسب قدرة تحمل التربة ولا هبوط. بياخد الرقم منك ويطلع مقاس مبدئي. من غير تقرير جسات كل النتيجة «مبدئي / مش متحقق».": "The program does not calculate bearing capacity or settlement. It takes the number from you and gives a preliminary size. Without a soil report every result is preliminary / not verified.", "مرفوض": "Rejected", "مفيش قدرة تحمل مدخلة. الأساسات بتتحسب من تقرير جسات الموقع، والبرنامج مش بيحط قيمة تربة من نفسه.": "No bearing capacity entered. Foundations are calculated from the site soil report, and the program does not invent a soil value.", "من مساحة الأرض لنسبة الهامش وأقصى سعر للأرض": "From land area to margin ratio and the maximum land price", "تقديري، Not verified، ديسمبر 2026": "Estimate, not verified, December 2026", "المدخلات": "Inputs", "مساحة الأرض (م²)": "Land area (m²)", "مساحة قطعتك.": "Your plot area.", "نسبة البناء المسموحة (%)": "Allowed building ratio (%)", "مفيش قيمة افتراضية. الرقم الحقيقي من بيان صلاحية الموقع.": "No default. The real number comes from the site validity statement.", "عدد الأدوار": "Number of floors", "من بيان صلاحية الموقع كمان.": "Also from the site validity statement.", "معامل الاستغلال (مساحة البيع ÷ مساحة البناء)": "Efficiency factor (saleable area / built area)", "قيمة افتراضية 0٫85 تقديرية وقابلة للتعديل.": "Default 0.85, an estimate, editable.", "سعر بيع المتر (ج/م²)": "Sale price per m² (EGP/m²)", "تقديري: وسيط أسعار مطلوبة في إعلانات ديسمبر 2026. عدّله لسعرك.": "Estimate: median asking prices in December 2026 listings. Change it to your price.", "تكلفة البناء للمتر (ج/م²)": "Build cost per m² (EGP/m²)", "تقديري: بناء وتشطيب، ديسمبر 2026. عدّلها.": "Estimate: build and finish, December 2026. Edit it.", "الهامش المستهدف (%)": "Target margin (%)", "نسبة من الإيراد.": "A share of revenue.", "سعر الأرض المطلوب (اختياري)": "Asking land price (optional)", "للمتر": "per m", "إجمالي": "Total", "عرض سريع": "Quick view", "متحفظ": "Conservative", "متوسط": "Mid", "متفائل": "Optimistic", "كل زرار بيغيّر سعر البيع وتكلفة البناء بس، ويسيب باقي مدخلاتك زي ما هي.": "Each button changes only the sale price and the build cost, and leaves your other inputs as they are.", "خُد الأرقام من التصميم": "Take the numbers from the design", "احسب الجدوى": "Calculate feasibility", "الحساب مبدئي واسترشادي. مش دراسة جدوى ولا تقييم، ومش بديل عن بيان صلاحية الموقع أو محاسب.": "The calculation is preliminary and indicative. It is not a feasibility study or a valuation, and not a substitute for the site validity statement or an accountant.", "اكتب مساحة الأرض ونسبة البناء وعدد الأدوار واضغط «احسب الجدوى».": "Enter the land area, building ratio and number of floors, then press Calculate feasibility.", "كل بند بقاعدته ومصدره وحالته": "Every item with its rule, source and status", "ده فحص آلي على القواعد المكتوبة في البرنامج، مش مراجعة مكتب استشاري.": "This is an automated check against the rules written into the program, not a consultant office review.", "يحتاج مراجعة مهندس": "Needs an engineer review", "إنشائي": "Structural", "القاعدة": "Rule", "المصدر": "Source", "البحر الأكبر بين الأعمدة": "Longest span between columns", "البحر حتى 7 م تفضل معاه القواعد التقريبية معقولة": "Up to a 7 m span the approximate rules stay reasonable", "قاعدة البرنامج (قيمة شغل، مش من نص كود)": "Program rule (a working value, not code text)", "قطاع الأعمدة والكمرات والبلاطات": "Column, beam and slab sections", "محتاج تحليل إنشائي وتفاصيل تسليح": "Needs structural analysis and reinforcement details", "البرنامج بيستخدم قواعد تقريبية (بحر/28 للبلاطة، بحر/12 للكمرة، نسبة إجهاد للأعمدة) وحديد بنسبة كجم/م³. مفيش تحليل ولا توزيع عزوم.": "The program uses approximate rules (span/28 for the slab, span/12 for the beam, a stress ratio for columns) and steel by kg/m³. There is no analysis and no moment distribution.", "محتاج مراجعة مهندس / جهة الترخيص": "Needs an engineer / licensing authority review", "قدرة تحمل من تقرير جسات الموقع": "Bearing capacity from the site soil report", "الهبوط والزلازل والفواصل": "Settlement, seismic and joints", "محتاج تحليل ومتطلبات كود الزلازل": "Needs analysis and the seismic code requirements", "مش محسوب في البرنامج خالص.": "Not calculated in the program at all.", "حريق ومسالك هروب": "Fire and escape routes", "عرض بئر السلم لا يقل عن 110 سم": "Stair well width not less than 110 cm", "عرض سلالم الهروب كافٍ حسب حمل الإشغال ولا يقل عن 110 سم": "Escape stair width sufficient for the occupancy load and not less than 110 cm", "عرض القلبة الصافي وعدد الدرجات": "Clear flight width and number of steps", "عرض القلبة الصافي وحساب الدرجات على ارتفاع الدور": "Clear flight width and the steps for the floor height", "البرنامج بيرسم السلم على قاعدة ارتفاع قلبة 17 سم ودرجة 27 سم، لكن مش بيطلع عرض القلبة الصافي ولا عدد الدرجات لكل دور في الفحص.": "The program draws the stair on a 17 cm riser and 27 cm tread rule, but the check does not report the clear flight width or the steps per floor.", "عدد سلالم الهروب حسب حمل الإشغال": "Number of escape stairs for the occupancy load", "عدد السلالم والمخارج يُحسب من حمل الإشغال الكلي": "The number of stairs and exits is derived from the total occupancy load", "البرنامج مش بيحسب حمل إشغال (شخص/م²) ولا بيطلع عدد المخارج المطلوب. محتاج الكود وحساب الإشغال.": "The program does not calculate occupancy load (person/m²) and does not give the required number of exits. It needs the code and an occupancy calculation.", "عرض باب الخروج والممر على مسار الهروب": "Exit door and corridor width on the escape route", "عروض الأبواب والممرات على مسار الهروب تُحسب على حمل الإشغال": "Door and corridor widths on the escape route are derived from the occupancy load", "عرض أبواب الغرف بيتفحص في بنود تانية، لكن باب الخروج نفسه وعرض مسار الهروب مش محسوبين.": "Room door widths are checked in other items, but the exit door itself and the escape route width are not calculated.", "مسلك هروب بديل / مخرج تانٍ": "Alternative escape route / second exit", "مخرجان متباعدان لما المسافة أو الارتفاع يعدّي الحد": "Two separated exits when the distance or height passes the limit", "مش محسوب: محتاج حدود الكود للمسافات والارتفاعات.": "Not calculated: needs the code limits for distances and heights.", "مقاومة الحريق للهيكل والفواصل": "Fire resistance of the structure and the compartment walls", "مقاومة الحريق المطلوبة حسب نوع الإشغال والارتفاع": "Fire resistance required by occupancy type and height", "مش محسوب.": "Not calculated.", "إنذار الحريق والكواشف": "Fire alarm and detectors", "نظام إنذار حسب نوع الإشغال والمساحة": "An alarm system by occupancy type and area", "مش محسوب. البرنامج عنده بند تكلفة لكاشف وطفاية في المقايسة، وده سعر مش تصميم.": "Not calculated. The program has a cost line for a detector and an extinguisher in the BOQ, and that is a price, not a design.", "مكافحة الحريق (طفايات/راشر/صنابير)": "Fire fighting (extinguishers / sprinklers / hydrants)", "متطلبات المكافحة حسب نوع الإشغال": "Fighting requirements by occupancy type", "إضاءة الطوارئ ولافتات الخروج": "Emergency lighting and exit signs", "إضاءة مسالك الهروب ولافتات مخارج": "Escape route lighting and exit signs", "مخارج الدخان وتهوية السلم": "Smoke vents and stair ventilation", "تهوية السلم ومخارج الدخان": "Stair ventilation and smoke outlets", "مواد التشطيب ومقاومة انتشار اللهب": "Finishes and flame spread resistance", "تصنيف مواد التشطيب على مسارات الهروب": "Finish class on the escape routes", "كود ومباني": "Code and buildings", "الارتدادات ونسبة البناء": "Setbacks and building ratio", "ارتدادات ومسطح بناء داخل حدود اللائحة": "Setbacks and built area inside the regulation limits", "الارتفاع الكلي مقابل 1.5 × عرض الشارع": "Total height against 1.5 × street width", "الارتفاع ≤ 1.5 × عرض الشارع بحد أقصى 36 م": "Height ≤ 1.5 × street width, capped at 36 m", "عرض الشارع مش مدخل، فحد الارتفاع مش متحقق. اكتب عرض الشارع في الخانة.": "The street width is not entered, so the height limit is not verified. Type the street width in the field.", "الإضاءة والتهوية الطبيعية": "Daylight and natural ventilation", "نسبة فتحات الإضاءة والتهوية لكل غرفة": "Window area ratio for every room", "الحمام لا يفتح على الريسبشن أو المدخل": "A bathroom does not open onto the reception or the entry", "حمامات لا تفتح على أماكن المعيشة": "Bathrooms do not open onto living areas", "الممرات": "Corridors", "الممر متصل وبعرض كافٍ": "The corridor is connected and wide enough", "مقاس السلم (قلبة ودرجات)": "Stair dimensions (riser and tread)", "أبعاد الأبواب": "Door dimensions", "عرض باب الغرفة والحمام حسب اللائحة": "Room and bathroom door width per the regulation", "البرنامج بيرسم أبواب بعرض 80 سم للغرف و70 سم للحمامات في التصميم، لكن مفيش بند فحص مستقل للعرض في القائمة دي.": "The program draws doors 80 cm wide for rooms and 70 cm for bathrooms, but this list has no separate width check item.", "مواقف السيارات": "Car parking", "عدد المواقف المطلوب حسب عدد الوحدات": "Parking required by the number of units", "المصعد": "The lift", "مصعد إجباري فوق حد أدوار/ارتفاع معين": "A lift is mandatory above a set floor/height limit", "البرنامج بيرسم بئر مصعد لو اخترته، لكن الحد الإجباري مش متحقق من نص الكود.": "The program draws a lift shaft if you pick it, but the mandatory limit is not verified against the code text.", "إتاحة ذوي الاحتياجات": "Accessibility", "منحدرات وأبعاد أبواب وحمامات متاحة": "Ramps, and accessible door and bathroom dimensions", "حفظ الخطط وفتحها تاني": "Save plans and open them again", "مش مسجل دخول. تقدر تستخدم البرنامج كله من غير حساب، والحفظ بيتاح بعد الدخول.": "Not signed in. You can use the whole program without an account, and saving is available after signing in.", "البريد": "Email", "كلمة السر": "Password", "دخول": "Sign in", "حساب جديد": "New account", "مستند A4 جاهز للطباعة أو الحفظ PDF": "An A4 sheet ready to print or save as PDF", "طباعة / حفظ PDF": "Print / save PDF", "في نافذة الطباعة اختار A4 وهوامش None و«حفظ بصيغة PDF»": "In the print dialog choose A4, no margins, and Save as PDF", "Choose a plan file (black and white with clear walls works best). للرسمة اليدوية: ارفع image الرسمة، اكتب width Building بالمتر، واضغط «رسم يدوي», وبعدها ضيف الغرف واكتب أطوال Walls في خانات x/y/w/h, وحدّد أماكن العمدان بزرار «+ عمود».": "Choose a plan file (black and white with clear walls works best). To draw by hand: upload an image of the plan, type the building width in metres, press Draw by hand, then add rooms with their x/y/w/h and mark the columns with + Column.", "الافتراضي موقف لكل Villa and0٫6 لكل شقة. this افتراض تشغيلي، مش رقم of لائحة اتأكدت منها. عدّله.": "The default is one space per villa and 0.6 per apartment. This is an operating assumption, not a regulation figure I have confirmed. Change it.", "أطوال هندسية على المحاور، no زيادة 10٪ ولا تفاصيل.": "Geometric lengths along the axes, with no 10% allowance and no details.", "الضوابط دي بتتحفظ على الجهاز. اللي جاي من اللائحة مكتوب جنبه مصدره، والباقي قيم شغل مبدئية. البرنامج مش بيتحقق من الدفاع المدني ولا من التكييف.": "These controls are saved on the device. Anything taken from the regulation shows its source next to it, and the rest are preliminary working values. The program does not verify civil defence or air conditioning.", "المصدر: مدخل مطلوب: قدرة التحمل المسموحة من تقرير الجسات": "Source: required input - allowable bearing capacity from the soil report", "البرنامج بياخد قدرة التحمل منك في موديول «Soil & foundations». of غير تقرير، المقاس مبدئي and does not صالح للتنفيذ.": "The program takes the bearing capacity from you in the Soil & foundations module. Without a report the size is preliminary and not fit for construction.", "قوائم مراجعة الاشتراطات الفنية للحماية المدنية، الهيئة العامة للتنمية الصناعية، بند 1.3: عرض سلالم الهروب لا يقل عن 110 سم (منشور رسمي، اطُّلع عليه 7 ديسمبر 2026)": "Civil Defence technical requirements checklist, Industrial Development Authority, item 1.3: escape stair width not less than 110 cm (official publication, viewed 7 December 2026)", "قانون البناء 119/2008، م.135 (مسالك الهروب) — من نسخة منشورة، لم تُقابل بالأصل": "Building Law 119/2008, art.135 (escape routes) - from a published copy, not checked against the original", "الكود المصري لحماية المنشآت من أخطار الحريق — النص الكامل لم يُفحص هنا": "Egyptian code for protecting buildings from fire risk - the full text is not checked here", "كراسة بيت الوطن المرحلة 11 (يونيو 2026)، جدول الاشتراطات البنائية ص.4: تغطية 50% وارتفاع G+3": "Beit El-Watan booklet phase 11 (June 2026), building controls table p.4: 50% coverage, G+3 height", "ارتفاع القلبة 17 cm والدرجة 27 cm كprogram rule": "17 cm riser and 27 cm tread as a program rule", "اللائحة التنفيذية 144/2009، باب الفتحات (عرض باب المحل 100 سم، الغرف والمكاتب 90 سم)": "Executive Regulation 144/2009, openings chapter (shop door 100 cm, rooms and offices 90 cm)", "خطوة 1 of 4 — of فين تجيب بيانات الـDCR": "Step 1 of 4 - where to get the DCR data", "الـDCR (Development Control Regulations) بيطلع مع «بيان صلاحية Site» of بلدية Dubai / Dubai بيلدر، or of المكتب الاستشاري اللي بيقدّm رخصة البناء. البرنامج مش بيدّعي إنه بيجيبها of السيرفر: أنت بتدخل أرقام Plot of الورقة الرسمية.": "The DCR (Development Control Regulations) come with the site validity statement from Dubai Municipality / Dubai Builder, or from the consultant office that submits the building permit. The program does not claim to fetch them from a server: you enter the plot numbers from the official sheet.", "اضغط على أي أوضة في المجسم or في الرسم.": "Click any room in the 3D model or in the drawing.", "اقرا الأوض من الرسم لوحدك، وحدد الأعمدة يدوي.": "Read the rooms off the drawing yourself and mark the columns by hand.", "كلّمني بالإيميل": "Email me", "كلّمني على لينكد إن": "Find me on LinkedIn", "2 النتيجة": "2 Result", "3 التفاصيل": "3 Details", "القواعد unchanged: كراسة بيت الوطن": "Rules unchanged: Beit El-Watan booklet", "اشتراطات إنشاء المباني السكنية 1446هـ": "Residential building requirements 1446 AH", "كود Dubai 2021 الجزء K + الـDCR": "Dubai Code 2021 Part K + DCR", "New Cairo (الحي الرابع - الامتداد الشرقي) 50% G+3": "New Cairo (Fourth District - Eastern Extension) 50% G+3", "New Cairo - الامتداد الجنوبي 50% G+5": "New Cairo - Southern Extension 50% G+5", "الحزام الأخضر (حوض 21-22) 40% G+2": "Green Belt (basin 21-22) 40% G+2", "Sheikh Zayed (توسعات City) 50% G+2": "Sheikh Zayed (City Extensions) 50% G+2", "Sheikh Zayed - الحي 13 مجاورة 6: 40% G+1": "Sheikh Zayed - District 13, block 6: 40% G+1", "Sheikh Zayed - الحي 11 مجاورة 2: 50% G+2 بارتدادات 2.5/5/2.5": "Sheikh Zayed - District 11, block 2: 50% G+2 with 2.5/5/2.5 setbacks", "معالج Dubai — خطوة بخطوة (DCR, ارتدادات، تغطية، ارتفاع)": "Dubai wizard - step by step (DCR, setbacks, coverage, height)", "كل الأرقام دي of الـDCR بتاع Plot (أنت بتدخلها). البرنامج بيطبقها وبيكتب مصدرها وتاريخها.": "All these numbers come from the DCR for the plot (you enter them). The program applies them and records their source and date.", "سكني": "Residential", "عمارة": "Apartment", "تجاري": "Commercial", "مكتبي": "Office", "Bedrooms في Unit (شاملة الماستر)": "Bedrooms per unit (incl. master)", "Bedrooms في Unit (شاملة الماستر، 0 = auto)": "Bedrooms per unit (incl. master, 0 = auto)", "الافتراضي of قرارا الجيزة 266 and267 لسنة 2026: نسبة إجمالي المسطحات 80% وارتداد أدنى 1.5 m وارتفاع 1.5 × width The street. كل رقم قابل للتعديل.": "Default from Giza governor decisions 266 and 267 of 2026: total floor-area ratio 80%, minimum setback 1.5 m, height 1.5 x street width. Every number is editable.", "Coverage % (إجمالي المسطحات)": "Coverage % (total floor area)", "امسح بيانات المتصفح (Saved projects والإعدادات)": "Clear browser data (saved projects and settings)", "اطبع اللوحات (A3/A4)": "Print sheets (A3/A4)", "Locked rules are taken from the Phase 11 (June 2026) and some rows need re-checking. Dimensions are to wall centerlines. الفحص آلي — مش شهادة and does not بديل عن مهندس مختص": "Locked rules are taken from the Phase 11 booklet (June 2026) and some rows still need re-checking. Dimensions are to wall centerlines. The check is automated: it is not a certificate and does not replace a qualified engineer.", "نازل": "Down", "هيئة المجتمعات العمرانية، كراسة بيت الوطن 11 (June 2026), ص4–5. تعريف النسبة للبصمة غير مؤكد of الجدول.": "NUCA, Beit El-Watan booklet 11 (June 2026), pp.4-5. The table does not state how the ratio is defined for the footprint.", "144/2009 m.96 (أهلية الفناء/التهوية الصناعية غير مؤكدة)": "144/2009 m.96 (courtyard / mechanical ventilation eligibility unconfirmed)", "144/2009 m.100؛ الخلوص والكوبستة تحتاج مراجعة منفصلة": "144/2009 m.100; clearance and coping need a separate review", "فحص هندسي داخل Floor وفق الفتحات الفعلية، وليس تصديق إخلاء": "an engineering check inside the floor against the real openings, not a clearance certificate", "الماستر بلان (كومباوند)": "Master plan (compound)", "ضوابط المحل / المكتب": "Shop / office rules", "التربة والأساسات": "Soil & foundations", "جدوى الأرض": "Land feasibility", "الفحص الاستشاري": "Advisory check", "خططي": "My plan", "تسليم للمكتب": "Hand off to office", "البرنامج بياخد قدرة التحمل منك في موديول «التربة والأساسات». من غير تقرير، المقاس مبدئي ومش صالح للتنفيذ.": "The program takes the bearing capacity from you in the Soil & foundations module. Without a report the size is preliminary and not fit for construction.", "قانون البناء 119 لسنة 2008 م.15: الارتفاع الكلي ≤ 1.5 × عرض الشارع بحد أقصى 36 م + قرارا محافظ الجيزة 266 لسنة 2026 (أوسيم) و267 لسنة 2026 (كرداسة) + قانون البناء 119/2008 م.15. ده حد أقصى للمناطق اللي ملهاش اشتراطات، مش قاعدة تصميم.": "Building Law 119 of 2008 art.15: total height ≤ 1.5 × street width, capped at 36 m, plus Giza governor decisions 266/2026 (Awsim) and 267/2026 (Kerdasa) and Law 119/2008 art.15. This is a ceiling for areas with no controls of their own, not a design rule."};
+var FRAG=[
+  [/هيئة المجتمعات العمرانية، كراسة بيت الوطن 11 \(June 2026\), ص4–5\. تعريف النسبة للبصمة غير مؤكد of الجدول\./g,'NUCA, Beit El-Watan booklet 11 (June 2026), pp.4-5. The table does not state how the ratio is defined for the footprint.'],
+  [/\(أهلية الفناء\/التهوية الصناعية غير مؤكدة\)/g,'(courtyard / mechanical ventilation eligibility unconfirmed)'],
+  [/؛ الخلوص والكوبستة تحتاج مراجعة منفصلة/g,'; clearance and coping need a separate review'],
+  [/فحص هندسي داخل Floor وفق الفتحات الفعلية، وليس تصديق إخلاء/g,'an engineering check inside the floor against the real openings, not a clearance certificate'],
+  [/اتشال ([\d.,]+) تصميم قبل الترتيب بسبب أخطاء هندسية قاطعة:/g,'$1 designs were dropped before ranking for hard engineering faults:'],
+  [/غرفة نوم من غير شباك على حيطة خارجية/g,'bedroom with no window on an external wall'],
+  [/غرفة طويلة وضيقة/g,'long narrow room'],
+  [/غرفة ماستر/g,'Master bedroom'],
+  [/غرفة نوم/g,'Bedroom'],
+  [/حمام ضيوف/g,'Guest WC'],
+  [/\(دور ([\d]+)\)/g,'(floor $1)'],
+  [/نسبة الطول للعرض ([\d.]+)، الحد المسموح ([\d.]+)/g,'length/width $1, limit $2'],
+  [/وزارة الإسكان والمرافق — لائحة 144\/2009/g,'Ministry of Housing - Regulation 144/2009'],
+  [/قاعدة برنامج/g,'program rule'],
+  [/قانون 119\/2008/g,'Law 119/2008'],
+  [/undefined\s*·\s*/g,''],
+  [/ج\.\s*م|ج\.m/g,'EGP'],
+  [/م²/g,'m²'],[/م³/g,'m³'],[/م\.ط/g,'m'],[/كيلو باسكال/g,'kPa'],[/كيلو نيوتن/g,'kN'],
+  [/([\d])\s*م(?![\u0600-\u06FF])/g,'$1 m'],
+  [/صفحة (\d+)/g,'Page $1'],
+  [/دور (\d+):/g,'Floor $1:'],
+  [/الدور (\d+)/g,'Floor $1'],
+  [/العدد (\d+)/g,'Count $1'],
+  [/(\d+) بند/g,'$1 items'],
+  [/بسطة ([\d.]+)/g,'landing $1'],
+  [/مطلوب (\d+) \/ متوفر/g,'$1 required / '],
+  [/القاعدة: البحر حتى (\d+)/g,'Rule: up to a $1 m span'],
+  [/افتراض: (\d+)% من مساحة ([\d.]+) m² غير مبنية/g,'Assumption: $1% of the $2 m² is unbuilt'],
+  [/الإجمالي التقديري:/g,'Estimated total:'],
+  [/تفضل معاه القواعد التقريبية معقولة/g,'the approximate rules stay reasonable'],
+  [/اختبار رقمي أولي على عناصر الرسم، يحتاج مراجعة مهندس\.?/g,'a preliminary numeric test on the drawing elements, needs an engineer review.'],
+  [/البحر حتى (\d+(?:\.\d+)?) m/g,'up to a $1 m span'],
+  [/اختبار رقمي أولي على عناصر الرسم،/g,'a preliminary numeric test on the drawing elements,'],
+  [/\((\d+) عمود (\d+)×(\d+) سم\)/g,'($1 columns $2x$3 cm)'],
+  [/القسم الرابع، والبنود اللي البرنامج مش قادر يتحقق منها مكتوبة «مش متحقق» في القسم الخامس\./g,'section 4, and the items the program cannot verify are marked "not verified" in section 5.'],
+  [/عمود (\d+)/g,'$1 columns'],
+  [/سم\b/g,'cm'],
+  [/سلم /g,'Stair '],
+  [/^سلم$/g,'Stair'],
+  [/على عناصر الرسم،/g,'on the drawing elements,'],
+  [/القواعد المطبّقة مكتوبة في/g,'the rules applied are written in'],
+  [/غير مبنية/g,'is unbuilt']
+];
+function fixText(t){
+  var lead=(t.match(/^\s*/)||[''])[0], trail=(t.match(/\s*$/)||[''])[0], core=t.trim();
+  core=core.replace(/[٠-٩]/g,function(d){return String(ARD.indexOf(d));});
+  for(var i=0;i<DYN.length;i++) core=core.replace(DYN[i][0],DYN[i][1]);
+  if(EXACT[core]) return lead+EXACT[core]+trail;
+  var s=core.replace(/\s+/g,' ');
+  if(EXACT[s]) return lead+EXACT[s]+trail;
+  for(var j=0;j<FRAG.length;j++) core=core.replace(FRAG[j][0],FRAG[j][1]);
+  return lead+core+trail;
+}
+function isEN(){return (document.documentElement.lang||'').toLowerCase().indexOf('en')===0;}
+function walk(root){
+  var changed=0,n,it=document.createNodeIterator(root,NodeFilter.SHOW_TEXT,null);
+  while((n=it.nextNode())){
+    var p=n.parentNode;
+    if(!p||/^(SCRIPT|STYLE)$/.test(p.tagName)) continue;
+    if(p.closest&&p.closest('#blang')) continue;
+    var v=n.nodeValue;
+    if(!v||!/[\u0600-\u06FF\u0660-\u0669]/.test(v)) continue;
+    var w=fixText(v);
+    if(w!==v){ if(n.__swv==null) n.__swv=v; n.nodeValue=w;changed++;}
+  }
+  var nodes=root.querySelectorAll?root.querySelectorAll('[placeholder],[title]'):[];
+  for(var i=0;i<nodes.length;i++){(function(el){
+    ['placeholder','title'].forEach(function(a){var b=el.getAttribute(a);
+      if(b&&/[\u0600-\u06FF]/.test(b)){var c=fixText(b); if(c!==b){el.setAttribute(a,c);changed++;}}});
+  })(nodes[i]);}
+  return changed;
+}
+function sweep(){ if(!isEN()||!document.body) return 0; return walk(document.body); }
+function restore(){
+  if(!document.body) return 0; var n,k=0,it=document.createNodeIterator(document.body,NodeFilter.SHOW_TEXT,null);
+  while((n=it.nextNode())){ if(n.__swv!=null&&n.nodeValue!==n.__swv){ n.nodeValue=n.__swv; k++; } }
+  var nodes=document.body.querySelectorAll('[data-swp]');
+  for(var i=0;i<nodes.length;i++){(function(el){ var a=el.getAttribute('data-swp'); if(a){ el.setAttribute('placeholder',a); el.removeAttribute('data-swp'); } })(nodes[i]);}
+  return k;
+}
+window.__enRestore=restore;
+window.__enSweep=sweep; window.__enFix=fixText;
+var timer=null;
+function later(){ if(timer) clearTimeout(timer); timer=setTimeout(function(){timer=null; if(isEN()) sweep(); else restore();},70); }
+function start(){ if(!document.body) return;
+  try{ new MutationObserver(later).observe(document.body,{childList:true,subtree:true,characterData:true}); }catch(e){}
+  window.addEventListener('vvlang', function(){ setTimeout(later,0); setTimeout(later,250); });
+  later(); setTimeout(later,400); setTimeout(later,1200); }
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
+})();
+</script>
+
+<script>
+/* VVerse guard: no source code may ever show up as page text. If a stray copy of a script body lands in the
+   document as text (a bad paste, a broken re-serialisation, an odd viewer), it is hidden, never shown. */
+(function () {
+  'use strict';
+  var MARKS = ['function printHTML(', 'const DOCEN', 'count: sheets.length', 'function build_ov()', 'VVSH = api'];
+  function clean() {
+    try {
+      var hits = [], tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n;
+      while ((n = tw.nextNode())) {
+        var p = n.parentNode;
+        if (!p || /^(SCRIPT|STYLE)$/.test(p.tagName)) continue;
+        var t = n.nodeValue || '';
+        for (var i = 0; i < MARKS.length; i++) { if (t.indexOf(MARKS[i]) >= 0) { hits.push(p); break; } }
+      }
+      hits.forEach(function (el) { var box = (el.closest && el.closest('div')) || el; box.style.display = 'none'; });
+      return hits.length;
+    } catch (e) { return 0; }
+  }
+  window.__codeGuard = clean;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(clean, 500); });
+  else setTimeout(clean, 500);
+  window.addEventListener('load', function () { setTimeout(clean, 300); });
+})();
+</script>
 </body></html>
