@@ -131,7 +131,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
 #b3dopen{width:100%;padding:12px;font-size:15px}
 #legal{font-size:11px!important}}
 </style></head><body data-step="1">
-<div id="top"><b>VVERSE CAD</b><span class="tag">نسخة تجريبية</span><small id="sub"></small>
+<div id="top"><b>VVERSE CAD</b><span class="tag">نسخة تجريبية</span><span class="tag" id="engver" title="رقم إصدار المحرك">ENG 37</span><small id="sub"></small>
 <div class="tbr">
 <div class="menu"><button class="pri big" id="bdln">نزّل المخطط <span style="font-size:11px">▾</span></button>
 <div class="mlist" id="dlList"><div class="mh">صيغ التنزيل</div>
@@ -440,7 +440,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
       if (floors === 1) { for (let i = 0; i < beds; i++) out.push(i === 0 ? 'masterBed' : 'bed'); const nb = Math.max(1, Math.ceil(beds / 2)); for (let i = 0; i < nb; i++) out.push(i === 0 ? 'masterBath' : 'bath'); }
       if (A > 190) out.push('study');
       if (A > 250) out.push('living', 'bath');
-      if (A > 350) out.push('bed', 'bed');
+      if (!V._fixedBeds && A > 350) out.push('bed', 'bed');
       if (A > 450) out.push('salon', 'bath', 'storage');
       return uniqProg(out);
     }
@@ -448,7 +448,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     for (let i = 0; i < n; i++) out.push(fi === 1 && i === 0 ? 'masterBed' : (i % 3 === 2 ? 'kidsBed' : 'bed'));
     const nb = Math.max(1, Math.ceil(n / 2)); for (let i = 0; i < nb; i++) out.push(fi === 1 && i === 0 ? 'masterBath' : 'bath');
     if (A > 100) out.push('lounge'); if (A > 150) out.push('study');
-    if (A > 250) out.push('bed', 'bath'); if (A > 380) out.push('bed', 'bath', 'storage');
+    if (!V._fixedBeds && A > 250) out.push('bed', 'bath'); if (!V._fixedBeds && A > 380) out.push('bed', 'bath', 'storage');
     return uniqProg(out);
   }
   /* one laundry, one storage, one living per floor: the size rules used to stack a second one
@@ -700,10 +700,70 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
         y += depF[k]; });
     });
     const fl = { index: fi, W, H, rooms, sx, sw, stairId: stair.id, doors: [], windows: [], opens: [] };
+    carveCorridors(fl);
     placeOpenings(fl);
     finishFloorApertures(fl);
     return fl;
   }
+
+  /* A corridor is circulation, not a room: when a stair, a lift or a shaft lands on top of it the corridor is split
+     around the obstacle instead of overlapping it. Overlapping rooms are the one error a drawing must never ship. */
+  function carveCorridors(fl) {
+    const OB = ['stair', 'lift', 'shaft'];
+    const obs = (fl.rooms || []).filter(r => OB.includes(r.type) && !r.unit);
+    if (!obs.length) return 0;
+    let cuts = 0; const out = [];
+    (fl.rooms || []).forEach(r => {
+      const isC = r.spine || r.type === 'corridor';
+      if (!isC) { out.push(r); return; }
+      let parts = [{ x: r.x, y: r.y, w: r.w, h: r.h }];
+      obs.forEach(o => {
+        const next = [];
+        parts.forEach(p => {
+          const ix = Math.min(p.x + p.w, o.x + o.w) - Math.max(p.x, o.x);
+          const iy = Math.min(p.y + p.h, o.y + o.h) - Math.max(p.y, o.y);
+          if (ix <= 0.02 || iy <= 0.02) { next.push(p); return; }
+          cuts++;
+          [{ x: p.x, y: p.y, w: o.x - p.x, h: p.h },
+           { x: o.x + o.w, y: p.y, w: (p.x + p.w) - (o.x + o.w), h: p.h },
+           { x: Math.max(p.x, o.x), y: p.y, w: Math.min(p.x + p.w, o.x + o.w) - Math.max(p.x, o.x), h: o.y - p.y },
+           { x: Math.max(p.x, o.x), y: o.y + o.h, w: Math.min(p.x + p.w, o.x + o.w) - Math.max(p.x, o.x), h: (p.y + p.h) - (o.y + o.h) }]
+            .forEach(q => { if (q.w >= 1.0 && q.h >= 1.0) next.push(q); });
+        });
+        parts = next;
+      });
+      parts.forEach((p, i) => out.push(Object.assign({}, r, { x: r2(p.x), y: r2(p.y), w: r2(p.w), h: r2(p.h), id: i === 0 ? r.id : r.id + '_c' + i })));
+    });
+    fl.rooms = out;
+    return cuts;
+  }
+  V.carveCorridors = carveCorridors;
+  /* One rule the drawing must never break: two rooms cannot occupy the same floor area. Exports and drawing call this. */
+  function roomOverlaps(floors) {
+    const bad = [];
+    (floors || []).forEach(fl => {
+      const R = (fl.rooms || []).filter(r => !r.fixture);
+      for (let i = 0; i < R.length; i++) for (let j = i + 1; j < R.length; j++) {
+        const a = R[i], b = R[j];
+        const ix = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
+        const iy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+        if (ix > 0.02 && iy > 0.02) bad.push({ floor: fl.index, a: a.type, b: b.type, area: r2(ix * iy), ax: a.x, ay: a.y, aw: a.w, ah: a.h, bx: b.x, by: b.y, bw: b.w, bh: b.h });
+      }
+    });
+    return bad;
+  }
+  V.roomOverlaps = roomOverlaps;
+  /* the second half of the same rule: the rooms of a floor cannot add up to more than the floor itself */
+  function areaOverrun(floors) {
+    const bad = [];
+    (floors || []).forEach(fl => {
+      const R = (fl.rooms || []).filter(r => !r.fixture);
+      const sum = R.reduce((s, r) => s + r.w * r.h, 0), fa = fl.W * fl.H;
+      if (sum > fa + 0.5) bad.push({ floor: fl.index, sum: r2(sum), area: r2(fa), over: r2(sum - fa) });
+    });
+    return bad;
+  }
+  V.areaOverrun = areaOverrun;
 
   /* openings: doors on spine for each room, annex doors from neighbouring room, entry door, windows on exterior walls */
   function shareEdge(a, b) {
@@ -982,6 +1042,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
 
   /* ---------- Whole project: plot + city rules -> refuse or candidates ---------- */
   function project(inp) {
+    V._fixedBeds = !!(inp && +inp.beds > 0);   /* the user named the bedroom count: no area-driven extras on top of it */
     plotPoly(inp.plot); const badShape = inp.plot && inp.plot.bad;
     if (badShape) return { poly: plotPoly(inp.plot), fit: null, rules: { name: 'شكل القطعة', nameEn: 'Plot shape' }, refusals: [{ ar: badShape + ' عدّل مقاس القطع أو اختار «مستطيل».', en: 'The corner cut is larger than the plot: each cut side must be smaller than the shortest plot side.', src: '' }], warnings: [], candidates: null };
     const covIn = +(inp.manual && inp.manual.cov);
@@ -1621,7 +1682,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
       const mgrH = Math.min(cc.mgrW, free);
       const mgr = add('offMgr', 0, y, rw, mgrH);
       y = y + (mgr ? mgr.h : 0);
-      if (free - mgrH > 1.5) add('offMgr', 0, y, rw, free - mgrH);   /* second small office in the leftover */
+      if (free - mgrH > 1.5) { const h2 = Math.min(free - mgrH, 6.0); add('offMgr', 0, y, rw, h2); y += h2; }   /* a second small office, and the depth left over goes to the open workspace */
       /* the pantry and the WC keep real minimums: 3 m2 for the pantry, 2.5 m2 for the WC, and they are skipped rather than drawn as slivers */
       const servH2 = Math.min(3.0, Math.max(0, H - y));
       const pw = Math.min(Math.max(1.6, rw * 0.5), rw * 0.6);
@@ -1663,7 +1724,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
     /* a big hall gets an island display block with aisles around it, so 800 m2 is not one empty room */
     if (A >= 350 && dispW >= 7 && dD >= 6.5) {
       const iw = r2(Math.min(dispW * 0.45, 9)), ih = r2(Math.min(dD * 0.42, 6));
-      add('shopDisplay', r2((dispW - iw) / 2), r2((dD - ih) / 2), iw, ih, { island: 1 });
+      add('shopDisplay', r2((dispW - iw) / 2), r2((dD - ih) / 2), iw, ih, { island: 1, fixture: 1 });
     }
     const corr = add('corridor', 0, dD, W, cw, { spine: 1 });
     const wcColW = clamp(Math.max(1.7, Math.sqrt(wcA) + 0.2), 1.7, Math.max(1.7, W * 0.3));
@@ -3417,6 +3478,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
       } else {
         units.forEach((u, ui) => { const key = f + ',' + ui; const wantB = Math.max(1, Math.min(3, S.bedsPerUnit || 1)); const autoB = wantB === 1 ? Math.min(3, Math.max(1, Math.floor((u.w * u.h) / 95))) : wantB; const p = Object.assign({ beds: Math.max(wantB, autoB), seed: 1 + ui + 5 * (S.seedVar || 0), extras: [] }, S.base[ui] || {}, S.over[key] || {}); const uid = 'F' + f + '-U' + (ui + 1); const mk = (tp, x, y, w, h, ex) => add(tp, x, y, w, h, ex); layoutUnit(u, p, uid, mk); compactWet(rooms); meta.push({ id: uid, floor: f, idx: ui, rect: u, params: p }); });
       }
+      V.carveCorridors(fl);   /* the lift and the stair sit in the core: the landing is split around them, never under them */
       const swarn = []; if (f > 0) { carveShafts(fl, W, H, swarn); if (swarn.length) fl.shaftWarn = swarn; }
       // doors
       const corrCore = rooms.filter(r => r.landing);
@@ -4506,15 +4568,36 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
   });
   window.VVUI.edit = doEdit; window.VVUI.selectRoom = (fi, id) => { $('efl').value = String(fi); esel = { fi, id }; fillRooms(true); };
   // DXF
-  function exportDXF() { if (!res || !res.candidates) { say('لا يوجد تصميم للتصدير'); return null; } const dxf = VVDXF.toDXF(res, res.candidates[cur]); const blob = new Blob([dxf], { type: 'application/dxf' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'vverse-' + (mode() === 'apt' ? 'apartments' : 'villa') + '-plot' + (+$('w').value || 0) + 'x' + (+$('d').value || 0) + '-design' + (cur + 1) + '.dxf'; document.body.appendChild(a); a.click(); a.remove(); say(LOG('تصدير DXF: ' + a.download + ' (' + dxf.length + ' بايت، بالمتر، والطبقات ' + Object.keys(V.LAYERS).join(', ') + ')', 'DXF exported: ' + a.download + ' (' + dxf.length + ' bytes, meters, layers ' + Object.keys(V.LAYERS).join(', ') + ')')); return dxf; }
+  /* the same audit the export uses, exposed so a test can ask the live page for the current drawing */
+  function auditNow() {
+    const c = res && res.candidates ? res.candidates[cur] : null;
+    if (!c) return { ok: true, overlaps: [], overrun: [] };
+    const ov = V.roomOverlaps ? V.roomOverlaps(c.floors) : [], over = V.areaOverrun ? V.areaOverrun(c.floors) : [];
+    return { ok: !ov.length && !over.length, overlaps: ov, overrun: over, score: c.score, designs: res.candidates.length };
+  }
+  /* no drawing leaves the page with two rooms on top of each other: the export stops and names them */
+  function noOverlap(what) {
+    const c = res && res.candidates ? res.candidates[cur] : null;
+    if (!c) return true;
+    const bad = V.roomOverlaps ? V.roomOverlaps(c.floors) : [];
+    const over = V.areaOverrun ? V.areaOverrun(c.floors) : [];
+    if (!bad.length && !over.length) return true;
+    if (over.length && !bad.length) { say('التصدير ' + what + ' موقوف: مساحة أوض الدور ' + over[0].sum + ' م² أكبر من مساحة الدور ' + over[0].area + ' م² (دور ' + over[0].floor + ').'); return false; }
+    const nm = t => (V.ROOMS && V.ROOMS[t] ? V.ROOMS[t].ar : t);
+    const names = bad.slice(0, 3).map(o => nm(o.a) + ' × ' + nm(o.b) + ' (' + o.area + ' م²)').join('، ');
+    say('التصدير ' + what + ' موقوف: في ' + bad.length + ' تداخل بين أوض في الرسم — ' + names + (bad.length > 3 ? ' وغيرها' : '') + '. صلّح التصميم أو ولّد غيره.');
+    return false;
+  }
+  function exportDXF() { if (!res || !res.candidates) { say('لا يوجد تصميم للتصدير'); return null; } if (!noOverlap('DXF')) return null; const dxf = VVDXF.toDXF(res, res.candidates[cur]); const blob = new Blob([dxf], { type: 'application/dxf' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'vverse-' + (mode() === 'apt' ? 'apartments' : 'villa') + '-plot' + (+$('w').value || 0) + 'x' + (+$('d').value || 0) + '-design' + (cur + 1) + '.dxf'; document.body.appendChild(a); a.click(); a.remove(); say(LOG('تصدير DXF: ' + a.download + ' (' + dxf.length + ' بايت، بالمتر، والطبقات ' + Object.keys(V.LAYERS).join(', ') + ')', 'DXF exported: ' + a.download + ' (' + dxf.length + ' bytes, meters, layers ' + Object.keys(V.LAYERS).join(', ') + ')')); return dxf; }
+  window.VVUI.auditNow = auditNow;
   window.VVUI.exportDXF = exportDXF;
-  function exportPDF() { if (!res || !res.candidates) { say('لا يوجد تصميم للتصدير'); return null; } const meta = { project: ($('pname') || {}).value, office: ($('poffice') || {}).value, client: ($('pclient') || {}).value, by: ($('pby') || {}).value }; return VVSH.open(res, res.candidates[cur], meta, { size: (($('psheet') || {}).value) || 'A3' }); }
+  function exportPDF() { if (!res || !res.candidates) { say('لا يوجد تصميم للتصدير'); return null; } if (!noOverlap('PDF')) return null; const meta = { project: ($('pname') || {}).value, office: ($('poffice') || {}).value, client: ($('pclient') || {}).value, by: ($('pby') || {}).value }; return VVSH.open(res, res.candidates[cur], meta, { size: (($('psheet') || {}).value) || 'A3' }); }
   window.VVUI.exportPDF = exportPDF; const _bp = $('bpdf'); if (_bp) _bp.onclick = exportPDF;
   $('bdxf').onclick = exportDXF;
   // engineering sheets -> PDF (print dialog)
   // IFC (Revit)
   function exportELEV() { if (!res || !res.candidates) { say('لا يوجد تصميم للتصدير'); return null; } const sk = VVELEV.getStyle(); const dxf = VVELEV.toDXF(res.candidates[cur], sk); const blob = new Blob([dxf], { type: 'application/dxf' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'vverse-elevations-' + sk + '-' + (+$('w').value || 0) + 'x' + (+$('d').value || 0) + '-design' + (cur + 1) + '.dxf'; document.body.appendChild(a); a.click(); a.remove(); say('Elevations DXF exported: ' + a.download + ' (4 faces, style ' + sk + ', meters, layers A-ELEV*)'); return dxf; }
-  function exportIFC() { if (!res || !res.candidates) { say('لا يوجد تصميم للتصدير'); return null; } const r = VVIFC.toIFC(res, res.candidates[cur]); const blob = new Blob([r.text], { type: 'application/x-step' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'vverse-' + (mode() === 'apt' ? 'apartments' : 'villa') + '-plot' + (+$('w').value || 0) + 'x' + (+$('d').value || 0) + '-design' + (cur + 1) + '.ifc'; document.body.appendChild(a); a.click(); a.remove(); say(LOG('تصدير IFC: ' + a.download + ' (' + r.text.length + ' بايت، IFC2X3، بالمتر. ' + r.stats.storeys + ' أدوار، ' + r.stats.walls + ' حائط، ' + r.stats.columns + ' عمود، ' + r.stats.doors + ' باب، ' + r.stats.windows + ' شباك، ' + r.stats.spaces + ' فراغ)', 'IFC exported: ' + a.download + ' (' + r.text.length + ' bytes, IFC2X3, metres. ' + r.stats.storeys + ' storeys, ' + r.stats.walls + ' walls, ' + r.stats.columns + ' columns, ' + r.stats.doors + ' doors, ' + r.stats.windows + ' windows, ' + r.stats.spaces + ' spaces)')); return r; }
+  function exportIFC() { if (!res || !res.candidates) { say('لا يوجد تصميم للتصدير'); return null; } if (!noOverlap('IFC')) return null; const r = VVIFC.toIFC(res, res.candidates[cur]); const blob = new Blob([r.text], { type: 'application/x-step' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'vverse-' + (mode() === 'apt' ? 'apartments' : 'villa') + '-plot' + (+$('w').value || 0) + 'x' + (+$('d').value || 0) + '-design' + (cur + 1) + '.ifc'; document.body.appendChild(a); a.click(); a.remove(); say(LOG('تصدير IFC: ' + a.download + ' (' + r.text.length + ' بايت، IFC2X3، بالمتر. ' + r.stats.storeys + ' أدوار، ' + r.stats.walls + ' حائط، ' + r.stats.columns + ' عمود، ' + r.stats.doors + ' باب، ' + r.stats.windows + ' شباك، ' + r.stats.spaces + ' فراغ)', 'IFC exported: ' + a.download + ' (' + r.text.length + ' bytes, IFC2X3, metres. ' + r.stats.storeys + ' storeys, ' + r.stats.walls + ' walls, ' + r.stats.columns + ' columns, ' + r.stats.doors + ' doors, ' + r.stats.windows + ' windows, ' + r.stats.spaces + ' spaces)')); return r; }
   window.VVUI.exportIFC = exportIFC;
   $('bifc').onclick = exportIFC;
   function cmd(t) {
