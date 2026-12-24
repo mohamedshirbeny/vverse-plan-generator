@@ -119,6 +119,7 @@ body[data-step="3"] #left,body[data-step="3"] #cv{display:none!important}
 #modesel{flex-wrap:nowrap!important;gap:3px!important}#modesel .mbtn{flex:1 1 0;min-width:0;padding:6px 2px;font-size:11px;white-space:nowrap;background:#1b222b;color:#c9d4e2;border:1px solid #3a4553;border-radius:5px}
 #modesel .mbtn.on{background:#e8801f;color:#111;border-color:#e8801f;font-weight:700}
 #cvwrap{height:62vh;min-height:320px}
+html[lang="en"] #nav,html[lang="en"] #nav .chips{direction:ltr}
 #zoombar{position:absolute;left:8px;top:8px;display:flex;gap:6px;z-index:4}
 #zoombar button{width:38px;height:38px;font-size:18px;line-height:1;background:rgba(20,28,38,.86);color:#e6edf5;border:1px solid #35506b;border-radius:8px;padding:0}
 #zoombar button:active{background:#28405a}
@@ -2823,20 +2824,34 @@ button:focus,select:focus,input:focus,textarea:focus,summary:focus,a:focus{outli
 
   function compute(res, cand) {
     const L = V.LAW; const FH = L.floorH;
-    const items = []; const rooms = []; let concM3 = 0;
+    const items = []; const rooms = []; let concM3 = 0; const whyMap = {};
     const push = (sec, id, ar, en, unit, qty, note, noteEn, assum, pk) => items.push({ sec, id, ar, en, unit, qty: r2(qty), note: note || '', noteEn: noteEn || '', assum: !!assum, pk: pk || '' });
 
     cand.floors.forEach(fl => {
       /* wall lengths (long side minus thickness), split ext/int — same method as takeoff */
       let extLen = 0, intLen = 0;
-      V.wallRects(fl, true).forEach(r => { const len = Math.max(r.w, r.h) - (r.ext ? L.wallExt : L.wallInt); if (r.ext) extLen += len; else intLen += len; });
-      const openExt = fl.doors.filter(d => d.kind === 'entry').reduce((s, d) => s + d.w * DOOR_H, 0) + fl.windows.reduce((s, w) => s + w.w * (w.h || WIN_H), 0);
-      const openInt = fl.doors.filter(d => d.kind !== 'entry').reduce((s, d) => s + d.w * DOOR_H, 0);
+      V.wallRects(Object.assign({}, fl, { doors: [], windows: [] }), true).forEach(r => { const len = Math.max(r.w, r.h) - (r.ext ? L.wallExt : L.wallInt); if (r.ext) extLen += len; else intLen += len; });
+      const onEdge = d => d.kind === 'entry' || Math.abs(d.pos) < 0.02 || Math.abs(d.pos - (d.orient === 'h' ? fl.H : fl.W)) < 0.02;
+        const openExt = fl.doors.filter(onEdge).reduce((s, d) => s + d.w * DOOR_H, 0) + fl.windows.reduce((s, w) => s + w.w * (w.h || WIN_H), 0);
+      const openInt = fl.doors.filter(d => !onEdge(d)).reduce((s, d) => s + d.w * DOOR_H, 0);
       const extNet = Math.max(0, extLen * FH - openExt);
       const intNet = Math.max(0, intLen * FH - openInt);
 
-      /* concrete: columns + slab (+ balconies) */
+      /* quantity tree: what each number is made of */
+      const walls = V.wallRects(Object.assign({}, fl, { doors: [], windows: [] }), true);
       const cols = V.columnRects(fl);
+      const WE = walls.filter(r => r.ext), WI = walls.filter(r => !r.ext);
+      const n2 = x => r2(x).toFixed(2);
+      const why = (id, f, fe, els, review) => { why.m[id] = { f, fe, els, review, fl }; };
+      why.m = whyMap;
+      const lenE = n2(extLen), lenI = n2(intLen);
+      why('mext' + fl.index, '(' + lenE + ' م طول × ' + FH + ' م ارتفاع − ' + n2(openExt) + ' م² فتحات) × ' + L.wallExt + ' م سمك', '(' + lenE + ' m length x ' + FH + ' m height - ' + n2(openExt) + ' m2 openings) x ' + L.wallExt + ' m thick', WE);
+      why('mint' + fl.index, lenI + ' م طول × ' + FH + ' م ارتفاع − ' + n2(openInt) + ' م² فتحات أبواب', lenI + ' m length x ' + FH + ' m height - ' + n2(openInt) + ' m2 door openings', WI);
+      why('pint' + fl.index, 'حوائط داخلية ' + n2(intNet) + ' م² × وجهين + الوجه الداخلي للخارجية ' + n2(extNet) + ' م²', 'internal walls ' + n2(intNet) + ' m2 x 2 faces + inner face of external ' + n2(extNet) + ' m2', walls);
+      why('pext' + fl.index, 'صافي مسطح الحوائط الخارجية ' + n2(extNet) + ' م²', 'net external wall area ' + n2(extNet) + ' m2', WE);
+      why('col' + fl.index, cols.length + ' عمود × قطاع العمود × ' + FH + ' م ارتفاع (مجموع القطاعات ' + n2(cols.reduce((a, c) => a + c.w * c.h, 0)) + ' م²)', cols.length + ' columns x section x ' + FH + ' m height (total section ' + n2(cols.reduce((a, c) => a + c.w * c.h, 0)) + ' m2)', cols, true);
+
+      /* concrete: columns + slab (+ balconies) */
       const colM3 = cols.reduce((s, c) => s + c.w * c.h * FH, 0);
       const slabM2 = fl.W * fl.H;
       const balcM2 = (fl.balconies || []).reduce((s, b) => s + b.w * b.h, 0);
@@ -2971,6 +2986,7 @@ button:focus,select:focus,input:focus,textarea:focus,summary:focus,a:focus{outli
     if (typeof window !== 'undefined' && window.VVSYS && VVSYS.boqExtra) { try { VVSYS.boqExtra(res, cand).forEach(it => items.push(it)); } catch (e) { } }
     const order = Object.keys(SEC);
     items.sort((a, b2) => order.indexOf(a.sec) - order.indexOf(b2.sec)); // group by section, floors in insertion order
+    items.forEach(it => { if (whyMap[it.id]) it.why = whyMap[it.id]; });
     return { items, rooms, concM3: r2(concM3) };
   }
 
@@ -3050,6 +3066,17 @@ button:focus,select:focus,input:focus,textarea:focus,summary:focus,a:focus{outli
     });
     return h + '</td></tr>';
   }
+  const openWhy = {};
+  function whyRow(it, en) {
+    const w = it.why; if (!w || !openWhy[it.id]) return '';
+    const W = w.fl.W, H = w.fl.H;
+    const rc = (r, c) => '<rect x="' + (r.x - (w.fl.x || 0)) + '" y="' + (r.y - (w.fl.y || 0)) + '" width="' + r.w + '" height="' + r.h + '" fill="' + c + '"/>';
+    const base = V.wallRects(w.fl, true).map(r => rc(r, '#4a5666')).join('');
+    const hi = w.els.map(r => rc(r, '#ffb000')).join('');
+    const st = w.review ? (en ? 'Needs engineer review' : 'محتاج مراجعة مهندس') : it.assum ? (en ? 'Includes an assumption' : 'فيه افتراض') : (en ? 'Computed from the drawing' : 'محسوب من الرسم');
+    return '<tr class="boqtr"><td colspan="7"><b>' + (en ? 'Where does ' : 'الرقم ') + it.qty + ' ' + UNIT[it.unit][en ? 'en' : 'ar'] + (en ? ' come from?' : ' جه منين؟') + '</b><br>' + (en ? w.fe : w.f) + '<br>' + (en ? 'Elements: ' : 'عدد العناصر: ') + w.els.length + ' · ' + (en ? 'Status: ' : 'الحالة: ') + st +
+      '<br><svg viewBox="-0.3 -0.3 ' + (W + 0.6) + ' ' + (H + 0.6) + '" style="width:100%;max-width:320px;max-height:320px;background:#10151c;direction:ltr" role="img" aria-label="' + (en ? 'Highlighted elements' : 'العناصر المحسوبة') + '">' + base + hi + '</svg></td></tr>';
+  }
   function render(box, res, cand) {
     lastCtx = { box, res, cand };
     if (!box) return;
@@ -3073,9 +3100,9 @@ button:focus,select:focus,input:focus,textarea:focus,summary:focus,a:focus{outli
             return '<small style="color:#8fa0b4">' + (e.est ? T('تقديري: ', 'estimate: ') : '') + (e.url ? '<a href="' + e.url + '" target="_blank" rel="noopener" style="color:#9fc0e0">' + label + '</a>' : label) + '</small>';
           })());
       const dateCell = !e ? '<small style="color:#7b8794">' + T('مفيش سعر منشور', 'no published price') + '</small>' : (e.user ? '<small>-</small>' : '<small>' + (e.asof || (PRICES && PRICES.asof) || '-') + '</small>');
-      h += '<tr><td>' + (en ? it.en : it.ar) + (it.assum ? ' <small class="boqas">(' + T('افتراض', 'assumed') + ')</small>' : '') + (it.note ? '<br><small>' + (en ? it.noteEn : it.note) + '</small>' : '') + '</td><td>' + UNIT[it.unit][en ? 'en' : 'ar'] + '</td>' + qtyCell(it, cand, en) +
+      h += '<tr><td>' + (it.why ? '<button type="button" data-why="' + it.id + '" style="font-size:11px;background:#28405a;color:#fff;border:0;border-radius:4px;padding:2px 6px;margin-inline-end:4px">' + (en ? 'Why?' : 'منين؟') + '</button>' : '') + (en ? it.en : it.ar) + (it.assum ? ' <small class="boqas">(' + T('افتراض', 'assumed') + ')</small>' : '') + (it.note ? '<br><small>' + (en ? it.noteEn : it.note) + '</small>' : '') + '</td><td>' + UNIT[it.unit][en ? 'en' : 'ar'] + '</td>' + qtyCell(it, cand, en) +
         '<td><input class="boqp" data-id="' + it.id + '" aria-label="' + (en ? 'Unit price: ' : 'سعر الوحدة: ') + (en ? it.en : it.ar).replace(/"/g, '') + '" type="number" min="0" step="any" style="width:70px" value="' + pv + '">' + (e && e.user ? ' <small class="boqas">*</small>' : '') + '</td>' +
-        '<td class="boqt' + it.id + '">' + (tot ? Number(r2(tot)).toLocaleString('en-US', { maximumFractionDigits: 2 }) : '') + '</td><td class="boqsrc">' + srcCell + '</td><td class="boqdt">' + dateCell + '</td></tr>' + traceRow(it, cand, en, e);
+        '<td class="boqt' + it.id + '">' + (tot ? Number(r2(tot)).toLocaleString('en-US', { maximumFractionDigits: 2 }) : '') + '</td><td class="boqsrc">' + srcCell + '</td><td class="boqdt">' + dateCell + '</td></tr>' + whyRow(it, en) + traceRow(it, cand, en, e);
     });
     const ps = priceSummary(res, cand, prices);
     const curS = ps.cur.s, curC = ps.cur.c;
@@ -3123,6 +3150,7 @@ button:focus,select:focus,input:focus,textarea:focus,summary:focus,a:focus{outli
     if (cand.edits && cand.edits.length) h += '<small class="boqedit">' + T('التصميم معدّل يدوياً (' + cand.edits.length + ' تعديل): الكميات محسوبة من الخطة المعدّلة.', 'Plan edited by hand (' + cand.edits.length + ' edits): quantities are computed from the edited plan.') + '</small>';
     h += '<small>' + T(EXCLUDED.ar, EXCLUDED.en) + '</small>';
     box.innerHTML = h;
+    box.querySelectorAll('[data-why]').forEach(el => el.onclick = () => { openWhy[el.dataset.why] = !openWhy[el.dataset.why]; render(box, res, cand); });
     box.querySelectorAll('.boqp').forEach(inp => inp.addEventListener('input', () => {
       const v = parseFloat(inp.value);
       if (v > 0) prices[inp.dataset.id] = v; else delete prices[inp.dataset.id];
@@ -5243,8 +5271,8 @@ window.VVUI = { redraw: () => { try { draw(); } catch (e) { } }, say, getState: 
       } else {
         d0.style.background = '#1f3524'; d0.style.border = '1px solid #4a9b5e';
         d0.innerHTML = en
-          ? '<b>' + hp + ' of ' + cands.length + ' design(s) passes every hard check.</b> Those are the ones you can build from; the rest are shown with their reason.'
-          : '<b>' + hp + ' من ' + cands.length + ' تصميم عدّى كل الفحوص الصلبة.</b> دول اللي ينفع تتبني عليهم، والباقي معروض بسبب رفضه.';
+          ? '<b>' + hp + ' of ' + cands.length + ' design(s) passes every hard check.</b> This is a preliminary check: an engineer must review before building. The rest are shown with their reason.' + (function(){var big=0;((cands[0]&&cands[0].floors)||[]).forEach(function(f){f.rooms.forEach(function(r){if(/^(bath|masterBath|wc)$/.test(r.type))big=Math.max(big,r.w*r.h);});});return big>12?'<br><b style="color:#ffb84d">'+((window.VVI18N&&VVI18N.lang==='en')?'Warning: a bathroom of '+big.toFixed(1)+' m² is unusually large, review it.':'تنبيه: فيه حمام مساحته '+big.toFixed(1)+' م²، كبير بشكل غير طبيعي، راجعه.')+'</b>':'';})()
+          : '<b>' + hp + ' من ' + cands.length + ' تصميم عدّى كل الفحوص الصلبة.</b> ده فحص مبدئي ولازم مهندس يراجع قبل التنفيذ، والباقي معروض بسبب رفضه.' + (function(){var big=0;((cands[0]&&cands[0].floors)||[]).forEach(function(f){f.rooms.forEach(function(r){if(/^(bath|masterBath|wc)$/.test(r.type))big=Math.max(big,r.w*r.h);});});return big>12?'<br><b style="color:#ffb84d">'+((window.VVI18N&&VVI18N.lang==='en')?'Warning: a bathroom of '+big.toFixed(1)+' m² is unusually large, review it.':'تنبيه: فيه حمام مساحته '+big.toFixed(1)+' م²، كبير بشكل غير طبيعي، راجعه.')+'</b>':'';})();
       }
       msgs.appendChild(d0);
     } catch (e) { }
