@@ -150,7 +150,7 @@ button{min-height:32px}
 button:focus,select:focus,input:focus,textarea:focus,summary:focus,a:focus{outline:2px solid #f2a052 !important;outline-offset:2px !important}
 #city{width:100%;max-width:100%;min-width:0;box-sizing:border-box;text-overflow:ellipsis;white-space:nowrap}@media (max-width:480px){#city{font-size:12px}}
 </style></head><body data-step="1">
-<div id="top"><b>VVERSE CAD</b><span class="tag">نسخة تجريبية</span><span class="tag" id="engver" title="رقم إصدار المحرك">ENG 79</span><small id="sub"></small>
+<div id="top"><b>VVERSE CAD</b><span class="tag">نسخة تجريبية</span><span class="tag" id="engver" title="رقم إصدار المحرك">ENG 80</span><small id="sub"></small>
 <div class="tbr">
 <div class="menu"><button class="pri big" id="bdln">نزّل المخطط <span style="font-size:11px">▾</span></button>
 <div class="mlist" id="dlList"><div class="mh">صيغ التنزيل</div>
@@ -208,7 +208,7 @@ button:focus,select:focus,input:focus,textarea:focus,summary:focus,a:focus{outli
 <div id="man" style="display:none"><h4>أرقام قطعتك</h4><small>الافتراضي من قرارا الجيزة 266 و267 لسنة 2026: نسبة إجمالي المسطحات 80% وارتداد أدنى 1.5 م وارتفاع 1.5 × عرض الشارع. كل رقم قابل للتعديل.</small><div class="row"><div><label>أمامي</label><input id="mf" type="number" value="1.5" step="0.5"></div><div><label>خلفي</label><input id="mr" type="number" value="1.5" step="0.5"></div><div><label>جانبي</label><input id="ms" type="number" value="1.5" step="0.5"></div></div><div class="row"><div><label>نسبة البناء % (إجمالي المسطحات)</label><input id="mc" type="number" value="80"></div><div><label>أدوار</label><input id="mn" type="number" value="3"></div></div></div>
 <div id="villaex"><div class="row"><div><label>عدد الأدوار</label><input id="fl" type="number" value="2" min="1" max="4"></div><div><label>غرف النوم في الوحدة (شاملة الماستر، 0 = تلقائي)</label><input id="beds" type="number" value="0" min="0" max="8"></div></div></div>
 <div id="aptex" style="display:none"><div class="row"><div><label>نوع الوحدة</label><select id="apttype"><option value="apt" selected>شقة</option><option value="duplex">دوبلكس (وحدتين على دورين بسلم داخلي)</option><option value="twin">توين (وحدتين متجاورتين منفصلتين)</option></select></div><div></div></div>
-<div class="row"><div><label>أدوار سكنية (فوق الجراج)</label><input id="aptfl" type="number" value="3" min="1" max="4"></div><div><label>وحدات في الدور (1-4)</label><input id="aptu" type="number" value="2" min="1" max="4"></div></div><div class="row"><div><label>غرف النوم في الوحدة (شاملة الماستر)</label><select id="aptbeds"><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option></select></div><div></div></div><div class="row"><div><label><input id="aptlift" type="checkbox" checked style="width:auto" aria-label="مصعد"> مصعد</label></div><div><label><input id="aptpool" type="checkbox" checked style="width:auto" aria-label="حمام سباحة مشترك"> حمام سباحة مشترك</label></div></div>
+<div class="row"><div><label>أدوار سكنية (فوق الجراج)</label><input id="aptfl" type="number" value="3" min="1" max="4"></div><div><label>وحدات في الدور (1-4)</label><input id="aptu" type="number" value="2" min="1" max="4"></div></div><div class="row"><div><label>غرف النوم في الوحدة (شاملة الماستر)</label><select id="aptbeds"><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option></select></div><div></div></div><div class="row"><div><label><input id="aptlift" type="checkbox" style="width:auto" aria-label="مصعد"> مصعد</label></div><div><label><input id="aptpool" type="checkbox" checked style="width:auto" aria-label="حمام سباحة مشترك"> حمام سباحة مشترك</label></div></div>
 <div class="row"><div><label>نسبة البناء المسموحة % (0 = مش محددة)</label><input id="far" type="number" value="0" min="0" max="600" step="5"></div><div><label>مساحة الأرض م² (0 = من القطعة)</label><input id="farplot" type="number" value="0" min="0" step="10"></div></div>
 <div id="farbar" style="font-size:11px;margin:2px 0 4px"></div><label>ترتيب الوحدات في الدور</label><select id="aptarr"><option value="auto">تلقائي (جنب بعض)</option><option value="side">جنب بعض (كلهم على الشارع)</option></select>
 <small>الدور الأرضي = جراج (بايلوتس) + مدخل. القواعد مقفولة في البرنامج.</small></div>
@@ -5175,6 +5175,14 @@ button:focus,select:focus,input:focus,textarea:focus,summary:focus,a:focus{outli
         d0.innerHTML = en
           ? '<b>' + cands.length + ' design(s) drawn, none passes a hard check.</b> The checks that failed: ' + names + '. Each one is shown below with its reason.'
           : '<b>' + cands.length + ' تصميم اترسم، ومفيش ولا واحد فيهم عدّى الفحوص الصلبة.</b> الفحوص اللي وقّعتهم: ' + names + '. كل واحد معروض تحت بسبب رفضه.';
+        /* ENG 80: lift ticked and the reach check is what failed: say the lift is the likely cause */
+        try {
+          if (mode() === 'apt' && $('aptlift') && $('aptlift').checked && hardFail.indexOf('reach') >= 0) {
+            d0.innerHTML += '<div style="margin-top:6px;font-weight:600">' + (en
+              ? 'The lift does not fit on this plot: no design connects every room with the lift drawn. Remove the lift or enlarge the plot.'
+              : 'المصعد مش ممكن على الأرض دي: مفيش تصميم بيطلّع كل الغرف متوصلة والمصعد مرسوم جواها. شيل المصعد أو كبّر الأرض.') + '</div>';
+          }
+        } catch (e) { }
       } else {
         d0.style.background = '#1f3524'; d0.style.border = '1px solid #4a9b5e';
         d0.innerHTML = en
@@ -5190,6 +5198,15 @@ button:focus,select:focus,input:focus,textarea:focus,summary:focus,a:focus{outli
       d.innerHTML = en ? 'No design was accepted. The floor footprint and built-area figures below are plot estimates only, not an accepted design.'
         : 'مفيش تصميم مقبول. أرقام بصمة الدور وإجمالي المسطحات تحت تقديرية من القطعة، مش نتيجة تصميم مقبول.';
       msgs.appendChild(d);
+      /* ENG 80: with the lift ticked and no design accepted, say plainly that the lift may be the cause. */
+      try {
+        if (mode() === 'apt' && $('aptlift') && $('aptlift').checked && !(r.refusals && r.refusals.length)) {
+          const dl = document.createElement('div'); dl.className = 'warn'; dl.style.cssText = 'margin:6px 0';
+          dl.innerHTML = en ? 'The lift does not fit on this plot: no design connects every room with the lift drawn. Remove the lift or enlarge the plot.'
+            : 'المصعد مش ممكن على الأرض دي: مفيش تصميم بيطلّع كل الغرف متوصلة والمصعد مرسوم جواها. شيل المصعد أو كبّر الأرض.';
+          msgs.appendChild(dl);
+        }
+      } catch (e) { }
     }
     /* a refusal with no English text used to be fed to the word-by-word translator and came out as
        "Bedroom of غير شباك على حيطة خارجية". Show the Arabic as written (data-notr) until it has a real English line. */
