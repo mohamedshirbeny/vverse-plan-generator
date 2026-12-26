@@ -151,7 +151,7 @@ button{min-height:32px}
 button:focus,select:focus,input:focus,textarea:focus,summary:focus,a:focus{outline:2px solid #f2a052 !important;outline-offset:2px !important}
 #city{width:100%;max-width:100%;min-width:0;box-sizing:border-box;text-overflow:ellipsis;white-space:nowrap}@media (max-width:480px){#city{font-size:12px}}
 </style></head><body data-step="1">
-<div id="top"><b>VVERSE CAD</b><span class="tag">نسخة تجريبية</span><span class="tag" id="engver" title="رقم إصدار المحرك">ENG 81</span><small id="sub"></small>
+<div id="top"><b>VVERSE CAD</b><span class="tag">نسخة تجريبية</span><span class="tag" id="engver" title="رقم إصدار المحرك">ENG 87</span><small id="sub"></small>
 <div class="tbr">
 <div class="menu"><button class="pri big" id="bdln">نزّل المخطط <span style="font-size:11px">▾</span></button>
 <div class="mlist" id="dlList"><div class="mh">صيغ التنزيل</div>
@@ -4266,6 +4266,31 @@ button:focus,select:focus,input:focus,textarea:focus,summary:focus,a:focus{outli
       V.fillFloorGaps(fl);   /* no piece of the floor stays unassigned: it goes back to a room */
       V.clipCirculation(fl);  /* a stub or a merged gap never stays drawn over a room */
       V.fillFloorGaps(fl);
+      /* ENG 84: a bedroom in a very large unit can land in the middle of the plan with neighbours on all four sides, so it
+         has no outside wall and cannot have a window (a bedroom with no window is a hard fail). Swap it with a same-size
+         non-bedroom, non-wet room that does sit on an outside wall. Doors and windows are placed after this, so they follow
+         the new geometry. */
+      try { if (f > 0) {
+        const RMs = (V.ROOMS || ROOMS); const byUnit = {};
+        rooms.forEach(r => { if (r.unit) (byUnit[r.unit] = byUnit[r.unit] || []).push(r); });
+        Object.keys(byUnit).forEach(u => {
+          const rs = byUnit[u];
+          const x0 = Math.min.apply(null, rs.map(r => r.x)), x1 = Math.max.apply(null, rs.map(r => r.x + r.w));
+          const y0 = Math.min.apply(null, rs.map(r => r.y)), y1 = Math.max.apply(null, rs.map(r => r.y + r.h));
+          const onEdge = (r) => Math.abs(r.x - x0) < 0.03 || Math.abs(r.x + r.w - x1) < 0.03 || Math.abs(r.y - y0) < 0.03 || Math.abs(r.y + r.h - y1) < 0.03;
+          rs.filter(r => RMs[r.type] && RMs[r.type].bed && !onEdge(r)).forEach(bd => {
+            const bA = bd.w * bd.h;
+            const cands = rs.filter(o2 => o2 !== bd && !o2.partnerOf && !o2.part && RMs[o2.type] && !RMs[o2.type].bed && !RMs[o2.type].wet && onEdge(o2))
+              .map(o2 => { const a = o2.w * o2.h; const sh = V.shareEdge(bd, o2); return { o2: o2, a: a, sh: sh ? sh.hi - sh.lo : 0 }; })
+              .filter(c => c.sh >= 1.2 && c.a > bA * 0.7 && c.a < bA * 1.45)
+              .sort((p2, q2) => q2.sh - p2.sh);
+            if (!cands.length) return;
+            const o2 = cands[0].o2; const t = { x: bd.x, y: bd.y, w: bd.w, h: bd.h };
+            bd.x = o2.x; bd.y = o2.y; bd.w = o2.w; bd.h = o2.h;
+            o2.x = t.x; o2.y = t.y; o2.w = t.w; o2.h = t.h;
+          });
+        });
+      } } catch (e) { }
       // doors
       const corrCore = rooms.filter(r => r.landing);
       let n = 0;
@@ -5140,6 +5165,7 @@ window.VVUI = { redraw: () => { try { draw(); } catch (e) { } }, say, getState: 
     return { ar: bad, en: badEn };
   }
   function generate() {
+    try { const m0 = $('msgs'); if (m0) m0.innerHTML = '<div class="warn">' + ((document.documentElement.lang || '').toLowerCase().indexOf('en') === 0 ? 'Calculating… generation can take a moment.' : 'بحسب… التوليد ممكن ياخد لحظة.') + '</div>'; } catch (e) { }
     /* the floor height the user typed is the floor height the drawing, the stair and the export use */
     if (window.VV && VV.LAW) {
       const g = $('gcom'); const fh = +($('gsh') || {}).value;
@@ -5271,8 +5297,8 @@ window.VVUI = { redraw: () => { try { draw(); } catch (e) { } }, say, getState: 
       } else {
         d0.style.background = '#1f3524'; d0.style.border = '1px solid #4a9b5e';
         d0.innerHTML = en
-          ? '<b>' + hp + ' of ' + cands.length + ' design(s) passes every hard check.</b> This is a preliminary check: an engineer must review before building. The rest are shown with their reason.' + (function(){var big=0;((cands[0]&&cands[0].floors)||[]).forEach(function(f){f.rooms.forEach(function(r){if(/^(bath|masterBath|wc)$/.test(r.type))big=Math.max(big,r.w*r.h);});});return big>12?'<br><b style="color:#ffb84d">'+((window.VVI18N&&VVI18N.lang==='en')?'Warning: a bathroom of '+big.toFixed(1)+' m² is unusually large, review it.':'تنبيه: فيه حمام مساحته '+big.toFixed(1)+' م²، كبير بشكل غير طبيعي، راجعه.')+'</b>':'';})()
-          : '<b>' + hp + ' من ' + cands.length + ' تصميم عدّى كل الفحوص الصلبة.</b> ده فحص مبدئي ولازم مهندس يراجع قبل التنفيذ، والباقي معروض بسبب رفضه.' + (function(){var big=0;((cands[0]&&cands[0].floors)||[]).forEach(function(f){f.rooms.forEach(function(r){if(/^(bath|masterBath|wc)$/.test(r.type))big=Math.max(big,r.w*r.h);});});return big>12?'<br><b style="color:#ffb84d">'+((window.VVI18N&&VVI18N.lang==='en')?'Warning: a bathroom of '+big.toFixed(1)+' m² is unusually large, review it.':'تنبيه: فيه حمام مساحته '+big.toFixed(1)+' م²، كبير بشكل غير طبيعي، راجعه.')+'</b>':'';})();
+          ? '<b>' + hp + ' of ' + cands.length + ' design(s) pass the preliminary check.</b> Each needs review by an engineer before you build from it; the rest are shown with their reason.' + (function(){var big=0;((cands[0]&&cands[0].floors)||[]).forEach(function(f){f.rooms.forEach(function(r){if(/^(bath|masterBath|wc)$/.test(r.type))big=Math.max(big,r.w*r.h);});});return big>12?'<br><b style="color:#ffb84d">'+((window.VVI18N&&VVI18N.lang==='en')?'Warning: a bathroom of '+big.toFixed(1)+' m² is unusually large, review it.':'تنبيه: فيه حمام مساحته '+big.toFixed(1)+' م²، كبير بشكل غير طبيعي، راجعه.')+'</b>':'';})()
+          : '<b>' + hp + ' من ' + cands.length + ' تصميم عدّت الفحص المبدئي، محتاجة مراجعة مهندس.</b> والباقي معروض بسبب رفضه.' + (function(){var big=0;((cands[0]&&cands[0].floors)||[]).forEach(function(f){f.rooms.forEach(function(r){if(/^(bath|masterBath|wc)$/.test(r.type))big=Math.max(big,r.w*r.h);});});return big>12?'<br><b style="color:#ffb84d">'+((window.VVI18N&&VVI18N.lang==='en')?'Warning: a bathroom of '+big.toFixed(1)+' m² is unusually large, review it.':'تنبيه: فيه حمام مساحته '+big.toFixed(1)+' م²، كبير بشكل غير طبيعي، راجعه.')+'</b>':'';})();
       }
       msgs.appendChild(d0);
     } catch (e) { }
@@ -5898,17 +5924,39 @@ window.VVUI = { redraw: () => { try { draw(); } catch (e) { } }, say, getState: 
     /* the Dubai wizard is Dubai's own route: it only shows in the Dubai profile, not as a permanent button on an Egypt plot */
     const dw = $('dubaiwiz'); if (dw) dw.style.display = p === 'dubai' ? '' : 'none';
   }
-  $('prof').onchange = () => { profUI(); const m = $('msgs'); if (m) m.innerHTML = ''; const c = $('covline'); if (c) c.innerHTML = ''; };
+  $('prof').onchange = () => { profUI(); const m = $('msgs'); if (m) m.innerHTML = ''; const c = $('covline'); if (c) c.innerHTML = '';
+    try { const cv = $('city'); const pv = $('prof').value; if (cv) { if (pv !== 'egypt') { cv.value = ''; if (cv.options.length) { window.__cityOpts = cv.innerHTML; cv.innerHTML = ''; } } else if (window.__cityOpts) { cv.innerHTML = window.__cityOpts; window.__cityOpts = null; cv.value = cv.options.length ? cv.options[0].value : ''; } } } catch (e) { } };
   $('profbtn').onclick = (e) => { e.stopPropagation(); $('proflist').classList.toggle('on'); };
   document.addEventListener('click', (e) => { const l = $('proflist'); if (l && !(e.target.closest && e.target.closest('#profwrap'))) l.classList.remove('on'); });
-  Array.prototype.forEach.call(document.querySelectorAll('#proflist button'), (b) => { b.onclick = () => { $('prof').value = b.getAttribute('data-p'); $('proflist').classList.remove('on'); profUI(); }; });
+  Array.prototype.forEach.call(document.querySelectorAll('#proflist button'), (b) => { b.onclick = () => { $('prof').value = b.getAttribute('data-p'); $('proflist').classList.remove('on');
+      /* ENG 84: a new country must clear the old plan through the app's own clear path (not a synthetic event), and the
+         hidden Egyptian city must not survive the switch */
+      /* ENG 86: a country switch leaves no Egyptian city name anywhere in the DOM, not even inside a hidden select */
+      try { const cv = $('city'); if (cv) { if ($('prof').value !== 'egypt') { cv.value = ''; if (cv.options.length) { window.__cityOpts = cv.innerHTML; cv.innerHTML = ''; } } else if (window.__cityOpts) { cv.innerHTML = window.__cityOpts; window.__cityOpts = null; cv.value = cv.options.length ? cv.options[0].value : ''; } else if (!cv.value && cv.options && cv.options.length) { cv.value = cv.options[0].value; } } } catch (e) { }
+      profUI();
+      try { if (window.VVUI && VVUI.clearOnInput) VVUI.clearOnInput(); } catch (e) { }
+      try { const ck = $('checks'); if (ck) ck.innerHTML = ''; const sx = $('sitebox'); if (sx) sx.innerHTML = ''; } catch (e) { } }; });
   $('dpath').onchange = () => { const r = $('dpath').value === 'real'; $('dreal').style.display = r ? '' : 'none'; $('dmodel').style.display = r ? 'none' : 'block'; };
   $('gann').onchange = () => { $('annexbox').style.display = $('gann').checked ? 'block' : 'none'; };
   window.VVUI.profUI = profUI; try { profUI(); } catch (e) {}
   $('city').onchange = () => { $('man').style.display = $('city').value === 'manual' ? 'block' : 'none'; };
-  $('gen').onclick = () => { generate(); if (isMob() && res && res.candidates && res.candidates.length) setStep(2); }; window.VVUI.generate = generate;
+  $('gen').onclick = () => {
+    /* ENG 87: a generate that throws used to leave the "calculating" note on screen with no design and no message, and a
+       second click worked. The failure is now caught and printed, so the screen never sits on a waiting note. */
+    window.__genToken = (window.__genToken || 0) + 1;
+    const tok = window.__genToken;
+    try { generate(); } catch (err) {
+      try { const m = $('msgs'); const en = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
+        if (m) m.innerHTML = '<div class="warn">' + (en ? 'The generation stopped with an error: ' : 'التوليد وقف بخطأ: ') + String((err && err.message) || err) + '</div>';
+        try { console.log('GENERATE ERROR', err && err.stack ? err.stack : err); } catch (e2) { } } catch (e3) { }
+    }
+    if (isMob() && res && res.candidates && res.candidates.length) setStep(2);
+  }; window.VVUI.generate = generate;
   /* a full refusal walks several generations synchronously; show that the program is working before it blocks the tab */
-  if ($('gen')) $('gen').addEventListener('mousedown', () => { const m = $('msgs'); if (m) m.innerHTML = '<div class="warn">بحسب… التوليد ممكن ياخد لحظة.</div>'; });
+  /* ENG 87: the "calculating" note used to be written on mousedown. Inserting it into #msgs changes the panel height while
+   the button is still pressed; with a scrolled panel the browser's scroll anchoring can move #gen out from under the
+   pointer, so mouseup lands elsewhere, no click fires, and the screen stays on the note until a second click. The note
+   is now written inside generate(), i.e. after the click has already been dispatched. */
   /* ---- preliminary structural panel (rule-of-thumb; needs a structural engineer) ---- */
   /* every field has a range a real building stays inside: a 1e9 live load or a negative fcu is not a number to
      calculate with, it is a typo. The calculation stops and says which field is wrong. */
@@ -6248,7 +6296,7 @@ window.VVUI = { redraw: () => { try { draw(); } catch (e) { } }, say, getState: 
   if ($('bterms')) $('bterms').onclick = (e) => { e.preventDefault(); termsOpen(); };
 
   ['bsave', 'bopen', 'bshare', 'bjson', 'bload', 'bpdf'].forEach(id => { const e = $(id); if (e) e.addEventListener('click', () => { const d = $('projbox'); if (d && d.tagName === 'DETAILS') d.open = true; }); });
-  window.addEventListener('vvlang', () => { try { if (res && res.candidates) { renderChecks(res.candidates[cur]); paintScore(); info(); } else if (res) { info(); } } catch (e) { } });
+  window.addEventListener('vvlang', () => { try { if (res && res.candidates) { renderChecks(res.candidates[cur]); paintScore(); info(); } else if (res) { info(); } else { const ck = $('checks'); if (ck) ck.innerHTML = ''; } } catch (e) { } });
   say('Vverse CAD (local build). Type HELP for commands.'); renderLayers();
   { /* the boot design is generated silently: its log line would land before the interface language is known */
     const _q0 = log.length; generate(); log.length = _q0;
@@ -6272,9 +6320,13 @@ window.VVUI = { redraw: () => { try { draw(); } catch (e) { } }, say, getState: 
      never sit next to new numbers */
   (function () {
     try { if (!window.__bootAt) window.__bootAt = Date.now(); } catch (e) { }
+    try { const mark = () => { window.__userAct = 1; }; window.addEventListener('pointerdown', mark, true); window.addEventListener('keydown', mark, true); } catch (e) { }
     const clearAll = () => { let had = false; try { had = !!(window.VVUI && VVUI.getState && VVUI.getState().res); } catch (e) { }
       try { if (window.VVUI && VVUI.setResult) VVUI.setResult(null); } catch (e) { }
-      ['msgs', 'notes', 'noteswrap', 'finov', 'boq', 'revsum', 'revbody', 'stres', 'sitebox', 'log', 'readyn', 'readywhy', 'unmetbadge', 'covline', 'planwrap'].forEach(id => { const e = $(id); if (e) e.innerHTML = ''; });
+      /* ENG 84: the "designs were cleared" notice stays on screen until a new plan is made; a later click on an unrelated
+         control must not wipe it and leave the member with an empty screen and no explanation */
+      const keepNotice = !had && window.__clearedNotice;
+      ['msgs', 'notes', 'noteswrap', 'notesn', 'finov', 'boq', 'revsum', 'revbody', 'stres', 'sitebox', 'log', 'readyn', 'readywhy', 'unmetbadge', 'covline', 'planwrap', 'checks'].forEach(id => { if (keepNotice && id === 'msgs') return; const e = $(id); if (e) e.innerHTML = ''; });
       /* Bombo: the old result's numbers (coverage, floor footprint, built area) and its export buttons used to stay on
          screen next to the new inputs. They go with the designs, and the export buttons wait for a new plan. */
       ['bdln', 'bplan', 'bplanall', 'bpdf', 'bpdf2', 'bprint', 'belev', 'bdxf', 'bifc', 'bshare', 'bjson'].forEach(id => { const b = $(id); if (b) { b.disabled = true; b.title = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0 ? 'Generate a new plan first' : 'اعمل مخطط جديد الأول'; } });
@@ -6284,7 +6336,7 @@ window.VVUI = { redraw: () => { try { draw(); } catch (e) { } }, say, getState: 
         ['ew', 'eh', 'ea', 'esize', 'ubeds', 'useed'].forEach(id => { const e = $(id); if (e && e.tagName === 'INPUT') e.value = ''; });
         const ub = $('unitbox'); if (ub) ub.style.display = 'none'; const ei = $('einfo'); if (ei) ei.innerHTML = ''; } catch (e) {}
       /* the designs were cleared by this change: say so, so that the member presses Generate again (no silent empty result) */
-      if (had && window.__ran && (Date.now() - (window.__bootAt || 0)) > 3000) { const en = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0; const m = $('msgs'); if (m) m.innerHTML = '<div class="warn">' + (en ? 'Inputs changed after the last run, so the designs were cleared. Press Make the plan again.' : 'اتغيرت المدخلات بعد آخر تشغيل، والتصاميم اتمسحت. اضغط «اعمل المخطط» تاني.') + '</div>'; const cl = $('cands'); if (cl) cl.innerHTML = ''; }
+      if (had && window.__userAct) { window.__clearedNotice = 1; const en = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0; const m = $('msgs'); if (m) m.innerHTML = '<div class="warn" id="clrnotice">' + (en ? 'Inputs changed after the last run, so the designs were cleared. Press Make the plan again.' : 'اتغيرت المدخلات بعد آخر تشغيل، والتصاميم اتمسحت. اضغط «اعمل المخطط» تاني.') + '</div>'; const cl = $('cands'); if (cl) cl.innerHTML = ''; }
       try { if (window.VVUI && VVUI.redraw) VVUI.redraw(); } catch (e) { } };
     /* the project name, the office, the client, the designer and the sheet size are printed on the title block: they
        change what is written on the sheets, never the drawing, so typing a name must not wipe the plan and its edits */
@@ -12701,6 +12753,9 @@ const _rSrc = r => { if (!_rEnNow()) return r.src; const m = { 'مدخل مطل�
     if (!keep) { try { localStorage.setItem('vv_lang', l); } catch (e) { } setTimeout(pokeClear, 140); }
     try { if (window.VVUI && VVUI.redraw) VVUI.redraw(); } catch (e) { }
     window.dispatchEvent(new Event('vvlang'));
+    /* ENG 84: the "designs were cleared" notice is a sentence, not a label: re-render it in the new language instead of
+       letting the word dictionary translate one phrase inside it */
+    try { const fcn = () => { const cn = document.getElementById('clrnotice'); if (!cn) return; cn.textContent = l === 'en' ? 'Inputs changed after the last run, so the designs were cleared. Press Make the plan again.' : 'اتغيرت المدخلات بعد آخر تشغيل، والتصاميم اتمسحت. اضغط «اعمل المخطط» تاني.'; }; fcn(); setTimeout(fcn, 320); setTimeout(fcn, 950); } catch (e) { }
   }
   function init() {
     let l; try { l = localStorage.getItem('vv_lang'); } catch (e) { }
