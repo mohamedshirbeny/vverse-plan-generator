@@ -26109,4 +26109,262 @@ lodash-es/lodash.js:
 })();
 
 </script>
+<script>
+/* ===== VVMETRICS: anonymous usage counting =====
+   Five things, and nothing else: page_open, generate, export (dxf / pdf / ifc / json / csv),
+   import (a DXF was imported), viewer_open (the DXF viewer opened with a drawing).
+
+   No email, no IP, no user agent, no screen size, no fingerprint, no page path. The only
+   identifier is a random id in localStorage, so a reload is not counted as a new visitor,
+   plus a session flag so page_open is sent once per browser session.
+
+   Counting can never break the page: every hook is wrapped, every error is swallowed, the
+   request is fire-and-forget, and with no Supabase URL/key (or with the network down) the page
+   behaves exactly as before and still works fully offline. Counting starts after the load
+   event, when the browser is idle, so it does not touch the first paint.
+
+   generate is counted after the generation has actually finished: the button's own handler is
+   wrapped (not the click event), and the same counter is used for every other path that calls
+   VVUI.generate, with a short guard so one generation can never be written twice. */
+(function () {
+  'use strict';
+
+  var EVENTS = { page_open: 1, generate: 1, export: 1, import: 1, viewer_open: 1 };
+  var KINDS = { dxf: 1, pdf: 1, ifc: 1, json: 1, csv: 1 };
+  var LS_VID = 'vv_visitor_v1';
+  var SS_SESSION = 'vv_session_v1';
+  var started = false;
+  var lastGenAt = 0;
+
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }
+  function ssGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+  function ssSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) { } }
+
+  function randomId() {
+    try {
+      var a = new Uint8Array(16);
+      (self.crypto || self.msCrypto).getRandomValues(a);
+      var out = '';
+      for (var i = 0; i < a.length; i++) out += ('0' + a[i].toString(16)).slice(-2);
+      return out;
+    } catch (e) {
+      return Math.random().toString(36).slice(2) + Date.now().toString(36);
+    }
+  }
+
+  function visitorId() {
+    var v = lsGet(LS_VID);
+    if (!v || v.length < 6) { v = randomId(); lsSet(LS_VID, v); }
+    return v;
+  }
+
+  function target() {
+    var u = String((self.SUPABASE_URL || '')).trim().replace(/\/+$/, '');
+    var k = String((self.SUPABASE_ANON_KEY || '')).trim();
+    if (!u || !k) return null;
+    return { url: u + '/rest/v1/usage_events', key: k };
+  }
+
+  /* fire and forget: one request, no retry, every failure swallowed */
+  function send(event, kind) {
+    try {
+      if (!EVENTS[event]) return;
+      kind = (event === 'export' && kind && KINDS[kind]) ? kind : null;
+      if (self.navigator && self.navigator.onLine === false) return;
+      var t = target();
+      if (!t) return;
+      var row = { event: event, kind: kind, vid: visitorId() };
+      var p = fetch(t.url, {
+        method: 'POST',
+        keepalive: true,
+        cache: 'no-store',
+        headers: {
+          'apikey': t.key,
+          'Content-Type': 'application/json',
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify([row])
+      });
+      if (p && typeof p.catch === 'function') p.catch(function () { });
+    } catch (e) { }
+  }
+
+  /* a plan is on screen when the generator has candidates */
+  function hasPlan() {
+    try {
+      var st = self.VVUI && self.VVUI.getState ? self.VVUI.getState() : null;
+      return !!(st && st.res && st.res.candidates && st.res.candidates.length);
+    } catch (e) { return false; }
+  }
+
+  /* one generation = one row, whichever way the generator was started */
+  function countGenerate() {
+    try {
+      if (!hasPlan()) return;
+      var now = Date.now();
+      if (now - lastGenAt < 800) return;
+      lastGenAt = now;
+      send('generate');
+    } catch (e) { }
+  }
+
+  /* ---- page_open: once per browser session, after load, when idle ---- */
+  function countPageOpen() {
+    try {
+      if (ssGet(SS_SESSION)) return;
+      ssSet(SS_SESSION, '1');
+      send('page_open');
+    } catch (e) { }
+  }
+  function whenIdle(fn) {
+    try {
+      if (self.requestIdleCallback) self.requestIdleCallback(fn, { timeout: 4000 });
+      else setTimeout(fn, 1500);
+    } catch (e) { try { setTimeout(fn, 1500); } catch (e2) { } }
+  }
+  function start() {
+    if (started) return;
+    started = true;
+    whenIdle(countPageOpen);
+  }
+  try {
+    if (document.readyState === 'complete') start();
+    else self.addEventListener('load', start, { once: true });
+  } catch (e) { }
+
+  /* ---- generate: the main button's own handler, wrapped ---- */
+  function wrapGenButton() {
+    try {
+      var btn = document.getElementById('gen');
+      if (!btn || typeof btn.onclick !== 'function' || btn.onclick.__vvm) return;
+      var orig = btn.onclick;
+      var wrapped = function () {
+        var out = orig.apply(this, arguments);
+        countGenerate();
+        return out;
+      };
+      wrapped.__vvm = 1;
+      btn.onclick = wrapped;
+    } catch (e) { }
+  }
+
+  /* ---- generate: every other path that calls VVUI.generate ---- */
+  function wrapGenerate() {
+    try {
+      var ui = self.VVUI;
+      if (!ui || typeof ui.generate !== 'function' || ui.generate.__vvm) return;
+      var orig = ui.generate;
+      var wrapped = function () {
+        var out = orig.apply(this, arguments);
+        countGenerate();
+        return out;
+      };
+      wrapped.__vvm = 1;
+      ui.generate = wrapped;
+    } catch (e) { }
+  }
+
+  /* ---- viewer_open: the DXF viewer opening with a drawing ----
+     the viewer's own button calls a function it captured, so the wrapper on VVVIEWUI.open alone
+     would miss it: the button is checked instead, and the overlay is read a moment later so a
+     click that opened nothing is not counted. */
+  function wrapViewer() {
+    try {
+      var v = self.VVVIEWUI;
+      if (!v || typeof v.open !== 'function' || v.open.__vvm) return;
+      var orig = v.open;
+      var wrapped = function () {
+        try { if (arguments[0]) send('viewer_open'); } catch (e) { }
+        return orig.apply(this, arguments);
+      };
+      wrapped.__vvm = 1;
+      v.open = wrapped;
+    } catch (e) { }
+  }
+  function hookViewerButton() {
+    try {
+      document.addEventListener('click', function (e) {
+        try {
+          var t = e.target;
+          if (!t || !t.closest || !t.closest('#vvviewopen')) return;
+          setTimeout(function () {
+            try {
+              var ov = document.getElementById('vvview');
+              if (ov && ov.style && ov.style.display === 'flex') send('viewer_open');
+            } catch (err) { }
+          }, 500);
+        } catch (err) { }
+      }, false);
+    } catch (e) { }
+  }
+
+  /* ---- import: a DXF file picked in the import screen ---- */
+  function hookImport() {
+    try {
+      document.addEventListener('change', function (e) {
+        try {
+          var t = e.target;
+          if (!t || t.tagName !== 'INPUT' || t.type !== 'file') return;
+          var f = t.files && t.files[0];
+          if (!f) return;
+          if (t.id === 'dximpfile' || /\.dxf\s*$/i.test(f.name || '')) send('import');
+        } catch (err) { }
+      }, true);
+    } catch (e) { }
+  }
+
+  /* ---- export: every file the page hands the browser, plus the print-to-PDF buttons ---- */
+  var EXT = { dxf: 'dxf', ifc: 'ifc', json: 'json', csv: 'csv', pdf: 'pdf' };
+  function kindOf(name) {
+    var m = /\.([a-z0-9]+)\s*$/i.exec(String(name || ''));
+    return m ? EXT[m[1].toLowerCase()] || null : null;
+  }
+  function hookDownloads() {
+    try {
+      var proto = self.HTMLAnchorElement && self.HTMLAnchorElement.prototype;
+      if (!proto || typeof proto.click !== 'function' || proto.click.__vvm) return;
+      var orig = proto.click;
+      var patched = function () {
+        try {
+          var d = this.getAttribute ? this.getAttribute('download') : null;
+          var k = d ? kindOf(d) : null;
+          if (k) send('export', k);
+        } catch (e) { }
+        return orig.apply(this, arguments);
+      };
+      patched.__vvm = 1;
+      proto.click = patched;
+    } catch (e) { }
+  }
+  function hookPdfButtons() {
+    try {
+      document.addEventListener('click', function (e) {
+        try {
+          var t = e.target;
+          var el = t && t.closest ? t.closest('#bpdf, #bpdf2') : null;
+          if (el) send('export', 'pdf');
+        } catch (err) { }
+      }, false);
+    } catch (e) { }
+  }
+
+  function install() {
+    wrapGenButton();
+    wrapGenerate();
+    wrapViewer();
+    hookViewerButton();
+    hookImport();
+    hookDownloads();
+    hookPdfButtons();
+  }
+  try {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', install, { once: true });
+    else install();
+  } catch (e) { }
+
+  self.VVMETRICS = { send: send, visitorId: visitorId };
+})();
+
+</script>
 </body></html>
