@@ -152,7 +152,29 @@ button{min-height:32px}
 button:focus,select:focus,input:focus,textarea:focus,summary:focus,a:focus{outline:2px solid #f2a052 !important;outline-offset:2px !important}
 #city{width:100%;max-width:100%;min-width:0;box-sizing:border-box;text-overflow:ellipsis;white-space:nowrap}@media (max-width:480px){#city{font-size:12px}}
 </style></head><body data-step="1">
-<div id="top"><b>VVERSE CAD</b><span class="tag">نسخة تجريبية</span><span class="tag" id="engver" title="رقم إصدار المحرك">ENG 90</span><small id="sub"></small>
+<script>
+/* ENG 91: one place that opens a print dialog for a generated document. Every print path used to leave its
+   hidden iframe in the page for a full minute and never took the focus back, which is what made the page look
+   frozen after the print dialog was cancelled. This hands the focus to the main window and drops the frame as
+   soon as the dialog ends (afterprint), with a timer as the fallback for browsers that never fire it. */
+window.VVP_GO = function (fr) {
+  if (!fr) return null;
+  var gone = false;
+  var cleanup = function () {
+    if (gone) return; gone = true;
+    try { fr.remove(); } catch (e) { }
+    try { window.focus(); } catch (e) { }
+    try { document.body.style.cursor = ''; } catch (e) { }
+  };
+  try { fr.contentWindow.addEventListener('afterprint', function () { setTimeout(cleanup, 60); }); } catch (e) { }
+  try { fr.contentWindow.addEventListener('focus', function () { setTimeout(function () { try { window.focus(); } catch (e) { } }, 200); }); } catch (e) { }
+  try { fr.contentWindow.focus(); fr.contentWindow.print(); } catch (e) { }
+  setTimeout(function () { try { window.focus(); } catch (e) { } }, 400);
+  setTimeout(cleanup, 60000);
+  return fr;
+};
+</script>
+<div id="top"><b>VVERSE CAD</b><span class="tag">نسخة تجريبية</span><span class="tag" id="engver" title="رقم إصدار المحرك">ENG 91</span><small id="sub"></small>
 <div class="tbr">
 <div class="menu"><button class="pri big" id="bdln">نزّل المخطط <span style="font-size:11px">▾</span></button>
 <div class="mlist" id="dlList"><div class="mh">صيغ التنزيل</div>
@@ -2624,7 +2646,62 @@ button:focus,select:focus,input:focus,textarea:focus,summary:focus,a:focus{outli
 
     /* spatial structure */
     const lpSite = lp(null, 0, 0, 0);
-    const site = add('IFCSITE(' + guid() + ',' + oh + ',' + enc('Site') + ',$,$,' + lpSite + ',$,$,.ELEMENT.,$,$,$,$,$)');
+    /* ENG 91: the site boundary as a real closed profile. Until now IfcSite carried no geometry at all (every
+       attribute was $), so a curved plot side had nothing to be a curve in. Straight sides go out as
+       IfcPolyline segments and a curved side as one IfcTrimmedCurve on an IfcCircle, joined in an
+       IfcCompositeCurve and extruded 5 cm, which is what a viewer draws as the plot outline. */
+    const plotPoly2 = (res && res.poly && res.poly.length > 2) ? res.poly : (V.landPoly ? V.landPoly((res && res.plot) || {}) : null);
+    const plotArc = (V.plotArcGeom && res && res.plot) ? V.plotArcGeom(res.plot) : null;
+    function siteBoundaryRep(poly, ag) {
+      if (!poly || poly.length < 3) return null;
+      const RAD = Math.PI / 180;
+      const onCircle = (p) => ag && !ag.bad && Math.abs(Math.hypot(p[0] - ag.cx, p[1] - ag.cy) - ag.r) < 0.02;
+      const angOf = (p) => Math.atan2(p[1] - ag.cy, p[0] - ag.cx) / RAD;
+      const segs = [];
+      let run = null;
+      const flush = () => {
+        if (!run) return;
+        const a0 = run.a0, a1 = run.a1;
+        run = null;
+        if (Math.abs(a1 - a0) < 0.02) return;
+        const ap2 = add('IFCAXIS2PLACEMENT2D(' + pt(ag.cx, -ag.cy) + ',$)');
+        const circle = add('IFCCIRCLE(' + ap2 + ',' + F(ag.r) + ')');
+        /* the trim always runs from the lower angle to the higher one (the short arc), and the segment
+           reverses itself when the plot is walked the other way round. Handing a direction to the trim
+           instead let some readers sweep the whole circle. */
+        const lo = Math.min(-a0, -a1) * RAD, hi = Math.max(-a0, -a1) * RAD;
+        const rev = (-a1 * RAD) < (-a0 * RAD);
+        /* the trim is given in both forms: a reader that honours only the cartesian pair still gets the arc
+           (with the parameter form alone the whole circle came out) */
+        const c1 = pt(ag.cx + ag.r * Math.cos(lo), -ag.cy + ag.r * Math.sin(lo));
+        const c2 = pt(ag.cx + ag.r * Math.cos(hi), -ag.cy + ag.r * Math.sin(hi));
+        const tv1 = add('IFCPARAMETERVALUE(' + F(lo) + ')');
+        const tv2 = add('IFCPARAMETERVALUE(' + F(hi) + ')');
+        const trim = add('IFCTRIMMEDCURVE(' + circle + ',(' + tv1 + ',' + c1 + '),(' + tv2 + ',' + c2 + '),.T.,.CARTESIAN.)');
+        segs.push(add('IFCCOMPOSITECURVESEGMENT(.CONTINUOUS.,' + (rev ? '.F.' : '.T.') + ',' + trim + ')'));
+      };
+      for (let i = 0; i < poly.length; i++) {
+        const p = poly[i], q2 = poly[(i + 1) % poly.length];
+        if (onCircle(p) && onCircle(q2)) {
+          const a1 = angOf(q2);
+          if (run) { run.a1 = a1; while (run.a1 - run.a0 > 180) run.a1 -= 360; while (run.a0 - run.a1 > 180) run.a1 += 360; }
+          else run = { a0: angOf(p), a1: a1 };
+        } else {
+          flush();
+          const pl = add('IFCPOLYLINE((' + pt(p[0], -p[1]) + ',' + pt(q2[0], -q2[1]) + '))');
+          segs.push(add('IFCCOMPOSITECURVESEGMENT(.CONTINUOUS.,.T.,' + pl + ')'));
+        }
+      }
+      flush();
+      if (!segs.length) return null;
+      const cc = add('IFCCOMPOSITECURVE((' + segs.join(',') + '),.F.)');
+      const prof = add('IFCARBITRARYCLOSEDPROFILEDEF(.AREA.,' + enc('Plot boundary') + ',' + cc + ')');
+      const solid = add('IFCEXTRUDEDAREASOLID(' + prof + ',' + ax2(0, 0, -0.05) + ',' + dir(0, 0, 1) + ',0.05)');
+      const shape = add('IFCSHAPEREPRESENTATION(' + ctx + ',' + enc('Body') + ',' + enc('SweptSolid') + ',(' + solid + '))');
+      return add('IFCPRODUCTDEFINITIONSHAPE($,$,(' + shape + '))');
+    }
+    const siteRep = siteBoundaryRep(plotPoly2, plotArc);
+    const site = add('IFCSITE(' + guid() + ',' + oh + ',' + enc('Site') + ',$,$,' + lpSite + ',' + (siteRep || '$') + ',$,.ELEMENT.,$,$,$,$,$)');
     const fit = (cand && cand.fit) || res.fit || { x: 0, y: 0 };
     const lpBld = lp(lpSite, fit.x || 0, -(fit.y || 0), 0);
     const bld = add('IFCBUILDING(' + guid() + ',' + oh + ',' + enc('Building') + ',$,$,' + lpBld + ',$,$,.ELEMENT.,$,$,$)');
@@ -2650,7 +2727,10 @@ button:focus,select:focus,input:focus,textarea:focus,summary:focus,a:focus{outli
       const circle = add('IFCCIRCLE(' + ap + ',' + F(b.r) + ')');
       const tv1 = add('IFCPARAMETERVALUE(' + F(-b.a1 * RAD) + ')');
       const tv2 = add('IFCPARAMETERVALUE(' + F(-b.a0 * RAD) + ')');
-      const trim = add('IFCTRIMMEDCURVE(' + circle + ',(' + tv1 + '),(' + tv2 + '),.T.,.PARAMETER.)');
+      /* both trim forms: with the parameter pair alone the reader drew the whole circle instead of the half disc */
+      const c1 = pt(b.cx + b.r * Math.cos(-A1), -b.cy + b.r * Math.sin(-A1));
+      const c2 = pt(b.cx + b.r * Math.cos(-A0), -b.cy + b.r * Math.sin(-A0));
+      const trim = add('IFCTRIMMEDCURVE(' + circle + ',(' + tv1 + ',' + c1 + '),(' + tv2 + ',' + c2 + '),.T.,.CARTESIAN.)');
       const segA = add('IFCCOMPOSITECURVESEGMENT(.CONTINUOUS.,.T.,' + trim + ')');
       const chord = add('IFCPOLYLINE((' + pt(p0[0], -p0[1]) + ',' + pt(p1[0], -p1[1]) + '))');
       const segB = add('IFCCOMPOSITECURVESEGMENT(.CONTINUOUS.,.T.,' + chord + ')');
@@ -2846,7 +2926,7 @@ button:focus,select:focus,input:focus,textarea:focus,summary:focus,a:focus{outli
       notes: [].concat(
         nArcSlabs ? ['البلكونات المنحنية اتصدرت كمنحنى حقيقي: IfcArbitraryClosedProfileDef على IfcCompositeCurve (قوس IfcCircle + وتر IfcPolyline).'] : [],
         (cand && V.plotArcGeom && V.plotArcGeom((res && res.plot) || {}) && !V.plotArcGeom((res && res.plot) || {}).bad)
-          ? ['حدود الموقع (القطعة) اتصدرت كخط مضلع (IfcSite) وضلعها المنحني متقرّب بأوتار: الـIFC مافيهوش تمثيل منحنى لحدود الموقع في النسخة دي. المساحة في الشيتات والمقايسة محسوبة بالقوس بالظبط.'] : []
+          ? ['حدود الموقع (القطعة) اتصدرت في IfcSite كمنحنى حقيقي: IfcCompositeCurve فيه IfcTrimmedCurve على IfcCircle للضلع المنحني وIfcPolyline لباقي الأضلاع، مقطوعة 5 سم.'] : []
       ) } };
   }
 
@@ -6071,8 +6151,7 @@ window.VVUI = { redraw: () => { try { draw(); } catch (e) { } }, say, getState: 
     const out = VVSH.build(res, res.candidates[cur], meta, { size: (($('psheet') || {}).value) || 'A3' });
     const r = (function () { try { const fr = document.createElement('iframe'); fr.style.cssText = 'position:fixed;left:-10000px;top:0;width:1px;height:1px;border:0'; document.body.appendChild(fr);
       const d = fr.contentWindow.document; d.open(); d.write(out.html); d.close();
-      const go = () => { try { fr.contentWindow.focus(); fr.contentWindow.print(); } catch (e) { } };
-      setTimeout(function () { go(); setTimeout(function () { try { fr.remove(); } catch (e) { } }, 60000); }, 350);
+      setTimeout(function () { window.VVP_GO(fr); }, 350);
       return { ok: true, count: out.count }; } catch (e) { return null; } })();
     /* the file name has to be usable in English too: the default project name is Arabic, and a name made only of
        Arabic characters is dropped by some systems. Strip what a file system refuses, fall back to Vverse-Plan,
@@ -7100,7 +7179,7 @@ window.VVUI = { redraw: () => { try { draw(); } catch (e) { } }, say, getState: 
       const w = window.open(url, '_blank');
       if (w) {
         let done = false;
-        const go = () => { if (done) return; done = true; try { w.focus(); w.print(); } catch (e) { } setTimeout(() => URL.revokeObjectURL(url), 120000); };
+        const go = () => { if (done) return; done = true; try { w.focus(); w.print(); } catch (e) { } setTimeout(() => URL.revokeObjectURL(url), 120000); try { w.addEventListener('afterprint', () => setTimeout(() => { try { window.focus(); } catch (e) { } }, 60)); } catch (e) { } };
         setTimeout(go, 1500);
         try { w.addEventListener('load', () => setTimeout(go, 400)); } catch (e) { }
         return w;
@@ -7111,7 +7190,7 @@ window.VVUI = { redraw: () => { try { draw(); } catch (e) { } }, say, getState: 
     f.setAttribute('style', 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden');
     document.body.appendChild(f);
     const d = f.contentWindow.document; d.open(); d.write(html); d.close();
-    const go = () => { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) { } setTimeout(() => f.remove(), 60000); };
+    const go = () => { window.VVP_GO(f); };
     if (d.readyState === 'complete') setTimeout(go, 300); else f.onload = () => setTimeout(go, 300);
     return f;
   }
@@ -8108,7 +8187,7 @@ window.VVUI = { redraw: () => { try { draw(); } catch (e) { } }, say, getState: 
 
   const KIND = (fc) => fc.glass ? 'glass' : (fc.cove || fc.lamp) ? 'emis' : fc.water ? 'water'
     : fc.furn ? 'furn' : fc.slab ? 'slab' : fc.ground ? 'ground' : fc.ceil ? 'ceil'
-      : fc.wall ? 'wall' : fc.door ? 'door' : fc.room ? 'floor' : 'other';
+      : fc.wall ? 'wall' : fc.door ? 'door' : fc.rail ? 'rail' : fc.room ? 'floor' : 'other';
 
   function material(fc, kind, overall) {
     const col = new T.Color(fc.base || fc.color);
@@ -8126,6 +8205,8 @@ window.VVUI = { redraw: () => { try { draw(); } catch (e) { } }, say, getState: 
     else if (kind === 'emis') { o.emissive = col.clone(); o.emissiveIntensity = 2.6; o.roughness = 0.5; o.toneMapped = true; }
     else if (kind === 'ground') { o.roughness = 0.95; o.metalness = 0; o.envMapIntensity = 0.4; }
     else if (kind === 'slab') { o.roughness = 0.9; o.metalness = 0; o.envMapIntensity = 0.3; }
+    /* a railing is not a wall: brighter, tighter and catching a little sky, so it reads as a balcony edge */
+    else if (kind === 'rail') { o.roughness = fc.handrail ? 0.35 : 0.55; o.metalness = fc.handrail ? 0.45 : 0.12; o.envMapIntensity = 0.45; }
     else { o.roughness = 0.7; o.metalness = 0.03; o.envMapIntensity = 0.2; }
     if (wallSee) { o.transparent = true; o.opacity = kind === 'glass' ? 0.18 : 0.24; o.depthWrite = false; }
     const m = new T.MeshStandardMaterial(o);
@@ -8870,29 +8951,49 @@ window.VVUI = { redraw: () => { try { draw(); } catch (e) { } }, say, getState: 
       });
       /* ceiling (walk mode only) */
       hquad(0, 0, fl.W, fl.H, z1, CC, { ceil: 1, floor: fi, tx: mopt('ceil').tx, tu: 2.4 }, 2);
-      /* balconies */
+      /* balconies: a projecting slab with its own edge, and a railing along the edges that are outdoors.
+         ENG 91: the slab edge (15 cm below the floor) and a parapet with a handrail make the balcony read as a
+         balcony; the old single grey quad at floor level read as a thicker wall and was reported as "not drawn".
+         The edge that sits on the building line gets no railing: it is the wall the balcony hangs from. */
       (fl.balconies || []).forEach(b => {
+        const zt = z0 + 0.02, zb = z0 - 0.15, zr = z0 + 0.95, zh = z0 + 1.05;
+        const C_SLAB = '#9aa2ad', C_FAS = '#8a929d', C_RAIL = '#e2e6ea', C_TOP = '#59636e';
+        /* the slab edge: the drop below floor level that shows a slab, not a wall */
+        const fascia = (p0, p1) => q([p0[0], p0[1], zb], [p1[0], p1[1], zb], [p1[0], p1[1], zt], [p0[0], p0[1], zt], C_FAS, { slab: 1, floor: fi });
+        /* a parapet panel on one edge: solid to 0.95 m, then a darker handrail on top */
+        const panel = (p0, p1) => {
+          q([p0[0], p0[1], zt], [p1[0], p1[1], zt], [p1[0], p1[1], zr], [p0[0], p0[1], zr], C_RAIL, { rail: 1, floor: fi });
+          q([p0[0], p0[1], zr], [p1[0], p1[1], zr], [p1[0], p1[1], zh], [p0[0], p0[1], zh], C_TOP, { rail: 1, handrail: 1, floor: fi });
+        };
         if (b.shape === 'semi') {
-          /* a half disc: the slab as a ring of thin boxes (top, bottom and outer edge) and the railing on the arc.
-             A single flat quad sat exactly on the floor slab and the painter sort drew the floor over it. */
-          const n = 28, zt = z0 + 0.02, zb = z0 - 0.15, zr = z0 + 1.0;
+          /* a half disc: the slab as a ring of thin boxes (top, bottom and outer edge), the railing on the arc */
+          const n = 28;
           for (let i = 0; i < n; i++) {
             const t0 = (b.a0 + (b.a1 - b.a0) * i / n) * Math.PI / 180, t1 = (b.a0 + (b.a1 - b.a0) * (i + 1) / n) * Math.PI / 180;
             const p0 = [b.cx + b.r * Math.cos(t0), b.cy + b.r * Math.sin(t0)];
             const p1 = [b.cx + b.r * Math.cos(t1), b.cy + b.r * Math.sin(t1)];
             const i0 = [b.cx + (p0[0] - b.cx) * 0.06, b.cy + (p0[1] - b.cy) * 0.06];
             const i1 = [b.cx + (p1[0] - b.cx) * 0.06, b.cy + (p1[1] - b.cy) * 0.06];
-            q([p0[0], p0[1], zt], [p1[0], p1[1], zt], [i1[0], i1[1], zt], [i0[0], i0[1], zt], '#9aa2ad', { slab: 1, floor: fi });
-            q([p0[0], p0[1], zb], [p1[0], p1[1], zb], [i1[0], i1[1], zb], [i0[0], i0[1], zb], '#868e99', { slab: 1, floor: fi });
-            q([p0[0], p0[1], zb], [p1[0], p1[1], zb], [p1[0], p1[1], zt], [p0[0], p0[1], zt], '#9aa2ad', { slab: 1, floor: fi });
-            q([p0[0], p0[1], z0], [p1[0], p1[1], z0], [p1[0], p1[1], zr], [p0[0], p0[1], zr], '#aab3be', { rail: 1, alpha: 0.75, floor: fi });
+            q([p0[0], p0[1], zt], [p1[0], p1[1], zt], [i1[0], i1[1], zt], [i0[0], i0[1], zt], C_SLAB, { slab: 1, floor: fi });
+            q([p0[0], p0[1], zb], [p1[0], p1[1], zb], [i1[0], i1[1], zb], [i0[0], i0[1], zb], C_FAS, { slab: 1, floor: fi });
+            fascia(p0, p1);
+            panel(p0, p1);
           }
           return;
         }
-        q([b.x, b.y, z0], [b.x + b.w, b.y, z0], [b.x + b.w, b.y + b.h, z0], [b.x, b.y + b.h, z0], '#9aa2ad', { slab: 1, floor: fi });
-        const zr = z0 + 1.0;
-        q([b.x, b.y, z0], [b.x + b.w, b.y, z0], [b.x + b.w, b.y, zr], [b.x, b.y, zr], '#aab3be', { rail: 1, alpha: 0.75, floor: fi });
-        q([b.x, b.y + b.h, z0], [b.x + b.w, b.y + b.h, z0], [b.x + b.w, b.y + b.h, zr], [b.x, b.y + b.h, zr], '#aab3be', { rail: 1, alpha: 0.75, floor: fi });
+        q([b.x, b.y, zt], [b.x + b.w, b.y, zt], [b.x + b.w, b.y + b.h, zt], [b.x, b.y + b.h, zt], C_SLAB, { slab: 1, floor: fi });
+        /* the four edges, minus the one that lies on the building line */
+        const onL = (v, lim) => Math.abs(v - lim) < 0.02;
+        const E = [
+          { p0: [b.x, b.y], p1: [b.x + b.w, b.y], wall: onL(b.y, 0) || onL(b.y, fl.H) },
+          { p0: [b.x + b.w, b.y], p1: [b.x + b.w, b.y + b.h], wall: onL(b.x + b.w, 0) || onL(b.x + b.w, fl.W) },
+          { p0: [b.x + b.w, b.y + b.h], p1: [b.x, b.y + b.h], wall: onL(b.y + b.h, 0) || onL(b.y + b.h, fl.H) },
+          { p0: [b.x, b.y + b.h], p1: [b.x, b.y], wall: onL(b.x, 0) || onL(b.x, fl.W) }
+        ];
+        E.forEach(e => {
+          fascia(e.p0, e.p1);
+          if (!e.wall) panel(e.p0, e.p1);
+        });
       });
     }
     /* roof */
@@ -10465,7 +10566,7 @@ window.VVUI = { redraw: () => { try { draw(); } catch (e) { } }, say, getState: 
       '<h3>' + (PRT ? 'Finishing schedule: from red brick to key (guide)' : 'جدول التشطيبات: من الطوب الأحمر للمفتاح (استرشادي)') + '</h3>' + ov.querySelector('.fcards').outerHTML + ov.querySelector('.fms').outerHTML + ov.querySelector('.ftable').innerHTML +
       '<p style="font-size:10px;color:#555">' + (PRT ? 'Guide prices in the selected country currency, not a quote. Check them before contracting.' : 'أسعار استرشادية بعملة البلد المختار، مش عرض سعر. راجعها قبل التعاقد.') + '</p></body></html>');
     dd.close();
-    const go = () => { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) { finSay(PRT ? 'Print did not open. Try again.' : 'الطباعة ما فتحتش، جرّب تاني.'); } setTimeout(() => f.remove(), 60000); };
+    const go = () => { try { window.VVP_GO(f); } catch (e) { finSay(PRT ? 'Print did not open. Try again.' : 'الطباعة ما فتحتش، جرّب تاني.'); } };
     if (dd.readyState === 'complete') setTimeout(go, 400); else f.onload = () => setTimeout(go, 400);
   }
 
@@ -13356,7 +13457,7 @@ const _rSrc = r => { if (!_rEnNow()) return r.src; const m = { 'مدخل مطل�
     f.setAttribute('style', 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden');
     document.body.appendChild(f);
     const d = f.contentWindow.document; d.open(); d.write(html); d.close();
-    const go = () => { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) { } setTimeout(() => f.remove(), 60000); };
+    const go = () => { try { window.VVP_GO(f); } catch (e) { } };
     if (d.readyState === 'complete') setTimeout(go, 400); else f.onload = () => setTimeout(go, 400);
     return f;
   }
