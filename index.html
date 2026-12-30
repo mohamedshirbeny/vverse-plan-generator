@@ -9,7 +9,7 @@
   window.SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhzeWxtb2V1Z3J0bG52bnR5ZXR5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NTUzMDQsImV4cCI6MjExMjIzMTMwNH0.ff6dIdja6-VVflnvbDKTknGqfshEpqfx-ZjIMX5lafo';
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="copyright" content="All rights reserved. No commercial use or copying."><script>window.__FILEVER='v62a';</script><title>Vverse CAD — مولّد مخططات الفلل من قطعة الأرض</title>
+<meta name="copyright" content="All rights reserved. No commercial use or copying."><script>window.__FILEVER='v90a';</script><title>Vverse CAD — مولّد مخططات الفلل من قطعة الأرض</title>
 <meta name="description" content="أداة تولّد 8 مخططات فلل من مقاس الأرض وقواعد المدينة، مع فحص مختار لبنود محددة ومصدر كل بند، وتقرير ملاحظات، وتصدير DXF. Vverse CAD generates villa layouts from a plot and its rules for Egypt, Saudi Arabia and Dubai, runs its checks with the source clause for each one, and exports DXF.">
 <link rel="canonical" href="https://mohamedshirbeny.github.io/vverse-plan-generator/">
 <meta name="theme-color" content="#0f2a44">
@@ -104,6 +104,7 @@ html[dir=ltr] .panel{direction:ltr}html[dir=ltr] #upm{direction:ltr!important}ht
 #top button,#top a{font-size:12px!important;padding:6px 9px!important}
 .tbr{margin-inline-start:0;width:100%;justify-content:flex-start;flex-wrap:wrap}
 .mlist{inset-inline-start:0;inset-inline-end:auto;min-width:min(280px,88vw)}
+@media (max-width:560px){.mlist{inset-inline-start:auto !important;inset-inline-end:0 !important;min-width:0 !important;max-width:calc(100vw - 12px) !important}.menu{position:static}}
 #nav{display:flex;align-items:center;gap:6px;background:#0f2a44;border-bottom:1px solid #08192a;padding:6px 8px;direction:rtl;flex:none;flex-wrap:wrap}
 #nav .chips{display:flex;gap:4px;flex:1}
 #nav .stp{font-size:12px;padding:5px 9px;border-radius:14px;background:#33414f;color:#b9c3d1;cursor:pointer;white-space:nowrap}
@@ -151,7 +152,7 @@ button{min-height:32px}
 button:focus,select:focus,input:focus,textarea:focus,summary:focus,a:focus{outline:2px solid #f2a052 !important;outline-offset:2px !important}
 #city{width:100%;max-width:100%;min-width:0;box-sizing:border-box;text-overflow:ellipsis;white-space:nowrap}@media (max-width:480px){#city{font-size:12px}}
 </style></head><body data-step="1">
-<div id="top"><b>VVERSE CAD</b><span class="tag">نسخة تجريبية</span><span class="tag" id="engver" title="رقم إصدار المحرك">ENG 89b</span><small id="sub"></small>
+<div id="top"><b>VVERSE CAD</b><span class="tag">نسخة تجريبية</span><span class="tag" id="engver" title="رقم إصدار المحرك">ENG 90</span><small id="sub"></small>
 <div class="tbr">
 <div class="menu"><button class="pri big" id="bdln">نزّل المخطط <span style="font-size:11px">▾</span></button>
 <div class="mlist" id="dlList"><div class="mh">صيغ التنزيل</div>
@@ -177,7 +178,7 @@ button:focus,select:focus,input:focus,textarea:focus,summary:focus,a:focus{outli
 <h4>الأرض</h4>
 <div class="row"><div><label>العرض م (على الشارع)</label><input id="w" type="number" value="20" step="0.5"></div><div><label>العمق م</label><input id="d" type="number" value="30" step="0.5"></div></div>
 <label id="proflab">الدولة / البروفايل</label>
-<div id="profwrap" style="position:relative"><button type="button" id="profbtn" class="pri" style="width:100%;text-align:start">مصر (الافتراضي) ▾</button>
+<div id="profwrap" style="position:relative"><button type="button" id="profbtn" class="pri" data-notr style="width:100%;text-align:start">مصر (الافتراضي) ▾</button>
 <div class="mlist" id="proflist" style="inset-inline-start:0;inset-inline-end:0;min-width:0"><div class="mh">اختار البلد: القواعد مقفولة ولكل بند مصدره</div>
 <button type="button" data-p="egypt">مصر (الافتراضي)<br><small>القواعد زي ما هي: كراسة بيت الوطن</small></button>
 <button type="button" data-p="saudi">السعودية<br><small>اشتراطات إنشاء المباني السكنية 1446هـ</small></button>
@@ -206,6 +207,10 @@ button:focus,select:focus,input:focus,textarea:focus,summary:focus,a:focus{outli
 <h4>القطعة</h4>
 <label>شكل القطعة</label><select id="shape"><option value="rect">مستطيل</option><option value="notch">حردة (قطع ركن مستطيل)</option><option value="L">حرف L (ركن مقطوع كبير)</option><option value="chamfer">ركن مشطوف</option></select>
 <div id="shapeex" style="display:none"><div class="row"><div><label>الركن</label><select id="corner"><option value="tr">أعلى يمين</option><option value="tl">أعلى شمال</option><option value="br">أسفل يمين</option><option value="bl">أسفل شمال</option></select></div><div><label>أ (أفقي) م</label><input id="ca" type="number" value="6" step="0.5"></div><div><label>ب (رأسي) م</label><input id="cb" type="number" value="8" step="0.5"></div></div></div>
+<div id="arcplot"><label style="margin-top:6px"><input id="parcon" type="checkbox" style="width:auto"> <span class="arOnly" data-notr>ضلع منحني في الأرض (قوس دايرة)</span><span class="enOnly" data-notr>A curved side in the plot (circular arc)</span></label>
+<div id="arcplotrow" style="display:none"><div class="row"><div><label><span class="arOnly" data-notr>الضلع</span><span class="enOnly" data-notr>Side</span></label><select id="parcside"><option value="front">الواجهة (تحت)</option><option value="rear">الخلفي (فوق)</option><option value="left">الشمال</option><option value="right">اليمين</option></select></div><div><label><span class="arOnly" data-notr>الوتر م (0 = الضلع كله)</span><span class="enOnly" data-notr>Chord (m, 0 = the whole side)</span></label><input id="parchord" type="number" value="0" step="0.5" min="0"></div><div><label><span class="arOnly" data-notr>البروز م</span><span class="enOnly" data-notr>Bulge height (m)</span></label><input id="parcsag" type="number" value="0" step="0.1" min="0"></div></div>
+<label><input id="parcout" type="checkbox" checked style="width:auto"> <span class="arOnly" data-notr>القوس بارز لبرّه (شيل العلامة لو لداخل)</span><span class="enOnly" data-notr>The arc bulges outward (clear it for inward)</span></label>
+<small><span class="arOnly" data-notr>المساحة والتغطية والارتدادات بتتحسب على المضلع الفعلي بالقوس، والتصدير بيكتب ARC حقيقي. القوس على أرض مستطيلة بس في النسخة دي.</span><span class="enOnly" data-notr>The area, the coverage and the setbacks are computed on the real polygon with the arc, and the export writes a real ARC. In this version the arc is for a rectangular plot only.</span></small></div></div>
 <div id="man" style="display:none"><h4>أرقام قطعتك</h4><small>الافتراضي من قرارا الجيزة 266 و267 لسنة 2026: نسبة إجمالي المسطحات 80% وارتداد أدنى 1.5 م وارتفاع 1.5 × عرض الشارع. كل رقم قابل للتعديل.</small><div class="row"><div><label>أمامي</label><input id="mf" type="number" value="1.5" step="0.5"></div><div><label>خلفي</label><input id="mr" type="number" value="1.5" step="0.5"></div><div><label>جانبي</label><input id="ms" type="number" value="1.5" step="0.5"></div></div><div class="row"><div><label>نسبة البناء % (إجمالي المسطحات)</label><input id="mc" type="number" value="80"></div><div><label>أدوار</label><input id="mn" type="number" value="3"></div></div></div>
 <div id="villaex"><div class="row"><div><label>عدد الأدوار</label><input id="fl" type="number" value="2" min="1" max="4"></div><div><label>غرف النوم في الوحدة (شاملة الماستر، 0 = تلقائي)</label><input id="beds" type="number" value="0" min="0" max="8"></div></div></div>
 <div id="aptex" style="display:none"><div class="row"><div><label>نوع الوحدة</label><select id="apttype"><option value="apt" selected>شقة</option><option value="duplex">دوبلكس (وحدتين على دورين بسلم داخلي)</option><option value="twin">توين (وحدتين متجاورتين منفصلتين)</option></select></div><div></div></div>
@@ -255,6 +260,11 @@ button:focus,select:focus,input:focus,textarea:focus,summary:focus,a:focus{outli
 <div id="xbox"><label>توسيع / تصغير المبنى كله من جدار خارجي (كل الأدوار)</label><div class="row"><div><select id="xside"><option value="E">اليمين</option><option value="W">اليسار</option><option value="N">الخلفي</option><option value="S">الواجهة</option></select></div><div><input id="xd" type="number" step="0.1" value="0.5" title="موجب توسيع، سالب تصغير (م)"></div></div><button class="pri" id="xbtn" style="width:100%;margin-top:4px">تطبيق على المبنى</button></div>
 <label>تغيير نوع الغرفة</label><div class="row"><div><select id="etype2"></select></div><div><button id="etypebtn" style="width:100%">تغيير</button></div></div>
 <div class="row" style="margin-top:6px"><div><button id="eundo" style="width:100%">رجوع</button></div><div><button id="ereset" style="width:100%">رجوع للأصل</button></div></div>
+<h4 style="margin-top:10px"><span class="arOnly" data-notr>بلكونة منحنية (نص دايرة)</span><span class="enOnly" data-notr>Curved balcony (half disc)</span></h4>
+<small><span class="arOnly" data-notr>بتتحط على الضلع اللي تختاره من الغرفة المختارة، والوتر على الحيطة بالظبط. المساحة وطول القوس بيدخلوا المقايسة، والحيطة بتاخد باب بلكونة.</span><span class="enOnly" data-notr>Placed on the wall you pick for the selected room, with the chord exactly on the wall. The area and the arc length go into the BOQ, and the wall gets a balcony door.</span></small>
+<div class="row"><div><label><span class="arOnly" data-notr>الضلع</span><span class="enOnly" data-notr>Wall</span></label><select id="abside"><option value="S">الواجهة (تحت)</option><option value="N">الخلفي (فوق)</option><option value="E">اليمين</option><option value="W">الشمال</option></select></div><div><label><span class="arOnly" data-notr>نصف القطر م</span><span class="enOnly" data-notr>Radius (m)</span></label><input id="abr" type="number" value="1.8" step="0.1" min="0.6"></div></div>
+<button class="pri" id="abadd" style="width:100%;margin-top:4px"><span class="arOnly" data-notr>أضف بلكونة منحنية</span><span class="enOnly" data-notr>Add the curved balcony</span></button>
+<div id="abmsg"></div>
 <div id="emsg"></div><div id="elog"></div></div>
 <div id="unitbox" style="display:none"><h4>تعديل وحدة</h4><div class="row"><div><label>الدور</label><select id="ufl"></select></div><div><label>الوحدة</label><select id="uunit"></select></div></div><div class="row"><div><label>غرف النوم</label><input id="ubeds" type="number" min="1" max="6"></div><div><label>بذرة التوزيع (seed)</label><input id="useed" type="number" min="1" max="99"></div></div><label>غرف إضافية</label><div id="uextras" style="font-size:12px"></div><button class="pri" id="uapply" style="width:100%;margin-top:6px">تطبيق على هذه الوحدة فقط</button><small>التعديل بيأثر على الوحدة المختارة بس، باقي الوحدات زي ما هي.</small></div>
 <h4>الطبقات (Layers)</h4><div id="layers"></div>
@@ -366,7 +376,12 @@ button:focus,select:focus,input:focus,textarea:focus,summary:focus,a:focus{outli
     const W = shape.w, D = shape.d;
     /* a cut bigger than the side it sits on makes the outline cross itself and the area meaningless */
     if ((shape.type === 'chamfer' || shape.type === 'notch' || shape.type === 'L') && ((+shape.a || 0) >= Math.min(W, D) - 0.01 || (+shape.b || 0) >= Math.min(W, D) - 0.01)) shape.bad = 'قطع الركن ' + (+shape.a || 0) + '×' + (+shape.b || 0) + ' م أكبر من الأرض ' + W + '×' + D + ' م: لازم كل ضلع في القطع يبقى أصغر من أصغر بعد في الأرض.';
-    if (shape.type === 'rect' || !shape.type) return [[0, 0], [W, 0], [W, D], [0, D]];
+    if (shape.type === 'rect' || !shape.type) {
+      const base = [[0, 0], [W, 0], [W, D], [0, D]];
+      const g = V.plotArcGeom(shape);
+      if (g && g.bad) { shape.bad = g.why; return base; }
+      return g ? spliceArc(base, g) : base;
+    }
     const c = shape.corner || 'tr'; // corner where notch/chamfer sits: tl tr bl br
     const a = shape.a || 0, b = shape.b || 0; // a = along x, b = along y
     if (shape.type === 'notch' || shape.type === 'L') {
@@ -386,6 +401,86 @@ button:focus,select:focus,input:focus,textarea:focus,summary:focus,a:focus{outli
   V.plotPoly = plotPoly;
   function polyArea(p) { let s = 0; for (let i = 0; i < p.length; i++) { const a = p[i], b = p[(i + 1) % p.length]; s += a[0] * b[1] - b[0] * a[1]; } return Math.abs(s) / 2; }
   V.polyArea = polyArea;
+  /* ENG 90: ONE land area for the whole page. It is the area of the real polygon of the plot (L, notch and
+     chamfer included), never width x depth: those two disagree on every non-rectangular plot, and the coverage
+     percentage was being computed on the larger one. Every screen, check and export calls this. */
+  /* ---------- ENG 90: arcs — a curved plot edge and a semicircular balcony ----------
+     A plot side can be replaced by a circular arc (chord + the height of the bulge, which is what a surveyor and a
+     site validity statement both give). The polygon carries the arc at 1 cm, so every existing consumer - the fit,
+     the setbacks, the coverage, the BOQ, DXF, IFC - sees the same shape and the same area. The arc itself is kept
+     with its centre and radius so it can be written as a real ARC (DXF) and a real curve (IFC), never as chords. */
+  const DEGR = Math.PI / 180;
+  V.arcPts = function (cx, cy, r, a0, a1, tol) {
+    const sweep = (a1 - a0) * DEGR;
+    const n = Math.max(6, Math.min(4000, Math.ceil(Math.abs(sweep) * r / (tol || 0.01))));
+    const out = [];
+    for (let i = 0; i <= n; i++) { const t = a0 * DEGR + sweep * i / n; out.push([r2(cx + r * Math.cos(t)), r2(cy + r * Math.sin(t))]); }
+    return out;
+  };
+  V.plotArcGeom = function (plot) {
+    const a = plot && plot.arc; if (!a || !a.side) return null;
+    const W = +plot.w, D = +plot.d; if (!(W > 0 && D > 0)) return null;
+    const horiz = a.side === 'front' || a.side === 'rear';
+    const sideLen = horiz ? W : D;
+    const chord = Math.min(sideLen, +a.chord > 0 ? +a.chord : sideLen);
+    const sag = +a.sag;
+    if (!(chord > 0.4) || !(sag > 0.02) || sag >= chord) return { bad: true, why: 'القوس: الوتر ' + (chord > 0 ? chord.toFixed(2) : '؟') + ' م والبروز ' + (sag || 0) + ' م — لازم البروز أكبر من 2 سم وأصغر من الوتر، والوتر أصغر من ضلع الأرض (' + sideLen.toFixed(2) + ' م).' };
+    const r = (chord * chord / 4 + sag * sag) / (2 * sag);
+    const c0 = (sideLen - chord) / 2, c1 = c0 + chord;
+    let A, B, out;
+    if (a.side === 'front') { A = [c0, D]; B = [c1, D]; out = [0, 1]; }
+    else if (a.side === 'rear') { A = [c0, 0]; B = [c1, 0]; out = [0, -1]; }
+    else if (a.side === 'right') { A = [W, c0]; B = [W, c1]; out = [1, 0]; }
+    else { A = [0, c0]; B = [0, c1]; out = [-1, 0]; }
+    const sgn = a.outward === false ? -1 : 1;
+    const mx = (A[0] + B[0]) / 2, my = (A[1] + B[1]) / 2;
+    const px = mx + out[0] * sag * sgn, py = my + out[1] * sag * sgn;
+    const ax = A[0], ay = A[1], bx = B[0], by = B[1];
+    const den = 2 * (ax * (by - py) + bx * (py - ay) + px * (ay - by));
+    if (!den) return { bad: true, why: 'القوس: الأرقام دي مش بتعمل دايرة.' };
+    const ux = ((ax * ax + ay * ay) * (by - py) + (bx * bx + by * by) * (py - ay) + (px * px + py * py) * (ay - by)) / den;
+    const uy = ((ax * ax + ay * ay) * (px - bx) + (bx * bx + by * by) * (ax - px) + (px * px + py * py) * (bx - ax)) / den;
+    const rr = Math.hypot(ax - ux, ay - uy);
+    const ang = (x, y) => Math.atan2(y - uy, x - ux) / DEGR;
+    const aA = ang(ax, ay), aB = ang(bx, by), aP = ang(px, py);
+    const norm = x => ((x % 360) + 360) % 360;
+    const sweepPos = norm(aB - aA);
+    const usePos = norm(aP - aA) <= sweepPos + 1e-9;
+    const start = usePos ? aA : aB, sweep = usePos ? sweepPos : 360 - sweepPos;
+    return { cx: ux, cy: uy, r: rr, a0: start, a1: start + sweep, A: A, B: B, sag: sag, chord: chord, side: a.side, outward: sgn > 0, arcLen: rr * sweep * DEGR, sideLen: sideLen };
+  };
+  function spliceArc(poly, g) {
+    const pts = V.arcPts(g.cx, g.cy, g.r, g.a0, g.a1, 0.01);
+    /* A and B sit on a side, not necessarily on a corner: the arc can cover the whole side or part of it */
+    const onSeg = (p, a, b, tol) => {
+      const vx = b[0] - a[0], vy = b[1] - a[1], wx = p[0] - a[0], wy = p[1] - a[1];
+      const L2 = vx * vx + vy * vy; if (!L2) return false;
+      const t = (wx * vx + wy * vy) / L2; if (t < -1e-9 || t > 1 + 1e-9) return false;
+      return Math.hypot(p[0] - (a[0] + t * vx), p[1] - (a[1] + t * vy)) <= (tol || 0.03);
+    };
+    for (let i = 0; i < poly.length; i++) {
+      const p = poly[i], q = poly[(i + 1) % poly.length];
+      if (!onSeg(g.A, p, q) || !onSeg(g.B, p, q)) continue;
+      /* the arc is inserted in the direction the polygon is already travelling, or it crosses itself */
+      const dS = Math.hypot(p[0] - pts[0][0], p[1] - pts[0][1]);
+      const dE = Math.hypot(p[0] - pts[pts.length - 1][0], p[1] - pts[pts.length - 1][1]);
+      const mid = dS <= dE ? pts : pts.slice().reverse();
+      return poly.slice(0, i + 1).concat(mid, poly.slice(i + 1));
+    }
+    return poly;
+  }
+  /* the area of a balcony, whatever its shape: a rectangle or a half disc */
+  V.balcArea = function (b) { return !b ? 0 : (b.shape === 'semi' ? Math.PI * b.r * b.r / 2 : b.w * b.h); };
+  /* the railing length: the arc of a half disc, the outside faces of a rectangle */
+  V.balcRail = function (b) { return !b ? 0 : (b.shape === 'semi' ? Math.PI * b.r : 2 * (b.w + b.h)); };
+  V.landPoly = function (plot) { try { return plotPoly(plot || {}); } catch (e) { return null; } };
+  V.landArea = function (plot) { try { const p = plotPoly(plot || {}); return p && p.length > 2 ? polyArea(p) : 0; } catch (e) { return 0; } };
+  V.landAreaOf = function (res, plot) {
+    try { if (res && res.poly && res.poly.length > 2) return polyArea(res.poly); } catch (e) { }
+    try { if (plot) return V.landArea(plot); } catch (e) { }
+    try { if (res && res.plot) return V.landArea(res.plot); } catch (e) { }
+    return 0;
+  };
   function pointInPoly(x, y, p) { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const xi = p[i][0], yi = p[i][1], xj = p[j][0], yj = p[j][1]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; }
   function distSeg(px, py, a, b) { const dx = b[0] - a[0], dy = b[1] - a[1]; const L = dx * dx + dy * dy; let t = L ? ((px - a[0]) * dx + (py - a[1]) * dy) / L : 0; t = clamp(t, 0, 1); return Math.hypot(px - (a[0] + t * dx), py - (a[1] + t * dy)); }
   function edgeKind(a, b, poly) {
@@ -1317,13 +1412,13 @@ button:focus,select:focus,input:focus,textarea:focus,summary:focus,a:focus{outli
   function project(inp) {
     V._fixedBeds = !!(inp && +inp.beds > 0);   /* the user named the bedroom count: no area-driven extras on top of it */
     plotPoly(inp.plot); const badShape = inp.plot && inp.plot.bad;
-    if (badShape) return { poly: plotPoly(inp.plot), fit: null, rules: { name: 'شكل القطعة', nameEn: 'Plot shape' }, refusals: [{ ar: badShape + ' عدّل مقاس القطع أو اختار «مستطيل».', en: 'The corner cut is larger than the plot: each cut side must be smaller than the shortest plot side.', src: '' }], warnings: [], candidates: null };
+    if (badShape) return { poly: plotPoly(inp.plot), plot: inp.plot ? JSON.parse(JSON.stringify(inp.plot)) : null, fit: null, rules: { name: 'شكل القطعة', nameEn: 'Plot shape' }, refusals: [{ ar: badShape + ' عدّل مقاس القطع أو اختار «مستطيل».', en: 'The corner cut is larger than the plot: each cut side must be smaller than the shortest plot side.', src: '' }], warnings: [], candidates: null };
     const covIn = +(inp.manual && inp.manual.cov);
-    if (Number.isFinite(covIn) && (covIn < 0 || covIn > 1)) return { poly: plotPoly(inp.plot), fit: null, rules: { name: 'نسبة البناء', nameEn: 'Coverage ratio' }, refusals: [{ ar: 'نسبة البناء المدخلة ' + Math.round(covIn * 100) + '% غير مسموحة: لازم تكون بين 0% و100%. عدّلها في «خيارات متقدمة» أو اختار مدينة بقواعدها.', en: 'The coverage ratio ' + Math.round(covIn * 100) + '% is outside the allowed 0-100%.', src: '' }], warnings: [], candidates: null };
+    if (Number.isFinite(covIn) && (covIn < 0 || covIn > 1)) return { poly: plotPoly(inp.plot), plot: inp.plot ? JSON.parse(JSON.stringify(inp.plot)) : null, fit: null, rules: { name: 'نسبة البناء', nameEn: 'Coverage ratio' }, refusals: [{ ar: 'نسبة البناء المدخلة ' + Math.round(covIn * 100) + '% غير مسموحة: لازم تكون بين 0% و100%. عدّلها في «خيارات متقدمة» أو اختار مدينة بقواعدها.', en: 'The coverage ratio ' + Math.round(covIn * 100) + '% is outside the allowed 0-100%.', src: '' }], warnings: [], candidates: null };
     const poly = plotPoly(inp.plot); const xs = poly.map(p => p[0]);
     const frontage = (() => { let m = 0; poly.forEach((p, i) => { const q = poly[(i + 1) % poly.length]; if (edgeKind(p, q, poly) === 'front') m += Math.hypot(q[0] - p[0], q[1] - p[1]); }); return m; })();
     const rules = rulesFor(inp.city, inp.manual, frontage);
-    const out = { poly, rules, frontage: r2(frontage), refusals: [], warnings: [] };
+    const out = { poly, plot: inp.plot ? JSON.parse(JSON.stringify(inp.plot)) : null, rules, frontage: r2(frontage), refusals: [], warnings: [] };
     if (inp.floors > rules.floors) { out.refusals.push({ ar: 'عدد الأدوار المطلوب ' + inp.floors + ' أكبر من المسموح ' + rules.floors + ' (' + (rules.locked ? (CITIES[rules.city] ? CITIES[rules.city].code : rules.code) : 'أرقامك') + ')', en: 'The requested floors ' + inp.floors + ' exceed the allowed ' + rules.floors + ' (' + (rules.locked ? (CITIES[rules.city] ? CITIES[rules.city].code : rules.code) : 'your numbers') + ')', src: rules.src }); }
     if (inp.floors < 1) out.refusals.push({ ar: 'عدد الأدوار لازم يكون 1 على الأقل', en: 'The number of floors must be at least 1.', src: '' });
     /* a typed bedroom count must be a whole number: 2.5 was silently rounded, so refuse and say so */
@@ -1813,7 +1908,15 @@ button:focus,select:focus,input:focus,textarea:focus,summary:focus,a:focus{outli
   /* Primitive list for one floor, in plan coordinates (building-local + offset ox,oy). Types: line, rect, poly, arc, text */
   function floorPrims(fl, ox, oy, opts) {
     opts = opts || {}; const P = []; const L = V.LAW; const o = (x, y) => [x + ox, y + oy];
-    (fl.balconies || []).forEach(b => { P.push({ layer: 'A-BALC', t: 'rect', x: b.x + ox, y: b.y + oy, w: b.w, h: b.h }); P.push({ layer: 'A-BALC', t: 'text', x: b.x + b.w / 2 + ox, y: b.y + b.h / 2 + oy, s: 'BALC ' + (b.w * b.h).toFixed(1), sar: 'بلكونة ' + (b.w * b.h).toFixed(1) + (fl.balconiesServed ? '' : ' (من غير باب: مفيش غرفة ملاصقة)'), h: 0.2 }); });
+    (fl.balconies || []).forEach(b => {
+      if (b.shape === 'semi') {
+        const A0 = b.a0 * Math.PI / 180, A1 = b.a1 * Math.PI / 180;
+        P.push({ layer: 'A-BALC', t: 'arc', cx: b.cx + ox, cy: b.cy + oy, r: b.r, a0: b.a0, a1: b.a1 });
+        P.push({ layer: 'A-BALC', t: 'line', x1: b.cx + b.r * Math.cos(A0) + ox, y1: b.cy + b.r * Math.sin(A0) + oy, x2: b.cx + b.r * Math.cos(A1) + ox, y2: b.cy + b.r * Math.sin(A1) + oy });
+        P.push({ layer: 'A-BALC', t: 'text', x: b.cx + ox, y: b.cy + oy, s: 'BALC ' + V.balcArea(b).toFixed(1), sar: 'بلكونة منحنية ' + V.balcArea(b).toFixed(1), h: 0.2 });
+        return;
+      }
+      P.push({ layer: 'A-BALC', t: 'rect', x: b.x + ox, y: b.y + oy, w: b.w, h: b.h }); P.push({ layer: 'A-BALC', t: 'text', x: b.x + b.w / 2 + ox, y: b.y + b.h / 2 + oy, s: 'BALC ' + (b.w * b.h).toFixed(1), sar: 'بلكونة ' + (b.w * b.h).toFixed(1) + (fl.balconiesServed ? '' : ' (من غير باب: مفيش غرفة ملاصقة)'), h: 0.2 }); });
     wallRects(fl).forEach(w => P.push({ layer: 'A-WALL', t: 'rect', x: w.x + ox, y: w.y + oy, w: w.w, h: w.h, fill: 0.55 }));
     columnRects(fl).forEach(c => P.push({ layer: 'A-COLS', t: 'rect', x: c.x + ox, y: c.y + oy, w: c.w, h: c.h, fill: 0.95 }));
     V.physicalWindows(fl).forEach(w => { const hz = w.orient === 'h'; const t = L.wallExt / 2; if (hz) { [-t, 0, t].forEach(d => P.push({ layer: 'A-GLAZ', t: 'line', x1: w.c - w.w / 2 + ox, y1: w.pos + d + oy, x2: w.c + w.w / 2 + ox, y2: w.pos + d + oy })); } else { [-t, 0, t].forEach(d => P.push({ layer: 'A-GLAZ', t: 'line', x1: w.pos + d + ox, y1: w.c - w.w / 2 + oy, x2: w.pos + d + ox, y2: w.c + w.w / 2 + oy })); } });
@@ -1879,9 +1982,19 @@ button:focus,select:focus,input:focus,textarea:focus,summary:focus,a:focus{outli
   }
   V.floorPrims = floorPrims;
 
+  /* ENG 90: the plot boundary. A curved side is one ARC plus the straight part of the boundary, never the
+     tessellation, so the screen, the PDF sheet and the DXF all carry a real curve. */
+  V.plotBoundaryPrims = function (res) {
+    const poly = (res && res.poly) || [];
+    const g = V.plotArcGeom((res && res.plot) || {});
+    if (!g || g.bad) return [{ layer: 'A-PLOT', t: 'poly', pts: poly, closed: true }];
+    const onArc = (p) => Math.abs(Math.hypot(p[0] - g.cx, p[1] - g.cy) - g.r) < 0.02;
+    return [{ layer: 'A-PLOT', t: 'poly', pts: poly.filter(p => !onArc(p)), closed: false },
+            { layer: 'A-PLOT', t: 'arc', cx: g.cx, cy: g.cy, r: g.r, a0: g.a0, a1: g.a1 }];
+  };
   function sitePrims(res, cand) {
-    const P = []; const poly = res.poly; const f = (cand && cand.fit) || res.fit; if (res.apartment) { P.push({ layer: 'A-PLOT', t: 'poly', pts: poly, closed: true }); P.push({ layer: 'A-SETBK', t: 'rect', x: f.available.x, y: f.available.y, w: f.available.w, h: f.available.h }); return P; }
-    P.push({ layer: 'A-PLOT', t: 'poly', pts: poly, closed: true });
+    const P = []; const poly = res.poly; const f = (cand && cand.fit) || res.fit; if (res.apartment) { P.push.apply(P, V.plotBoundaryPrims(res)); P.push({ layer: 'A-SETBK', t: 'rect', x: f.available.x, y: f.available.y, w: f.available.w, h: f.available.h }); return P; }
+    P.push.apply(P, V.plotBoundaryPrims(res));
     P.push({ layer: 'A-SETBK', t: 'rect', x: f.available.x, y: f.available.y, w: f.available.w, h: f.available.h });
     ((cand && cand.parking && cand.parking.bays) || res.parking.bays || []).forEach(b => P.push({ layer: 'A-SITE', t: 'rect', x: b.x, y: b.y, w: b.w, h: b.h }));
     if (res.imported) return P;
@@ -2300,7 +2413,7 @@ button:focus,select:focus,input:focus,textarea:focus,summary:focus,a:focus{outli
     for (let i = 1; i < nF; i++) floors.push(Object.assign({}, fl, { index: i }));
     const park = { bays: [], need: 0, inside: 0, yard: 0, ok: true };
     const cand = { W, H, floors, score: chk.score, checks: chk.list, parking: park, commercial: { kind, cfg: lay.cfg, sign: lay.sign || null, ceilH: lay.cfg.ceilH } };
-    const plotA = r2(pw * pd), bA = r2(W * H);
+    const plotA = r2(V.landArea(inp.plot) || pw * pd), bA = r2(W * H);
     const fit = { ok: true, x: SB.side, y: SB.front, w: W, h: H, area: bA, plotArea: plotA, coverage: bA / plotA, unused: r2(plotA - bA), available: { x: SB.side, y: SB.front, w: W, h: H } };
     cand.fit = fit;
     return {
@@ -2404,7 +2517,7 @@ button:focus,select:focus,input:focus,textarea:focus,summary:focus,a:focus{outli
       let m = null;
       if (p.t === 'line') { m = { paths: { l: new M.paths.Line([p.x1, FY(p.y1)], [p.x2, FY(p.y2)]) } }; }
       else if (p.t === 'rect') { closed.push({ layer: L, pts: [[p.x, FY(p.y)], [p.x + p.w, FY(p.y)], [p.x + p.w, FY(p.y + p.h)], [p.x, FY(p.y + p.h)]] }); }
-      else if (p.t === 'poly') { closed.push({ layer: L, pts: p.pts.map(q => [q[0], FY(q[1])]) }); }
+      else if (p.t === 'poly') { closed.push({ layer: L, pts: p.pts.map(q => [q[0], FY(q[1])]), open: p.closed === false }); }
       else if (p.t === 'arc') { // plan angles are y-down; convert to y-up: negate and swap
         let a0 = -p.a1, a1 = -p.a0; m = { paths: { a: new M.paths.Arc([p.cx, FY(p.cy)], p.r, ((a0 % 360) + 360) % 360, ((a1 % 360) + 360) % 360) } }; }
       else if (p.t === 'dim') { m = { paths: { l: new M.paths.Line([p.x1, FY(p.y1)], [p.x2, FY(p.y2)]) } }; texts.push({ layer: L, x: (p.x1 + p.x2) / 2, y: FY((p.y1 + p.y2) / 2) + (p.x1 === p.x2 ? 0 : 0.15), h: 0.25, s: p.s, rot: p.x1 === p.x2 ? 90 : 0 }); }
@@ -2419,7 +2532,7 @@ button:focus,select:focus,input:focus,textarea:focus,summary:focus,a:focus{outli
     const lay = Object.keys(V.LAYERS).map(k => ['0', 'LAYER', '2', k, '70', '0', '62', String(V.LAYERS[k].aci), '6', V.LAYERS[k].lt || 'CONTINUOUS'].join('\n'));
     lay.unshift(['0', 'LAYER', '2', '0', '70', '0', '62', '7', '6', 'CONTINUOUS'].join('\n'));
     { const a = dxf.indexOf('\nLAYER\n'); const hdr = dxf.lastIndexOf('TABLE', a); const end = dxf.indexOf('ENDTAB', a); if (a > 0 && end > 0) { const seg = dxf.slice(a, end); const first = seg.indexOf('\nLAYER\n', 1); dxf = dxf.slice(0, a) + '\nLAYER\n' + lay.join('\n') + '\n0\n' + dxf.slice(end); } }
-    const pl = closed.map(c => ['0', 'POLYLINE', '8', c.layer, '66', '1', '70', '1'].concat(c.pts.map(q => ['0', 'VERTEX', '8', c.layer, '10', q[0].toFixed(4), '20', q[1].toFixed(4), '30', '0'].join('\n'))).concat(['0', 'SEQEND', '8', c.layer]).join('\n')).join('\n');
+    const pl = closed.map(c => ['0', 'POLYLINE', '8', c.layer, '66', '1', '70', c.open ? '0' : '1'].concat(c.pts.map(q => ['0', 'VERTEX', '8', c.layer, '10', q[0].toFixed(4), '20', q[1].toFixed(4), '30', '0'].join('\n'))).concat(['0', 'SEQEND', '8', c.layer]).join('\n')).join('\n');
     const lines = dxf.split(/\r?\n/); let idx = -1; for (let i = 0; i < lines.length - 1; i++) { if (lines[i].trim() === '2' && lines[i + 1].trim() === 'ENTITIES') { idx = i; break; } }
     if (idx < 0) throw new Error('ENTITIES not found');
     // find the ENDSEC after
@@ -2524,6 +2637,29 @@ button:focus,select:focus,input:focus,textarea:focus,summary:focus,a:focus{outli
       const shape = add('IFCSHAPEREPRESENTATION(' + ctx + ',' + enc('Body') + ',' + enc('SweptSolid') + ',(' + solid + '))');
       return add('IFCPRODUCTDEFINITIONSHAPE($,$,(' + shape + '))');
     }
+    /* ENG 90: a semicircular balcony as a REAL curve, not a box round it.
+       IfcArbitraryClosedProfileDef + IfcCompositeCurve: one IfcTrimmedCurve on an IfcCircle for the arc, and a
+       straight IfcPolyline closing the chord on the wall. The plan is y-down and IFC is y-up, so the angles are
+       mirrored (-a) and the arc is trimmed from -a1 to -a0 to keep the same piece of the circle. */
+    function bodyArcSlab(b, z0, depth) {
+      const RAD = Math.PI / 180;
+      const A0 = b.a0 * RAD, A1 = b.a1 * RAD;
+      const p0 = [b.cx + b.r * Math.cos(A0), b.cy + b.r * Math.sin(A0)];
+      const p1 = [b.cx + b.r * Math.cos(A1), b.cy + b.r * Math.sin(A1)];
+      const ap = add('IFCAXIS2PLACEMENT2D(' + pt(b.cx, -b.cy) + ',$)');
+      const circle = add('IFCCIRCLE(' + ap + ',' + F(b.r) + ')');
+      const tv1 = add('IFCPARAMETERVALUE(' + F(-b.a1 * RAD) + ')');
+      const tv2 = add('IFCPARAMETERVALUE(' + F(-b.a0 * RAD) + ')');
+      const trim = add('IFCTRIMMEDCURVE(' + circle + ',(' + tv1 + '),(' + tv2 + '),.T.,.PARAMETER.)');
+      const segA = add('IFCCOMPOSITECURVESEGMENT(.CONTINUOUS.,.T.,' + trim + ')');
+      const chord = add('IFCPOLYLINE((' + pt(p0[0], -p0[1]) + ',' + pt(p1[0], -p1[1]) + '))');
+      const segB = add('IFCCOMPOSITECURVESEGMENT(.CONTINUOUS.,.T.,' + chord + ')');
+      const cc = add('IFCCOMPOSITECURVE((' + segA + ',' + segB + '),.F.)');
+      const prof = add('IFCARBITRARYCLOSEDPROFILEDEF(.AREA.,' + enc('Balcony half disc') + ',' + cc + ')');
+      const solid = add('IFCEXTRUDEDAREASOLID(' + prof + ',' + ax2(0, 0, z0) + ',' + dir(0, 0, 1) + ',' + F(depth) + ')');
+      const shape = add('IFCSHAPEREPRESENTATION(' + ctx + ',' + enc('Body') + ',' + enc('SweptSolid') + ',(' + solid + '))');
+      return add('IFCPRODUCTDEFINITIONSHAPE($,$,(' + shape + '))');
+    }
     /* axis line representation for walls (Axis) helps some importers */
     function axisRep(x, y, w, h) {
       const hz = w >= h;
@@ -2533,6 +2669,7 @@ button:focus,select:focus,input:focus,textarea:focus,summary:focus,a:focus{outli
       return add('IFCSHAPEREPRESENTATION(' + ctx + ',' + enc('Axis') + ',' + enc('Curve2D') + ',(' + pl + '))');
     }
 
+    let nArcSlabs = 0;
     const storeyIds = []; const storeyElemIds = []; const storeySpaceIds = [];
     const extWallIds = [], intWallIds = [];
     const allWalls = [], allDoors = [], allWins = [], allSlabs = [], allCols = [], allSpaces = [], stairIds = [];
@@ -2550,7 +2687,12 @@ button:focus,select:focus,input:focus,textarea:focus,summary:focus,a:focus{outli
       const floorSlab = add('IFCSLAB(' + guid() + ',' + oh + ',' + enc('Slab ' + F(FH * 100) + 'cm floor ' + fl.index) + ',$,$,' + elp() + ',' + bodyBox(0, 0, fl.W, fl.H, -0.25, 0.25) + ',$,.FLOOR.)');
       elIds.push(floorSlab); allSlabs.push(floorSlab); nSlabs++;
       /* balcony slabs (upper floors) */
-      (fl.balconies || []).forEach(b => { const bs = add('IFCSLAB(' + guid() + ',' + oh + ',' + enc('Balcony') + ',$,$,' + elp() + ',' + bodyBox(b.x, b.y, b.w, b.h, -0.15, 0.15) + ',$,.FLOOR.)'); elIds.push(bs); allSlabs.push(bs); nSlabs++; });
+      (fl.balconies || []).forEach(b => {
+        const rep = b.shape === 'semi' ? bodyArcSlab(b, -0.15, 0.15) : bodyBox(b.x, b.y, b.w, b.h, -0.15, 0.15);
+        const bs = add('IFCSLAB(' + guid() + ',' + oh + ',' + enc(b.shape === 'semi' ? 'Balcony (half disc)' : 'Balcony') + ',$,$,' + elp() + ',' + rep + ',$,.FLOOR.)');
+        elIds.push(bs); allSlabs.push(bs); nSlabs++;
+        if (b.shape === 'semi') nArcSlabs = (nArcSlabs || 0) + 1;
+      });
 
       /* walls (uncut) + hosted openings */
       const segs = wallSegs(fl, L);
@@ -2700,7 +2842,12 @@ button:focus,select:focus,input:focus,textarea:focus,summary:focus,a:focus{outli
       "FILE_DESCRIPTION(('ViewDefinition [CoordinationView_V2.0]'),'2;1');",
       "FILE_NAME('vverse.ifc','" + now + "',('Vverse CAD'),('Vverse'),'Vverse CAD','Vverse CAD','');",
       "FILE_SCHEMA(('IFC2X3'));", 'ENDSEC;', 'DATA;'].join('\n');
-    return { text: hdr + '\n' + lines.join('\n') + '\nENDSEC;\nEND-ISO-10303-21;\n', stats: { walls: nWalls, columns: nCols, doors: nDoors, windows: nWins, spaces: nSpaces, slabs: nSlabs, stairs: stairIds.length, grids: gridId ? 1 : 0, psets: 1, storeys: storeyIds.length, entities: nid } };
+    return { text: hdr + '\n' + lines.join('\n') + '\nENDSEC;\nEND-ISO-10303-21;\n', stats: { walls: nWalls, columns: nCols, doors: nDoors, windows: nWins, spaces: nSpaces, slabs: nSlabs, stairs: stairIds.length, grids: gridId ? 1 : 0, psets: 1, storeys: storeyIds.length, entities: nid, arcSlabs: nArcSlabs || 0,
+      notes: [].concat(
+        nArcSlabs ? ['البلكونات المنحنية اتصدرت كمنحنى حقيقي: IfcArbitraryClosedProfileDef على IfcCompositeCurve (قوس IfcCircle + وتر IfcPolyline).'] : [],
+        (cand && V.plotArcGeom && V.plotArcGeom((res && res.plot) || {}) && !V.plotArcGeom((res && res.plot) || {}).bad)
+          ? ['حدود الموقع (القطعة) اتصدرت كخط مضلع (IfcSite) وضلعها المنحني متقرّب بأوتار: الـIFC مافيهوش تمثيل منحنى لحدود الموقع في النسخة دي. المساحة في الشيتات والمقايسة محسوبة بالقوس بالظبط.'] : []
+      ) } };
   }
 
   const api = { toIFC, __test: { guid, enc, wallSegs } };
@@ -2857,7 +3004,9 @@ button:focus,select:focus,input:focus,textarea:focus,summary:focus,a:focus{outli
       /* concrete: columns + slab (+ balconies) */
       const colM3 = cols.reduce((s, c) => s + c.w * c.h * FH, 0);
       const slabM2 = fl.W * fl.H;
-      const balcM2 = (fl.balconies || []).reduce((s, b) => s + b.w * b.h, 0);
+      const balcM2 = (fl.balconies || []).reduce((s, b) => s + V.balcArea(b), 0);
+      const balcRail = (fl.balconies || []).reduce((s, b) => s + V.balcRail(b), 0);
+      if (balcRail > 0.5) push('conc', 'rail' + fl.index, 'سور/دربزين بلكونات، ' + FL(fl.index, 1) + ' (طول ' + r1(balcRail) + ' م)', 'Balcony railing, ' + FL(fl.index, 0) + ' (' + r1(balcRail) + ' m)', 'm', balcRail, 'الطول محسوب من شكل البلكونة: قوس نصف دايرة = π × نصف القطر. البند ده مش مسعّر: مفيش سعر متر سور منشور في المصادر المستخدمة، فمتدخلش في الإجمالي.', 'length from the balcony shape: a half disc = pi x radius. Not priced: no published railing rate in the sources used, so it is outside the total.', false);
       const slabM3 = (slabM2 + balcM2) * SLAB_T;
       concM3 += colM3 + slabM3;
       push('conc', 'col' + fl.index, 'خرسانة مسلحة للأعمدة، ' + FL(fl.index, 1) + ' (' + cols.length + ' عمود 25×60 سم)', 'RC columns, ' + FL(fl.index, 0) + ' (' + cols.length + ' columns 25x60 cm)', 'm3', colM3, 'الأعمدة على شبكة محسوبة، مش تصميم إنشائي', 'columns on a computed grid, not a designed structure', true, 'conc_rc');
@@ -3473,8 +3622,8 @@ button:focus,select:focus,input:focus,textarea:focus,summary:focus,a:focus{outli
   const qdiff = (a, b) => { const d = {}; Object.keys(Object.assign({}, a, b)).forEach(k => { const x = a[k] || 0, y = b[k] || 0; if (Math.abs(x - y) > 0.004) d[k] = [x, y]; }); return d; };
 
   /* ---- snapshot / undo ---- */
-  const snap = c => ({ fl: c.floors.map(fl => clone({ rooms: fl.rooms, doors: fl.doors, windows: fl.windows, opens: fl.opens, wallOpenings: fl.wallOpenings || [], W: fl.W, H: fl.H })), W: c.W, H: c.H, fit: c.fit ? clone(c.fit) : null, parking: c.parking ? clone(c.parking) : null });
-  function restore(c, s) { c.floors.forEach((fl, i) => { const k = clone(s.fl[i]); fl.rooms = k.rooms; fl.doors = k.doors; fl.windows = k.windows; fl.opens = k.opens; fl.wallOpenings = k.wallOpenings; fl.W = k.W; fl.H = k.H; }); c.W = s.W; c.H = s.H; if (s.fit) c.fit = clone(s.fit); else delete c.fit; if (s.parking) c.parking = clone(s.parking); else delete c.parking; }
+  const snap = c => ({ fl: c.floors.map(fl => clone({ rooms: fl.rooms, doors: fl.doors, windows: fl.windows, opens: fl.opens, wallOpenings: fl.wallOpenings || [], balconies: fl.balconies || [], W: fl.W, H: fl.H })), W: c.W, H: c.H, fit: c.fit ? clone(c.fit) : null, parking: c.parking ? clone(c.parking) : null });
+  function restore(c, s) { c.floors.forEach((fl, i) => { const k = clone(s.fl[i]); fl.rooms = k.rooms; fl.doors = k.doors; fl.windows = k.windows; fl.opens = k.opens; fl.wallOpenings = k.wallOpenings; fl.balconies = k.balconies || []; fl.W = k.W; fl.H = k.H; }); c.W = s.W; c.H = s.H; if (s.fit) c.fit = clone(s.fit); else delete c.fit; if (s.parking) c.parking = clone(s.parking); else delete c.parking; }
   function refresh(c) {
     const a = V.assemble(c.W, c.H, c.floors, c.cand);
     /* assemble() rebuilds the geometry checks only. Country rows added after it (the Egypt height
@@ -3689,10 +3838,22 @@ button:focus,select:focus,input:focus,textarea:focus,summary:focus,a:focus{outli
       case 'merge': return 'حذف ' + ar((byId(fl, a.drop) || {}).type) + ' ودمجها في ' + ar((byId(fl, a.keep) || {}).type);
       case 'opening': return 'إزالة الحائط بين ' + ar((byId(fl, a.a) || {}).type) + ' / ' + ar((byId(fl, a.b) || {}).type);
       case 'type': return 'تغيير نوع ' + r + ' إلى ' + ar(a.type);
+      case 'arcbalc': return 'بلكونة منحنية (نص دايرة) نصف قطر ' + (a.b ? a.b.r : '?') + ' م على ' + r;
     }
     return op;
   }
-  const OPS = { resize: opResize, split: opSplit, merge: opMerge, opening: opOpening, type: opType };
+  /* ENG 90: a semicircular balcony attached to a chosen wall of a room. It goes through the same commit path as
+     every other edit: validated, priced, undoable, and the door is placed by the page's own opening pass. */
+  function opArcBalc(fl, a) {
+    const rm = byId(fl, a.id); if (!rm) return fail('الغرفة مش موجودة');
+    const g = a.b; if (!g || g.shape !== 'semi') return fail('شكل البلكونة مش معروف');
+    if (LOCKED.includes(rm.type) && rm.type !== 'corridor') return fail('مش ممكن تضيف بلكونة على ' + ar(rm.type) + ': مقاسه ثابت', 'قاعدة البرنامج');
+    const nf = clone(fl);
+    nf.balconies = (nf.balconies || []).concat([g]);
+    if (a.door) nf.doors = (nf.doors || []).concat([a.door]);
+    return { next: nf };
+  }
+  const OPS = { resize: opResize, split: opSplit, merge: opMerge, opening: opOpening, type: opType, arcbalc: opArcBalc };
 
 
   /* ---- grow / shrink the whole building from one exterior wall (all floors move together) ---- */
@@ -3797,7 +3958,7 @@ button:focus,select:focus,input:focus,textarea:focus,summary:focus,a:focus{outli
     // commit
     c._orig = c._orig || snap(c);
     c._hist = c._hist || []; c._hist.push(snap(c));
-    ['rooms', 'doors', 'windows', 'opens', 'wallOpenings'].forEach(k => fl[k] = nf[k]);
+    ['rooms', 'doors', 'windows', 'opens', 'wallOpenings', 'balconies', 'balconiesServed'].forEach(k => fl[k] = nf[k]);
     refresh(c);
     c.edits = c.edits || []; const costAfter = BOQ ? BOQ.grand(res, c) : null;
     c.edits.push({ op, desc, floor: fi, unit: unitId, args: clone(args || {}), rev: c.edits.length + 1, costBefore, costAfter, q: qdiff(qB, qmap(res, c)) });
@@ -4378,7 +4539,7 @@ button:focus,select:focus,input:focus,textarea:focus,summary:focus,a:focus{outli
     if (uType === 'duplex') { out.warnings.push('دوبلكس: كل وحدة على دورين متتاليين بسلم داخلي، والتقييم على المساحة المجمّعة للدورين.'); out.warningsEn.push('Duplex: each unit spans two consecutive storeys with an internal stair, and it is assessed on the combined area of both storeys.'); }
     if (uType === 'twin') { out.warnings.push('توين: كل وحدة مطلوبة اترسمت وحدتين متجاورتين بمدخلين وخدمات منفصلة.'); out.warningsEn.push('Twin: each requested unit became two separate neighbouring units, each with its own door and services.'); }
     if (nFloors + 1 > rules.floors) out.refusals.push({ ar: 'عمارة بـ ' + nFloors + ' أدوار سكنية فوق دور جراج = ' + (nFloors + 1) + ' أدوار، والمسموح ' + rules.floors, en: 'The apartment block has ' + nFloors + ' residential floor(s) above the garage = ' + (nFloors + 1) + ' floors, and ' + rules.floors + ' are allowed.', src: rules.src });
-    if (nFloors < 1 || nUnits < 1 || nUnits > 4) { const fA = (inp.plot.w * inp.plot.d) || 0; const perU = nUnits > 0 && fA ? Math.round(fA / nUnits) : 0;
+    if (nFloors < 1 || nUnits < 1 || nUnits > 4) { const fA = (V.landArea(inp.plot) || inp.plot.w * inp.plot.d) || 0; const perU = nUnits > 0 && fA ? Math.round(fA / nUnits) : 0;
       out.refusals.push({ ar: 'الوحدات في الدور من 1 إلى 4 بس. ' + (nUnits > 4 ? 'طلبت ' + nUnits + ' وحدات على أرض ' + inp.plot.w + '×' + inp.plot.d + ' م ≈ ' + Math.round(fA) + ' م²: كل وحدة تبقى ' + perU + ' م²، والحد الأدنى للوحدة 60 م². قلّل الوحدات لـ' + Math.max(1, Math.floor(fA / 60)) + ' أو كبّر الأرض.' : 'عدد الأدوار السكنية لازم 1 على الأقل.'), en: (nUnits > 4 ? 'Units per floor must be from 1 to 4. You asked for ' + nUnits + ' units on a ' + inp.plot.w + 'x' + inp.plot.d + ' m plot (about ' + Math.round(fA) + ' m2): each unit would be ' + perU + ' m2, and the minimum unit is 60 m2. Use ' + Math.max(1, Math.floor(fA / 60)) + ' units or a bigger plot.' : 'The number of residential floors must be at least 1.'), src: '' }); }
     const tgt = inp.targetArea > 0 ? inp.targetArea : 0;
     const fit = V.fitBuilding(poly, rules, { minDim: 8, maxW: inp.maxW || 24, targetArea: tgt, noCovCap: !rules.locked && tgt > 0, prefH: 10 }); out.fit = fit;
@@ -5097,6 +5258,12 @@ button:focus,select:focus,input:focus,textarea:focus,summary:focus,a:focus{outli
   try { window.addEventListener('resize', fitCanvasSpace); setTimeout(fitCanvasSpace, 1200); setTimeout(fitCanvasSpace, 2600); } catch (e) { }
 window.VVUI = { redraw: () => { try { draw(); } catch (e) { } }, say, getState: () => ({ res, cur }), setResult, draw, vis, extents };
   window.VVUI.setCur = setCur; window.VVUI.getCur = () => cur;
+  /* ENG 90: the drag layer edits through the same path as the room panel, so every drag is validated,
+     priced, undoable and messaged exactly like a typed edit. */
+  window.VVUI.dragApply = function (fi, op, args) { try { const e = $('efl'); if (e && +e.value !== fi) { e.value = String(fi); } return doEdit(op, args); } catch (e) { return null; } };
+  window.VVUI.dragInfo = function () { try { return { res: res, cur: cur, esel: esel, view: view, fit: res && res.candidates && res.candidates[cur] ? (res.candidates[cur].fit || res.fit) : null }; } catch (e) { return null; } };
+  window.VVUI.dragSelect = function (fi, id) { try { const e = $('efl'); if (e) e.value = String(fi); esel = { fi: fi, id: id }; if (window.VVUI.fillRooms) window.VVUI.fillRooms(false); draw(); } catch (e) { } };
+  window.VVUI.dragUndo = function () { try { const b = $('eundo'); if (b) b.click(); } catch (e) { } };
   /* the project kind is a first-screen choice: residential villa, apartment block, shop or office */
   let _resFloors = 2;   /* the floors the residential kinds should come back to */
   function setKind(k) {
@@ -5125,6 +5292,9 @@ window.VVUI = { redraw: () => { try { draw(); } catch (e) { } }, say, getState: 
   function input() {
     const city = $('city').value; const shape = $('shape').value; const plot = { type: shape, w: +$('w').value, d: +$('d').value };
     if (shape !== 'rect') { plot.corner = $('corner').value; plot.a = +$('ca').value; plot.b = +$('cb').value; }
+    /* ENG 90: a curved side. Only on a rectangular plot: an L or a notch plus an arc is refused in words, not drawn wrong. */
+    const _arcOn = $('parcon') && $('parcon').checked, _sag = +($('parcsag') || {}).value || 0;
+    if (_arcOn && _sag > 0) plot.arc = { side: ($('parcside') || {}).value || 'front', chord: +($('parchord') || {}).value || 0, sag: _sag, outward: !($('parcout') && !$('parcout').checked) };
     const base = { city: city === 'manual' ? null : city, manual: { front: +$('mf').value, rear: +$('mr').value, side: +$('ms').value, cov: +$('mc').value / 100, floors: +$('mn').value }, plot, sw: (+($('esw') && $('esw').value)) || 0 };
     if (mode() === 'apt') return gulfIn(Object.assign(base, { aptType: ($('apttype') ? $('apttype').value : 'apt'), floors: +$('aptfl').value, units: +$('aptu').value, bedsPerUnit: +($('aptbeds') ? $('aptbeds').value : 1) || 1, lift: $('aptlift').checked, pool: $('aptpool').checked, targetArea: +$('tarea').value || 0, upperExtra: +$('uextra').value || 0, arrangement: $('aptarr').value }));
     const vi = Object.assign(base, { floors: +$('fl').value, beds: +$('beds').value || 0, targetArea: +$('tarea').value || 0, upperExtra: +$('uextra').value || 0 });
@@ -5231,7 +5401,7 @@ window.VVUI = { redraw: () => { try { draw(); } catch (e) { } }, say, getState: 
       try {
         const _far = +($('far') || {}).value || 0, _pl = +($('farplot') || {}).value || 0;
         if (_far > 0) {
-          const _land = _pl > 0 ? _pl : (inp.plot.w * inp.plot.d);
+          const _land = _pl > 0 ? _pl : (V.landArea(inp.plot) || inp.plot.w * inp.plot.d);
           const _maxA = _land * _far / 100;
           const _fl1 = +($('aptfl') || {}).value || 1;
           if (_fl1 > _fl0) msgs.innerHTML = '<div class="warn">' + (ENM()
@@ -5349,7 +5519,7 @@ window.VVUI = { redraw: () => { try { draw(); } catch (e) { } }, say, getState: 
   function farInputs() { const f = +($('far') || {}).value || 0, p0 = +($('farplot') || {}).value || 0; return { far: f, plot: p0 }; }
   function applyFAR(inp) {
     const { far, plot } = farInputs(); if (!(far > 0)) return;
-    const landA = plot > 0 ? plot : (inp.plot.w * inp.plot.d);
+    const landA = plot > 0 ? plot : (V.landArea(inp.plot) || inp.plot.w * inp.plot.d);
     if (!(landA > 0)) return;
     const maxA = landA * far / 100;
     const cov = Math.min(100, Math.max(10, +($('mc') || {}).value || 50)) / 100;
@@ -5449,11 +5619,15 @@ window.VVUI = { redraw: () => { try { draw(); } catch (e) { } }, say, getState: 
   function paintCov(r) {
     const el = $('covline'); if (!el) return;
     if (!r || !r.fit || !r.fit.area) { el.innerHTML = ''; return; }
-    let plotA = r.fit.plotA || null;
-    if (!plotA && r.fit.cov > 0 && r.fit.area > 0) plotA = r.fit.area / r.fit.cov;   /* the fit carries its own coverage */
-    try { if (!plotA && r.plot && r.plot.w > 0 && r.plot.d > 0) plotA = V.polyArea(V.plotPoly(r.plot)); } catch (e) { plotA = null; }
-    if (!plotA && r.plot && r.plot.w > 0 && r.plot.d > 0) plotA = r.plot.w * r.plot.d;
-    if (!plotA) { const iw = +($('w') || {}).value, id = +($('d') || {}).value; if (iw > 0 && id > 0) plotA = iw * id; }
+    /* ENG 90: the land area is the area of the plot POLYGON and nothing else. This block used to fall back to
+       width x depth, and the result object carried no plot shape, so a 20x30 L plot read 600 m2 here while the
+       candidate line read 552: coverage showed 34.8% instead of 37.8% and a design near the 50% limit could be
+       presented as passing. No fallback to width x depth exists any more. */
+    const _plot = r.plot || (function () { try { return input().plot; } catch (e) { return null; } })();
+    let plotA = (r.fit && r.fit.plotArea) || 0;
+    if (!plotA) plotA = V.landAreaOf(r, _plot);
+    if (!plotA && r.fit && r.fit.cov > 0 && r.fit.area > 0) plotA = r.fit.area / r.fit.cov;   /* the fit carries its own coverage */
+    if (!plotA) { el.innerHTML = '<small style="color:#ff8a6b">' + L2('تغطية الأرض: مش قادر أحسب مساحة الأرض من غير مضلع صالح — التغطية مش معروضة بدل ما تتعرض غلط.', 'Land coverage: the plot polygon is not available, so the coverage is not shown rather than shown wrong.') + '</small>'; return; }
     if (!plotA) { el.innerHTML = '<small style="color:#9aa">' + L2('تغطية الأرض: غير متاح — مساحة الأرض مش داخلة في النتيجة', 'Land coverage: not available - the land area is not part of the result') + '</small>'; return; }
     const built = r.fit.area, cov = built / plotA;
     const lim = (r.rules && r.rules.cov > 0) ? r.rules.cov : null;
@@ -5487,7 +5661,7 @@ window.VVUI = { redraw: () => { try { draw(); } catch (e) { } }, say, getState: 
             : L2(' · الارتدادات غير محددة', ' · setbacks not set')) +
         L2(' · قابل للبناء بعد الارتدادات: ', ' · buildable after setbacks: ') + '<b style="color:#cfe">' + Math.round(built) + ' m²</b>' +
         L2(' · المفقود ', ' · lost ') + Math.round(lost) + ' m² (' + (Math.round(lost / plotA * 1000) / 10) + '%)' +
-        ((r.plot && r.plot.type && r.plot.type !== 'rect') ? L2(' — شكل الأرض مش مستطيل، والمساحة دي بتضيع في الحواف', ' - the plot is not a rectangle, and this area goes to the edges')
+        (((_plot && _plot.type && _plot.type !== 'rect') || (r.poly && r.poly.length > 4)) ? L2(' — شكل الأرض مش مستطيل، والمساحة دي بتضيع في الحواف', ' - the plot is not a rectangle, and this area goes to the edges')
           : L2(' — ارتدادات + فراغ حول المبنى', ' - setbacks plus the space around the building')) + '</small>';
     } catch (e) { geo = ''; }
     el.innerHTML = '<small style="color:#cfe">' + L2('تغطية الأرض: ', 'Land coverage: ') + '<b data-pct="' + pct + '" data-notr>' + pct + '%</b> = ' + Math.round(built) + L2(' م² بناء ÷ ', ' m² built ÷ ') + Math.round(plotA) + L2(' م² أرض · ', ' m² land · ') + tail +
@@ -5593,6 +5767,7 @@ window.VVUI = { redraw: () => { try { draw(); } catch (e) { } }, say, getState: 
     if (esel && res && res.candidates && !res.apartment) { const cd = res.candidates[cur]; const f0 = cd && cd.floors[esel.fi]; const rr = f0 && f0.rooms.find(x => x.id === esel.id); if (rr) { const o = V.floorOrigin(res, cd, esel.fi); el('rect', { x: rr.x + o.ox, y: rr.y + o.oy, width: rr.w, height: rr.h, fill: '#ffd400', 'fill-opacity': 0.16, stroke: '#ffd400', 'stroke-width': 1.5, 'vector-effect': 'non-scaling-stroke', 'pointer-events': 'none' }, svg); } }
     // north arrow
     const n = el('g', { transform: 'translate(' + (view.x + view.w - 3) + ',' + (view.y + 3) + ')' }, svg); el('path', { d: 'M0 1.5 L0 -1.5 M0 -1.5 L-.4 -.6 M0 -1.5 L.4 -.6', stroke: '#fff', fill: 'none', 'stroke-width': 1.5, 'vector-effect': 'non-scaling-stroke' }, n); const nt = el('text', { x: 0, y: -1.8, fill: '#fff', 'font-size': 0.8, 'text-anchor': 'middle' }, n); nt.textContent = 'N';
+    try { if (window.VVDRAG) window.VVDRAG.paint(svg); } catch (e) { }
     if (measure && measure.b) { el('line', { x1: measure.a[0], y1: measure.a[1], x2: measure.b[0], y2: measure.b[1], stroke: '#0f0', 'stroke-width': 1, 'vector-effect': 'non-scaling-stroke' }, svg); }
     renderLayers();
   }
@@ -5718,14 +5893,15 @@ window.VVUI = { redraw: () => { try { draw(); } catch (e) { } }, say, getState: 
   function showEdit(r) {
     const m = $('emsg');
     if (r.ok) { const d = r.costAfter - r.costBefore; const _AR2 = /[\u0600-\u06FF]/; const _XD = t => { if (!ENU()) return t; const x = (t && typeof window.__enFix === 'function') ? window.__enFix(String(t)) : String(t || ''); return _AR2.test(x) ? '' : x; };
-      const _desc = ENU() ? (_XD(r.desc) || 'The room was changed.') : r.desc; const _warns = ENU() ? r.warnings.map(w => _XD(w) || 'Warning: a design check got worse after this change.') : r.warnings;
+      const _desc = ENU() ? (_XD(r.desc) || 'The room was changed.') : r.desc; const _rawW = ENU() ? r.warnings.map(w => _XD(w) || 'Warning: a design check got worse after this change.') : r.warnings;
+      const _seenW = {}; const _warns = _rawW.filter(w => { const k = String(w); if (_seenW[k]) return false; _seenW[k] = 1; return true; });
       m.innerHTML = '<div class="warn" style="background:#1b3a2a;border-color:#3a8;color:#c8f5dc"><b>' + (ENU() ? 'Done:' : 'تم:') + '</b> ' + _desc + '<br>' + (ENU() ? 'Cost (at the prices in the BOQ): ' : 'التكلفة (بالأسعار الحالية في المقايسة): ') + fmt(r.costBefore) + ' ← ' + fmt(r.costAfter) + (ENU() ? ' EGP (' : ' ج (') + (d >= 0 ? '+' : '') + fmt(d) + ')<br>' + (ENU() ? 'Design score: ' : 'درجة التصميم: ') + r.scoreBefore + '% ← ' + r.scoreAfter + '%</div>' + _warns.map(w => '<div class="warn">' + w + '</div>').join(''); }
     else { const _en = !!(window.VVI18N && VVI18N.lang === 'en');
       const _XL = t => { try { return _en && t && /[\u0600-\u06FF]/.test(t) && typeof window.__enFix === 'function' ? window.__enFix(t) : t; } catch (e) { return t; } };
       const _AR = /[\u0600-\u06FF]/;
       const _why = _en ? (r.reasonEn || (_AR.test(_XL(r.reason)) ? '' : _XL(r.reason)) || 'This change is not allowed as the design stands. The rule is in the note below.') : r.reason;
       const _src = _en ? (r.srcEn || _XL(r.src)) : r.src;
-      m.innerHTML = '<div class="ref"><b>' + (_en ? 'Refused:' : 'رفض:') + '</b> ' + _why + (_src ? '<br><small>' + _src + '</small>' : '') + '</div>'; }
+      m.innerHTML = '<div class="ref"><b>' + (_en ? 'Refused:' : 'رفض:') + '</b> ' + _why + (_src ? '<br><small style="display:block;margin-top:4px;color:#c8b48a">' + _src + '</small>' : '') + '</div>'; }
   }
   function doEdit(op, args) {
     if (!villaOK()) { say(LOG('تعديل الغرف للفيلا بس','Room editing is villa only')); return null; }
@@ -5804,6 +5980,55 @@ window.VVUI = { redraw: () => { try { draw(); } catch (e) { } }, say, getState: 
       ? '<div class="warn" style="background:#1b3a2a;border-color:#3a8;color:#c8f5dc"><b>Undone: the last edit.</b> The drawing is back as it was and the edit is gone from the log.' + (r.desc ? '<br><small>' + r.desc + '</small>' : '') + '</div>'
       : '<div class="warn" style="background:#1b3a2a;border-color:#3a8;color:#c8f5dc"><b>تم التراجع عن آخر تعديل.</b> الرسم رجع زي ما كان، والتعديل اتشال من اللوج.' + (r.desc ? '<br><small>' + r.desc + '</small>' : '') + '</div>'; if ($('emsg').scrollIntoView) $('emsg').scrollIntoView({ block: 'nearest' }); } else { const _enR = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
       $('emsg').innerHTML = '<div class="ref">' + (_enR && /تعديل/.test(String(r.reason || '')) ? 'There is no edit to undo: the design is still the one you generated.' : r.reason) + '</div>'; } };
+  /* ENG 90: a semicircular balcony on a wall the user picks. The chord sits on the wall, the arc bulges outward,
+     and the edit goes through VVEDIT like every other one (validated, priced, undoable). */
+  function arcBalconyGeom(fl, rm, side, r) {
+    const horiz = side === 'N' || side === 'S';
+    const wallLen = horiz ? rm.w : rm.h;
+    if (!(r >= 0.6)) return { ok: false, why: 'نصف القطر لازم 0.6 م على الأقل (الوتر = 2 × نصف القطر).' };
+    if (2 * r > wallLen - 0.1) return { ok: false, why: 'الوتر (2 × ' + r + ' = ' + (2 * r).toFixed(2) + ' م) أطول من الضلع (' + wallLen.toFixed(2) + ' م). أقصى نصف قطر على الضلع ده ' + ((wallLen - 0.1) / 2).toFixed(2) + ' م.' };
+    const cx = rm.x + rm.w / 2, cy = rm.y + rm.h / 2;
+    let ccx = cx, ccy = cy, a0 = 0, a1 = 180, pos = 0, orient = 'h';
+    if (side === 'S') { ccy = rm.y + rm.h; a0 = 0; a1 = 180; pos = ccy; orient = 'h'; }
+    else if (side === 'N') { ccy = rm.y; a0 = 180; a1 = 360; pos = ccy; orient = 'h'; }
+    else if (side === 'E') { ccx = rm.x + rm.w; a0 = -90; a1 = 90; pos = ccx; orient = 'v'; }
+    else { ccx = rm.x; a0 = 90; a1 = 270; pos = ccx; orient = 'v'; }
+    const bb = horiz ? { x: ccx - r, y: side === 'S' ? ccy : ccy - r, w: 2 * r, h: r } : { x: side === 'E' ? ccx : ccx - r, y: ccy - r, w: r, h: 2 * r };
+    const b = { shape: 'semi', cx: ccx, cy: ccy, r: r, a0: a0, a1: a1, x: bb.x, y: bb.y, w: bb.w, h: bb.h, side: side, room: rm.id };
+    const door = { id: 'bdarc' + rm.id + side + Math.round(r * 10), a: rm.id, b: 'out', orient: orient, pos: pos, c: horiz ? ccx : ccy, w: 1.0, kind: 'balcony' };
+    return { ok: true, b: b, door: door };
+  }
+  const _abAdd = $('abadd');
+  if (_abAdd) _abAdd.onclick = () => {
+    if (!villaOK()) return;
+    const m = $('abmsg');
+    const fi = +$('efl').value; const c = res.candidates[cur]; const fl = c.floors[fi];
+    const id = (esel && esel.fi === fi && esel.id) ? esel.id : ($('erm') && $('erm').value);
+    const rm = fl.rooms.find(r => r.id === id);
+    const _en = !!(window.VVI18N && VVI18N.lang === 'en');
+    if (!rm) { m.innerHTML = '<div class="ref">' + (_en ? 'Pick a room first: click it on the drawing or choose it from the list.' : 'اختار غرفة الأول: اضغط عليها في الرسم أو من القائمة.') + '</div>'; return; }
+    const side = $('abside').value, r = +$('abr').value;
+    const g = arcBalconyGeom(fl, rm, side, r);
+    if (!g.ok) { m.innerHTML = '<div class="ref"><b>' + (_en ? 'Refused:' : 'مرفوض:') + '</b> ' + (_en ? 'The radius does not fit this wall: the chord (2 x radius) must be shorter than the wall.' : g.why) + '</div>'; return; }
+    const out = VVEDIT.apply(res, c, fi, 'arcbalc', { id: rm.id, b: g.b, door: g.door });
+    if (out && out.ok) {
+      setResult(res, { keepView: true });
+      m.innerHTML = '<div class="warn" style="background:#1b3a2a;border-color:#3a8;color:#c8f5dc">' + (_en
+        ? 'Done: a half-disc balcony of radius ' + r + ' m - area ' + (Math.PI * r * r / 2).toFixed(2) + ' m2, arc length ' + (Math.PI * r).toFixed(2) + ' m. The area is in the BOQ, and the railing length is recorded there as an unpriced line.'
+        : 'تم: بلكونة نصف دايرة نصف قطر ' + r + ' م — المساحة ' + (Math.PI * r * r / 2).toFixed(2) + ' م²، طول القوس ' + (Math.PI * r).toFixed(2) + ' م. المساحة دخلت المقايسة، وطول السور اتسجل فيها كبند مش مسعّر.') + '</div>';
+    } else { m.innerHTML = '<div class="ref"><b>' + (_en ? 'Refused:' : 'مرفوض:') + '</b> ' + (_en ? 'This change is not allowed as the design stands (see the reason below).' : ((out && out.reason) || 'مش معروف')) + '</div>'; }
+  };
+  /* the two selects of the new arc controls carry Arabic option labels: give them the page language */
+  function arcLabels() {
+    const en = !!(window.VVI18N && VVI18N.lang === 'en');
+    const set = (id, list) => { const s = $(id); if (!s) return; for (let i = 0; i < s.options.length && i < list.length; i++) s.options[i].textContent = list[i]; };
+    set('abside', en ? ['Front (bottom)', 'Rear (top)', 'Right', 'Left'] : ['الواجهة (تحت)', 'الخلفي (فوق)', 'اليمين', 'الشمال']);
+    set('parcside', en ? ['Front (bottom)', 'Rear (top)', 'Left', 'Right'] : ['الواجهة (تحت)', 'الخلفي (فوق)', 'الشمال', 'اليمين']);
+  }
+  arcLabels(); window.addEventListener('vvlang', () => setTimeout(arcLabels, 40));
+  const _pc = $('parcon');
+  if (_pc) { const sync = () => { const r = $('arcplotrow'); if (r) r.style.display = _pc.checked ? '' : 'none'; }; _pc.onchange = () => { sync(); markStale(); }; sync(); }
+  ['parcside', 'parchord', 'parcsag', 'parcout'].forEach(id => { const e = $(id); if (e) { e.addEventListener('input', markStale); e.addEventListener('change', markStale); } });
   $('ereset').onclick = () => { if (!villaOK()) return; const r = VVEDIT.reset(res, res.candidates[cur]); if (r.ok) { setResult(res, { keepView: true }); $('emsg').innerHTML = '<div class="warn">رجع التصميم زي ما اتولّد</div>'; } else $('emsg').innerHTML = '<div class="ref">' + r.reason + '</div>'; };
   let clickStart = null; svg.addEventListener('mousedown', (e) => { clickStart = { x: e.clientX, y: e.clientY }; });
   svg.addEventListener('mouseup', (e) => {
@@ -5889,7 +6114,7 @@ window.VVUI = { redraw: () => { try { draw(); } catch (e) { } }, say, getState: 
   // engineering sheets -> PDF (print dialog)
   // IFC (Revit)
   function exportELEV() { if (!res || !res.candidates) { say(LOG('لا يوجد تصميم للتصدير','No design to export')); return null; } const sk = VVELEV.getStyle(); const dxf = VVELEV.toDXF(res.candidates[cur], sk); const blob = new Blob([dxf], { type: 'application/dxf' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'vverse-elevations-' + sk + '-' + (+$('w').value || 0) + 'x' + (+$('d').value || 0) + '-design' + (cur + 1) + '.dxf'; document.body.appendChild(a); a.click(); a.remove(); say('Elevations DXF exported: ' + a.download + ' (4 faces, style ' + sk + ', meters, layers A-ELEV*)'); return dxf; }
-  function exportIFC() { if (!res || !res.candidates) { say(LOG('لا يوجد تصميم للتصدير','No design to export')); return null; } if (!noOverlap('IFC')) return null; const r = VVIFC.toIFC(res, res.candidates[cur]); const blob = new Blob([r.text], { type: 'application/x-step' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'vverse-' + (mode() === 'apt' ? 'apartments' : 'villa') + '-plot' + (+$('w').value || 0) + 'x' + (+$('d').value || 0) + '-design' + (cur + 1) + '.ifc'; document.body.appendChild(a); a.click(); a.remove(); say(LOG('تصدير IFC: ' + a.download + ' (' + r.text.length + ' بايت، IFC2X3، بالمتر. ' + r.stats.storeys + ' أدوار، ' + r.stats.walls + ' حائط، ' + r.stats.columns + ' عمود، ' + r.stats.doors + ' باب، ' + r.stats.windows + ' شباك، ' + r.stats.spaces + ' فراغ)', 'IFC exported: ' + a.download + ' (' + r.text.length + ' bytes, IFC2X3, metres. ' + r.stats.storeys + ' storeys, ' + r.stats.walls + ' walls, ' + r.stats.columns + ' columns, ' + r.stats.doors + ' doors, ' + r.stats.windows + ' windows, ' + r.stats.spaces + ' spaces)')); return r; }
+  function exportIFC() { if (!res || !res.candidates) { say(LOG('لا يوجد تصميم للتصدير','No design to export')); return null; } if (!noOverlap('IFC')) return null; const r = VVIFC.toIFC(res, res.candidates[cur]); const blob = new Blob([r.text], { type: 'application/x-step' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'vverse-' + (mode() === 'apt' ? 'apartments' : 'villa') + '-plot' + (+$('w').value || 0) + 'x' + (+$('d').value || 0) + '-design' + (cur + 1) + '.ifc'; document.body.appendChild(a); a.click(); a.remove(); say(LOG('تصدير IFC: ' + a.download + ' (' + r.text.length + ' بايت، IFC2X3، بالمتر. ' + r.stats.storeys + ' أدوار، ' + r.stats.walls + ' حائط، ' + r.stats.columns + ' عمود، ' + r.stats.doors + ' باب، ' + r.stats.windows + ' شباك، ' + r.stats.spaces + ' فراغ)', 'IFC exported: ' + a.download + ' (' + r.text.length + ' bytes, IFC2X3, metres. ' + r.stats.storeys + ' storeys, ' + r.stats.walls + ' walls, ' + r.stats.columns + ' columns, ' + r.stats.doors + ' doors, ' + r.stats.windows + ' windows, ' + r.stats.spaces + ' spaces' + (r.stats.notes && r.stats.notes.length ? ' — ' + r.stats.notes.join(' ') : '') + ')')); return r; }
   window.VVUI.exportIFC = exportIFC;
   $('bifc').onclick = exportIFC;
   function cmd(t) {
@@ -5936,6 +6161,8 @@ window.VVUI = { redraw: () => { try { draw(); } catch (e) { } }, say, getState: 
     /* the Dubai wizard is Dubai's own route: it only shows in the Dubai profile, not as a permanent button on an Egypt plot */
     const dw = $('dubaiwiz'); if (dw) dw.style.display = p === 'dubai' ? '' : 'none';
   }
+  /* the country button carries the page language itself (it is marked not-translate), so it is set on every switch */
+  window.addEventListener('vvlang', () => setTimeout(() => { try { profUI(); } catch (e) { } }, 30));
   $('prof').onchange = () => { profUI(); const m = $('msgs'); if (m) m.innerHTML = ''; const c = $('covline'); if (c) c.innerHTML = '';
     try { const cv = $('city'); const pv = $('prof').value; if (cv) { if (pv !== 'egypt') { cv.value = ''; if (cv.options.length) { window.__cityOpts = cv.innerHTML; cv.innerHTML = ''; } } else if (window.__cityOpts) { cv.innerHTML = window.__cityOpts; window.__cityOpts = null; cv.value = cv.options.length ? cv.options[0].value : ''; } } } catch (e) { } };
   $('profbtn').onclick = (e) => { e.stopPropagation(); $('proflist').classList.toggle('on'); };
@@ -6403,8 +6630,11 @@ window.VVUI = { redraw: () => { try { draw(); } catch (e) { } }, say, getState: 
       const nowHash = planHash(sn);
       if (state.hash && nowHash && state.hash !== nowHash) notes.push('بصمة الرسم المحفوظ (' + state.hash + ') مش مطابقة للملف — الملف ممكن يكون اتعدل يدوي.');
       const skipped = (state.edits || []).length ? ['التعديلات المحفوظة (' + state.edits.length + ') مش هتتطبق تاني لأنها متضمنة في اللقطة'] : [];
+      /* the project stores the design that was chosen when it was saved, not the eight candidates: that is the
+         behaviour the page has always had, and it is stated here instead of leaving "Design 1 of 1" unexplained */
+      skipped.push('المشروع المحفوظ بيرجع التصميم اللي كان مختار وقت الحفظ (تصميم واحد)، مش التمانية. اضغط «اعمل المخطط» لو عايز التمانية تاني.');
       VVUI.setResult(res, { keepView: true }); VVUI.setCur(state.cur || 0); try { VVUI.extents(); VVUI.draw(); } catch (e) { }
-      return { res: res, failed: notes.concat(skipped), snapshot: 1, hash: nowHash };
+      return { res: res, failed: [], notes: notes.concat(skipped), snapshot: 1, hash: nowHash };
     }
     VVUI.generate();
     const res = VVUI.getState().res;
@@ -6502,15 +6732,20 @@ window.VVUI = { redraw: () => { try { draw(); } catch (e) { } }, say, getState: 
     const x = list().find(y => y.id === id); if (!x) return;
     try {
       const r = apply(x.state); const n = (r && r.failed) ? r.failed.length : 0;
+      const _enS = !!(window.VVI18N && VVI18N.lang === 'en');
       if (isLegacy(x)) {
         msg('المشروع ده محفوظ قبل تحديث الحفظ — الرسم هيتولّد من جديد وممكن يختلف عن اللي شفته. التعديلات ' + (n ? '(' + n + ') ' : '') + 'هتتطبق على الرسم الجديد: ', true, x.name);
       } else {
-        msg('اتفتح: ', n > 0, x.name + (n ? ' — ' + n + ' تعديل مش اتطبق' : ''));
+        msg(_enS ? 'Opened: ' : 'اتفتح: ', n > 0, x.name + (n ? ' — ' + n + ' تعديل مش اتطبق' : ''));
+        if (r && r.notes && r.notes.length) note(r.notes);
       }
     }
     catch (e) { msg(e.message, true); }
   }
   const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  /* an informational note after opening (the edits are inside the snapshot), shown as information, never as a refusal */
+  function note(list) { const m = $('pmsg'); if (!m || !list || !list.length) return; const _en = !!(window.VVI18N && VVI18N.lang === 'en');
+    m.innerHTML += '<div class="warn">' + list.map(t => esc(_en ? (/التعديلات المحفوظة/.test(t) ? 'The saved edits are inside the stored drawing, so they are shown as they were; the edit log is not stored with the project.' : t) : t)).join('<br>') + '</div>'; }
   function msg(t, bad, user) { const m = $('pmsg'); if (m) m.innerHTML = '<div class="' + (bad ? 'ref' : 'warn') + '">' + esc(t) + (user ? '<span data-notr>' + esc(user) + '</span>' : '') + '</div>'; if (VVUI && VVUI.say) VVUI.say('PROJECT: ' + t + (user || '')); }
 
   /* ---- file ---- */
@@ -6520,7 +6755,7 @@ window.VVUI = { redraw: () => { try { draw(); } catch (e) { } }, say, getState: 
   function importFile() { const f = $('pfile'); if (!f) return; f.value = ''; f.click(); }
   function readFile(file) {
     const fr = new FileReader(); const enP = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
-    fr.onload = () => { let st; try { st = JSON.parse(String(fr.result)); } catch (e) { msg(enP ? 'This file is not valid JSON.' : 'الملف مش JSON صالح', true); return; } try { const r = apply(st); msg((enP ? 'Opened from the file' : 'اتفتح من الملف') + (r.failed.length ? (enP ? ' — ' + r.failed.length + ' edit(s) could not be applied' : ' — ' + r.failed.length + ' تعديل مش اتطبق') : ''), r.failed.length > 0); } catch (e) { msg(e.message, true); } };
+    fr.onload = () => { let st; try { st = JSON.parse(String(fr.result)); } catch (e) { msg(enP ? 'This file is not valid JSON.' : 'الملف مش JSON صالح', true); return; } try { const r = apply(st); msg((enP ? 'Opened from the file' : 'اتفتح من الملف') + (r.failed.length ? (enP ? ' — ' + r.failed.length + ' edit(s) could not be applied' : ' — ' + r.failed.length + ' تعديل مش اتطبق') : ''), r.failed.length > 0); if (r.notes && r.notes.length) note(r.notes); } catch (e) { msg(e.message, true); } };
     fr.onerror = () => msg(enP ? 'Could not read the file.' : 'مقدرتش أقرا الملف', true);
     fr.readAsText(file);
   }
@@ -6725,7 +6960,7 @@ window.VVUI = { redraw: () => { try { draw(); } catch (e) { } }, say, getState: 
     const xs = poly.map(p => p[0]), ys = poly.map(p => p[1]);
     const X0 = Math.min.apply(0, xs), X1 = Math.max.apply(0, xs), Y0 = Math.min.apply(0, ys), Y1 = Math.max.apply(0, ys);
     const T2 = (x, y, h, ar, en) => P.push({ layer: 'A-ANNO-TEXT', t: 'text', x: x, y: y, h: h, s: en || ar, sar: ar });
-    P.push({ layer: 'A-PLOT', t: 'poly', pts: poly, closed: true });
+    P.push.apply(P, V.plotBoundaryPrims(res));
     P.push({ layer: 'A-SETBK', t: 'rect', x: f.available.x, y: f.available.y, w: f.available.w, h: f.available.h });
     const fl = cand && cand.floors && cand.floors[0];
     if (fl) {
@@ -7521,7 +7756,7 @@ window.VVUI = { redraw: () => { try { draw(); } catch (e) { } }, say, getState: 
   const COL = { school: '#5ec26a', univ: '#3fa7a0', hospital: '#e8554d', clinic: '#e8a14d', pharmacy: '#b78cf0', commercial: '#4aa3ff' };
   const CNAME = { school: ['مدارس ورياض أطفال', 'Schools and kindergartens'], univ: ['جامعات وكليات', 'Universities and colleges'], hospital: ['مستشفيات', 'Hospitals'], clinic: ['عيادات وأطباء', 'Clinics and doctors'], pharmacy: ['صيدليات', 'Pharmacies'], commercial: ['تجاري (سوبرماركت، مول، سوق، بقالة)', 'Commercial (supermarket, mall, market, convenience)'] };
 
-  function plotDefault() { const w = +(($('w') || {}).value), d = +(($('d') || {}).value); return (w > 0 && d > 0) ? Math.round(w * d * 100) / 100 : ''; }
+  function plotDefault() { const w = +(($('w') || {}).value), d = +(($('d') || {}).value); if (!(w > 0 && d > 0)) return ''; try { const sh = input().plot, a = V.landArea(sh); if (a > 0) return Math.round(a * 100) / 100; } catch (e) { } return Math.round(w * d * 100) / 100; }
   function parseCoords(s) {
     s = String(s || '').trim();
     let m = s.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/) || s.match(/(-?\d{1,2}\.\d+)\s*[,;\s]\s*(-?\d{1,3}\.\d+)/);
@@ -8637,6 +8872,23 @@ window.VVUI = { redraw: () => { try { draw(); } catch (e) { } }, say, getState: 
       hquad(0, 0, fl.W, fl.H, z1, CC, { ceil: 1, floor: fi, tx: mopt('ceil').tx, tu: 2.4 }, 2);
       /* balconies */
       (fl.balconies || []).forEach(b => {
+        if (b.shape === 'semi') {
+          /* a half disc: the slab as a ring of thin boxes (top, bottom and outer edge) and the railing on the arc.
+             A single flat quad sat exactly on the floor slab and the painter sort drew the floor over it. */
+          const n = 28, zt = z0 + 0.02, zb = z0 - 0.15, zr = z0 + 1.0;
+          for (let i = 0; i < n; i++) {
+            const t0 = (b.a0 + (b.a1 - b.a0) * i / n) * Math.PI / 180, t1 = (b.a0 + (b.a1 - b.a0) * (i + 1) / n) * Math.PI / 180;
+            const p0 = [b.cx + b.r * Math.cos(t0), b.cy + b.r * Math.sin(t0)];
+            const p1 = [b.cx + b.r * Math.cos(t1), b.cy + b.r * Math.sin(t1)];
+            const i0 = [b.cx + (p0[0] - b.cx) * 0.06, b.cy + (p0[1] - b.cy) * 0.06];
+            const i1 = [b.cx + (p1[0] - b.cx) * 0.06, b.cy + (p1[1] - b.cy) * 0.06];
+            q([p0[0], p0[1], zt], [p1[0], p1[1], zt], [i1[0], i1[1], zt], [i0[0], i0[1], zt], '#9aa2ad', { slab: 1, floor: fi });
+            q([p0[0], p0[1], zb], [p1[0], p1[1], zb], [i1[0], i1[1], zb], [i0[0], i0[1], zb], '#868e99', { slab: 1, floor: fi });
+            q([p0[0], p0[1], zb], [p1[0], p1[1], zb], [p1[0], p1[1], zt], [p0[0], p0[1], zt], '#9aa2ad', { slab: 1, floor: fi });
+            q([p0[0], p0[1], z0], [p1[0], p1[1], z0], [p1[0], p1[1], zr], [p0[0], p0[1], zr], '#aab3be', { rail: 1, alpha: 0.75, floor: fi });
+          }
+          return;
+        }
         q([b.x, b.y, z0], [b.x + b.w, b.y, z0], [b.x + b.w, b.y + b.h, z0], [b.x, b.y + b.h, z0], '#9aa2ad', { slab: 1, floor: fi });
         const zr = z0 + 1.0;
         q([b.x, b.y, z0], [b.x + b.w, b.y, z0], [b.x + b.w, b.y, zr], [b.x, b.y, zr], '#aab3be', { rail: 1, alpha: 0.75, floor: fi });
@@ -12769,7 +13021,10 @@ const _rSrc = r => { if (!_rEnNow()) return r.src; const m = { 'مدخل مطل�
     const b = document.getElementById('blang'); if (b) { b.textContent = l === 'en' ? 'العربية' : 'English'; b.title = l === 'en' ? 'Switch to Arabic' : 'Switch to English'; }
     busy = true; walk(document.body); forceDict(); forceDictAr(); forceAttrs(); busy = false; mo.takeRecords();
     setTimeout(forceAttrs, 250); setTimeout(forceAttrs, 900);
-    if (!keep) { try { localStorage.setItem('vv_lang', l); } catch (e) { } setTimeout(pokeClear, 140); }
+    /* ENG 90 fix: a language switch used to poke the plot-width input, which runs the "inputs changed" path and
+       wiped the 8 designs, the canvas and the readiness score - with no message and the score list still showing the
+       old numbers. A language is not an input: the designs stay. A country-profile change still clears, below. */
+    if (!keep) { try { localStorage.setItem('vv_lang', l); } catch (e) { } }
     try { if (window.VVUI && VVUI.redraw) VVUI.redraw(); } catch (e) { }
     window.dispatchEvent(new Event('vvlang'));
     /* ENG 84: the "designs were cleared" notice is a sentence, not a label: re-render it in the new language instead of
@@ -13802,6 +14057,114 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
 
   const UNITS = { 0: ['unitless', null], 1: ['in', 0.0254], 2: ['ft', 0.3048], 3: ['mi', 1609.344], 4: ['mm', 0.001], 5: ['cm', 0.01], 6: ['m', 1], 7: ['km', 1000], 8: ['microin', 2.54e-8], 9: ['mil', 2.54e-5], 10: ['yd', 0.9144] };
 
+  /* ---------- curves as geometry (ENG 90) ----------
+     A bulge (group code 42) is the tangent of a quarter of the included angle of the arc that replaces a straight
+     polyline segment. It was never read, so every bulged segment came back as a chord, and an ARC was counted as an
+     entity but never used as geometry. Both are read here, measured exactly (length and the area they sweep inside a
+     closed outline), and never converted to a straight line without the caller saying so. */
+  const TAU = Math.PI * 2;
+  function arcFromBulge(p1, p2, b) {
+    if (!b || Math.abs(b) < 1e-9) return null;
+    const dx = p2[0] - p1[0], dy = p2[1] - p1[1], c = Math.hypot(dx, dy);
+    if (c < 1e-9) return null;
+    const th = 4 * Math.atan(b);
+    if (Math.abs(th) < 1e-9) return null;
+    const r = Math.abs(c / (2 * Math.sin(th / 2)));
+    const mx = (p1[0] + p2[0]) / 2, my = (p1[1] + p2[1]) / 2;
+    const nx = -dy / c, ny = dx / c;
+    const dist = (c / 2) / Math.tan(th / 2);
+    const cx = mx + nx * dist, cy = my + ny * dist;
+    return { c: [cx, cy], r: r, a0: Math.atan2(p1[1] - cy, p1[0] - cx), sweep: th, bulge: b };
+  }
+  function arcOfEntity(e) {
+    if (e.type === 'CIRCLE') return { c: e.c, r: e.r, a0: 0, sweep: TAU };
+    let sweep = (e.a1 - e.a0) * Math.PI / 180;
+    if (sweep <= 0) sweep += TAU;
+    return { c: e.c, r: e.r, a0: e.a0 * Math.PI / 180, sweep: sweep };
+  }
+  /* signed area swept by an arc: 1/2 * integral of (x dy - y dx) along it */
+  function arcAreaTerm(a) {
+    const t0 = a.a0, t1 = a.a0 + a.sweep;
+    return 0.5 * (a.r * a.r * (t1 - t0) + a.r * (a.c[0] * (Math.sin(t1) - Math.sin(t0)) - a.c[1] * (Math.cos(t1) - Math.cos(t0))));
+  }
+  function arcPts(a, tol) {
+    const n = Math.max(6, Math.min(2000, Math.ceil(Math.abs(a.sweep) * a.r / (tol || 0.01))));
+    const out = [];
+    for (let i = 0; i <= n; i++) { const t = a.a0 + a.sweep * i / n; out.push([a.c[0] + a.r * Math.cos(t), a.c[1] + a.r * Math.sin(t)]); }
+    return out;
+  }
+  /* the segments of a polyline, with the arc that replaces a bulged one */
+  function polySegs(e) {
+    const out = []; const n = e.pts.length; const last = e.closed ? n : n - 1;
+    for (let i = 0; i < last; i++) {
+      const a = e.pts[i], b = e.pts[(i + 1) % n];
+      const bl = (e.bulges && e.bulges[i]) || 0;
+      const arc = bl ? arcFromBulge(a, b, bl) : null;
+      out.push(arc ? { a: a, b: b, arc: arc } : { a: a, b: b });
+    }
+    return out;
+  }
+  function outlineArea(segs) {
+    let s = 0;
+    segs.forEach(sg => { s += sg.arc ? arcAreaTerm(sg.arc) : 0.5 * (sg.a[0] * sg.b[1] - sg.b[0] * sg.a[1]); });
+    return s;
+  }
+  /* every curve in the drawing, as geometry, with its length */
+  function readCurves(E) {
+    const items = []; let arcs = 0, circles = 0, bulged = 0;
+    E.forEach((e) => {
+      if (e.type === 'ARC' && e.r > 0) { const a = arcOfEntity(e); a.kind = 'arc'; a.layer = e.layer; items.push(a); arcs++; }
+      else if (e.type === 'CIRCLE' && e.r > 0) { const a = arcOfEntity(e); a.kind = 'circle'; a.layer = e.layer; items.push(a); circles++; }
+      else if ((e.type === 'LWPOLYLINE' || e.type === 'POLYLINE') && e.pts && e.bulges) {
+        for (let i = 0; i < e.pts.length; i++) {
+          const b = e.bulges[i] || 0; if (!b) continue;
+          if (i === e.pts.length - 1 && !e.closed) break;
+          const a = arcFromBulge(e.pts[i], e.pts[(i + 1) % e.pts.length], b);
+          if (!a) continue; a.kind = 'bulge'; a.layer = e.layer; items.push(a); bulged++;
+        }
+      }
+    });
+    let len = 0; const layers = {};
+    items.forEach((a) => {
+      a.len = Math.abs(a.sweep) * a.r; len += a.len; layers[a.layer] = (layers[a.layer] || 0) + 1;
+      a.p1 = [a.c[0] + a.r * Math.cos(a.a0), a.c[1] + a.r * Math.sin(a.a0)];
+      a.p2 = [a.c[0] + a.r * Math.cos(a.a0 + a.sweep), a.c[1] + a.r * Math.sin(a.a0 + a.sweep)];
+    });
+    return { items: items, info: { total: items.length, arcs: arcs, circles: circles, bulged: bulged, length: +len.toFixed(2), layers: layers } };
+  }
+  /* turn every curve into short straight lines. Only ever called when the caller asked for it by name. */
+  function chordize(E) {
+    const out = [];
+    const push = (layer, pts) => { for (let i = 0; i + 1 < pts.length; i++) out.push({ type: 'LINE', layer: layer, p1: pts[i], p2: pts[i + 1], chordized: 1 }); };
+    E.forEach((e) => {
+      if (e.type === 'ARC' && e.r > 0) return push(e.layer, arcPts(arcOfEntity(e), 0.01));
+      if (e.type === 'CIRCLE' && e.r > 0) return push(e.layer, arcPts(arcOfEntity(e), 0.01));
+      if ((e.type === 'LWPOLYLINE' || e.type === 'POLYLINE') && e.pts && e.bulges && e.bulges.some(b => Math.abs(b || 0) > 1e-9)) {
+        polySegs(e).forEach((sg) => { if (sg.arc) push(e.layer, arcPts(sg.arc, 0.01)); else out.push({ type: 'LINE', layer: e.layer, p1: sg.a, p2: sg.b, chordized: 1 }); });
+        return;
+      }
+      out.push(e);
+    });
+    return out;
+  }
+  /* chain line/arc segments end to end into closed loops */
+  function chainLoops(segs, tol) {
+    const used = new Array(segs.length).fill(false); const loops = [];
+    const near = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]) <= tol;
+    for (let i = 0; i < segs.length; i++) {
+      if (used[i]) continue;
+      used[i] = true; const loop = [segs[i]]; const start = segs[i].a; let end = segs[i].b; let guard = 0;
+      while (guard++ <= segs.length && !near(end, start)) {
+        let k = -1;
+        for (let j = 0; j < segs.length; j++) { if (used[j]) continue; if (near(segs[j].a, end)) { k = j; break; } }
+        if (k < 0) break;
+        used[k] = true; loop.push(segs[k]); end = segs[k].b;
+      }
+      if (near(end, start) && loop.length >= 2) loops.push(loop);
+    }
+    return loops;
+  }
+
   /* ---------- entity reading ---------- */
   function readEntity(type, f) {
     const e = { type: type, layer: f['8'] || '0' };
@@ -13809,10 +14172,19 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
     if (type === 'LINE') { e.p1 = [num(g('10')), num(g('20'))]; e.p2 = [num(g('11')), num(g('21'))]; }
     else if (type === 'LWPOLYLINE') {
       e.pts = (f['10'] || []).map((x, i) => [num(x), num((f['20'] || [])[i])]);
+      /* ENG 90: the bulge of every vertex, in the order the file wrote it */
+      e.bulges = e.pts.map(() => 0);
+      if (f._seq) {
+        let vi = -1;
+        f._seq.forEach(([c, v]) => {
+          if (c === '10') { vi++; }
+          else if (c === '42' && vi >= 0 && vi < e.bulges.length) e.bulges[vi] = num(v);
+        });
+      }
       e.closed = !!(num(g('70')) & 1);
     }
-    else if (type === 'POLYLINE') { e.pts = []; e.closed = !!(num(g('70')) & 1); e.open3d = !!(num(g('70')) & 8); }
-    else if (type === 'VERTEX') { e.pt = [num(g('10')), num(g('20'))]; }
+    else if (type === 'POLYLINE') { e.pts = []; e.bulges = []; e.closed = !!(num(g('70')) & 1); e.open3d = !!(num(g('70')) & 8); }
+    else if (type === 'VERTEX') { e.pt = [num(g('10')), num(g('20'))]; e.bulge = num(g('42')); }
     else if (type === 'ARC') { e.c = [num(g('10')), num(g('20'))]; e.r = num(g('40')); e.a0 = num(g('50')); e.a1 = num(g('51')); }
     else if (type === 'CIRCLE') { e.c = [num(g('10')), num(g('20'))]; e.r = num(g('40')); }
     else if (type === 'TEXT' || type === 'MTEXT') {
@@ -13834,6 +14206,8 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
     const out = { header: {}, layers: {}, blocks: {}, entities: [], counts: {}, warnings: [] };
     let sec = null, cur = null, fields = null, block = null, poly = null;
     const pushField = (c, v) => {
+      /* ENG 90: a bulge (42) belongs to the vertex it follows, so the code order of this entity has to survive */
+      if (cur && cur.type === 'LWPOLYLINE') (fields._seq = fields._seq || []).push([c, v]);
       if (c === '10' || c === '20' || c === '11' || c === '21' || c === '12' || c === '22' || c === '13' || c === '23' || c === '3') { (fields[c] = fields[c] || []).push(v); }
       else if (fields[c] === undefined) fields[c] = v;
     };
@@ -13841,7 +14215,7 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
       if (!cur) return;
       const dest = block ? block.entities : (sec === 'ENTITIES' ? out.entities : null);
       if (cur.type === 'POLYLINE') { poly = readEntity('POLYLINE', fields); poly.pts = []; }
-      else if (cur.type === 'VERTEX' && poly) { poly.pts.push([num(fields['10']), num(fields['20'])]); }
+      else if (cur.type === 'VERTEX' && poly) { poly.pts.push([num(fields['10']), num(fields['20'])]); (poly.bulges = poly.bulges || []).push(num(fields['42'])); }
       else if (cur.type === 'SEQEND') { if (poly && dest) { dest.push(poly); out.counts.POLYLINE = (out.counts.POLYLINE || 0) + 1; } poly = null; }
       else if (dest) {
         const e = readEntity(cur.type, fields);
@@ -13891,6 +14265,9 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
     if (c.pts) c.pts = c.pts.map(T);
     if (c.pt) c.pt = T(c.pt);
     if (c.c) { c.c = T(c.c); c.r = c.r * Math.abs(ins.sx || 1); c.a0 += ins.rot || 0; c.a1 += ins.rot || 0; }
+    /* ENG 90: a mirrored insert reverses an arc's direction, and with it the sign of every bulge */
+    if (c.bulges && (ins.sx || 1) * (ins.sy || 1) < 0) c.bulges = c.bulges.map(v => -v);
+    if (c.type === 'ARC' && (ins.sx || 1) * (ins.sy || 1) < 0) { const t = c.a0; c.a0 = 180 - c.a1; c.a1 = 180 - t; }
     if (c.type === 'TEXT' || c.type === 'MTEXT') c.rot = (c.rot || 0) + (ins.rot || 0);
     return c;
   }
@@ -14011,6 +14388,7 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
       if (!e.pts || e.pts.length < 4) return;
       const r = roleOf(e);
       if (r !== 'wall' && r !== 'other') return;                 // never take a column / glazing band as a wall
+      if (e.bulges && e.bulges.some(v => Math.abs(v || 0) > 1e-9)) { skipped.curved = (skipped.curved || 0) + 1; return; }  /* ENG 90: no silent chord */
       const b = bandOf(e.pts);
       if (!b) return;
       if (b.l < O.minLen) { skipped.short++; return; }
@@ -14702,7 +15080,7 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
       report.warnings.push('الهيدر بيقول ' + UNITS[iu][0] + ' والقياسات جوه الرسم بتقول ' + uName + ' — اتحسب على القياسات (' + dimVals.length + ' بعد).');
     }
     // scale everything
-    const E = ents.map(e => {
+    let E = ents.map(e => {
       const c = Object.assign({}, e);
       if (c.p1) { c.p1 = [c.p1[0] * scale, c.p1[1] * scale]; c.p2 = [c.p2[0] * scale, c.p2[1] * scale]; }
       if (c.pts) c.pts = c.pts.map(p => [p[0] * scale, p[1] * scale]);
@@ -14718,6 +15096,21 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
     const lay = {};
     E.forEach(e => { const n = e.layer || '0'; lay[n] = lay[n] || { name: n, role: layerRole(n), count: 0 }; lay[n].count++; });
     report.layers = Object.keys(lay).map(k => lay[k]).sort((a, b) => b.count - a.count);
+    /* ---- ENG 90: curves are geometry, and they are reported before anything is rebuilt from them ---- */
+    const CURVE = readCurves(E);
+    const E_RAW = E;
+    report.curves = CURVE.info;
+    report.curveBlock = { n: CURVE.info.total, length: CURVE.info.length, blocked: CURVE.info.total > 0 && !O.chordize, chordized: !!O.chordize };
+    if (CURVE.info.total) {
+      report.stats.curved = CURVE.info.total;
+      if (O.chordize) {
+        let delta = 0;
+        CURVE.items.forEach(a => { delta += arcAreaTerm(a) - 0.5 * (a.p1[0] * a.p2[1] - a.p2[0] * a.p1[1]); });
+        report.stats.chordized = CURVE.info.total;
+        report.stats.chordAreaDelta = +delta.toFixed(2);
+        E = chordize(E);
+      }
+    }
     let wallLayers = report.layers.filter(l => l.role === 'wall').map(l => l.name);
     report.stats.wallLayers = wallLayers;
     report.stats.wallLayersFrom = wallLayers.length ? 'name' : null;
@@ -14946,18 +15339,59 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
     // walls per cluster (by centre inside bbox)
     const wallsOut = walls.map(w => ({ a: w.a.map(v => +v.toFixed(3)), b: w.b.map(v => +v.toFixed(3)), t: +w.t.toFixed(3), layer: w.layer, from: w.from }));
     clusters.forEach(c => { const set = G.compWalls.get(c._cid); c.walls = set ? set.size : 0; });
-    // plot polygon: the biggest closed polygon on a plot layer (or the biggest closed polygon overall)
+    /* the plot: the biggest closed outline on a plot layer, arcs included and measured exactly (ENG 90) */
     let plot = null;
-    E.forEach(e => {
+    E_RAW.forEach(e => {
       if ((e.type !== 'POLYLINE' && e.type !== 'LWPOLYLINE') || !e.pts || e.pts.length < 3) return;
       if (layerRole(e.layer) !== 'plot') return;
-      const A = Math.abs(area(e.pts)); if (!plot || A > plot.area) plot = { area: A, poly: e.pts, layer: e.layer };
+      const segs = polySegs(e); const A = Math.abs(outlineArea(segs));
+      const pts = [];
+      segs.forEach(sg => { if (sg.arc) arcPts(sg.arc, 0.05).forEach(q => pts.push(q)); else pts.push(sg.a); });
+      const arcLen = segs.reduce((n, sg) => n + (sg.arc ? Math.abs(sg.arc.sweep) * sg.arc.r : 0), 0);
+      if (!plot || A > plot.area) plot = { area: A, poly: pts, layer: e.layer, curved: segs.some(s => !!s.arc), segs: segs, vertices: segs.length, arcLength: +arcLen.toFixed(2) };
     });
+    /* a plot drawn as separate lines and arcs (no single polyline): chain them into one closed outline */
+    let curvedOutline = null;
+    try {
+      const asSeg = (e) => e.type === 'ARC'
+        ? { a: [e.c[0] + e.r * Math.cos(arcOfEntity(e).a0), e.c[1] + e.r * Math.sin(arcOfEntity(e).a0)],
+            b: [e.c[0] + e.r * Math.cos(arcOfEntity(e).a0 + arcOfEntity(e).sweep), e.c[1] + e.r * Math.sin(arcOfEntity(e).a0 + arcOfEntity(e).sweep)],
+            arc: arcOfEntity(e), layer: e.layer }
+        : { a: e.p1, b: e.p2, layer: e.layer };
+      const scan = (parts, tol) => {
+        const loops = chainLoops(parts.map(asSeg), tol || 0.06);
+        loops.forEach(loop => {
+          const A = Math.abs(outlineArea(loop));
+          const pts = [];
+          loop.forEach(sg => {
+            if (sg.arc) { const n = Math.max(4, Math.min(96, Math.ceil(Math.abs(sg.arc.sweep) / 0.05))); for (let i = 0; i <= n; i++) { const t = sg.arc.a0 + sg.arc.sweep * i / n; pts.push([sg.arc.c[0] + sg.arc.r * Math.cos(t), sg.arc.c[1] + sg.arc.r * Math.sin(t)]); } }
+            else { pts.push(sg.a); pts.push(sg.b); }
+          });
+          const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]);
+          const w = amax(xs) - amin(xs), h = amax(ys) - amin(ys);
+          const curved = loop.some(s => !!s.arc);
+          const arcLen = loop.reduce((n, s) => n + (s.arc ? Math.abs(s.arc.sweep) * s.arc.r : 0), 0);
+          const rec = { area: A, w: w, h: h, poly: pts, layer: loop[0].layer || '', curved: curved, segs: loop, vertices: loop.length, arcLength: +arcLen.toFixed(2), chained: true };
+          if (A > 4 && (!curvedOutline || A > curvedOutline.area)) curvedOutline = rec;
+          if (curved && A > 20 && w > 3 && h > 3 && (!plot || A > plot.area)) plot = rec;
+        });
+      };
+      const plotParts = E_RAW.filter(e => layerRole(e.layer) === 'plot' && (e.type === 'LINE' || e.type === 'ARC'));
+      if (plotParts.length) scan(plotParts);
+      if (!plot) {
+        const anyParts = E_RAW.filter(e => (e.type === 'LINE' || e.type === 'ARC') && e.p1 && e.p2 && Math.hypot(e.p2[0] - e.p1[0], e.p2[1] - e.p1[1]) < 400);
+        if (anyParts.length && anyParts.length < 20000) scan(anyParts);
+      }
+    } catch (e) { }
     if (plot) {
       const xs = plot.poly.map(p => p[0]), ys = plot.poly.map(p => p[1]);
       plot.w = +(amax(xs) - amin(xs)).toFixed(2); plot.h = +(amax(ys) - amin(ys)).toFixed(2); plot.area = +plot.area.toFixed(2);
-      plot.vertices = plot.poly.length;
+      if (!plot.vertices) plot.vertices = plot.poly.length;
+      plot.curved = !!plot.curved;
+      plot.arcLength = plot.arcLength || 0;
+      plot.edges = plot.vertices;
     }
+    report.curvedOutline = curvedOutline && curvedOutline.curved ? { area: +curvedOutline.area.toFixed(2), w: +curvedOutline.w.toFixed(2), h: +curvedOutline.h.toFixed(2), arcLength: curvedOutline.arcLength, vertices: curvedOutline.vertices, layer: curvedOutline.layer } : null;
     // what we only counted, not modelled
     const countRole = (role) => E.filter(e => layerRole(e.layer) === role).length;
     report.detected = { doors: countRole('door'), glazing: countRole('glazing'), columns: countRole('column'), stairs: countRole('stair'), balcony: countRole('balcony'), dimText: E.filter(e => layerRole(e.layer) === 'dim' && (e.type === 'TEXT' || e.type === 'MTEXT')).length };
@@ -15080,13 +15514,26 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
       const xs = [], ys = [];
       segs.forEach(sg => { xs.push(sg[0][0], sg[1][0]); ys.push(sg[0][1], sg[1][1]); });
       report.raw = segs.length && xs.length ? { segs: segs, bbox: { x0: amin(xs), y0: amin(ys), x1: amax(xs), y1: amax(ys) } } : null;
+      if (report.raw) report.raw.arcs = CURVE.items.map(a => ({ c: a.c, r: a.r, a0: a.a0, sweep: a.sweep, layer: a.layer }));
+    }
+    if (report.curveBlock && report.curveBlock.blocked) {
+      report.stats.incomplete = true;
+      (report.rooms || []).forEach(c => { c.curved = true; });
     }
     if (!walls.length) report.warnings.push('مفيش حوائط اتقرت: مفيش طبقة اسمها حائط ولا خطوط متوازية بمسافة 6–65 سم.');
     if (!report.rooms.length && walls.length) report.warnings.push('الحوائط اتقرت (' + walls.length + ') بس مفيش مناطق مقفولة اتكوّنت: الفتحات أوسع من 1.50 م أو الرسم مفتوح.');
     return report;
   }
 
-  const API = { run: run, parse: parse, flatten: flatten, extractWalls: extractWalls, buildRooms: buildRooms, layerRole: layerRole, decodeTxt: decodeTxt };
+  /* ENG 90: nothing may be exported or priced from a reading that leaves a curve unaccounted for. Every caller
+     asks this before it writes a file. */
+  function gate(rep) {
+    if (!rep) return { ok: false, reason: 'مفيش ملف مقروء' };
+    const b = rep.curveBlock;
+    if (b && b.blocked) return { ok: false, reason: 'فيه ' + b.n + ' قوس في الرسمة مش محسوب (طول ' + b.length + ' م): أي تصدير أو مقايسة مبنية على القراءة دي ممنوعة لحد ما تختار «حوّل الأقواس لأوتار» صراحةً.' };
+    return { ok: true };
+  }
+  const API = { run: run, parse: parse, flatten: flatten, extractWalls: extractWalls, buildRooms: buildRooms, layerRole: layerRole, decodeTxt: decodeTxt, gate: gate, chainLoops: chainLoops, outlineArea: outlineArea, polySegs: polySegs, readCurves: readCurves, chordize: chordize, arcFromBulge: arcFromBulge, arcAreaTerm: arcAreaTerm, arcPts: arcPts };
   if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.VVIMP = API;
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -15127,6 +15574,7 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
           '<input id="dximpfile" type="file" accept=".dxf,text/plain" style="color:#c8d3e2;font-size:12px">' +
           '<select id="dximpsel" style="background:#171c22;color:#e8edf4;border:1px solid #4b5563;border-radius:3px;padding:4px"></select>' +
           '<label style="color:#c8d3e2;font-size:12px;display:flex;gap:5px;align-items:center"><input id="dximpext" type="checkbox" checked> ' + TL('مد القواطيع الناقصة (لحد 1 م)', 'extend short partitions (up to 1 m)') + '</label>' +
+          '<label style="color:#ffb0a0;font-size:12px;display:flex;gap:5px;align-items:center;border:1px solid #7a3a34;border-radius:4px;padding:2px 6px" title="' + TL('الأقواس بتتقري كجيومتري ومقاسة. التحويل لأوتار تقريب بتختاره إنت، والفرق في المساحة بيظهر في التقرير.', 'Curves are read as geometry and measured. Converting them to chords is an approximation you choose, and the area it costs is printed in the report.') + '"><input id="dximpchord" type="checkbox"> ' + TL('حوّل الأقواس لأوتار (5 مم)', 'convert curves to chords (5 mm)') + '</label>' +
           '<span id="dximpmsg" style="color:#9fb0c4;font-size:12px"></span>' +
         '</div>' +
         '<div style="display:flex;gap:12px;padding:12px 14px;flex-wrap:wrap;align-items:flex-start">' +
@@ -15148,6 +15596,7 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
     };
     $('dximpsel').onchange = () => { sel = +$('dximpsel').value || 0; render(); if (lastRep) draw(lastRep); };
     $('dximpext').onchange = () => { if (lastText != null) run(lastText, lastBytes); };
+    const _ch = $('dximpchord'); if (_ch) _ch.onchange = () => { if (lastText != null) run(lastText, lastBytes); };
   }
 
   /* ---------- compare the imported model with the design open in the page ---------- */
@@ -15246,6 +15695,12 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
     const b = denseBox(rep.raw);
     const pad = 20, sc = Math.min((W - 2 * pad) / Math.max(0.001, b.x1 - b.x0), (H - 2 * pad) / Math.max(0.001, b.y1 - b.y0));
     const X = (v) => pad + (v - b.x0) * sc, Y = (v) => H - pad - (v - b.y0) * sc;
+    (rep.raw.arcs || []).forEach((a) => {
+      const steps = Math.max(8, Math.min(600, Math.ceil(Math.abs(a.sweep) * a.r * sc)));
+      g.strokeStyle = '#ff9d6b'; g.lineWidth = 1.4; g.beginPath();
+      for (let i = 0; i <= steps; i++) { const t = a.a0 + a.sweep * i / steps; const px = X(a.c[0] + a.r * Math.cos(t)), py = Y(a.c[1] + a.r * Math.sin(t)); if (i) g.lineTo(px, py); else g.moveTo(px, py); }
+      g.stroke();
+    });
     g.strokeStyle = '#6f7f92'; g.lineWidth = 0.7;
     g.beginPath();
     rep.raw.segs.forEach((sg) => {
@@ -15276,9 +15731,38 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
       '<div style="color:#9fb0c4;margin-top:3px">' + TL('الوحدة', 'Units') + ': ' + esc(rep.units.name) + (rep.units.assumed ? ' ' + TL('(مفترضة من حدود الرسم)', '(assumed from the extents)') : '') +
       ' · ' + TL('الكيانات', 'entities') + ': ' + Object.keys(rep.counts).map((k) => k + '=' + rep.counts[k]).join(' ') + '</div>' +
       '<div style="color:#9fb0c4;margin-top:3px">' + TL('الطبقات', 'Layers') + ': ' + rep.layers.slice(0, 8).map((l) => esc(l.name) + ' (' + l.role + ')').join(' · ') + '</div>' +
-      (rep.plot ? '<div style="color:#9fb0c4;margin-top:3px">' + TL('حدود الأرض', 'Plot') + ': ' + rep.plot.w + '×' + rep.plot.h + ' m = ' + rep.plot.area + ' m² (' + rep.plot.vertices + ' ' + TL('ركن', 'corners') + ')</div>' : '') +
+      (rep.plot ? '<div style="color:#9fb0c4;margin-top:3px">' + TL('حدود الأرض', 'Plot') + ': ' + rep.plot.w + '×' + rep.plot.h + ' m = ' + rep.plot.area + ' m² (' + rep.plot.vertices + ' ' + TL('ضلع', 'edges') + ')' + (rep.plot.curved ? ' · <b style="color:#ff8a76">' + TL('فيها قوس: المساحة مقاسة بالقوس، طوله ' + (rep.plot.arcLength || 0) + ' م', 'contains an arc: the area is measured with the arc, ' + (rep.plot.arcLength || 0) + ' m long') + '</b>' : '') + '</div>' : '') +
       '</div>');
 
+    /* ---- ENG 90: a curve the room rebuild cannot close is a red warning, never a silent straight line ---- */
+    if (rep.curveBlock && rep.curveBlock.n) {
+      const cb = rep.curveBlock, cv = rep.curves || {};
+      const det = TL('أقواس ARC: ' + (cv.arcs || 0) + ' · دوائر: ' + (cv.circles || 0) + ' · بُروج (bulge) في بوليلاينات: ' + (cv.bulged || 0) + ' · طول الأقواس: ' + (cv.length || 0) + ' م',
+        'ARC entities: ' + (cv.arcs || 0) + ' · circles: ' + (cv.circles || 0) + ' · polyline bulges: ' + (cv.bulged || 0) + ' · curve length: ' + (cv.length || 0) + ' m');
+      const lay = cv.layers ? Object.keys(cv.layers).map(k => esc(k) + ' (' + cv.layers[k] + ')').join(' · ') : '';
+      if (cb.blocked) {
+        rows.push('<div style="background:#3a1a17;border:2px solid #c0392b;border-radius:6px;padding:8px 10px;margin-bottom:8px;color:#ffd9d3">' +
+          '<div style="font-weight:700;color:#ff8a76">⛔ ' + TL('فيه ' + cb.n + ' قوس في الرسمة مش محسوب', cb.n + ' curve(s) in the drawing are not accounted for') + '</div>' +
+          '<div style="margin-top:3px">' + det + (lay ? ' · ' + TL('الطبقات', 'layers') + ': ' + lay : '') + '</div>' +
+          '<div style="margin-top:4px">' + TL('القوس بيتقرا كجيومتري وطوله بيتقاس، بس بناء الغرف شغال على الحوائط المستقيمة: أي حد أو حائط منحني مش بيتحوّل لخط مستقيم ومش داخل في مساحة الغرف. الأرقام تحت ناقصة، وأي تصدير أو مقايسة مبنية على القراءة دي <b>ممنوعة</b> لحد ما تقرر إنت.',
+            'The curve is read as geometry and its length is measured, but the room rebuild works on straight walls: a curved boundary is never turned into a straight line and it is not part of any room area. The numbers below are incomplete, and every export or takeoff built on this reading is <b>blocked</b> until you decide.') + '</div>' +
+          '<div style="margin-top:4px">' + TL('الحل: علّم «حوّل الأقواس لأوتار» فوق (تقريبي، وفارق المساحة بيظهرلك)، أو ارفع رسمة الأوتوكاد بعد تحويل المنحنيات لمضلع.',
+            'Fix: tick "convert curves to chords" above (an approximation, with the area it costs shown), or upload the CAD file with the curves exploded to polylines.') + '</div>' +
+          '</div>');
+      } else {
+        rows.push('<div style="background:#2a2013;border:1px solid #6b5320;border-radius:6px;padding:6px 10px;margin-bottom:8px;color:#ffcf7a">' +
+          '⚠ ' + TL('اتحوّلت ' + cb.n + ' قوس لأوتار بطلبك (' + (rep.stats.chordAreaDelta != null ? 'فارق المساحة ' + Math.abs(rep.stats.chordAreaDelta) + ' م²' : 'تقريبي') + '). القراءة دي مش الرسمة الأصلية، وهي اختيارك إنت.',
+            'You asked for ' + cb.n + ' curve(s) to be converted to chords (area difference ' + (rep.stats.chordAreaDelta != null ? Math.abs(rep.stats.chordAreaDelta) + ' m2' : 'n/a') + '). This reading is not the original drawing, and it is your choice.') +
+          '<div style="margin-top:3px;color:#c8b48a">' + det + '</div></div>');
+      }
+    }
+    if (rep.curvedOutline && !rep.plot) {
+      const co = rep.curvedOutline;
+      rows.push('<div style="background:#3a1a17;border:2px solid #c0392b;border-radius:6px;padding:8px 10px;margin-bottom:8px;color:#ffd9d3">' +
+        '<div style="font-weight:700;color:#ff8a76">' + TL('الحدود في الملف منحنية', 'The boundary in this file is curved') + '</div>' +
+        '<div style="margin-top:3px">' + TL('أكبر حد مقفول فيه قوس: مساحته <b>' + co.area + ' م²</b> بالقوس (مش بالأوتار)، طول القوس ' + co.arcLength + ' م، على ' + co.vertices + ' ضلع. بناء الغرف مش بيعرف يقفل حدود منحنية، فمفيش غرف من الحد ده — والرقم ده مش مساحة غرف.',
+          'The largest closed boundary that contains a curve: its area is <b>' + co.area + ' m2</b> measured with the arc (not with chords), the arc is ' + co.arcLength + ' m long over ' + co.vertices + ' edges. The room rebuild cannot close a curved boundary, so no rooms come out of it - and that figure is not a room area.') + '</div></div>');
+    }
     if (cmp && cmp.rows.some((r) => r.floor != null)) {
       rows.push('<div style="color:#ffb84d;font-weight:700;margin:6px 0 2px">' + TL('المقارنة مع المخطط المفتوح', 'Compared with the open design') + '</div>');
       rows.push(tb([TL('الدور', 'Floor'), TL('حوائط أصلي/رجع', 'Walls orig/new'), TL('غرف أصلي/رجع', 'Rooms orig/new'), TL('مساحة أصلية', 'Area orig'), TL('مساحة راجعة', 'Area new'), TL('الفرق', 'Diff')],
@@ -15342,7 +15826,8 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
     const KINDNAME = { plan: TL('مخطط', 'plan'), fragment: TL('أجزاء', 'fragments'), legend: TL('ليجند', 'legend'), outline: TL('حدود لوحة', 'sheet outline') };
     rows.push('<div style="margin-top:6px;color:#9fb0c4">' + TL('المخططات', 'Plans') + ': ' + rep.stats.reasonableRooms + ' ' + TL('غرفة 4–60 م² في', 'rooms 4-60 m2 in') + ' ' + rep.stats.planClusters + ' ' + TL('مخطط', 'plan(s)') + ' · ' + Object.keys(kinds).map((k) => (KINDNAME[k] || k) + ' ' + kinds[k]).join(' · ') + '</div>');
     // ---- the program's own code checks, run on what the file actually gives us
-    if (c && window.VVRULES) {
+    if (rep.stats.incomplete) rows.push('<div style="color:#ff8a76;margin:4px 0 6px">' + TL('كل مساحة تحت فيها «≈» ناقصة: حدود منحنية مش داخلة في الحساب.', 'Every area marked "≈" below is incomplete: a curved boundary is not part of the count.') + '</div>');
+    if (c && window.VVRULES && !(rep.curveBlock && rep.curveBlock.blocked)) {
       const ruleStart = rows.length;
       const RR = window.VVRULES;
       // only faces that are rooms: a 195 m2 space is the block boundary, not a room, and it is not a violation
@@ -15414,9 +15899,10 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
     if (!IMP) { $('dximpmsg').textContent = TL('موديول الاستيراد مش متحمّل', 'The import module did not load'); return; }
     lastText = text; lastBytes = bytes || 0;
     const extend = !!($('dximpext') && $('dximpext').checked);
+    const chord = !!($('dximpchord') && $('dximpchord').checked);
     const t0 = Date.now();
     let rep;
-    try { rep = IMP.run(text, { rooms: (window.VV && window.VV.ROOMS) || null, exp: extend ? { extendEnds: true } : {} }); } catch (e) { $('dximpmsg').textContent = TL('الملف مش مقروء: ', 'Could not read the file: ') + (e && e.message ? e.message : e); return; }
+    try { rep = IMP.run(text, { rooms: (window.VV && window.VV.ROOMS) || null, exp: extend ? { extendEnds: true } : {}, chordize: chord }); } catch (e) { $('dximpmsg').textContent = TL('الملف مش مقروء: ', 'Could not read the file: ') + (e && e.message ? e.message : e); return; }
     rep.ms = Date.now() - t0;
     lastRep = rep; sel = 0;
     // walls of each cluster for the drawing
@@ -26364,6 +26850,255 @@ lodash-es/lodash.js:
   } catch (e) { }
 
   self.VVMETRICS = { send: send, visitorId: visitorId };
+})();
+
+</script>
+<script>
+/* ===== VVDRAG: free editing on the generated plan (ENG 90) =====
+   Drag a wall or a corner of the plan the generator produced. Every drop goes through VVEDIT, the same path the
+   room panel uses: the change is validated against the same checks, refused with a written reason and the rule it
+   came from, priced by the BOQ, and pushed on the same undo stack. Nothing here draws a plan of its own. */
+(function () {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const NS = 'http://www.w3.org/2000/svg';
+  const EN = () => !!(window.VVI18N && window.VVI18N.lang === 'en');
+  const TL = (ar, en) => (EN() ? en : ar);
+  let on = false, snapStep = 0.05, drag = null, ui = null;
+  try { on = localStorage.getItem('vv_drag_on') === '1'; snapStep = +(localStorage.getItem('vv_drag_snap') || 0.05) || 0; } catch (e) { }
+
+  const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+  const svg = () => $('svg');
+  /* how many world units one screen pixel is: read from the live transform, because a tall viewBox in a wide
+     element is scaled by its height, not its width (that mistake made a 40 px grip come out 23 px) */
+  function worldPerPx() {
+    const s = svg(); if (!s) return 0.05;
+    try { const m = s.getScreenCTM(); if (m && m.a) return 1 / m.a; } catch (e) { }
+    const r = s.getBoundingClientRect(); const vb = (s.getAttribute('viewBox') || '0 0 1 1').split(/\s+/).map(Number);
+    return Math.max((vb[2] || 1) / Math.max(1, r.width), (vb[3] || 1) / Math.max(1, r.height));
+  }
+  function toWorld(evt) {
+    const s = svg(); if (!s) return null;
+    const p = s.createSVGPoint(); p.x = evt.clientX; p.y = evt.clientY;
+    const m = s.getScreenCTM(); if (!m) return null;
+    const q = p.matrixTransform(m.inverse()); return [q.x, q.y];
+  }
+
+  /* ---------- the overlay: a grip on every edge and corner of the selected room, and on the building outline ---------- */
+  function paint(target) {
+    const s = target || svg(); if (!s) return;
+    const old = s.querySelector('g[data-vvdrag]'); if (old) old.remove();
+    const btn = ui && ui.btn; if (btn) btn.classList.toggle('on', on);
+    if (!on) return;
+    const info = window.VVUI && window.VVUI.dragInfo ? window.VVUI.dragInfo() : null;
+    const res = info && info.res, cand = res && res.candidates && res.candidates[info.cur];
+    if (!cand || !cand.floors || res.apartment) { if (ui && ui.hint) ui.hint.textContent = TL('السحب الحر للفلل (العمارة بتتعدل من «تعديل وحدة»)', 'Free dragging is for villas (apartments are edited in "unit edit")'); return; }
+    if (ui && ui.hint) ui.hint.textContent = '';
+    /* a grip is a finger target, not a hairline: 40 px on a touch screen, 22 px with a mouse */
+    const touch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    const k = Math.max(0.05, worldPerPx() * (touch ? 20 : 11));
+    try { s.style.touchAction = 'none'; s.style.webkitUserSelect = 'none'; } catch (e) { }
+    const g = el('g', { 'data-vvdrag': '1' }, s);
+    const V = window.VV;
+    /* the building outline: four edges and four corners, each one an "extend the building" edit */
+    const fit = cand.fit || res.fit;
+    if (fit && fit.w > 0) {
+      const X0 = fit.x, Y0 = fit.y, X1 = fit.x + fit.w, Y1 = fit.y + fit.h;
+      const grip = (x, y, kind, side) => {
+        const c = el('rect', { x: x - k, y: y - k, width: k * 2, height: k * 2, rx: k * 0.35, 'fill-opacity': 0.92, fill: '#ff8a3d', stroke: '#12181f', 'stroke-width': k * 0.25, 'data-grip': 1, style: 'cursor:' + (kind === 'corner' ? 'nwse-resize' : (side === 'E' || side === 'W' ? 'ew-resize' : 'ns-resize')) }, g);
+        c.__g = { kind: 'building', side: side };
+        c.addEventListener('pointerdown', down, true);
+      };
+      grip((X0 + X1) / 2, Y0, 'edge', 'N'); grip((X0 + X1) / 2, Y1, 'edge', 'S');
+      grip(X0, (Y0 + Y1) / 2, 'edge', 'W'); grip(X1, (Y0 + Y1) / 2, 'edge', 'E');
+      grip(X0, Y0, 'corner', 'NW'); grip(X1, Y0, 'corner', 'NE'); grip(X0, Y1, 'corner', 'SW'); grip(X1, Y1, 'corner', 'SE');
+    }
+    /* the selected room: its edges move a wall, its corners move two */
+    const esel = info.esel;
+    if (esel && esel.fi != null) {
+      const fl = cand.floors[esel.fi], rm = fl && (fl.rooms || []).find(r => r.id === esel.id);
+      if (rm) {
+        const o = V.floorOrigin(res, cand, esel.fi);
+        const x0 = o.ox + rm.x, y0 = o.oy + rm.y, x1 = x0 + rm.w, y1 = y0 + rm.h;
+        const grip = (x, y, kind, side) => {
+          const c = el('rect', { x: x - k, y: y - k, width: k * 2, height: k * 2, rx: k * 0.35, 'fill-opacity': 0.92, fill: kind === 'corner' ? '#ffd400' : '#59c0ff', stroke: '#12181f', 'stroke-width': k * 0.25, 'data-grip': 1, style: 'cursor:' + (kind === 'corner' ? 'nwse-resize' : (side === 'E' || side === 'W' ? 'ew-resize' : 'ns-resize')) }, g);
+          c.__g = { kind: 'room', side: side, fi: esel.fi, id: rm.id, o: o };
+          c.addEventListener('pointerdown', down, true);
+        };
+        grip((x0 + x1) / 2, y0, 'edge', 'N'); grip((x0 + x1) / 2, y1, 'edge', 'S');
+        grip(x0, (y0 + y1) / 2, 'edge', 'W'); grip(x1, (y0 + y1) / 2, 'edge', 'E');
+        grip(x0, y0, 'corner', 'NW'); grip(x1, y0, 'corner', 'NE'); grip(x0, y1, 'corner', 'SW'); grip(x1, y1, 'corner', 'SE');
+      }
+    }
+  }
+
+  /* ---------- snapping: the 5/10 cm grid, then the nearest existing wall line (perpendicular and extension) ---------- */
+  function snapTo(v, axis, info, side) {
+    let best = v, why = '';
+    if (snapStep > 0) { const q = Math.round(v / snapStep) * snapStep; if (Math.abs(q - v) < 0.001 + snapStep) { best = q; why = 'grid'; } }
+    /* extension / perpendicular: a wall line that is already on the drawing, within 20 cm */
+    const cand = info && info.res && info.res.candidates && info.res.candidates[info.cur];
+    const tol = 0.2; let hit = null;
+    if (cand && cand.floors) {
+      cand.floors.forEach(fl => (fl.rooms || []).forEach(r => {
+        [r.x, r.x + r.w].forEach(x => { if (axis === 'x' && Math.abs(x - v) < tol && (!hit || Math.abs(x - v) < Math.abs(hit - v))) hit = x; });
+        [r.y, r.y + r.h].forEach(y => { if (axis === 'y' && Math.abs(y - v) < tol && (!hit || Math.abs(y - v) < Math.abs(hit - v))) hit = y; });
+      }));
+    }
+    if (hit != null) { best = hit; why = 'wall'; }
+    return { v: Math.round(best * 1000) / 1000, why: why };
+  }
+
+  function down(evt) {
+    const grip = evt.currentTarget && evt.currentTarget.__g; if (!grip) return;
+    evt.preventDefault(); evt.stopPropagation();
+    const w = toWorld(evt); if (!w) return;
+    const info = window.VVUI.dragInfo(); if (!info) return;
+    drag = { grip: grip, start: w, info: info, moved: false };
+    try { svg().setPointerCapture(evt.pointerId); } catch (e) { }
+    svg().addEventListener('pointermove', move);
+    svg().addEventListener('pointerup', up);
+    svg().addEventListener('pointercancel', cancel);
+    const s = svg();
+    drag.ghost = el('rect', { fill: 'none', stroke: '#ffd400', 'stroke-width': 2, 'stroke-dasharray': '6 4', 'vector-effect': 'non-scaling-stroke', 'pointer-events': 'none' }, s);
+    drag.label = el('text', { fill: '#ffe89a', 'font-size': 0.34, 'text-anchor': 'middle', 'pointer-events': 'none', style: 'paint-order:stroke;stroke:#12181f;stroke-width:.08' }, s);
+  }
+
+  function move(evt) {
+    if (!drag) return;
+    const w = toWorld(evt); if (!w) return;
+    const g = drag.grip, d = [w[0] - drag.start[0], w[1] - drag.start[1]];
+    if (Math.abs(d[0]) > 0.02 || Math.abs(d[1]) > 0.02) drag.moved = true;
+    const free = evt.shiftKey;
+    const old = snapStep; if (free) snapStep = 0;
+    const target = {};
+    if (g.kind === 'room') {
+      const fl = drag.info.res.candidates[drag.info.cur].floors[g.fi];
+      const rm = (fl.rooms || []).find(r => r.id === g.id); if (!rm) return;
+      if (g.side.indexOf('E') >= 0) target.E = snapTo(rm.x + rm.w + d[0], 'x', drag.info, 'E').v;
+      if (g.side.indexOf('W') >= 0) target.W = snapTo(rm.x + d[0], 'x', drag.info, 'W').v;
+      if (g.side.indexOf('S') >= 0) target.S = snapTo(rm.y + rm.h + d[1], 'y', drag.info, 'S').v;
+      if (g.side.indexOf('N') >= 0) target.N = snapTo(rm.y + d[1], 'y', drag.info, 'N').v;
+      drag.target = target; drag.room0 = { x: rm.x, y: rm.y, w: rm.w, h: rm.h };
+      const x0 = g.o.ox + (target.W != null ? target.W : rm.x), x1 = g.o.ox + (target.E != null ? target.E : rm.x + rm.w);
+      const y0 = g.o.oy + (target.N != null ? target.N : rm.y), y1 = g.o.oy + (target.S != null ? target.S : rm.y + rm.h);
+      drag.ghost.setAttribute('x', Math.min(x0, x1)); drag.ghost.setAttribute('y', Math.min(y0, y1));
+      drag.ghost.setAttribute('width', Math.abs(x1 - x0)); drag.ghost.setAttribute('height', Math.abs(y1 - y0));
+      const dw = (target.E != null ? target.E : rm.x + rm.w) - (rm.x + rm.w) - ((target.W != null ? target.W : rm.x) - rm.x);
+      const dh = (target.S != null ? target.S : rm.y + rm.h) - (rm.y + rm.h) - ((target.N != null ? target.N : rm.y) - rm.y);
+      const nw = Math.max(0.1, (target.E != null ? target.E : rm.x + rm.w) - (target.W != null ? target.W : rm.x));
+      const nh = Math.max(0.1, (target.S != null ? target.S : rm.y + rm.h) - (target.N != null ? target.N : rm.y));
+      const bits = [];
+      if (g.side.length === 2) bits.push(nw.toFixed(2) + ' × ' + nh.toFixed(2) + ' m');
+      else if (g.side === 'E' || g.side === 'W') bits.push(nw.toFixed(2) + ' m ' + (dw >= 0 ? '+' : '') + dw.toFixed(2));
+      else bits.push(nh.toFixed(2) + ' m ' + (dh >= 0 ? '+' : '') + dh.toFixed(2));
+      drag.label.textContent = bits.join('  ');
+      drag.label.setAttribute('x', (x0 + x1) / 2); drag.label.setAttribute('y', Math.min(y0, y1) - 0.45);
+    } else {
+      /* the building outline: one edge, or two for a corner */
+      const fit = drag.info.fit; if (!fit) return;
+      const t = {};
+      if (g.side.indexOf('E') >= 0) t.E = snapTo(fit.x + fit.w + d[0], 'x', drag.info, 'E').v - (fit.x + fit.w);
+      if (g.side.indexOf('W') >= 0) t.W = snapTo(fit.x + d[0], 'x', drag.info, 'W').v - fit.x;
+      if (g.side.indexOf('S') >= 0) t.S = snapTo(fit.y + fit.h + d[1], 'y', drag.info, 'S').v - (fit.y + fit.h);
+      if (g.side.indexOf('N') >= 0) t.N = snapTo(fit.y + d[1], 'y', drag.info, 'N').v - fit.y;
+      drag.target = t;
+      const x0 = fit.x + (t.W || 0), x1 = fit.x + fit.w + (t.E || 0), y0 = fit.y + (t.N || 0), y1 = fit.y + fit.h + (t.S || 0);
+      drag.ghost.setAttribute('x', Math.min(x0, x1)); drag.ghost.setAttribute('y', Math.min(y0, y1));
+      drag.ghost.setAttribute('width', Math.abs(x1 - x0)); drag.ghost.setAttribute('height', Math.abs(y1 - y0));
+      const bits = [];
+      if (t.E != null) bits.push('E ' + (t.E >= 0 ? '+' : '') + t.E.toFixed(2) + ' m');
+      if (t.W != null) bits.push('W ' + (t.W >= 0 ? '+' : '') + t.W.toFixed(2) + ' m');
+      if (t.S != null) bits.push('S ' + (t.S >= 0 ? '+' : '') + t.S.toFixed(2) + ' m');
+      if (t.N != null) bits.push('N ' + (t.N >= 0 ? '+' : '') + t.N.toFixed(2) + ' m');
+      drag.label.textContent = bits.join('  ');
+      drag.label.setAttribute('x', (x0 + x1) / 2); drag.label.setAttribute('y', Math.min(y0, y1) - 0.45);
+    }
+    snapStep = old;
+  }
+
+  function cancel() {
+    if (!drag) return;
+    try { drag.ghost.remove(); drag.label.remove(); } catch (e) { }
+    try { svg().releasePointerCapture && svg().releasePointerCapture(); } catch (e) { }
+    svg().removeEventListener('pointermove', move); svg().removeEventListener('pointerup', up); svg().removeEventListener('pointercancel', cancel);
+    drag = null;
+  }
+
+  function up(evt) {
+    if (!drag) return;
+    const g = drag.grip, t = drag.target, info = drag.info;
+    const moved = drag.moved, r0 = drag.room0;
+    cancel();
+    if (!moved || !t) return;
+    const eps = 0.005;
+    if (g.kind === 'room') {
+      const nw = (t.E != null ? t.E : r0.x + r0.w) - (t.W != null ? t.W : r0.x);
+      const nh = (t.S != null ? t.S : r0.y + r0.h) - (t.N != null ? t.N : r0.y);
+      if (Math.abs(nw - r0.w) < eps && Math.abs(nh - r0.h) < eps) return;
+      /* a wall on the edge of the building is not a room wall: dragging it grows or shrinks the building itself,
+         which is the edit the rules actually allow there (setbacks and coverage decide how far it can go) */
+      const fl0 = info.res.candidates[info.cur].floors[g.fi];
+      const ext = (t.E != null && Math.abs(r0.x + r0.w - fl0.W) < 0.03) ? 'E'
+        : (t.W != null && Math.abs(r0.x) < 0.03) ? 'W'
+        : (t.S != null && Math.abs(r0.y + r0.h - fl0.H) < 0.03) ? 'S'
+        : (t.N != null && Math.abs(r0.y) < 0.03) ? 'N' : null;
+      if (ext) {
+        const dd = ext === 'E' ? (t.E != null ? t.E - (r0.x + r0.w) : 0) : ext === 'W' ? (t.W != null ? t.W - r0.x : 0) : ext === 'S' ? (t.S != null ? t.S - (r0.y + r0.h) : 0) : (t.N != null ? t.N - r0.y : 0);
+        const rr = window.VVUI.dragApply(0, 'extend', { side: ext, d: Math.round(dd * 100) / 100 });
+        if (rr && !rr.ok) window.VVUI.redraw();
+        return;
+      }
+      const side = g.side.length === 2 ? (t.E != null ? 'E' : 'W') : g.side;
+      const args = { id: g.id };
+      if (Math.abs(nw - r0.w) >= eps) args.w = Math.round(nw * 100) / 100;
+      if (Math.abs(nh - r0.h) >= eps) args.h = Math.round(nh * 100) / 100;
+      if (args.w != null || args.h != null) args.side = (args.w != null && args.h == null) ? (t.E != null ? 'E' : 'W') : (args.h != null && args.w == null ? (t.S != null ? 'S' : 'N') : (t.E != null ? 'E' : 'W'));
+      const r = window.VVUI.dragApply(g.fi, 'resize', args);
+      if (r && !r.ok) window.VVUI.redraw();
+      return;
+    }
+    /* the building: E/W/N/S one at a time, so the page's own rule checks decide each side */
+    const order = ['E', 'W', 'N', 'S'].filter(s => t[s] != null && Math.abs(t[s]) >= 0.05);
+    let last = null;
+    order.forEach((s) => { last = window.VVUI.dragApply(0, 'extend', { side: s, d: Math.round(t[s] * 100) / 100 }); });
+    if (last && !last.ok) window.VVUI.redraw();
+  }
+
+  /* ---------- the control in the drawing toolbar ---------- */
+  function install() {
+    const wrap = $('cvwrap'); if (!wrap) return;
+    const b = document.createElement('button');
+    b.id = 'bdrag'; b.type = 'button'; b.title = TL('اسحب حيطة أو ركن بالموس على المخطط', 'Drag a wall or a corner of the plan with the mouse');
+    b.textContent = TL('✥ تعديل بالسحب', '✥ Drag edit');
+    b.style.cssText = 'position:absolute;top:8px;inset-inline-start:8px;z-index:5;background:#1b2129;color:#dfe6ef;border:1px solid #48525f;border-radius:4px;padding:4px 8px;font-size:12px;cursor:pointer';
+    b.onclick = () => { on = !on; try { localStorage.setItem('vv_drag_on', on ? '1' : '0'); } catch (e) { } if (ui) ui.btn = b; window.VVUI.redraw(); sync(); };
+    wrap.appendChild(b);
+    const sel = document.createElement('select');
+    sel.id = 'bdragsnap';
+    sel.style.cssText = 'position:absolute;top:8px;inset-inline-start:118px;z-index:5;background:#1b2129;color:#dfe6ef;border:1px solid #48525f;border-radius:4px;padding:3px;font-size:12px;max-width:calc(100vw - 200px)';
+    const snapLabels = () => { const en = TL('ar', 'en') === 'en'; sel.options[0].textContent = en ? 'grid 5 cm' : 'شبكة 5 سم'; sel.options[1].textContent = en ? 'grid 10 cm' : 'شبكة 10 سم'; sel.options[2].textContent = en ? 'free (Shift)' : 'حر (Shift)'; };
+    sel.innerHTML = '<option value="0.05"></option><option value="0.10"></option><option value="0"></option>';
+    snapLabels(); window.addEventListener('vvlang', () => setTimeout(snapLabels, 40));
+    sel.value = String(snapStep);
+    sel.onchange = () => { snapStep = +sel.value || 0; try { localStorage.setItem('vv_drag_snap', String(snapStep)); } catch (e) { } };
+    wrap.appendChild(sel);
+    const hint = document.createElement('div');
+    hint.style.cssText = 'position:absolute;top:38px;inset-inline-start:8px;z-index:5;color:#ffd98a;font-size:11px;background:rgba(10,14,18,.75);padding:2px 6px;border-radius:3px;display:none';
+    wrap.appendChild(hint);
+    ui = { btn: b, sel: sel, hint: hint };
+    const undo = document.createElement('button');
+    undo.type = 'button'; undo.textContent = '↶ ' + TL('رجوع', 'undo');
+    undo.style.cssText = 'position:absolute;top:8px;inset-inline-start:238px;z-index:5;background:#2b323c;color:#dfe6ef;border:1px solid #48525f;border-radius:4px;padding:4px 8px;font-size:12px;cursor:pointer';
+    undo.onclick = () => { window.VVUI.dragUndo(); };
+    wrap.appendChild(undo);
+    sync();
+    window.addEventListener('vvlang', () => { b.textContent = TL('✥ تعديل بالسحب', '✥ Drag edit'); undo.textContent = '↶ ' + TL('رجوع', 'undo'); });
+  }
+  function sync() { if (!ui) return; ui.sel.style.display = on ? '' : 'none'; ui.hint.style.display = 'none'; ui.btn.style.borderColor = on ? '#ffb84d' : '#48525f'; ui.btn.style.background = on ? '#3a2a12' : '#1b2129'; }
+
+  window.VVDRAG = { paint: paint, get on() { return on; }, toggle: () => { on = !on; window.VVUI.redraw(); } };
+  try { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', install, { once: true }); else install(); } catch (e) { }
 })();
 
 </script>
