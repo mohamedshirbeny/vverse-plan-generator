@@ -190,7 +190,7 @@ window.VVP_GO = function (fr) {
   return fr;
 };
 </script>
-<div id="top"><b>VVERSE CAD</b><span class="tag">نسخة تجريبية</span><span class="tag" id="engver" title="رقم إصدار المحرك">ENG 92</span><small id="sub"></small>
+<div id="top"><b>VVERSE CAD</b><span class="tag">نسخة تجريبية</span><span class="tag" id="engver" title="رقم إصدار المحرك">ENG 93</span><small id="sub"></small>
 <div class="tbr">
 <div class="menu"><button class="pri big" id="bdln">نزّل المخطط <span style="font-size:11px">▾</span></button>
 <div class="mlist" id="dlList"><div class="mh">صيغ التنزيل</div>
@@ -308,7 +308,7 @@ window.VVP_GO = function (fr) {
 <h4>الطبقات (Layers)</h4><div id="layers"></div>
 <div id="sysbox"><h4>الأنظمة الهندسية (تقدير أولي)</h4><button id="bsys" style="width:100%">تحليل الأنظمة: مياه وخزانات، صحي وصرف، كهرباء، غاز، حريق ومخارج، أساسات وتربة، زلازل، تهوية وإضاءة طبيعية، جراج وأمطار</button><div id="sysres"></div></div>
 <div id="sitewrap"><h4>تحليل الموقع وقرار الاستخدام (استرشادي)</h4><button id="bsite" style="width:100%">تحليل الموقع: خدمات موجودة ونقص، سكان وكثافة، ترشيح استخدام، تكلفة وربح، بيع مقابل إيجار</button><div id="sitebox"></div></div>
-<div id="stwrap"><h4>تقدير كميات إنشائية (مش تصميم إنشائي)، يحتاج اعتماد مهندس إنشائي</h4><small>تقدير استرشادي: مقاسات بقواعد تقريبية شائعة، مش تحليل إنشائي، ومفيش نص كود اتأكد منه. الأحمال والمقاومة وضغط التربة مدخلات منك، والقيم الافتراضية موضوعة مؤقتًا. الرقم اللي تحت هو نفسه اللي في المقايسة.</small><div class="row"><div><label>حمل حي kN/m²</label><input id="st_live" type="number" value="2" step="0.5"></div><div><label>حمل ميت إضافي kN/m²</label><input id="st_dead" type="number" value="2.5" step="0.5"></div></div><div class="row"><div><label>خرسانة fcu ميجا</label><input id="st_fcu" type="number" value="25" step="5"></div><div><label>حديد fy ميجا</label><input id="st_fy" type="number" value="400" step="50"></div></div><label>ضغط التربة المسموح kPa (محتاج تقرير تربة)</label><input id="st_soil" type="number" value="150" step="25"><button id="bst" style="width:100%;margin-top:6px">احسب تقدير الكميات الإنشائية</button><button id="bstmd" style="width:100%;margin-top:4px">تحميل ملف المراجعة للمهندس (Markdown)</button><div id="stres"></div></div>
+<div id="stwrap"><h4>تقدير كميات إنشائية (مش تصميم إنشائي)، يحتاج اعتماد مهندس إنشائي</h4><small>تقدير استرشادي: المقاسات بقواعد تقريبية شائعة، مش تحليل إنشائي ومش تصميم. الأرقام اللي بقت مسنودة بنص الكود: وزن الخرسانة 25 ك.ن/م³ (كود 201 جدول 3-1 ص 17)، الحمل الحي 2.0 وللخدمات 3.0 (كود 201 جدول 4-1 ص 32)، الغطاء 25/35 مم (كود 203-2020 جدول 2-1 ص 2-32)، fcu 30 للعناصر الداخلية (نفس الجدول)، حد القص الثاقب 1.70 ميجا (كود 203-2020 بند 4-7-7-3 معادلة 4-46-ج ص 4-27)، ونسب البحر/العمق من جدول 4-4 (كود 203). أرقام الغطاء والقص وfcu اتأكدت من طبعة 2020 نفسها (قرار وزير الإسكان 612/2020)، ونسب جدول 4-4 لسه على طبعة 2017. الرقم اللي تحت هو نفسه اللي في المقايسة.</small><div class="row"><div><label>حمل حي — غرف عادية kN/m²</label><input id="st_live" type="number" value="2" step="0.5"></div><div><label>حمل حي للخدمات (سلالم ومطابخ وحمامات وبلكونات) kN/m²</label><input id="st_live2" type="number" value="3" step="0.5"></div></div><div class="row"><div><label>حمل ميت إضافي kN/m²</label><input id="st_dead" type="number" value="2.5" step="0.5"></div><div><label>خرسانة fcu ميجا</label><input id="st_fcu" type="number" value="30" step="5"></div></div><div class="row"><div><label>حديد fy ميجا</label><input id="st_fy" type="number" value="400" step="50"></div><div><label>بيئة التعرض — الغطاء (جدول 2-1)</label><select id="st_env"><option value="wet">داخلية معرضة لرطوبة معتدلة وأساسات (35 مم)</option><option value="dry">بيئة جافة (25 مم)</option></select></div></div><div class="row"><div><label>استناد البلاطة (جدول 4-4)</label><select id="st_slabsup"><option value="cont1">مستمرة من ناحية — البحر/28</option><option value="simple">بسيطة — البحر/25</option><option value="cont2">مستمرة من الجانبين — البحر/31</option><option value="cant">كابولي — البحر/10</option></select></div><div><label>استناد الكمرة (جدول 4-4)</label><select id="st_beamsup"><option value="simple">بسيطة — البحر/12</option><option value="cont1">مستمرة من ناحية — البحر/14</option><option value="cont2">مستمرة من الجانبين — البحر/16</option><option value="cant">كابولي — البحر/5</option></select></div></div><label>ضغط التربة المسموح kPa (محتاج تقرير تربة)</label><input id="st_soil" type="number" value="150" step="25"><button id="bst" style="width:100%;margin-top:6px">احسب تقدير الكميات الإنشائية</button><button id="bstmd" style="width:100%;margin-top:4px">تحميل ملف المراجعة للمهندس (Markdown)</button><div id="stres"></div></div>
 <h4>المقايسة (كميات، والأسعار اختيارية)</h4><div id="boq"></div><h4>الواجهات (مبسطة)</h4><div id="elev"></div>
 <h4>التشطيبات (من الطوب الأحمر للمفتاح)</h4><div id="fin"></div><h4>القطعة والتنفيذ</h4><div id="info"></div>
 </div></div>
@@ -2922,7 +2922,10 @@ window.VVP_GO = function (fr) {
     pset('Pset_WindowCommon', allWins, [['Reference', 'Window'], ['IsExternal', true, 'bool']]);
     pset('Pset_SpaceCommon', allSpaces, [['OccupancyType', 'Dwelling'], ['IsPublic', false, 'bool']]);
     const tagged = allWalls.concat(allCols).concat(allSlabs);
-    pset('Pset_VverseRules', tagged, [['RuleSet', ruleName || 'n/a'], ['RuleSource', ruleSrc || 'n/a'], ['DataStatus', 'indicative, not verified']]);
+    /* ENG 93: the concrete cover reaches the IFC. It comes from the exposure select in the structural panel
+       (ECP 203 table 2-1: 25 mm dry, 35 mm internal moderate humidity and foundations). */
+    const coverMM = (function () { try { const e = document.getElementById('st_env'); return e && e.value === 'dry' ? 25 : 35; } catch (e2) { return 35; } })();
+    pset('Pset_VverseRules', tagged, [['RuleSet', ruleName || 'n/a'], ['RuleSource', ruleSrc || 'n/a'], ['DataStatus', 'indicative, not verified'], ['ConcreteCoverMm', coverMM, 'num']]);
 
     /* type objects so Revit shows a family/type name instead of a generic object */
     const doorStyle = add('IFCDOORSTYLE(' + guid() + ',' + oh + ',' + enc('Door 90cm single') + ',$,$,$,.SINGLE_SWING_LEFT.,.NOTDEFINED.,.F.,.F.)');
@@ -5180,32 +5183,46 @@ window.VVP_GO = function (fr) {
   const TITLE_AR = 'تقدير كميات إنشائية (مش تصميم إنشائي)، يحتاج اعتماد مهندس إنشائي';
   const TITLE_EN = 'Structural quantity estimate (not a structural design), needs an engineer to approve';
 
+  /* ENG 93: the six values the code review moved from "placeholder" to a cited code clause.
+     Loads and concrete unit weight: ECP 201 tables 3-1 p.17 and 4-1 p.32 (the load code, not 203).
+     Materials, cover and punching: ECP 203-2020 (fifth update, Housing Minister decree 612/2020) table 2-1
+     p.2-32 and clause 4-7-7-3 eq. 4-46-c p.4-27, both confirmed on the 2020 text.
+     Slab and beam depth ratios: ECP 203 table 4-4 p.4-36 (cited from the 2017 edition), which separates
+     simple, continuous at one end, continuous at both ends and cantilever - one ratio for every case was
+     wrong for all but one case. */
   const DEFAULTS = {
-    live: 2.0,        /* kN/m2, assumed residential live load - placeholder, not taken from a code text */
+    live: 2.0,        /* kN/m2, habitable rooms - ECP 201 (load code) table 4-1 p.32 */
+    liveWet: 3.0,     /* kN/m2, stairs, kitchens, bathrooms, balconies - ECP 201 table 4-1 p.32 */
     deadExtra: 2.5,   /* kN/m2, finishes + partitions allowance - placeholder */
-    fcu: 25,          /* MPa concrete cube strength - placeholder */
+    fcu: 30,          /* MPa - ECP 203-2020 table 2-1 p.2-32: 30 for internal elements in moderate humidity (25 is dry exposure only) */
     fy: 400,          /* MPa steel yield - placeholder */
     soil: 150,        /* kPa allowable bearing - PLACEHOLDER, needs a soil report */
-    concUnitW: 24,    /* kN/m3 */
-    slabRule: 28,     /* h = span / slabRule (one-way solid, continuous) */
-    beamRule: 12,     /* h = span / beamRule */
+    concUnitW: 25,    /* kN/m3 - ECP 201 (load code) table 3-1 p.17: 25 for reinforced concrete with siliceous or dolomite aggregate */
+    slabRule: 28,     /* h = span / slabRule (default: continuous at one end) */
+    beamRule: 12,     /* h = span / beamRule (default: simply supported) */
+    slabRules: { simple: 25, cont1: 28, cont2: 31, cant: 10 },   /* ECP 203 table 4-4 p.4-36 */
+    beamRules: { simple: 12, cont1: 14, cont2: 16, cant: 5 },    /* ECP 203 table 4-4 p.4-36 */
+    coverDry: 25,     /* mm - ECP 203-2020 table 2-1 p.2-32 (dry; 20 mm is very dry) */
+    coverWet: 35,     /* mm - ECP 203-2020 table 2-1 p.2-32: semi-continuous wetting / moderate humidity, and foundations */
     colStressRatio: 0.30, /* Ac = Nu / (ratio * fcu) - crude, ~1% steel */
     steelRatios: { col: 140, beam: 120, slab: 90, foot: 70 } /* kg/m3, ratio estimate */
   };
 
   const NOTES_AR = [
     'ده تقدير كميات إنشائية استرشادي، مش تصميم إنشائي، ومحتاج اعتماد مهندس إنشائي قبل أي تنفيذ أو تعاقد.',
-    'الأحمال والمقاومة وضغط التربة مدخلات منك، والقيم الافتراضية موضوعة مؤقتًا ومش مأخوذة من نص كود.',
-    'مفيش تحقق من نصوص الكود هنا: المقاسات بقواعد تقريبية شائعة (بحر/28 للبلاطة، بحر/12 للكمرة، إجهاد تقريبي للأعمدة).',
-    'حديد التسليح نسبة تقديرية لكل متر مكعب، مش جدول أسياخ ولا تفاصيل تسليح.',
+    'الأحمال ووزن الخرسانة من كود الأحمال المصري 201 (جدول 3-1 ص 17 وجدول 4-1 ص 32)، والغطاء وfcu من كود 203-2020 (جدول 2-1 ص 2-32) والقص الثاقب من 203-2020 (بند 4-7-7-3 معادلة 4-46-ج ص 4-27) — بمصادرهم في ملف المراجعة للمهندس. ضغط التربة مدخل منك ومحتاج تقرير تربة.',
+    'المقاسات نفسها لسه قواعد تقريبية شائعة: نسبة البحر/العمق من جدول 4-4 حسب نوع الاستناد اللي تختاره، وإجهاد تقريبي للأعمدة — مش تحليل إنشائي ولا توزيع عزوم.',
+    'الغطاء والقص الثاقب وfcu اتأكدوا من طبعة 2020 نفسها (التحديث الخامس، قرار وزير الإسكان 612/2020). نسب البحر/العمق من جدول 4-4 لسه مسنودة على طبعة 2017، فلو الرقم اتغير في 2020 يبقى محتاج تأكيد.',
+    'حديد التسليح نسبة تقديرية لكل متر مكعب، مش جدول أسياخ ولا تفاصيل تسليح؛ الغطاء مذكور كقيمة تصميمية ومش داخل في أي تفصيل لحد ما التفاصيل تتعمل.',
     'القطاعات مربعة ومتساوية لكل عمود، ومفيش تحليل إنشائي ولا توزيع عزوم ولا فحص زلزالي.',
     'ضغط التربة لازم ييجي من تقرير تربة للموقع، والقيمة الافتراضية مجرد خانة مبدئية.'
   ];
   const NOTES_EN = [
     'This is an indicative quantity estimate, not a structural design. A structural engineer must approve it before any execution or contract.',
-    'Loads, material strengths and soil bearing are your inputs. The defaults are placeholders, not values taken from a code text.',
-    'No code text was verified here: sizes follow common rules of thumb (span/28 slab, span/12 beam, a crude column stress ratio).',
-    'Steel is a kg/m3 ratio estimate, not a bar schedule and not reinforcement detailing.',
+    'Loads and concrete unit weight come from ECP 201, the load code (table 3-1 p.17, table 4-1 p.32). Cover and fcu come from ECP 203-2020 table 2-1 p.2-32, and the punching minimum from ECP 203-2020 clause 4-7-7-3, eq. 4-46-c p.4-27. Every source is in the engineer review file. Soil bearing is your input and needs a soil report.',
+    'The sizes themselves are still rules of thumb: the span/depth ratio from table 4-4 for the support case you pick, and a crude column stress ratio. No structural analysis and no moment distribution.',
+    'Cover, punching and fcu were confirmed on the 2020 text itself (fifth update, Housing Minister decree 612/2020). The span/depth ratios from table 4-4 are still cited from the 2017 edition and need confirming if the 2020 figure differs.',
+    'Steel is a kg/m3 ratio estimate, not a bar schedule and not reinforcement detailing. The cover is stated as a design value and is not yet used in any detailing.',
     'Columns are square and all the same size. There is no structural analysis, no moment distribution and no seismic check.',
     'Soil bearing must come from a site soil report; the default is a placeholder field only.'
   ];
@@ -5216,7 +5233,7 @@ window.VVP_GO = function (fr) {
     o = Object.assign({}, DEFAULTS, o || {});
     const en = !!(o.en);
     if (!res || !cand || !cand.floors || !cand.floors.length) return refuse('مفيش تصميم معماري بعد: ولّد تصميم الأول', 'No architectural design yet: generate one first');
-    const live = +o.live, deadExtra = +o.deadExtra, fcu = +o.fcu, fy = +o.fy, soil = +o.soil;
+    const live = +o.live, liveWet = +o.liveWet, deadExtra = +o.deadExtra, fcu = +o.fcu, fy = +o.fy, soil = +o.soil;
     if (!(live > 0) || !(deadExtra >= 0)) return refuse('الأحمال لازم تكون أرقام أكبر من صفر', 'Loads must be positive numbers');
     if (!(fcu >= 20) || !(fy >= 240)) return refuse('مقاومة الخرسانة أو الحديد أقل من الحد المعقول (خرسانة 20 ميجا، حديد 240 ميجا)', 'Concrete or steel strength below a plausible minimum (20 MPa concrete, 240 MPa steel)');
     if (!(soil > 0)) return refuse('ضغط التربة المسموح لازم يكون أكبر من صفر، ومحتاج تقرير تربة', 'Allowable soil bearing must be greater than zero, and needs a soil report');
@@ -5226,6 +5243,44 @@ window.VVP_GO = function (fr) {
     const fit = cand.fit || res.fit || {};
     const footprint = r2((fit.w || cand.W || 0) * (fit.h || cand.H || 0));
     if (!(footprint > 0)) return refuse('مش قادر أقرأ بصمة المبنى من التصميم', 'Could not read the building footprint from the design');
+
+    /* ENG 93 - live load by room use. ECP 201 (the load code) table 4-1 p.32 gives 3.0 kN/m2 for stairs, kitchens,
+       bathrooms and balconies against 2.0 for habitable rooms. The module used one number over the whole floor.
+       The areas come from the drawing itself, so the floor carries a weighted average: a 15% service area does
+       not inflate the whole floor to 3.0, and the service rooms are no longer under-loaded at 2.0.
+       A plan whose rooms cannot be classified falls back to the highest value over the whole area (the
+       conservative reading) and says so. */
+    const WET_ROOM = { stair: 1, kitchen: 1, bath: 1, masterBath: 1, wc: 1, balcony: 1 };
+    let wetA = 0, roomsSeen = 0;
+    (cand.floors || []).forEach(fl => {
+      (fl.rooms || []).forEach(rm => {
+        if (!rm) return;
+        roomsSeen++;
+        const a = (rm.area != null && isFinite(+rm.area)) ? +rm.area : (rm.w || 0) * (rm.h || 0);
+        if (WET_ROOM[rm.type] && a > 0) wetA += a;
+      });
+      (fl.balconies || []).forEach(b => { const a = (b && b.w || 0) * (b && b.h || 0); if (a > 0) wetA += a; });
+    });
+    wetA = Math.min(wetA, footprint);
+    let liveEff = live, liveBasis = 'weighted';
+    if (!roomsSeen) { liveEff = Math.max(live, liveWet); liveBasis = 'highest'; }
+    else if (wetA > 0) liveEff = r2((live * Math.max(0, footprint - wetA) + liveWet * wetA) / footprint);
+    const wetPct = footprint > 0 ? Math.round(wetA / footprint * 1000) / 10 : 0;
+
+    /* ENG 93 - support type: ECP 203 table 4-4 p.4-36 gives a different span/depth ratio for a simply supported,
+       one-end-continuous, both-ends-continuous and cantilever slab and beam. One ratio for every case sized the
+       slab right for one case only. The select in the panel carries the case; the defaults keep the old ratios. */
+    const slabRule = (o.slabSupport && DEFAULTS.slabRules[o.slabSupport]) || (+o.slabRule > 0 ? +o.slabRule : DEFAULTS.slabRule);
+    const beamRule = (o.beamSupport && DEFAULTS.beamRules[o.beamSupport]) || (+o.beamRule > 0 ? +o.beamRule : DEFAULTS.beamRule);
+    const slabSupport = (o.slabSupport && DEFAULTS.slabRules[o.slabSupport]) ? o.slabSupport : 'cont1';
+    const beamSupport = (o.beamSupport && DEFAULTS.beamRules[o.beamSupport]) ? o.beamSupport : 'simple';
+
+    /* ENG 93 - concrete cover: ECP 203-2020 table 2-1 p.2-32 gives 25 mm for dry exposure and 35 mm for internal
+       elements in moderate humidity and for foundations. The module had no cover at all, so no element could be
+       detailed from it and the value never reached the handover file or the IFC. */
+    const coverEnv = (o.coverEnv === 'dry') ? 'dry' : 'wet';
+    const cover = coverEnv === 'dry' ? DEFAULTS.coverDry : DEFAULTS.coverWet;
+    const coverFoot = DEFAULTS.coverWet;
 
     /* column grid: the same grid the drawings already use (positions only; sizes are re-sized here) */
     const base = V.columnRects ? V.columnRects(cand.floors[0]) : [];
@@ -5243,11 +5298,12 @@ window.VVP_GO = function (fr) {
     if (!(maxSpan > 0)) return refuse('مفيش بحر واضح بين الأعمدة', 'No clear span between columns');
 
     /* slab: h = span / rule, rounded up to 25 mm, min 120 */
-    const hSlab = Math.max(120, Math.ceil((maxSpan * 1000 / o.slabRule) / 25) * 25) / 1000; /* m */
-    const selfW = r2(DEFAULTS.concUnitW * hSlab);
+    const hSlab = Math.max(120, Math.ceil((maxSpan * 1000 / slabRule) / 25) * 25) / 1000; /* m */
+    const concUnitW = isFinite(+o.concUnitW) && +o.concUnitW > 0 ? +o.concUnitW : DEFAULTS.concUnitW;
+    const selfW = r2(concUnitW * hSlab);
     const dead = r2(selfW + deadExtra);
-    const wServ = r2(dead + live);
-    const wUlt = r2(1.4 * dead + 1.6 * live);
+    const wServ = r2(dead + liveEff);
+    const wUlt = r2(1.4 * dead + 1.6 * liveEff);
 
     /* column: Nu = wu * At * floors; Ac = Nu / (ratio*fcu) */
     const Nu = r2(wUlt * trib * floors);                 /* kN */
@@ -5262,10 +5318,10 @@ window.VVP_GO = function (fr) {
     const colSecW = colSquare >= colDrawnA ? colSide : 0.25;
     const colSecD = colSquare >= colDrawnA ? colSide : 0.60;
     const colM3 = r2(nCol * colA * V.LAW.floorH * floors);
-    const colLoadServ = r2(wServ * trib * floors + colA * V.LAW.floorH * floors * DEFAULTS.concUnitW);
+    const colLoadServ = r2(wServ * trib * floors + colA * V.LAW.floorH * floors * concUnitW);
 
     /* beams: depth = span / rule, width 250 mm */
-    const beamH = Math.max(300, Math.ceil((maxSpan * 1000 / o.beamRule) / 50) * 50) / 1000;
+    const beamH = Math.max(300, Math.ceil((maxSpan * 1000 / beamRule) / 50) * 50) / 1000;
     const beamB = 0.25;
     let beamLen = 0;
     for (let i = 1; i < xs.length; i++) beamLen += (xs[i] - xs[i - 1]) * ys.length;
@@ -5305,7 +5361,7 @@ window.VVP_GO = function (fr) {
       /* thickness from the span, then checked against punching at the column: if the load is too big for the
          span-governed depth the depth grows until the critical perimeter carries it (a rule of thumb, not a code check) */
       let dR = maxSpan / 10;
-      const vc = 0.33 * Math.sqrt(fcu);                       /* MPa on the critical perimeter */
+      const vc = Math.max(1.70, 0.33 * Math.sqrt(fcu));       /* MPa on the critical perimeter; ECP 203-2020 clause 4-7-7-3, eq. 4-46-c p.4-27 puts a 1.70 MPa floor under it */
       const punchAt = (d) => vc * (4 * (colSide + d) * 1000) * (d * 1000) / 1000;   /* kN */
       let guard = 0;
       while (Nu > punchAt(dR) && guard++ < 60) dR += 0.05;
@@ -5341,10 +5397,11 @@ window.VVP_GO = function (fr) {
 
     return {
       ok: true, title: TITLE_AR, titleEn: TITLE_EN,
-      inputs: { live, deadExtra, fcu, fy, soil, concUnitW: DEFAULTS.concUnitW, floors, footprint, nCol, trib, maxSpan: r2(maxSpan) },
-      slab: { h: r3(hSlab), dead, wServ, wUlt },
+      inputs: { live, liveWet, liveEff, liveBasis, wetArea: r2(wetA), wetPct, deadExtra, fcu, fy, soil, concUnitW, floors, footprint, nCol, trib, maxSpan: r2(maxSpan) },
+      cover: { general: cover, foundation: coverFoot, env: coverEnv },
+      slab: { h: r3(hSlab), dead, wServ, wUlt, rule: slabRule, support: slabSupport },
       column: { side: r3(colSide), w: r3(colSecW), d: r3(colSecD), area: r3(colA), Nu, AcReq: Math.round(AcReq), count: nCol },
-      beam: { b: beamB, h: r3(beamH), length: beamLen },
+      beam: { b: beamB, h: r3(beamH), length: beamLen, rule: beamRule, support: beamSupport },
       footing: { B: r3(B), Bmax: isFinite(Bmax) ? r3(Bmax) : null, overlap: footOverlap, minGap: isFinite(minGap) ? r2(minGap) : null, t: r3(tFoot), serviceLoad: colLoadServ, bearingActual, bearingAllowed: soil,
                  m3: footM3, steelT: padSteelT, cost: padCost, priceBasis: { conc: pcRC, rebar: pcRebar } },
       raft: raft,
@@ -5365,6 +5422,8 @@ window.VVP_GO = function (fr) {
     push(en ? '## Inputs' : '## المدخلات');
     const i = d.inputs;
     push((en ? '- Live load: ' : '- حمل حي: ') + i.live + ' kN/m2');
+    push((en ? '- Live load for stairs, kitchens, bathrooms and balconies: ' : '- حمل حي للسلالم والمطابخ والحمامات والبلكونات: ') + i.liveWet + ' kN/m2');
+    push((en ? '- Live load used (area weighted over ' : '- الحمل الحي المستخدم (مرجّح بالمساحة على ') + i.wetPct + (en ? '% service area): ' : '% مساحة خدمات): ') + i.liveEff + ' kN/m2' + (i.liveBasis === 'highest' ? (en ? ' (no room could be classified: the highest value is used on the whole area)' : ' (مفيش غرف اتعرّفت: استخدمت أعلى قيمة على كل المساحة)') : ''));
     push((en ? '- Dead allowance (finishes + partitions): ' : '- حمل ميت إضافي (تشطيبات وحوائط): ') + i.deadExtra + ' kN/m2');
     push((en ? '- Concrete fcu: ' : '- مقاومة الخرسانة fcu: ') + i.fcu + ' MPa');
     push((en ? '- Steel fy: ' : '- مقاومة الحديد fy: ') + i.fy + ' MPa');
@@ -5376,6 +5435,10 @@ window.VVP_GO = function (fr) {
     push((en ? '- Slab: h = ' : '- البلاطة: سمك = ') + d.slab.h + ' m' + (en ? ', service load ' : '، حمل خدمة ') + d.slab.wServ + ' kN/m2' + (en ? ', ultimate ' : '، أقصى ') + d.slab.wUlt + ' kN/m2');
     push((en ? '- Columns: ' : '- الأعمدة: ') + d.column.count + ' × ' + Math.round(d.column.w * 1000) + '×' + Math.round(d.column.d * 1000) + ' mm' + (en ? ', Nu = ' : '، Nu = ') + d.column.Nu + ' kN' + (en ? ', Ac required ' : '، المساحة المطلوبة ') + d.column.AcReq + ' mm2' + (en ? ', section used ' : '، القطاع المستخدم ') + d.column.area + ' m2');
     push((en ? '- Beams: ' : '- الكمرات: ') + Math.round(d.beam.b * 1000) + '×' + Math.round(d.beam.h * 1000) + ' mm' + (en ? ', total length ' : '، طول إجمالي ') + d.beam.length + ' m');
+    const SUP = en ? { simple: 'simply supported', cont1: 'continuous at one end', cont2: 'continuous at both ends', cant: 'cantilever' } : { simple: 'بسيطة', cont1: 'مستمرة من ناحية', cont2: 'مستمرة من الجانبين', cant: 'كابولي' };
+    push((en ? '- Slab support: ' : '- استناد البلاطة: ') + (SUP[d.slab.support] || d.slab.support) + (en ? ', h = span / ' : '، السمك = البحر / ') + d.slab.rule);
+    push((en ? '- Beam support: ' : '- استناد الكمرة: ') + (SUP[d.beam.support] || d.beam.support) + (en ? ', h = span / ' : '، العمق = البحر / ') + d.beam.rule);
+    push((en ? '- Concrete cover: ' : '- الغطاء الخرساني: ') + d.cover.general + (en ? ' mm, foundations ' : ' مم، والأساسات ') + d.cover.foundation + (en ? ' mm (ECP 203-2020 table 2-1 p.2-32)' : ' مم (كود 203-2020 جدول 2-1 ص 2-32)'));
     push((en ? '- Footings: ' : '- القواعد: ') + d.footing.B.toFixed(1) + '×' + d.footing.B.toFixed(1) + '×' + d.footing.t.toFixed(2) + ' m' + (en ? ', service load ' : '، حمل خدمة ') + d.footing.serviceLoad + ' kN' + (en ? ', pressure ' : '، ضغط ') + d.footing.bearingActual + ' / ' + d.footing.bearingAllowed + ' kPa');
     if (d.raft) {
       const gulfCur = (window.__vvProf && window.__vvProf() !== 'egypt');
@@ -6379,10 +6442,12 @@ window.VVUI = { redraw: () => { try { draw(); } catch (e) { } }, say, getState: 
   /* ---- preliminary structural panel (rule-of-thumb; needs a structural engineer) ---- */
   /* every field has a range a real building stays inside: a 1e9 live load or a negative fcu is not a number to
      calculate with, it is a typo. The calculation stops and says which field is wrong. */
-  const ST_LIM = { live: [1, 25, 'الحمل الحي', 'live load', 'kN/m²'], deadExtra: [0, 15, 'الحمل الميت الإضافي', 'superimposed dead load', 'kN/m²'], fcu: [20, 80, 'خرسانة fcu', 'concrete fcu', 'MPa'], fy: [240, 600, 'حديد fy', 'steel fy', 'MPa'], soil: [50, 1000, 'ضغط التربة المسموح', 'allowable soil pressure', 'kPa'] };
+  const ST_LIM = { live: [1, 25, 'الحمل الحي', 'live load', 'kN/m²'], liveWet: [1, 25, 'الحمل الحي للخدمات', 'live load for service areas', 'kN/m²'], deadExtra: [0, 15, 'الحمل الميت الإضافي', 'superimposed dead load', 'kN/m²'], fcu: [20, 80, 'خرسانة fcu', 'concrete fcu', 'MPa'], fy: [240, 600, 'حديد fy', 'steel fy', 'MPa'], soil: [50, 1000, 'ضغط التربة المسموح', 'allowable soil pressure', 'kPa'] };
   function stOpts() {
     const en = !!(window.VVI18N && VVI18N.lang === 'en');
-    const v = { live: +$('st_live').value, deadExtra: +$('st_dead').value, fcu: +$('st_fcu').value, fy: +$('st_fy').value, soil: +$('st_soil').value, en: en };
+    const val = (id, dflt) => { const e = $(id); return e && e.value !== '' && e.value != null ? e.value : dflt; };
+    const v = { live: +$('st_live').value, liveWet: +val('st_live2', 3), deadExtra: +$('st_dead').value, fcu: +$('st_fcu').value, fy: +$('st_fy').value, soil: +$('st_soil').value,
+      slabSupport: val('st_slabsup', 'cont1'), beamSupport: val('st_beamsup', 'simple'), coverEnv: val('st_env', 'wet'), en: en };
     const bad = [];
     Object.keys(ST_LIM).forEach(k => {
       const L = ST_LIM[k], x = v[k];
@@ -6409,6 +6474,12 @@ window.VVUI = { redraw: () => { try { draw(); } catch (e) { } }, say, getState: 
       : 'حي ' + o.live + ' · ميت ' + o.deadExtra + ' ك.ن/م² · fcu ' + o.fcu + ' ميجا · fy ' + o.fy + ' ميجا · تربة ' + o.soil + ' ك.ب') + '</td></tr>';
     h += '<tr><td>' + L.slab + '</td><td>' + Math.round(d.slab.h * 100) + ' cm</td></tr>';
     h += '<tr><td>' + L.loads + '</td><td>' + d.slab.wServ + ' / ' + d.slab.wUlt + ' kN/m²</td></tr>';
+    h += '<tr><td>' + (en ? 'Live load used' : 'الحمل الحي المستخدم') + '</td><td>' + d.inputs.liveEff + ' kN/m² <small style="color:#8fa0b4">(' + (en
+      ? 'area weighted: ' + d.inputs.live + ' for rooms, ' + d.inputs.liveWet + ' for stairs/kitchens/baths/balconies, service area ' + d.inputs.wetPct + '%' + (d.inputs.liveBasis === 'highest' ? '; no room could be classified, so the highest value is used on the whole area' : '')
+      : 'مرجّح بالمساحة: ' + d.inputs.live + ' للغرف، ' + d.inputs.liveWet + ' للسلالم والمطابخ والحمامات والبلكونات، ومساحة الخدمات ' + d.inputs.wetPct + '%' + (d.inputs.liveBasis === 'highest' ? '؛ مفيش غرف اتعرّفت فاستخدمت أعلى قيمة على كل المساحة' : '')) + ')</small></td></tr>';
+    const SUPL = en ? { simple: 'simply supported', cont1: 'continuous at one end', cont2: 'continuous at both ends', cant: 'cantilever' } : { simple: 'بسيطة', cont1: 'مستمرة من ناحية', cont2: 'مستمرة من الجانبين', cant: 'كابولي' };
+    h += '<tr><td>' + (en ? 'Support type (table 4-4)' : 'نوع الاستناد (جدول 4-4)') + '</td><td><small>' + (en ? 'slab ' : 'بلاطة ') + (SUPL[d.slab.support] || d.slab.support) + ' (span/' + d.slab.rule + ') · ' + (en ? 'beam ' : 'كمرة ') + (SUPL[d.beam.support] || d.beam.support) + ' (span/' + d.beam.rule + ')</small></td></tr>';
+    h += '<tr><td>' + (en ? 'Concrete cover (table 2-1)' : 'الغطاء الخرساني (جدول 2-1)') + '</td><td>' + d.cover.general + ' mm · ' + (en ? 'foundations ' : 'الأساسات ') + d.cover.foundation + ' mm</td></tr>';
     h += '<tr><td>' + L.col + '</td><td>' + d.column.count + ' × ' + Math.round(d.column.w * 1000) + '×' + Math.round(d.column.d * 1000) + ' mm</td></tr>';
     h += '<tr><td>' + L.beam + '</td><td>' + Math.round(d.beam.b * 1000) + '×' + Math.round(d.beam.h * 1000) + ' mm</td></tr>';
     h += '<tr><td>' + L.foot + '</td><td>' + d.footing.B.toFixed(1) + '×' + d.footing.B.toFixed(1) + '×' + d.footing.t.toFixed(2) + ' m</td></tr>';
@@ -6444,7 +6515,7 @@ window.VVUI = { redraw: () => { try { draw(); } catch (e) { } }, say, getState: 
   window.VVUI.renderStruct = renderStruct; window.VVUI.downloadStruct = downloadStruct; window.VVUI.stOpts = stOpts;
   if ($('bst')) $('bst').onclick = renderStruct;
   if ($('bstmd')) $('bstmd').onclick = downloadStruct;
-  ['st_live', 'st_dead', 'st_fcu', 'st_fy', 'st_soil'].forEach(id => { const e = $(id); if (e) e.addEventListener('change', () => { renderStruct(); try { if (res && res.candidates) VVBOQ.render($('boq'), res, res.candidates[cur]); } catch (e2) { } }); });
+  ['st_live', 'st_live2', 'st_dead', 'st_fcu', 'st_fy', 'st_soil', 'st_slabsup', 'st_beamsup', 'st_env'].forEach(id => { const e = $(id); if (e) e.addEventListener('change', () => { renderStruct(); try { if (res && res.candidates) VVBOQ.render($('boq'), res, res.candidates[cur]); } catch (e2) { } }); });
   window.addEventListener('vvlang', () => { try { renderStruct(); } catch (e) { } });
 
   /* ---- plain-language notes, one readiness number, calm badges under the plan (display only) ---- */
@@ -7558,7 +7629,8 @@ window.VVUI = { redraw: () => { try { draw(); } catch (e) { } }, say, getState: 
         const gv = (id) => { const e = document.getElementById(id); return e && e.value !== '' ? +e.value : null; };
         const soilV = gv('st_soil');
         if (soilV) {
-          const d = window.VVSTRUCT.design({ fit: cand.fit || null }, cand, { live: gv('st_live') || 2, deadExtra: gv('st_dead') || 2, fcu: gv('st_fcu') || 25, fy: gv('st_fy') || 400, soil: soilV, en: false });
+          const gsel = (id, dflt) => { const e = document.getElementById(id); return e && e.value ? e.value : dflt; };
+          const d = window.VVSTRUCT.design({ fit: cand.fit || null }, cand, { live: gv('st_live') || 2, liveWet: gv('st_live2') || 3, deadExtra: gv('st_dead') || 2, fcu: gv('st_fcu') || 30, fy: gv('st_fy') || 400, soil: soilV, slabSupport: gsel('st_slabsup', 'cont1'), beamSupport: gsel('st_beamsup', 'simple'), coverEnv: gsel('st_env', 'wet'), en: false });
           if (d && d.ok && d.raft) stRaft = d.raft;
         }
       }
@@ -12992,6 +13064,22 @@ const _rSrc = r => { if (!_rEnNow()) return r.src; const m = { 'مدخل مطل�
 (function () {
   'use strict';
   const D = {
+'حمل حي — غرف عادية kN/m²':'Live load - habitable rooms kN/m²',
+'حمل حي للخدمات (سلالم ومطابخ وحمامات وبلكونات) kN/m²':'Live load - service areas (stairs, kitchens, bathrooms, balconies) kN/m²',
+'بيئة التعرض — الغطاء (جدول 2-1)':'Exposure - concrete cover (table 2-1)',
+'داخلية معرضة لرطوبة معتدلة وأساسات (35 مم)':'Internal, moderate humidity, and foundations (35 mm)',
+'بيئة جافة (25 مم)':'Dry exposure (25 mm)',
+'استناد البلاطة (جدول 4-4)':'Slab support type (table 4-4)',
+'استناد الكمرة (جدول 4-4)':'Beam support type (table 4-4)',
+'مستمرة من ناحية — البحر/28':'Continuous at one end - span/28',
+'بسيطة — البحر/25':'Simply supported - span/25',
+'مستمرة من الجانبين — البحر/31':'Continuous at both ends - span/31',
+'كابولي — البحر/10':'Cantilever - span/10',
+'بسيطة — البحر/12':'Simply supported - span/12',
+'مستمرة من ناحية — البحر/14':'Continuous at one end - span/14',
+'مستمرة من الجانبين — البحر/16':'Continuous at both ends - span/16',
+'كابولي — البحر/5':'Cantilever - span/5',
+'تقدير استرشادي: المقاسات بقواعد تقريبية شائعة، مش تحليل إنشائي ومش تصميم. الأرقام اللي بقت مسنودة بنص الكود: وزن الخرسانة 25 ك.ن/م³ (كود 201 جدول 3-1 ص 17)، الحمل الحي 2.0 وللخدمات 3.0 (كود 201 جدول 4-1 ص 32)، الغطاء 25/35 مم (كود 203-2020 جدول 2-1 ص 2-32)، fcu 30 للعناصر الداخلية (نفس الجدول)، حد القص الثاقب 1.70 ميجا (كود 203-2020 بند 4-7-7-3 معادلة 4-46-ج ص 4-27)، ونسب البحر/العمق من جدول 4-4 (كود 203). أرقام الغطاء والقص وfcu اتأكدت من طبعة 2020 نفسها (قرار وزير الإسكان 612/2020)، ونسب جدول 4-4 لسه على طبعة 2017. الرقم اللي تحت هو نفسه اللي في المقايسة.':'Indicative estimate: the sizes are still common rules of thumb, not a structural analysis and not a design. The numbers that now rest on a code clause: concrete unit weight 25 kN/m3 (ECP 201 table 3-1 p.17), live load 2.0 and 3.0 for service areas (ECP 201 table 4-1 p.32), cover 25/35 mm (ECP 203-2020 table 2-1 p.2-32), fcu 30 for internal elements (same table), the 1.70 MPa punching minimum (ECP 203-2020 clause 4-7-7-3, eq. 4-46-c p.4-27), and the span/depth ratios from table 4-4 (ECP 203). Cover, punching and fcu were confirmed on the 2020 text itself (Housing Minister decree 612/2020); the table 4-4 ratios are still cited from 2017. The figure below is the same one the BOQ uses.',
 'شروط الاستخدام والخصوصية':'Terms of use and privacy',
 'شقة':'Apartment',
 'دوبلكس (وحدتين على دورين بسلم داخلي)':'Duplex (two storeys joined by an internal stair)',
